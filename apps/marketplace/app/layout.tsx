@@ -6,7 +6,9 @@ import { GoogleAnalytics } from "@/components/analytics/google-analytics";
 import "../styles/globals.css";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://stonesdekho.com";
-const googleSiteVerification = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION?.trim();
+const googleSiteVerification =
+  process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION?.trim() ||
+  "DPwMdlqsLm12PFlduroyD3b6a7AROI8slDZLqCibbpI";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
