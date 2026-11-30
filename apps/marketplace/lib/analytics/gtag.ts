@@ -3,6 +3,9 @@
 export const GA_MEASUREMENT_ID =
   process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID?.trim() || "";
 
+export const GTM_ID =
+  process.env.NEXT_PUBLIC_GTM_ID?.trim() || "GTM-5PK7XLWS";
+
 declare global {
   interface Window {
     gtag?: (
@@ -15,14 +18,21 @@ declare global {
 }
 
 export function isGaEnabled(): boolean {
-  return Boolean(GA_MEASUREMENT_ID) && typeof window !== "undefined";
+  return Boolean(GA_MEASUREMENT_ID || GTM_ID) && typeof window !== "undefined";
 }
 
 export function trackPageView(url: string): void {
-  if (!isGaEnabled() || !window.gtag) return;
-  window.gtag("config", GA_MEASUREMENT_ID, {
-    page_path: url,
-  });
+  if (!isGaEnabled()) return;
+  if (GA_MEASUREMENT_ID && window.gtag) {
+    window.gtag("config", GA_MEASUREMENT_ID, {
+      page_path: url,
+    });
+  } else if (GTM_ID && window.dataLayer) {
+    window.dataLayer.push({
+      event: "page_view",
+      page_path: url,
+    });
+  }
 }
 
 export function trackViewItem(item: {
