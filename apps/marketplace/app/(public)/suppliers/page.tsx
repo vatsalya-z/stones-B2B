@@ -7,7 +7,7 @@ import { getPublicSellers } from "@/lib/db";
 import { SupplierFilterBar } from "@/components/suppliers/supplier-filter-bar";
 
 export const metadata: Metadata = {
-  title: "Verified Indian Stone Suppliers, Quarry Owners & Exporters | StonesDekho",
+  title: "Verified Indian Stone Suppliers, Quarry Owners & Exporters",
   description:
     "Discover verified Indian natural stone manufacturers, quarry owners, gangsaw processors, and certified exporters from Rajasthan, Gujarat, Andhra Pradesh, and Karnataka.",
   alternates: {

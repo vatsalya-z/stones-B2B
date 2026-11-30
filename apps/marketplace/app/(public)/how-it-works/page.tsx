@@ -3,13 +3,17 @@ import Link from "next/link";
 import { Breadcrumb, SectionHeading } from "@stone/ui";
 
 export const metadata: Metadata = {
-  title: "How StonesDekho Works — B2B Natural Stone Procurement Process",
+  title: "How It Works — B2B Natural Stone Procurement Process",
   description:
     "Learn how global architects, contractors, and stone importers source premium marble, granite, and sandstone directly from verified Indian factories.",
+  alternates: {
+    canonical: "/how-it-works",
+  },
   openGraph: {
     title: "How StonesDekho Works — B2B Natural Stone Procurement Process",
     description:
       "A transparent, 4-step natural stone procurement process designed for high-volume commercial projects and export logistics.",
+    url: "/how-it-works",
     type: "website",
   },
 };
@@ -81,8 +85,25 @@ const FAQS = [
 ];
 
 export default function HowItWorksPage() {
+  const faqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: FAQS.map((faq) => ({
+      "@type": "Question",
+      name: faq.q,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: faq.a,
+      },
+    })),
+  };
+
   return (
     <div className="section-pad bg-stone-50 min-h-screen">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+      />
       <div className="container-wide space-y-12">
         {/* Breadcrumb */}
         <div>
@@ -92,11 +113,14 @@ export default function HowItWorksPage() {
               { label: "How It Works" },
             ]}
           />
-          <SectionHeading
-            className="mt-4"
-            title="How StonesDekho Works"
-            subtitle="An enterprise B2B procurement standard engineered specifically for natural stone trade, logistics, and architectural compliance."
-          />
+          <header className="mt-4">
+            <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-stone-900">
+              How StonesDekho Works
+            </h1>
+            <p className="mt-2 text-sm sm:text-base text-stone-600 max-w-3xl">
+              An enterprise B2B procurement standard engineered specifically for natural stone trade, logistics, and architectural compliance.
+            </p>
+          </header>
         </div>
 
         {/* 4-Step Process Grid */}

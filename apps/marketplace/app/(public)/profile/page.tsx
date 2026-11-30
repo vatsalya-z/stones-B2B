@@ -17,8 +17,9 @@ import {
 } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Buyer Profile & Settings — StonesDekho",
+  title: "Buyer Profile & Settings",
   description: "Manage your StonesDekho natural stone buyer profile, procurement preferences, and active stone RFQs.",
+  robots: { index: false, follow: false },
 };
 
 export default async function ProfilePage() {

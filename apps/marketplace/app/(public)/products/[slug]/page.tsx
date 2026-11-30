@@ -9,6 +9,7 @@ import { ProductCard } from "@/components/ui/product-card";
 import { FavouriteButton } from "@/components/buyer/favourite-button";
 import { StartConversationButton } from "@/components/messaging/start-conversation-button";
 import { ProductEnquiryForm } from "@/features/rfq/product-enquiry-form";
+import { ProductViewTracker } from "@/components/analytics/product-view-tracker";
 import { getCurrentUserFavouriteIds } from "@/features/buyer/queries";
 import { getCurrentUser } from "@/lib/auth";
 import { getProductBySlug, getRelatedProducts } from "@/lib/db";
@@ -40,7 +41,7 @@ export async function generateMetadata({
   const product = await getProductBySlug(slug);
 
   if (!product) {
-    return { title: "Product Not Found | StoneB2B" };
+    return { title: "Product Not Found", robots: { index: false, follow: false } };
   }
 
   const isTest = isSyntheticTestProduct(product);
@@ -48,12 +49,12 @@ export async function generateMetadata({
     const currentUser = await getCurrentUser();
     if (!currentUser) {
       return {
-        title: "Product Not Found | StoneB2B",
+        title: "Product Not Found",
         robots: { index: false, follow: false },
       };
     }
     return {
-      title: `[QA TEST] ${product.name} | StoneB2B`,
+      title: `[QA TEST] ${product.name}`,
       robots: { index: false, follow: false, nocache: true },
     };
   }
@@ -72,7 +73,7 @@ export async function generateMetadata({
 
   const metaTitle =
     seoTitleSpec ||
-    `${product.name} — ${product.material_type || "Natural Stone"} Specifications | StoneB2B`;
+    `${product.name} — ${product.material_type || "Natural Stone"} Specifications`;
   const metaDesc =
     seoDescSpec ||
     product.description ||
@@ -731,6 +732,12 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
         )}
       </div>
 
+      <ProductViewTracker
+        id={product.id}
+        name={product.name}
+        category={product.material_type}
+      />
+
       {/* JSON-LD Schema.org Structured Data */}
       <script
         type="application/ld+json"
@@ -740,6 +747,8 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
             "@graph": [
               {
                 "@type": "Product",
+                "@id": `https://stonesdekho.com/products/${product.slug}#product`,
+                url: `https://stonesdekho.com/products/${product.slug}`,
                 name: product.name,
                 description: product.description,
                 image: product.images.map((i) => i.src),

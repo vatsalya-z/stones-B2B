@@ -1,12 +1,16 @@
 import type { Metadata } from "next";
-import { Breadcrumb, SectionHeading } from "@stone/ui";
+import { Breadcrumb } from "@stone/ui";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy — StonesDekho",
+  title: "Privacy Policy",
   description: "StonesDekho Privacy Policy detailing data handling and compliance.",
+  alternates: {
+    canonical: "/privacy",
+  },
   openGraph: {
     title: "Privacy Policy — StonesDekho",
     description: "StonesDekho Privacy Policy detailing data handling and compliance.",
+    url: "/privacy",
     type: "website",
   },
 };
@@ -21,10 +25,14 @@ export default function PrivacyPage() {
             { label: "Privacy Policy" },
           ]}
         />
-        <SectionHeading
-          title="Privacy Policy"
-          subtitle="How we collect, protect, and process user and business data."
-        />
+        <header>
+          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-stone-900">
+            Privacy Policy
+          </h1>
+          <p className="mt-2 text-sm sm:text-base text-stone-600">
+            How we collect, protect, and process user and business data.
+          </p>
+        </header>
 
         <div className="rounded-2xl border border-stone-200 bg-white p-6 sm:p-8 space-y-6 text-sm text-stone-600 leading-relaxed">
           <p className="text-xs text-stone-400">Last updated: October 2026</p>

@@ -1,12 +1,16 @@
 import type { Metadata } from "next";
-import { Breadcrumb, SectionHeading } from "@stone/ui";
+import { Breadcrumb } from "@stone/ui";
 
 export const metadata: Metadata = {
-  title: "Terms of Service — StonesDekho",
+  title: "Terms of Service",
   description: "Terms and conditions governing the use of the StonesDekho marketplace platform.",
+  alternates: {
+    canonical: "/terms",
+  },
   openGraph: {
     title: "Terms of Service — StonesDekho",
     description: "Terms and conditions governing the use of the StonesDekho marketplace platform.",
+    url: "/terms",
     type: "website",
   },
 };
@@ -21,10 +25,14 @@ export default function TermsPage() {
             { label: "Terms of Service" },
           ]}
         />
-        <SectionHeading
-          title="Terms of Service"
-          subtitle="Legal terms and commercial standards for buyers and sellers on StonesDekho."
-        />
+        <header>
+          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-stone-900">
+            Terms of Service
+          </h1>
+          <p className="mt-2 text-sm sm:text-base text-stone-600">
+            Legal terms and commercial standards for buyers and sellers on StonesDekho.
+          </p>
+        </header>
 
         <div className="rounded-2xl border border-stone-200 bg-white p-6 sm:p-8 space-y-6 text-sm text-stone-600 leading-relaxed">
           <p className="text-xs text-stone-400">Last updated: October 2026</p>

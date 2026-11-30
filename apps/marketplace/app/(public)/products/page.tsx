@@ -4,14 +4,14 @@ import { getCurrentUserFavouriteIds } from "@/features/buyer/queries";
 import { getProducts, getActiveCategories } from "@/lib/db";
 
 export const metadata: Metadata = {
-  title: "Natural Stone Slabs & Tiles — Indian Quarry Wholesale Directory | StoneB2B",
+  title: "Natural Stone Slabs & Tiles — Indian Quarry Wholesale Directory",
   description:
     "Explore natural stone slabs, architectural tiles, blocks, and natural stone collections sourced directly from verified Indian quarries and manufacturers.",
   alternates: {
     canonical: "/products",
   },
   openGraph: {
-    title: "Natural Stone Products & Gangsaw Slabs | StoneB2B Directory",
+    title: "Natural Stone Products & Gangsaw Slabs | StonesDekho Directory",
     description:
       "Source factory-direct Indian marble, granite, sandstone, limestone, slate, quartzite, and travertine. Standard thicknesses and export-grade packaging.",
     url: "/products",
@@ -67,7 +67,7 @@ export default async function ProductsPage({ searchParams }: ProductsPageProps) 
   const productListingJsonLd = {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
-    name: "Natural Stone Products & Factory Lots Directory | StoneB2B",
+    name: "Natural Stone Products & Factory Lots Directory | StonesDekho",
     description: "Search and filter Indian natural stone products, gangsaw slabs, and architectural tiles from verified quarries.",
     url: "https://stonesdekho.com/products",
     mainEntity: {
@@ -93,7 +93,15 @@ export default async function ProductsPage({ searchParams }: ProductsPageProps) 
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(productListingJsonLd) }}
       />
-      <div className="container-wide space-y-8">
+      <div className="container-wide space-y-6">
+        <header>
+          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-stone-900">
+            Natural Stone Slabs, Tiles &amp; Quarry Blocks Directory
+          </h1>
+          <p className="mt-1.5 text-sm text-stone-600 max-w-3xl">
+            Filter verified Indian marble, granite, sandstone, limestone, slate, and travertine by thickness, surface finish, and quarry origin.
+          </p>
+        </header>
         <ProductsCatalogSection
           categories={categories}
           products={products}

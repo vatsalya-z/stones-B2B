@@ -18,7 +18,7 @@ import { getSellerBySlug } from "@/lib/db";
 import { getCurrentUser } from "@/lib/auth";
 
 export const metadata: Metadata = {
-  title: "Request Custom Stone Quotation (RFQ) | StonesDekho",
+  title: "Request Custom Stone Quotation (RFQ)",
   description:
     "Broadcast your natural stone requirements directly to certified Indian quarry owners and manufacturing factories in Makrana, Ongole, Kota, and Dholpur.",
   alternates: {

@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect, useActionState, useId, useRef } from "react";
 import Link from "next/link";
+import { trackGenerateLead } from "@/lib/analytics/gtag";
 import {
   ShieldCheck,
   CheckCircle2,
@@ -154,13 +155,17 @@ export function SharedRfqForm({
 
   useEffect(() => {
     if (state.success) {
+      trackGenerateLead({
+        leadSource: "rfq_form",
+        supplierSlug: supplier?.slug,
+      });
       setIsDirty(false);
       onDirtyChange?.(false);
       if (state.referenceNumber && onSuccess) {
         onSuccess(state.referenceNumber);
       }
     }
-  }, [state.success, state.referenceNumber, onSuccess, onDirtyChange]);
+  }, [state.success, state.referenceNumber, onSuccess, onDirtyChange, supplier?.slug]);
 
   const handleUserInteraction = () => {
     if (!isDirty) {

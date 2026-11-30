@@ -2,9 +2,11 @@ import React, { type ReactNode } from "react";
 import type { Metadata } from "next";
 import { cn } from "@stone/ui";
 import { CookieSanitizer } from "@/components/common/CookieSanitizer";
+import { GoogleAnalytics } from "@/components/analytics/google-analytics";
 import "../styles/globals.css";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://stonesdekho.com";
+const googleSiteVerification = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION?.trim();
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -26,6 +28,13 @@ export const metadata: Metadata = {
   icons: {
     icon: "/icon.svg",
   },
+  ...(googleSiteVerification
+    ? {
+        verification: {
+          google: googleSiteVerification,
+        },
+      }
+    : {}),
 };
 
 /**
@@ -66,6 +75,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         className={cn("min-h-full bg-stone-50 text-stone-900 antialiased")}
       >
         <CookieSanitizer />
+        <GoogleAnalytics />
         {children}
       </body>
     </html>

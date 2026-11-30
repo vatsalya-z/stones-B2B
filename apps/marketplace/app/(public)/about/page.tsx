@@ -1,16 +1,20 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { Breadcrumb, SectionHeading } from "@stone/ui";
+import { Breadcrumb } from "@stone/ui";
 import { HERO_IMAGES } from "@/lib/images";
 
 export const metadata: Metadata = {
-  title: "About Us — StonesDekho",
+  title: "About Us",
   description:
     "Learn about StonesDekho, India's premier B2B marketplace connecting global stone buyers with verified manufacturers and quarries.",
+  alternates: {
+    canonical: "/about",
+  },
   openGraph: {
     title: "About Us — StonesDekho",
     description:
       "Learn about StonesDekho, India's premier B2B marketplace connecting global stone buyers with verified manufacturers and quarries.",
+    url: "/about",
     type: "website",
   },
 };
@@ -105,10 +109,14 @@ export default function AboutPage() {
             { label: "About Us" },
           ]}
         />
-        <SectionHeading
-          title="About StonesDekho"
-          subtitle="Transforming natural stone commerce through transparency, verification, and direct digital trade."
-        />
+        <header>
+          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-stone-900">
+            About StonesDekho
+          </h1>
+          <p className="mt-2 text-sm sm:text-base text-stone-600">
+            Transforming natural stone commerce through transparency, verification, and direct digital trade.
+          </p>
+        </header>
 
         <div className="relative aspect-[16/7] w-full overflow-hidden rounded-2xl border border-stone-200 shadow-sm">
           <Image

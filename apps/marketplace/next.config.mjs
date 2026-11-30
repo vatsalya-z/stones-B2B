@@ -3,11 +3,11 @@ const isDev = process.env.NODE_ENV !== "production";
 // Baseline CSP
 const csp = [
   "default-src 'self'",
-  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""}`,
+  `script-src 'self' 'unsafe-inline' https://www.googletagmanager.com${isDev ? " 'unsafe-eval'" : ""}`,
   "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
-  "img-src 'self' data: blob: https://*.supabase.co https://rgmasamasslqintssyrh.supabase.co https://images.unsplash.com http://127.0.0.1:* http://localhost:*",
+  "img-src 'self' data: blob: https://*.supabase.co https://rgmasamasslqintssyrh.supabase.co https://images.unsplash.com https://www.google-analytics.com http://127.0.0.1:* http://localhost:*",
   "font-src 'self' data: blob: https://fonts.gstatic.com https://fonts.googleapis.com",
-  "connect-src 'self' https://*.supabase.co wss://*.supabase.co",
+  "connect-src 'self' https://*.supabase.co wss://*.supabase.co https://www.google-analytics.com https://analytics.google.com https://region1.google-analytics.com",
   "frame-src 'self' https://*.supabase.co",
   "frame-ancestors 'none'",
   "base-uri 'self'",
@@ -39,6 +39,7 @@ const nextConfig = {
     "@stone/validation",
   ],
   images: {
+    formats: ["image/avif", "image/webp"],
     remotePatterns: [
       { protocol: "https", hostname: "*.supabase.co", pathname: "/storage/v1/object/public/**" },
       { protocol: "https", hostname: "rgmasamasslqintssyrh.supabase.co", pathname: "/**" },
@@ -51,6 +52,18 @@ const nextConfig = {
     serverActions: {
       bodySizeLimit: "16mb",
     },
+  },
+  async rewrites() {
+    const indexNowKey = process.env.INDEXNOW_API_KEY?.trim();
+    if (!indexNowKey || !/^[a-zA-Z0-9-]{8,128}$/.test(indexNowKey)) {
+      return [];
+    }
+    return [
+      {
+        source: `/${indexNowKey}.txt`,
+        destination: "/api/seo/indexnow-key",
+      },
+    ];
   },
   async headers() {
     return [

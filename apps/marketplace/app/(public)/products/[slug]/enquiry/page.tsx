@@ -18,12 +18,13 @@ export async function generateMetadata({
   const product = await getProductBySlug(slug);
 
   if (!product) {
-    return { title: "Product Not Found | StoneB2B" };
+    return { title: "Product Not Found", robots: { index: false, follow: false } };
   }
 
   return {
-    title: `Request Quote: ${product.name} — ${product.seller.business_name} | StoneB2B`,
-    description: `Request an architectural natural stone quotation for ${product.name}. Direct Indian factory rates and specifications.`,
+    title: `Request Quote: ${product.name} — ${product.seller.business_name}`,
+    description: `Request an architectural natural stone quotation for ${product.name}. Direct Indian factory specifications and bulk supply.`,
+    robots: { index: false, follow: false },
   };
 }
 

@@ -4,7 +4,7 @@ import { getActiveCategories } from "@/lib/db";
 import { CategoryDiscoveryExplorer } from "@/components/categories/category-discovery-explorer";
 
 export const metadata: Metadata = {
-  title: "Natural Stone Categories — Indian Marble, Granite, Sandstone & Slabs | StonesDekho",
+  title: "Natural Stone Categories — Indian Marble, Granite, Sandstone & Slabs",
   description:
     "Explore India's premier B2B natural stone collections: Makrana Marble, Black Galaxy Granite, Dholpur Sandstone, Kota Limestone, Slate, Quartzite, Gangsaw Slabs, and Architectural Tiles sourced directly from verified Indian quarries.",
   alternates: {

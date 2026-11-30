@@ -1,11 +1,18 @@
 "use client";
-import { useActionState } from "react";
+import { useActionState, useEffect } from "react";
 import { submitContactEnquiry, type ContactActionResult } from "@/features/auth/contact-actions";
+import { trackGenerateLead } from "@/lib/analytics/gtag";
 
 const initialState: ContactActionResult = { success: false };
 
 export function ContactForm() {
   const [state, formAction, isPending] = useActionState(submitContactEnquiry, initialState);
+
+  useEffect(() => {
+    if (state.success) {
+      trackGenerateLead({ leadSource: "contact_form" });
+    }
+  }, [state.success]);
 
   if (state.success) {
     return (

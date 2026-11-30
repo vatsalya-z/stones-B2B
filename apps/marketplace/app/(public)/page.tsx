@@ -7,13 +7,19 @@ import { VerifiedSuppliersSection } from "@/components/home/verified-suppliers-s
 import { ProjectApplicationGrid } from "@/components/home/project-application-grid";
 
 export const metadata: Metadata = {
-  title: "StonesDekho — Source Natural Stone Direct from Verified Suppliers",
+  title: {
+    absolute: "StonesDekho — Source Natural Stone Direct from Verified Suppliers",
+  },
   description:
-    "A dedicated B2B natural stone sourcing marketplace for architects, builders, developers, and bulk procurement buyers. Verified quarries, bulk pricing, and custom project supply.",
+    "A dedicated B2B natural stone sourcing marketplace for architects, builders, developers, and bulk procurement buyers. Verified quarries, direct factory quotations, and custom project supply.",
+  alternates: {
+    canonical: "/",
+  },
   openGraph: {
     title: "StonesDekho — Premium B2B Natural Stone Marketplace",
     description:
       "Source premium natural stone directly from verified Indian quarries and manufacturers. Marble, granite, sandstone, limestone, quartzite, and slate.",
+    url: "/",
     type: "website",
   },
 };
@@ -67,9 +73,11 @@ export default async function HomePage({ searchParams }: HomePageProps) {
   const websiteSchema = {
     "@context": "https://schema.org",
     "@type": "WebSite",
+    "@id": "https://stonesdekho.com/#website",
     name: "StonesDekho",
     url: "https://stonesdekho.com",
     description: "Premium B2B Natural Stone Marketplace connecting verified Indian quarries and factories.",
+    publisher: { "@id": "https://stonesdekho.com/#organization" },
     potentialAction: {
       "@type": "SearchAction",
       target: "https://stonesdekho.com/products?q={search_term_string}",
@@ -80,6 +88,7 @@ export default async function HomePage({ searchParams }: HomePageProps) {
   const organizationSchema = {
     "@context": "https://schema.org",
     "@type": "Organization",
+    "@id": "https://stonesdekho.com/#organization",
     name: "StonesDekho",
     url: "https://stonesdekho.com",
     logo: "https://stonesdekho.com/icon.svg",
@@ -107,6 +116,14 @@ export default async function HomePage({ searchParams }: HomePageProps) {
       {/* 1. Live Stone Products Catalog & Sourcing Directory */}
       <section id="products-catalog" className="pt-6 sm:pt-8 pb-10 bg-white">
         <div className="container-wide">
+          <header className="mb-4 sm:mb-6">
+            <h1 className="text-xl sm:text-2xl lg:text-3xl font-extrabold tracking-tight text-stone-900">
+              Direct B2B Natural Stone Marketplace — Indian Quarries &amp; Suppliers
+            </h1>
+            <p className="mt-1 text-xs sm:text-sm text-stone-600 max-w-3xl">
+              Source Marble, Sandstone, Granite, Limestone, Slate, Onyx, and Semi-Precious Stone slabs, tiles, blocks, and carved articles directly from verified Indian quarries.
+            </p>
+          </header>
           <ProductsCatalogSection
             categories={categories}
             products={products}
