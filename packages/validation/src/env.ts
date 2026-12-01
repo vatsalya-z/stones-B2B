@@ -21,9 +21,15 @@ function format(error: z.ZodError): string {
   return error.issues.map((i) => `${i.path.join(".")}: ${i.message}`).join("; ");
 }
 
-/** Treat empty strings (from blank .env entries) as unset. */
+/** Treat empty strings (from blank .env entries) as unset and trim surrounding whitespace/newlines. */
 function clean(source: Record<string, string | undefined>): Record<string, string | undefined> {
-  return Object.fromEntries(Object.entries(source).map(([k, v]) => [k, v === "" ? undefined : v]));
+  return Object.fromEntries(
+    Object.entries(source).map(([k, v]) => {
+      if (typeof v !== "string") return [k, v];
+      const trimmed = v.trim();
+      return [k, trimmed === "" ? undefined : trimmed];
+    }),
+  );
 }
 
 export const HOSTED_SUPABASE_PROJECT_REF = "rgmasamasslqintssyrh";
@@ -60,7 +66,19 @@ export function resolvePublicSupabaseAnonKey(raw?: string | null, url?: string |
   // If using the hosted StonesDekho Supabase instance, ensure the key is valid
   const targetUrl = url || process.env.NEXT_PUBLIC_SUPABASE_URL || HOSTED_SUPABASE_URL;
   if (targetUrl.includes(HOSTED_SUPABASE_PROJECT_REF)) {
-    if (key !== HOSTED_SUPABASE_ANON_KEY && !key.startsWith("eyJ")) {
+    if (key !== HOSTED_SUPABASE_ANON_KEY) {
+      // Only allow a JWT key if its payload explicitly matches this project ref
+      if (key.startsWith("eyJ")) {
+        try {
+          const payloadB64 = key.split(".")[1] ?? "";
+          const decoded = Buffer.from(payloadB64, "base64url").toString("utf8");
+          if (decoded.includes(`"${HOSTED_SUPABASE_PROJECT_REF}"`)) {
+            return key;
+          }
+        } catch {
+          // Malformed JWT — fall back to hosted publishable key
+        }
+      }
       return HOSTED_SUPABASE_ANON_KEY;
     }
   }

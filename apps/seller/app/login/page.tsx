@@ -21,12 +21,6 @@ function SellerLoginForm() {
   const [error, setError] = useState<string | null>(null);
   const [isPending, setIsPending] = useState(false);
 
-  function handleAutofillSeller() {
-    setEmail("seller@gmail.com");
-    setPassword("Password@123");
-    setError(null);
-  }
-
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setError(null);
@@ -81,36 +75,6 @@ function SellerLoginForm() {
             Sign in to continue to your requested supplier management page.
           </div>
         )}
-
-        {/* Dedicated Seller 1-Click Demo Fill */}
-        <div className="mb-5 rounded-xl border border-amber-200/80 bg-amber-50/40 p-3.5 transition-all">
-          <div className="flex items-center justify-between mb-2">
-            <span className="text-[11px] font-bold text-amber-900 uppercase tracking-wider flex items-center gap-1">
-              <span>⚡</span> Quick Test Account
-            </span>
-            <span className="text-[10px] font-mono bg-amber-100/80 text-amber-800 px-1.5 py-0.5 rounded font-medium">
-              Demo Access
-            </span>
-          </div>
-          <button
-            type="button"
-            onClick={handleAutofillSeller}
-            className="w-full flex items-center justify-between p-2.5 rounded-lg border border-amber-200 bg-white hover:bg-amber-50/80 hover:border-amber-300 text-left transition-all shadow-2xs active:scale-[0.99] group"
-          >
-            <div className="flex items-center gap-2.5">
-              <div className="w-8 h-8 rounded-full bg-amber-100 flex items-center justify-center text-sm font-bold text-amber-800 group-hover:scale-105 transition-transform">
-                🏪
-              </div>
-              <div>
-                <div className="text-xs font-bold text-stone-900">Makrana Marble Co. (Verified Supplier)</div>
-                <div className="text-[11px] text-stone-500 font-mono">seller@gmail.com</div>
-              </div>
-            </div>
-            <span className="text-xs font-semibold text-amber-700 group-hover:text-amber-800 flex items-center gap-0.5">
-              1-Click Fill →
-            </span>
-          </button>
-        </div>
 
         {error && (
           <div className="mb-4 rounded-lg bg-red-50 border border-red-200 px-4 py-3 text-xs text-red-700 flex items-start gap-2">

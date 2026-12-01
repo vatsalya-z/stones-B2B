@@ -18,12 +18,6 @@ function AdminLoginForm() {
   const [error, setError] = useState<string | null>(null);
   const [isPending, setIsPending] = useState(false);
 
-  function handleAutofillAdmin() {
-    setEmail("admin@gmail.com");
-    setPassword("Password@123");
-    setError(null);
-  }
-
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setError(null);
@@ -78,36 +72,6 @@ function AdminLoginForm() {
             Authenticate to access protected administrative path.
           </div>
         )}
-
-        {/* Dedicated Admin 1-Click Demo Fill */}
-        <div className="mb-5 rounded-xl border border-purple-800/50 bg-purple-950/30 p-3.5 transition-all">
-          <div className="flex items-center justify-between mb-2">
-            <span className="text-[11px] font-bold text-purple-300 uppercase tracking-wider flex items-center gap-1">
-              <span>⚡</span> Authorized Test Account
-            </span>
-            <span className="text-[10px] font-mono bg-purple-900/80 text-purple-200 px-1.5 py-0.5 rounded font-medium border border-purple-700/50">
-              Admin Access
-            </span>
-          </div>
-          <button
-            type="button"
-            onClick={handleAutofillAdmin}
-            className="w-full flex items-center justify-between p-2.5 rounded-lg border border-purple-800/60 bg-stone-800/80 hover:bg-stone-800 hover:border-purple-600 text-left transition-all shadow-2xs active:scale-[0.99] group"
-          >
-            <div className="flex items-center gap-2.5">
-              <div className="w-8 h-8 rounded-full bg-purple-900/80 border border-purple-700/50 flex items-center justify-center text-sm font-bold text-purple-200 group-hover:scale-105 transition-transform">
-                👑
-              </div>
-              <div>
-                <div className="text-xs font-bold text-white">Super Administrator (Governance)</div>
-                <div className="text-[11px] text-stone-400 font-mono">admin@gmail.com</div>
-              </div>
-            </div>
-            <span className="text-xs font-semibold text-purple-400 group-hover:text-purple-300 flex items-center gap-0.5">
-              1-Click Fill →
-            </span>
-          </button>
-        </div>
 
         {error && (
           <div className="mb-4 rounded-lg bg-red-950/80 border border-red-800/80 px-4 py-3 text-xs text-red-200 flex items-start gap-2">

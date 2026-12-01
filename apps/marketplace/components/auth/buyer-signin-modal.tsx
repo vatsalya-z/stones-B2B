@@ -76,20 +76,6 @@ export function BuyerSignInModal({
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [isOpen, onClose]);
 
-  // --- 1-Click Demo Fill for Developer/Tester ---
-  function handleDemoEmailFill() {
-    setActiveTab("email");
-    setEmail("buyer@gmail.com");
-    setPassword("Password@123");
-    setError(null);
-  }
-
-  function handleDemoMobileFill() {
-    setActiveTab("mobile");
-    setPhone("9876543210");
-    setError(null);
-  }
-
   // --- Handle Send OTP ---
   async function handleSendOtp(e: React.FormEvent) {
     e.preventDefault();
@@ -460,28 +446,6 @@ export function BuyerSignInModal({
               </button>
             </form>
           )}
-
-          {/* Quick Demo Autofill Bar */}
-          <div className="mt-4 pt-3 border-t border-stone-100 flex items-center justify-between text-[11px]">
-            <span className="text-stone-400">⚡ Test Account:</span>
-            <div className="flex items-center gap-2">
-              <button
-                type="button"
-                onClick={handleDemoMobileFill}
-                className="text-stone-600 hover:text-stone-900 font-semibold underline cursor-pointer"
-              >
-                Auto Mobile
-              </button>
-              <span className="text-stone-300">|</span>
-              <button
-                type="button"
-                onClick={handleDemoEmailFill}
-                className="text-amber-700 hover:text-amber-900 font-bold underline cursor-pointer"
-              >
-                Auto Buyer Email
-              </button>
-            </div>
-          </div>
 
           {/* 4. Bottom Branding (StonesDekho Logo with Amber accent) */}
           <div className="mt-4 pt-3 flex items-center justify-between border-t border-stone-100">

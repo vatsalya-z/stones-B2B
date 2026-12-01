@@ -95,14 +95,6 @@ export function SearchLeadModal({
     [],
   );
 
-  // 1-Click Demo Fill for testing
-  function handleDemoFill() {
-    setShowPasswordLogin(true);
-    setEmail("buyer@gmail.com");
-    setPassword("Password@123");
-    setError(null);
-  }
-
   // Handle IndiaMart-style Mobile + Product requirement submission
   async function handleRequirementSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -410,18 +402,6 @@ export function SearchLeadModal({
                 >
                   <Lock className="w-3.5 h-3.5" />
                   Sign in with Password
-                </button>
-              </div>
-
-              {/* 1-Click Demo Fill for Developer/Tester Convenience */}
-              <div className="mt-3 bg-amber-50/80 border border-amber-200 rounded-xl p-2.5 flex items-center justify-between text-[11px]">
-                <span className="text-amber-900 font-medium">⚡ Testing? Quick autofill:</span>
-                <button
-                  type="button"
-                  onClick={handleDemoFill}
-                  className="font-bold text-amber-700 hover:text-amber-900 underline cursor-pointer"
-                >
-                  Buyer Demo Login →
                 </button>
               </div>
             </div>
