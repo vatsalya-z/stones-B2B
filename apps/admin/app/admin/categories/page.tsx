@@ -11,7 +11,7 @@ export default async function AdminCategoriesPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight text-white">Natural Stone Categories</h1>
+        <h1 className="text-2xl font-bold text-white">Categories</h1>
         <p className="mt-1 text-xs text-stone-400">
           Manage product hierarchy, category banners, display ordering and marketplace visibility.
         </p>

@@ -1,5 +1,6 @@
 "use client";
 
+import { BrandLogo } from "@stone/ui";
 import { useState, type ReactNode } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -188,12 +189,12 @@ export function AdminShell({
 
             <div className="flex items-center gap-1.5">
               {item.superAdminOnly && !isSuperAdmin && (
-                <span className="rounded bg-stone-800 px-1.5 py-0.5 text-[9px] text-stone-500">
+                <span className="rounded bg-stone-800 px-1.5 py-0.5 text-xs text-stone-500">
                   Super
                 </span>
               )}
               {typeof item.badge === "number" && item.badge > 0 && (
-                <span className="rounded-full bg-amber-500/20 px-1.5 py-0.5 text-[10px] font-bold text-amber-400">
+                <span className="rounded-full bg-amber-500/20 px-1.5 py-0.5 text-xs font-bold text-amber-400">
                   {item.badge}
                 </span>
               )}
@@ -207,26 +208,18 @@ export function AdminShell({
   return (
     <div className="min-h-screen bg-stone-950 text-stone-100 flex">
       {/* Desktop Sidebar */}
-      <aside className="hidden lg:flex lg:w-64 lg:flex-col lg:fixed lg:inset-y-0 border-r border-stone-800 bg-stone-900/90 backdrop-blur-md">
+      <aside className="hidden lg:flex lg:w-64 lg:flex-col lg:fixed lg:inset-y-0 border-r border-stone-800 bg-stone-900/90">
         {/* Brand Header */}
         <div className="flex h-16 items-center justify-between px-5 border-b border-stone-800">
           <Link href="/admin/dashboard" className="flex items-center gap-2">
-            <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-amber-600 font-bold text-black text-sm">
-              S
-            </span>
-            <div className="flex flex-col">
-              <span className="font-bold text-sm tracking-tight text-white">StonesDekho</span>
-              <span className="text-[10px] uppercase font-semibold text-amber-500 tracking-wider">
-                Admin Console
-              </span>
-            </div>
+            <BrandLogo inverted markSize={32} textClassName="text-base" subtitle="Admin console" />
           </Link>
 
           <span
             className={cn(
-              "rounded-full px-2 py-0.5 text-[10px] font-semibold border",
+              "rounded-full px-2 py-0.5 text-xs font-semibold border",
               isSuperAdmin
-                ? "bg-purple-500/10 text-purple-300 border-purple-500/30"
+                ? "bg-brand-500/10 text-brand-300 border-brand-500/30"
                 : "bg-amber-500/10 text-amber-400 border-amber-500/30",
             )}
           >
@@ -236,7 +229,7 @@ export function AdminShell({
 
         {/* Navigation list */}
         <div className="flex-1 overflow-y-auto px-3 py-4">
-          <div className="mb-2 px-3 text-[10px] font-semibold uppercase tracking-wider text-stone-500">
+          <div className="mb-2 px-3 text-xs font-semibold text-stone-500">
             Platform Management
           </div>
           {renderNavLinks()}
@@ -247,7 +240,7 @@ export function AdminShell({
           <div className="flex items-center justify-between">
             <div className="min-w-0 flex-1">
               <p className="truncate text-xs font-medium text-white">{userName || "Administrator"}</p>
-              <p className="truncate text-[11px] text-stone-400 font-mono">{userEmail}</p>
+              <p className="truncate text-xs text-stone-400 font-mono">{userEmail}</p>
             </div>
             <form action="/api/auth/signout" method="POST">
               <button
@@ -266,7 +259,7 @@ export function AdminShell({
               </button>
             </form>
           </div>
-          <div className="mt-2 pt-2 border-t border-stone-800 flex justify-between text-[11px]">
+          <div className="mt-2 pt-2 border-t border-stone-800 flex justify-between text-xs">
             <Link href="/" className="text-stone-400 hover:text-amber-400 flex items-center gap-1">
               <span>View Marketplace</span>
               <svg className="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -281,7 +274,7 @@ export function AdminShell({
       {mobileOpen && (
         <div className="fixed inset-0 z-50 lg:hidden">
           <div
-            className="fixed inset-0 bg-black/70 backdrop-blur-sm"
+            className="fixed inset-0 bg-black/70"
             onClick={() => setMobileOpen(false)}
           />
           <div className="fixed inset-y-0 left-0 w-64 border-r border-stone-800 bg-stone-900 p-4 shadow-2xl flex flex-col">
@@ -312,7 +305,7 @@ export function AdminShell({
       {/* Main Content Area */}
       <div className="flex-1 lg:pl-64 flex flex-col min-w-0">
         {/* Top Header */}
-        <header className="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-stone-800 bg-stone-950/80 px-4 sm:px-6 backdrop-blur-md">
+        <header className="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-stone-800 bg-stone-950/80 px-4 sm:px-6">
           <div className="flex items-center gap-3">
             <button
               onClick={() => setMobileOpen(true)}
@@ -343,7 +336,7 @@ export function AdminShell({
               className={cn(
                 "rounded-full px-2.5 py-0.5 text-xs font-semibold border",
                 isSuperAdmin
-                  ? "bg-purple-500/10 text-purple-300 border-purple-500/30"
+                  ? "bg-brand-500/10 text-brand-300 border-brand-500/30"
                   : "bg-amber-500/10 text-amber-400 border-amber-500/30",
               )}
             >

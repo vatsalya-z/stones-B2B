@@ -13,7 +13,7 @@ export default function AdminNotFound() {
           Admin Console • 404 Not Found
         </div>
 
-        <h1 className="text-3xl font-extrabold tracking-tight text-stone-950 sm:text-4xl">
+        <h1 className="text-3xl font-bold text-stone-950 sm:text-4xl">
           Admin Resource Not Found
         </h1>
 

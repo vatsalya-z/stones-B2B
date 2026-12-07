@@ -69,10 +69,10 @@ export default async function SellerEnquiriesPage({
       {/* Header */}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-wider text-amber-700">
+          <p className="text-xs font-semibold text-amber-700">
             Trade Inbox
           </p>
-          <h1 className="mt-1 text-2xl font-bold tracking-tight text-stone-900 sm:text-3xl">
+          <h1 className="mt-1 text-2xl font-bold text-stone-900 sm:text-3xl">
             Buyer Enquiries &amp; RFQs
           </h1>
           <p className="mt-1 text-sm text-stone-600">
@@ -108,7 +108,7 @@ export default async function SellerEnquiriesPage({
               <span>{tab.label}</span>
               <span
                 className={cn(
-                  "rounded-full px-1.5 text-[11px]",
+                  "rounded-full px-1.5 text-xs",
                   selected ? "bg-white/20 text-white" : "bg-stone-100 text-stone-600",
                 )}
               >
@@ -186,7 +186,7 @@ export default async function SellerEnquiriesPage({
                   <div className="min-w-0 flex-1 space-y-1.5">
                     <div className="flex flex-wrap items-center gap-2">
                       {isNew && (
-                        <span className="inline-flex items-center gap-1 rounded-full bg-amber-600 px-2 py-0.5 text-[11px] font-bold text-white">
+                        <span className="inline-flex items-center gap-1 rounded-full bg-amber-600 px-2 py-0.5 text-xs font-bold text-white">
                           ● NEW RFQ
                         </span>
                       )}

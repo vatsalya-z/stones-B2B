@@ -189,9 +189,9 @@ export default function SellerLeadsScreen() {
             <EmptyState
               icon="flash-outline"
               title="No matching buyer leads"
-              description="Verified suppliers with published stone products receive direct enquiries and matched RFQs here."
+              description="Enquiries and matching requirements from buyers will show here once your products are live."
               steps={[
-                "Complete your KYC verification checklist in Supplier Account",
+                "Complete your verification checklist in Account",
                 "Publish approved stone lots in your Stone Catalogue",
                 "Receive matched buyer RFQs and issue formal quotations",
               ]}
@@ -219,7 +219,7 @@ export default function SellerLeadsScreen() {
                         <Ionicons
                           name={item.sourceType === "assigned" ? "git-network-outline" : "mail-open-outline"}
                           size={11}
-                          color={item.sourceType === "assigned" ? "#8A5E14" : COLORS.primary}
+                          color={item.sourceType === "assigned" ? "#8E6535" : COLORS.primary}
                         />
                       }
                     />

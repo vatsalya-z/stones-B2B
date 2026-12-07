@@ -31,7 +31,7 @@ export default async function AdminBuyersPage({ searchParams }: BuyersPageProps)
     <div className="space-y-6">
       <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-white">Buyer Administration</h1>
+          <h1 className="text-2xl font-bold text-white">Buyers</h1>
           <p className="mt-1 text-xs text-stone-400">
             Monitor registered buyers, architectural contractors, company details & account states.
           </p>
@@ -60,7 +60,7 @@ export default async function AdminBuyersPage({ searchParams }: BuyersPageProps)
       <div className="overflow-hidden rounded-xl border border-stone-800 bg-stone-900/60">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
-            <thead className="border-b border-stone-800 bg-stone-950/60 text-[11px] uppercase tracking-wider text-stone-400">
+            <thead className="border-b border-stone-800 bg-stone-950/60 text-xs text-stone-400">
               <tr>
                 <th className="py-3.5 px-4 font-semibold">Buyer Name</th>
                 <th className="py-3.5 px-4 font-semibold">Company / Firm</th>
@@ -84,14 +84,14 @@ export default async function AdminBuyersPage({ searchParams }: BuyersPageProps)
                     <td className="py-3.5 px-4 text-stone-300">
                       {b.city ? `${b.city}, ${b.state || "India"}` : "Individual"}
                     </td>
-                    <td className="py-3.5 px-4 font-mono text-[11px]">
+                    <td className="py-3.5 px-4 font-mono text-xs">
                       <div>{b.email}</div>
                       <div className="text-stone-500">{b.phone || ""}</div>
                     </td>
                     <td className="py-3.5 px-4">
                       <AccountStatusBadge status={b.account_status} />
                     </td>
-                    <td className="py-3.5 px-4 text-stone-400 font-mono text-[11px]">
+                    <td className="py-3.5 px-4 text-stone-400 font-mono text-xs">
                       {new Date(b.created_at).toLocaleDateString("en-IN")}
                     </td>
                     <td className="py-3.5 px-4 text-right">

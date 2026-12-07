@@ -76,10 +76,10 @@ export default async function AdminOrderDetailPage({ params }: AdminOrderDetailP
         <div className="bg-stone-900 px-6 py-6 text-white sm:px-8">
           <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
             <div className="space-y-1">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-amber-400">
+              <span className="text-xs font-bold text-amber-400">
                 Administrative Order Inspection
               </span>
-              <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight font-mono">
+              <h1 className="text-2xl sm:text-3xl font-bold font-mono">
                 {order.orderNumber}
               </h1>
               <p className="text-xs text-stone-300">
@@ -111,7 +111,7 @@ export default async function AdminOrderDetailPage({ params }: AdminOrderDetailP
           {/* Participant Details */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 border-b border-stone-200 pb-6">
             <div className="space-y-2 rounded-xl border border-stone-200 bg-stone-50/60 p-4">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-stone-500 block">
+              <span className="text-xs font-bold text-stone-500 block">
                 Buyer Record
               </span>
               <h3 className="font-bold text-stone-900 text-sm">
@@ -142,7 +142,7 @@ export default async function AdminOrderDetailPage({ params }: AdminOrderDetailP
             </div>
 
             <div className="space-y-2 rounded-xl border border-stone-200 bg-stone-50/60 p-4">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-stone-500 block">
+              <span className="text-xs font-bold text-stone-500 block">
                 Supplier Record
               </span>
               <div className="flex items-center gap-2">
@@ -177,7 +177,7 @@ export default async function AdminOrderDetailPage({ params }: AdminOrderDetailP
             <h3 className="font-bold text-stone-900 text-base">Order Items</h3>
             <div className="overflow-x-auto rounded-xl border border-stone-200">
               <table className="w-full text-left text-xs border-collapse">
-                <thead className="bg-stone-100 text-stone-700 uppercase tracking-wider text-[11px]">
+                <thead className="bg-stone-100 text-stone-700 text-xs">
                   <tr>
                     <th className="p-3 border-b border-stone-200">#</th>
                     <th className="p-3 border-b border-stone-200">Description</th>
@@ -228,7 +228,7 @@ export default async function AdminOrderDetailPage({ params }: AdminOrderDetailP
                 <span>Shipping</span>
                 <span className="font-mono">{shippingFormatted}</span>
               </div>
-              <div className="border-t border-stone-300 pt-2 flex justify-between font-extrabold text-sm text-stone-900">
+              <div className="border-t border-stone-300 pt-2 flex justify-between font-bold text-sm text-stone-900">
                 <span>Total Amount</span>
                 <span className="font-mono text-amber-900">{totalFormatted}</span>
               </div>
@@ -238,7 +238,7 @@ export default async function AdminOrderDetailPage({ params }: AdminOrderDetailP
           {/* Addresses */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 border-t border-stone-200 pt-6">
             <div className="rounded-xl border border-stone-200 p-4 space-y-1.5 text-xs">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-stone-500 block">
+              <span className="text-xs font-bold text-stone-500 block">
                 Billing Address
               </span>
               <p className="font-bold text-stone-900">{billing.contact_name || "—"}</p>
@@ -252,7 +252,7 @@ export default async function AdminOrderDetailPage({ params }: AdminOrderDetailP
             </div>
 
             <div className="rounded-xl border border-stone-200 p-4 space-y-1.5 text-xs">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-stone-500 block">
+              <span className="text-xs font-bold text-stone-500 block">
                 Shipping Address
               </span>
               <p className="font-bold text-stone-900">{shipping.contact_name || "—"}</p>
@@ -280,23 +280,23 @@ export default async function AdminOrderDetailPage({ params }: AdminOrderDetailP
                     key={hist.id}
                     className="flex items-start gap-3 rounded-lg border border-stone-200 bg-stone-50/50 p-3 text-xs"
                   >
-                    <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-stone-900 text-[11px] font-bold text-white">
+                    <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-stone-900 text-xs font-bold text-white">
                       {idx + 1}
                     </div>
                     <div className="space-y-0.5 flex-1">
                       <div className="flex items-center gap-2">
                         <OrderStatusBadge status={hist.newStatus} />
-                        <span className="text-[11px] text-stone-400">
+                        <span className="text-xs text-stone-400">
                           {formatDateTime(hist.createdAt)}
                         </span>
                         {hist.changedBy && (
-                          <span className="text-[11px] text-stone-500 font-mono">
+                          <span className="text-xs text-stone-500 font-mono">
                             Actor: {hist.changedBy}
                           </span>
                         )}
                       </div>
                       {hist.notes && (
-                        <p className="text-stone-700 italic text-[11px] mt-1">&quot;{hist.notes}&quot;</p>
+                        <p className="text-stone-700 italic text-xs mt-1">&quot;{hist.notes}&quot;</p>
                       )}
                     </div>
                   </div>

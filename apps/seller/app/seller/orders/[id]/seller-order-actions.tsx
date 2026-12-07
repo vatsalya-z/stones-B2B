@@ -126,11 +126,11 @@ export function SellerOrderActions({
       {/* Dispatch Consignment Modal */}
       {showDispatchModal && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-xs"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4"
           role="dialog"
           aria-modal="true"
         >
-          <div className="w-full max-w-md rounded-2xl bg-white p-6 shadow-2xl space-y-4">
+          <div className="w-full max-w-md rounded-xl bg-white p-6 shadow-2xl space-y-4">
             <h3 className="text-base font-bold text-stone-900">
               Dispatch Consignment for {orderNumber}
             </h3>
@@ -150,7 +150,7 @@ export function SellerOrderActions({
               className="space-y-3"
             >
               <div>
-                <label className="block text-[11px] font-semibold text-stone-700 mb-1">
+                <label className="block text-xs font-semibold text-stone-700 mb-1">
                   Logistics &amp; Transport Details *
                 </label>
                 <textarea

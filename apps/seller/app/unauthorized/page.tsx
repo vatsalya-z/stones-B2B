@@ -18,20 +18,18 @@ export default async function UnauthorizedPage({ searchParams }: UnauthorizedPag
   return (
     <div className="min-h-screen bg-stone-50 flex items-center justify-center px-4 py-12">
       <div className="w-full max-w-lg">
-        <Card className="border border-stone-200/80 shadow-xl shadow-stone-200/50 overflow-hidden">
+        <Card className="border border-stone-200/80 shadow-card overflow-hidden">
           {/* Top amber accent line */}
-          <div className="h-2 bg-gradient-to-r from-amber-600 via-orange-600 to-amber-700" />
 
           <CardBody className="p-8 text-center space-y-6">
             {/* 403 Badge */}
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-amber-50 text-amber-900 border border-amber-200 shadow-2xs">
-              <span>🔒</span>
               <span>403 • {isSellerRequired ? "Supplier Portal Access Required" : "Access Restricted"}</span>
             </div>
 
             {/* Title & Subtitle */}
             <div className="space-y-2">
-              <h1 className="text-2xl font-bold tracking-tight text-stone-900 sm:text-3xl">
+              <h1 className="text-2xl font-bold text-stone-900 sm:text-3xl">
                 {isSellerRequired ? "Supplier Account Required" : "Access Denied"}
               </h1>
               <p className="text-sm text-stone-600 leading-relaxed max-w-md mx-auto">
@@ -57,7 +55,6 @@ export default async function UnauthorizedPage({ searchParams }: UnauthorizedPag
                 href={`/register?next=${encodeURIComponent("/seller/products/new")}`}
                 className="w-full inline-flex items-center justify-center gap-2 rounded-xl border border-stone-300 bg-white px-5 py-2.5 text-sm font-semibold text-stone-700 shadow-2xs transition-colors hover:bg-stone-50 hover:border-stone-400"
               >
-                <span>🏪</span>
                 Create New Seller Account
               </Link>
 

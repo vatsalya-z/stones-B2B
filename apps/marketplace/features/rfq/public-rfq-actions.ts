@@ -395,7 +395,7 @@ export async function submitPublicRfq(
             to: sellerRow.business_email,
             subject: `New Architectural RFQ: ${data.materialType} [${refNum}]`,
             heading: "New Custom Quotation Request",
-            bodyText: `A project requirement for ${data.quantity} ${data.unit} of ${data.materialType} (${data.finish}, ${data.thickness}) has been requested. Log in to StoneB2B Seller Portal to respond with proforma quotation.`,
+            bodyText: `A project requirement for ${data.quantity} ${data.unit} of ${data.materialType} (${data.finish}, ${data.thickness}) has been requested. Log in to the StonesDekho seller portal to send a quote.`,
             ctaLabel: "Review RFQ in Seller Portal",
             ctaPath: `/seller/enquiries/${inserted.id}`,
           });

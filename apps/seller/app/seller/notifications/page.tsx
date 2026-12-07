@@ -46,7 +46,7 @@ export default async function SellerNotificationsPage({
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <SectionHeading
           title={`Notifications (${view.unreadCount} unread)`}
-          subtitle="Real-time alerts for new buyer stone enquiries, chat messages, quotation decisions, and catalogue moderation."
+          subtitle="New enquiries, messages, quote decisions and listing reviews."
         />
 
         <div className="flex items-center gap-2.5 self-start sm:self-auto">
@@ -86,7 +86,7 @@ export default async function SellerNotificationsPage({
                   ? "You are all caught up"
                   : "No notifications yet"
               }
-              description="Alerts for buyer enquiries, chat messages, quotation acceptances, and verification updates appear here automatically."
+              description="Updates on enquiries, messages, quotes and verification will show here."
               action={
                 <div className="flex flex-wrap items-center justify-center gap-3">
                   <Link

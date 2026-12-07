@@ -1,5 +1,6 @@
 "use client";
 
+import { BrandLogo } from "@stone/ui";
 import { Suspense, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
@@ -59,18 +60,14 @@ function SellerRegisterForm() {
   }
 
   return (
-    <div className="bg-white rounded-2xl shadow-xl shadow-stone-200/50 border border-stone-200 overflow-hidden">
-      {/* Top Banner Accent: Warm Quarry & Earth Stone */}
-      <div className="h-2 bg-gradient-to-r from-amber-600 via-orange-600 to-amber-700" />
-
+    <div className="bg-white rounded-xl shadow-card border border-stone-200 overflow-hidden">
       <div className="p-8">
         {/* Portal Identification Header */}
         <div className="text-center mb-6">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-amber-50 text-amber-900 border border-amber-200 mb-3 shadow-2xs">
-            <span className="text-sm">🏪</span>
-            <span>StonesDekho Quarry &amp; Supplier Enrollment</span>
+          <div className="mb-5 flex justify-center">
+            <BrandLogo markSize={40} textClassName="text-2xl" subtitle="Seller portal" className="text-left" />
           </div>
-          <h1 className="text-2xl font-bold tracking-tight text-stone-900">
+          <h1 className="text-2xl font-bold text-stone-900">
             Create Seller Account
           </h1>
           <p className="mt-1.5 text-xs text-stone-500 max-w-sm mx-auto">
@@ -82,7 +79,6 @@ function SellerRegisterForm() {
         {successMsg && (
           <div className="mb-5 rounded-xl border border-emerald-300 bg-emerald-50 p-4 text-xs text-emerald-900 space-y-2">
             <div className="flex items-center gap-2 font-bold text-emerald-800">
-              <span className="text-base">✅</span>
               <span>Account Created Successfully!</span>
             </div>
             <p className="leading-relaxed">{successMsg}</p>
@@ -101,7 +97,6 @@ function SellerRegisterForm() {
         {/* Error Alert */}
         {error && (
           <div className="mb-5 rounded-xl border border-red-200 bg-red-50 p-3.5 text-xs text-red-700 flex items-start gap-2.5 font-medium animate-in fade-in">
-            <span className="text-sm flex-shrink-0">⚠️</span>
             <div className="leading-relaxed">{error}</div>
           </div>
         )}
@@ -173,7 +168,7 @@ function SellerRegisterForm() {
                   className="w-full rounded-xl border border-stone-300 bg-stone-50/50 px-3.5 py-2.5 text-sm text-stone-900 placeholder:text-stone-400 focus:bg-white focus:border-amber-600 focus:outline-none focus:ring-2 focus:ring-amber-500/20 transition-all font-mono"
                 />
               </div>
-              <p className="mt-1.5 text-[11px] text-stone-500">
+              <p className="mt-1.5 text-xs text-stone-500">
                 At least 10 characters with uppercase, lowercase, and a number.
               </p>
             </div>
@@ -181,7 +176,7 @@ function SellerRegisterForm() {
             <button
               type="submit"
               disabled={isPending}
-              className="w-full mt-2 flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-amber-600 via-orange-600 to-amber-700 hover:from-amber-500 hover:to-amber-600 py-3 px-4 text-sm font-bold text-white shadow-md shadow-amber-600/25 transition-all hover:shadow-lg active:scale-[0.99] disabled:opacity-50 disabled:pointer-events-none cursor-pointer"
+              className="w-full mt-2 flex items-center justify-center gap-2 rounded-xl bg-amber-600 hover:bg-amber-700 py-3 px-4 text-sm font-bold text-white shadow-md shadow-amber-600/25 transition-all hover:shadow-card-hover active:scale-[0.99] disabled:opacity-50 disabled:pointer-events-none cursor-pointer"
             >
               {isPending ? (
                 <>
@@ -226,7 +221,6 @@ function SellerRegisterForm() {
             href={`/login?next=${encodeURIComponent(safeNext)}`}
             className="w-full inline-flex items-center justify-center gap-2 rounded-xl border border-stone-300 bg-stone-50 hover:bg-stone-100 hover:border-stone-400 py-2.5 px-4 text-xs sm:text-sm font-bold text-stone-800 transition-all shadow-2xs hover:shadow-xs active:scale-[0.99]"
           >
-            <span>🔐</span>
             <span>Sign in to Supplier Portal</span>
             <span>→</span>
           </Link>
@@ -234,9 +228,9 @@ function SellerRegisterForm() {
 
         {/* Trust Badges */}
         <div className="mt-5 grid grid-cols-3 gap-1 pt-4 border-t border-stone-100 text-center">
-          <div className="text-[10px] text-stone-500 font-medium">✓ Direct Buyer RFQs</div>
-          <div className="text-[10px] text-stone-500 font-medium">✓ 0% Commission</div>
-          <div className="text-[10px] text-stone-500 font-medium">✓ Verified Quarry</div>
+          <div className="text-xs text-stone-500 font-medium">✓ Direct Buyer RFQs</div>
+          <div className="text-xs text-stone-500 font-medium">✓ Quotation tools</div>
+          <div className="text-xs text-stone-500 font-medium">✓ Verified Quarry</div>
         </div>
       </div>
 
@@ -257,7 +251,7 @@ export default function SellerRegisterPage() {
   return (
     <Suspense
       fallback={
-        <div className="bg-white rounded-2xl shadow-xl border border-stone-200 p-8 animate-pulse w-full max-w-md mx-auto">
+        <div className="bg-white rounded-xl shadow-card border border-stone-200 p-8 animate-pulse w-full max-w-md mx-auto">
           <div className="h-6 w-48 rounded bg-stone-200 mb-6 mx-auto" />
           <div className="space-y-4">
             <div className="h-10 rounded bg-stone-100" />

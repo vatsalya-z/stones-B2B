@@ -237,7 +237,7 @@ export default function BuyerHomeScreen() {
             style={[styles.kpiCell, styles.kpiCellBorder]}
           >
             <View style={[styles.kpiDot, { backgroundColor: COLORS.accentSoft }]}>
-              <Ionicons name="pricetags-outline" size={14} color="#8A5E14" />
+              <Ionicons name="pricetags-outline" size={14} color="#8E6535" />
             </View>
             <Text style={styles.kpiNum}>{dashboardQ.data?.pendingQuotesCount ?? 0}</Text>
             <Text style={styles.kpiLabel}>Open Quotations</Text>
@@ -568,7 +568,7 @@ const styles = StyleSheet.create({
     fontFamily: FONTS.bodyRegular,
     fontSize: 13,
     lineHeight: 19,
-    color: "#D3DFDC",
+    color: "#D6EAE1",
     marginTop: 4,
   },
   notifBtn: {
@@ -736,7 +736,7 @@ const styles = StyleSheet.create({
     left: 0,
     right: 0,
     bottom: 0,
-    backgroundColor: "rgba(8,48,46,0.44)",
+    backgroundColor: "rgba(31,77,63,0.44)",
   },
   appCopy: {
     position: "absolute",
@@ -753,7 +753,7 @@ const styles = StyleSheet.create({
   appSub: {
     fontFamily: FONTS.bodyRegular,
     fontSize: 11,
-    color: "#E8E2D6",
+    color: "#E6E1D8",
     marginTop: 2,
   },
   verticalCards: {

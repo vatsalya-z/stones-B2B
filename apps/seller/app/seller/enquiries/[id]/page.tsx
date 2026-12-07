@@ -66,7 +66,7 @@ export default async function SellerEnquiryDetailPage({
                 Submitted {formatDateTime(enquiry.created_at)}
               </span>
             </div>
-            <h1 className="mt-1.5 text-2xl font-bold tracking-tight text-stone-900 sm:text-3xl">
+            <h1 className="mt-1.5 text-2xl font-bold text-stone-900 sm:text-3xl">
               {enquiry.enquiry_title}
             </h1>
           </div>
@@ -133,7 +133,7 @@ export default async function SellerEnquiryDetailPage({
               </dl>
 
               <div>
-                <h3 className="text-xs font-semibold uppercase tracking-wider text-stone-500">
+                <h3 className="text-xs font-semibold text-stone-500">
                   Detailed Buyer Notes
                 </h3>
                 <p className="mt-2 whitespace-pre-line text-sm leading-relaxed text-stone-800">
@@ -144,7 +144,7 @@ export default async function SellerEnquiryDetailPage({
               {/* Private Attachments */}
               {attachments.length > 0 && (
                 <div className="border-t border-stone-100 pt-4">
-                  <h3 className="text-xs font-semibold uppercase tracking-wider text-stone-500">
+                  <h3 className="text-xs font-semibold text-stone-500">
                     Attached Drawings / BOQ Files ({attachments.length})
                   </h3>
                   <ul className="mt-2 space-y-2">
@@ -266,7 +266,7 @@ export default async function SellerEnquiryDetailPage({
                                 })`
                               : ""}
                           </p>
-                          <span className="text-[11px] text-stone-400">
+                          <span className="text-xs text-stone-400">
                             {formatDateTime(item.created_at)}
                           </span>
                         </div>
@@ -356,7 +356,7 @@ export default async function SellerEnquiryDetailPage({
                         className="object-cover"
                       />
                     ) : (
-                      <div className="flex h-full items-center justify-center text-[10px] text-stone-400">
+                      <div className="flex h-full items-center justify-center text-xs text-stone-400">
                         No Img
                       </div>
                     )}

@@ -39,7 +39,7 @@ export default async function AdminOrdersPage({ searchParams }: AdminOrdersPageP
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <SectionHeading
           title={`Platform Orders (${result.total})`}
-          subtitle="Monitor marketplace purchase orders, commercial commitments, offline settlements, and fulfillment."
+          subtitle="All orders on the marketplace and their status."
         />
       </div>
 
@@ -95,9 +95,9 @@ export default async function AdminOrdersPage({ searchParams }: AdminOrdersPageP
           description="No purchase orders match your filter criteria."
         />
       ) : (
-        <div className="overflow-x-auto rounded-2xl border border-stone-200 bg-white shadow-xs">
+        <div className="overflow-x-auto rounded-xl border border-stone-200 bg-white shadow-xs">
           <table className="w-full text-left text-xs border-collapse">
-            <thead className="bg-stone-100 text-stone-700 uppercase tracking-wider text-[11px]">
+            <thead className="bg-stone-100 text-stone-700 text-xs">
               <tr>
                 <th className="p-3.5 border-b border-stone-200">Order #</th>
                 <th className="p-3.5 border-b border-stone-200">Date</th>
@@ -124,7 +124,7 @@ export default async function AdminOrdersPage({ searchParams }: AdminOrdersPageP
                   <td className="p-3.5 text-right">
                     <Link
                       href={`/admin/orders/${ord.id}`}
-                      className="inline-flex rounded-lg bg-stone-900 px-3 py-1.5 text-[11px] font-semibold text-white hover:bg-stone-800"
+                      className="inline-flex rounded-lg bg-stone-900 px-3 py-1.5 text-xs font-semibold text-white hover:bg-stone-800"
                     >
                       Inspect →
                     </Link>

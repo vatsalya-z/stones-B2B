@@ -38,10 +38,10 @@ export default async function SellerStorePage() {
   return (
     <div className="space-y-8">
       <div>
-        <p className="text-xs font-semibold uppercase tracking-wider text-amber-700">
+        <p className="text-xs font-semibold text-amber-700">
           Public Storefront
         </p>
-        <h1 className="mt-1 text-2xl font-bold tracking-tight text-stone-900 sm:text-3xl">
+        <h1 className="mt-1 text-2xl font-bold text-stone-900 sm:text-3xl">
           Seller Store Settings
         </h1>
         <p className="mt-1 text-sm text-stone-600">

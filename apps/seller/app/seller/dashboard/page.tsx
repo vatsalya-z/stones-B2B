@@ -115,10 +115,10 @@ export default async function SellerDashboardPage() {
       {/* 1. OVERVIEW HEADER */}
       <section className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-wider text-amber-700">
+          <p className="text-xs font-semibold text-amber-700">
             Overview
           </p>
-          <h1 className="mt-1 text-2xl font-bold tracking-tight text-stone-900 sm:text-3xl">
+          <h1 className="mt-1 text-2xl font-bold text-stone-900 sm:text-3xl">
             {seller?.business_name
               ? `Welcome back, ${seller.business_name}`
               : `Welcome${ctx.userProfile?.full_name ? `, ${ctx.userProfile.full_name}` : ""}`}
@@ -141,7 +141,7 @@ export default async function SellerDashboardPage() {
 
       {/* Onboarding Banner if seller_profiles row not created yet */}
       {!seller && (
-        <div className="rounded-2xl border border-amber-300 bg-amber-50 p-5 sm:p-6">
+        <div className="rounded-xl border border-amber-300 bg-amber-50 p-5 sm:p-6">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <h2 className="text-base font-bold text-amber-950">
@@ -171,7 +171,7 @@ export default async function SellerDashboardPage() {
               <p className="text-xs font-medium text-stone-500 group-hover:text-stone-700">
                 {card.label}
               </p>
-              <p className={`mt-2 text-2xl font-bold tracking-tight sm:text-3xl ${card.tone}`}>
+              <p className={`mt-2 text-2xl font-bold  sm:text-3xl ${card.tone}`}>
                 {card.value}
               </p>
               <p className="mt-1 text-xs text-stone-500">{card.sub}</p>
@@ -318,8 +318,8 @@ export default async function SellerDashboardPage() {
                 {seller?.verification_status === "verified"
                   ? "View Verification Record"
                   : seller?.verification_status === "rejected"
-                    ? "Resolve Feedback & Re-Submit"
-                    : "Manage Verification Documents"}
+                    ? "Fix and resubmit"
+                    : "Verification documents"}
               </Link>
             </div>
           </CardBody>
@@ -372,7 +372,7 @@ export default async function SellerDashboardPage() {
                             className="object-cover"
                           />
                         ) : (
-                          <div className="flex h-full items-center justify-center text-[10px] font-medium text-stone-400">
+                          <div className="flex h-full items-center justify-center text-xs font-medium text-stone-400">
                             No Img
                           </div>
                         )}
@@ -423,7 +423,7 @@ export default async function SellerDashboardPage() {
             {dashboard.recentEnquiries.length === 0 ? (
               <EmptyState
                 title="No enquiries received yet"
-                description="Once your seller profile and stone listings are verified and published, buyer RFQs will appear here."
+                description="When buyers post requirements for the stones you list, they will show here."
                 className="py-10"
               />
             ) : (
@@ -448,7 +448,7 @@ export default async function SellerDashboardPage() {
                           {unitLabel}
                           {enq.delivery_location ? ` • ${enq.delivery_location}` : ""}
                         </p>
-                        <p className="mt-0.5 text-[11px] text-stone-400">
+                        <p className="mt-0.5 text-xs text-stone-400">
                           {formatShortDate(enq.created_at)}
                         </p>
                       </div>
@@ -491,7 +491,7 @@ export default async function SellerDashboardPage() {
               <div className="overflow-x-auto">
                 <table className="min-w-full divide-y divide-stone-100 text-left text-sm">
                   <thead>
-                    <tr className="text-xs font-medium uppercase tracking-wider text-stone-500">
+                    <tr className="text-xs font-medium text-stone-500">
                       <th className="pb-2.5 pr-3">Product</th>
                       <th className="pb-2.5 px-3">Status</th>
                       <th className="pb-2.5 px-3 text-right">Enquiries</th>
@@ -531,7 +531,7 @@ export default async function SellerDashboardPage() {
         <Card className="lg:col-span-5">
           <CardHeader className="border-b border-stone-100 pb-4">
             <h2 className="text-base font-semibold text-stone-900">Recent Activity</h2>
-            <p className="text-xs text-stone-500">Chronological workspace timeline</p>
+            <p className="text-xs text-stone-500">Timeline</p>
           </CardHeader>
           <CardBody>
             {dashboard.recentActivity.length === 0 ? (
@@ -551,7 +551,7 @@ export default async function SellerDashboardPage() {
                       </Link>
                       <p className="truncate text-xs text-stone-500">{act.subtitle}</p>
                     </div>
-                    <span className="flex-shrink-0 text-[11px] text-stone-400">
+                    <span className="flex-shrink-0 text-xs text-stone-400">
                       {formatShortDate(act.timestamp)}
                     </span>
                   </li>

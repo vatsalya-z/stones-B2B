@@ -20,8 +20,8 @@ interface MenuRow {
 const SOURCING_MENU: MenuRow[] = [
   { label: "My Enquiries & RFQs", subtitle: "Track direct & broadcast requests", icon: "document-text-outline", route: "/buyer/enquiries" },
   { label: "Quotations", subtitle: "Review & decide supplier quotes", icon: "pricetags-outline", route: "/buyer/quotations" },
-  { label: "Compare Quotations", subtitle: "Side-by-side commercial terms", icon: "git-compare-outline", route: "/buyer/quotations/compare" },
-  { label: "Orders & Fulfillment", subtitle: "Escrow-protected stone orders", icon: "cube-outline", route: "/buyer/orders" },
+  { label: "Compare quotes", subtitle: "Price and terms side by side", icon: "git-compare-outline", route: "/buyer/quotations/compare" },
+  { label: "Orders", subtitle: "Orders from accepted quotes", icon: "cube-outline", route: "/buyer/orders" },
   { label: "Saved Products", subtitle: "Favourites & architectural shortlist", icon: "heart-outline", route: "/buyer/favourites" },
   { label: "My Projects", subtitle: "Group RFQs by project site", icon: "business-outline", route: "/buyer/projects" },
 ];

@@ -38,7 +38,7 @@ export default async function AdminQuotationDetailPage({ params }: QuotationDeta
         <div className="mt-3 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <div className="flex items-center gap-3">
-              <h1 className="text-2xl font-bold tracking-tight text-white font-mono">
+              <h1 className="text-2xl font-bold text-white font-mono">
                 Quotation #{quotation.quote_number}
               </h1>
               <QuotationStatusBadge status={quotation.status} />
@@ -103,7 +103,7 @@ export default async function AdminQuotationDetailPage({ params }: QuotationDeta
 
         <div className="mt-4 overflow-x-auto">
           <table className="w-full text-left text-xs">
-            <thead className="border-b border-stone-800 bg-stone-950/60 text-[11px] uppercase tracking-wider text-stone-400">
+            <thead className="border-b border-stone-800 bg-stone-950/60 text-xs text-stone-400">
               <tr>
                 <th className="py-2.5 px-3 font-semibold">Item Description</th>
                 <th className="py-2.5 px-3 font-semibold">Quantity</th>

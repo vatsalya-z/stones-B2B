@@ -30,7 +30,7 @@ export default async function AdminUsersPage({ searchParams }: UsersPageProps) {
     <div className="space-y-6">
       <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-white">Users & Role Delegation</h1>
+          <h1 className="text-2xl font-bold text-white">Users and roles</h1>
           <p className="mt-1 text-xs text-stone-400">
             Platform user directory, role assignments (Admin / Super Admin), and account suspension controls.
           </p>

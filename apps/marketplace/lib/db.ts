@@ -1,6 +1,7 @@
 import "server-only";
 import { getSupabaseServerClient } from "@/lib/supabase";
 import { parsePagination, DEFAULT_PAGE_SIZE } from "@stone/utils";
+import { DEMO_CATALOG_ENABLED } from "@/lib/demo-catalog";
 import { decodeSellerDescription } from "@/features/seller/seller-meta";
 
 /**
@@ -322,7 +323,7 @@ export interface ProductSummary {
 
 // ─── Default Sellers & Products (Curated Showcase Seed Data) ──────────────────
 
-const SEED_SELLERS: PublicSeller[] = [
+const DEMO_SELLERS: PublicSeller[] = [
   {
     id: "seller-1",
     slug: "royal-makrana-marbles",
@@ -444,8 +445,10 @@ const SEED_SELLERS: PublicSeller[] = [
     verifiedAt: "2024-02-28T00:00:00Z",
   },
 ];
+/** Sample sellers are only used when the demo catalogue is switched on (see lib/demo-catalog.ts). */
+const SEED_SELLERS: PublicSeller[] = DEMO_CATALOG_ENABLED ? DEMO_SELLERS : [];
 
-const SEED_PRODUCTS: ProductDetail[] = [
+const DEMO_PRODUCTS: ProductDetail[] = [
   {
     id: "prod-1",
     seller_id: "seller-1",
@@ -1043,6 +1046,8 @@ const SEED_PRODUCTS: ProductDetail[] = [
     ],
   },
 ];
+/** Sample products are only used when the demo catalogue is switched on (see lib/demo-catalog.ts). */
+const SEED_PRODUCTS: ProductDetail[] = DEMO_CATALOG_ENABLED ? DEMO_PRODUCTS : [];
 
 function mapSeedProductSummary(p: ProductDetail): ProductSummary {
   return {
@@ -1233,6 +1238,13 @@ function filterSeedProducts(params: ProductFilterParams = {}): {
 
   if (params.sort === "name_asc") {
     list.sort((a, b) => a.name.localeCompare(b.name));
+  } else if (params.sort === "price_asc" || params.sort === "price_desc") {
+    const dir = params.sort === "price_asc" ? 1 : -1;
+    list.sort((a, b) => {
+      if (a.price == null) return 1;
+      if (b.price == null) return -1;
+      return (a.price - b.price) * dir;
+    });
   }
 
   const total = list.length;
@@ -1481,6 +1493,8 @@ export async function getProducts(params: ProductFilterParams = {}): Promise<{
 
     if (params.sort === "name_asc") {
       query = query.order("name", { ascending: true });
+    } else if (params.sort === "price_asc" || params.sort === "price_desc") {
+      query = query.order("price", { ascending: params.sort === "price_asc", nullsFirst: false });
     } else {
       query = query.order("published_at", { ascending: false });
     }

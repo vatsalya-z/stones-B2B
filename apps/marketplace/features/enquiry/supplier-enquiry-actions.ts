@@ -314,7 +314,7 @@ export async function submitSupplierEnquiry(
             to: sellerRow.business_email,
             subject: `New Sourcing Enquiry for ${data.material} [${refNum}]`,
             heading: "New Trade Lead Received",
-            bodyText: `A prospective buyer has submitted a requirement for ${data.quantity} ${unit} of ${data.material}. Log in to StoneB2B Seller Portal to review and send a quotation.`,
+            bodyText: `A prospective buyer has submitted a requirement for ${data.quantity} ${unit} of ${data.material}. Log in to the StonesDekho seller portal to review and send a quotation.`,
             ctaLabel: "View Enquiry in Seller Portal",
             ctaPath: `/seller/enquiries/${inserted.id}`,
           });

@@ -35,10 +35,10 @@ export default function ForgotPasswordScreen() {
       behavior={Platform.OS === "ios" ? "padding" : undefined}
       style={styles.flex}
     >
-      <ScreenHeader title="Reset Password" subtitle="Email Account Recovery" />
+      <ScreenHeader title="Reset password" subtitle="We will email you a reset code" />
       <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
         <Card>
-          <Text style={TYPOGRAPHY.sectionTitle}>Recover Access</Text>
+          <Text style={TYPOGRAPHY.sectionTitle}>Forgot your password?</Text>
           <Text style={[TYPOGRAPHY.caption, styles.desc]}>
             Enter the email address associated with your StonesDekho account. We will send a recovery link and OTP code.
           </Text>
@@ -55,7 +55,7 @@ export default function ForgotPasswordScreen() {
                 Recovery instructions sent to {email.trim().toLowerCase()}. Check your inbox to reset your password or verify with OTP.
               </Text>
               <Button
-                title="Enter Email OTP Code"
+                title="I have a code"
                 variant="outline"
                 onPress={() =>
                   router.push({
@@ -69,7 +69,7 @@ export default function ForgotPasswordScreen() {
           ) : (
             <>
               <Input
-                label="Registered Email"
+                label="Email"
                 required
                 keyboardType="email-address"
                 autoCapitalize="none"
@@ -78,7 +78,7 @@ export default function ForgotPasswordScreen() {
                 onChangeText={setEmail}
               />
               <Button
-                title="Send Recovery Email"
+                title="Send reset email"
                 fullWidth
                 loading={loading}
                 onPress={handleReset}

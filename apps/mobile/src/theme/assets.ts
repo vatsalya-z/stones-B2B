@@ -31,7 +31,7 @@ export const CANONICAL_STONE_CATEGORIES = [
   {
     slug: "marble",
     name: "Marble",
-    shortDescription: "Makrana, Italian Statuario & luxury architectural slabs",
+    shortDescription: "Makrana white, Ambaji, Udaipur green",
     image: STONE_ASSETS.categories.marble,
   },
   {
@@ -102,7 +102,7 @@ export const ARCHITECTURAL_APPLICATIONS = [
   },
   {
     key: "residential",
-    title: "Luxury Residences",
+    title: "Homes and villas",
     subtitle: "Cut-to-size flooring & landscapes",
     materialQuery: "Travertine",
     image: STONE_ASSETS.applications.residential,
@@ -161,3 +161,9 @@ export function resolveStorageImageUrl(
   }
   return `${base}/storage/v1/object/public/${bucket}/${cleanPath}`;
 }
+
+/** Facet logo mark (rounded tile), same artwork as the website favicon. */
+export const BRAND_MARK = {
+  onLight: require("../../assets/images/brand-mark.png") as number,
+  onDark: require("../../assets/images/brand-mark-light.png") as number,
+};

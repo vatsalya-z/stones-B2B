@@ -753,7 +753,7 @@ export async function transitionSellerOrder(
   if (!allowed.some((a) => a.status === newStatus)) {
     throw new Error(
       effectivePayment !== "paid" && effectiveStatus === "pending_payment"
-        ? "Payment must be verified via Payment Model B before confirming fulfillment."
+        ? "This order cannot be confirmed until payment is recorded."
         : `Order cannot transition from "${effectiveStatus}" to "${newStatus}".`,
     );
   }

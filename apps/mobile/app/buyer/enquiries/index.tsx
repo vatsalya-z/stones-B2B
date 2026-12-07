@@ -101,7 +101,7 @@ export default function BuyerEnquiriesScreen() {
             <EmptyState
               icon="document-text-outline"
               title="No enquiries found"
-              description="Submit a stone RFQ to receive competitive commercial quotations from verified quarries."
+              description="Post a requirement to get quotes from suppliers."
               actionLabel="Create RFQ"
               onAction={() => router.push("/buyer/(tabs)/rfq")}
             />

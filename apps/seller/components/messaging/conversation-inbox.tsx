@@ -97,7 +97,7 @@ export function ConversationInbox({
                 <span>{t.label}</span>
                 <span
                   className={cn(
-                    "rounded-full px-1.5 py-0.5 text-[10px]",
+                    "rounded-full px-1.5 py-0.5 text-xs",
                     active
                       ? "bg-white/20 text-white"
                       : t.key === "unread" && t.count > 0
@@ -330,7 +330,7 @@ export function ConversationInbox({
                     {/* Right Controls: Unread Pill + Archive */}
                     <div className="flex flex-col items-end gap-2">
                       {hasUnread && (
-                        <span className="inline-flex min-w-[1.45rem] items-center justify-center rounded-full bg-amber-600 px-2 py-0.5 text-[11px] font-bold text-white">
+                        <span className="inline-flex min-w-[1.45rem] items-center justify-center rounded-full bg-amber-600 px-2 py-0.5 text-xs font-bold text-white">
                           {item.unreadCount}
                         </span>
                       )}
@@ -339,7 +339,7 @@ export function ConversationInbox({
                         type="button"
                         disabled={isPending && pendingArchiveId === item.id}
                         onClick={() => handleArchiveToggle(item)}
-                        className="rounded-lg border border-stone-200 bg-white px-2.5 py-1 text-[11px] font-medium text-stone-600 transition-colors hover:bg-stone-100 hover:text-stone-900 disabled:opacity-50"
+                        className="rounded-lg border border-stone-200 bg-white px-2.5 py-1 text-xs font-medium text-stone-600 transition-colors hover:bg-stone-100 hover:text-stone-900 disabled:opacity-50"
                         title={item.isArchived ? "Move back to active inbox" : "Archive conversation"}
                       >
                         {pendingArchiveId === item.id

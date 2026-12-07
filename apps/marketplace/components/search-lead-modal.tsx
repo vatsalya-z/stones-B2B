@@ -190,7 +190,7 @@ export function SearchLeadModal({
 
   return createPortal(
     <div
-      className="fixed inset-0 z-[9999] flex items-center justify-center p-3 sm:p-4 md:p-6 overflow-y-auto bg-black/60 backdrop-blur-xs animate-in fade-in duration-200"
+      className="fixed inset-0 z-[9999] flex items-center justify-center p-3 sm:p-4 md:p-6 overflow-y-auto bg-black/60 animate-in fade-in duration-200"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
@@ -212,9 +212,9 @@ export function SearchLeadModal({
         </button>
 
         {/* LEFT COLUMN: IndiaMart-style Mint Banner + Illustration */}
-        <div className="w-full md:w-[42%] bg-[#eaf7f5] p-6 sm:p-8 flex flex-col items-center justify-center text-center relative border-b md:border-b-0 md:border-r border-[#cdeae5]">
+        <div className="w-full md:w-[42%] bg-brand-50 p-6 sm:p-8 flex flex-col items-center justify-center text-center relative border-b md:border-b-0 md:border-r border-brand-100">
           {/* Inner Laptop Illustration Card */}
-          <div className="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-[#d6f0eb] w-full max-w-[240px] flex items-center justify-center mb-5">
+          <div className="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-brand-100 w-full max-w-[240px] flex items-center justify-center mb-5">
             <svg
               viewBox="0 0 160 130"
               className="w-full h-auto max-h-[110px]"
@@ -228,7 +228,7 @@ export function SearchLeadModal({
                 width="120"
                 height="80"
                 rx="6"
-                stroke="#68c5b8"
+                stroke="#7FB8A1"
                 strokeWidth="2.5"
                 fill="#ffffff"
               />
@@ -236,11 +236,11 @@ export function SearchLeadModal({
               {/* Laptop base */}
               <path
                 d="M10 95 C10 95, 15 102, 30 102 L130 102 C145 102, 150 95, 150 95 Z"
-                stroke="#68c5b8"
+                stroke="#7FB8A1"
                 strokeWidth="2.5"
-                fill="#f0fdfa"
+                fill="#EEF6F2"
               />
-              <line x1="68" y1="98" x2="92" y2="98" stroke="#68c5b8" strokeWidth="2.5" strokeLinecap="round" />
+              <line x1="68" y1="98" x2="92" y2="98" stroke="#7FB8A1" strokeWidth="2.5" strokeLinecap="round" />
 
               {/* Text lines inside screen */}
               <line x1="32" y1="28" x2="88" y2="28" stroke="#cbd5e1" strokeWidth="2.5" strokeLinecap="round" />
@@ -256,7 +256,7 @@ export function SearchLeadModal({
               {/* Red/orange dashed trajectory of paper airplane */}
               <path
                 d="M 65 52 Q 85 10, 125 18"
-                stroke="#f97316"
+                stroke="#2B8063"
                 strokeWidth="1.8"
                 strokeDasharray="3 3"
                 fill="none"
@@ -266,13 +266,13 @@ export function SearchLeadModal({
               <g transform="translate(116, 6) rotate(15) scale(0.65)">
                 <polygon points="0,20 38,0 24,34 16,22" fill="#38bdf8" />
                 <polygon points="16,22 38,0 24,34" fill="#0284c7" />
-                <polygon points="0,20 16,22 10,32" fill="#f97316" />
+                <polygon points="0,20 16,22 10,32" fill="#2B8063" />
               </g>
             </svg>
           </div>
 
           {/* Heading & Subtext */}
-          <h3 className="text-xl sm:text-2xl font-bold text-[#007065] tracking-tight mb-2">
+          <h3 className="text-xl sm:text-2xl font-bold text-brand-600 tracking-tight mb-2">
             Looking for ?
           </h3>
           <p className="text-xs sm:text-sm text-stone-600 leading-relaxed max-w-[260px]">
@@ -281,14 +281,14 @@ export function SearchLeadModal({
 
           {/* Trust points */}
           <div className="mt-5 hidden sm:flex flex-col gap-2 text-left w-full max-w-[220px]">
-            <div className="flex items-center gap-2 text-[11px] text-[#006055] font-medium">
-              <span className="text-[#007065]">✓</span> 100% Free Service
+            <div className="flex items-center gap-2 text-xs text-brand-700 font-medium">
+              <span className="text-brand-600">✓</span> Free to post
             </div>
-            <div className="flex items-center gap-2 text-[11px] text-[#006055] font-medium">
-              <span className="text-[#007065]">✓</span> Quotes from Verified Quarries
+            <div className="flex items-center gap-2 text-xs text-brand-700 font-medium">
+              <span className="text-brand-600">✓</span> Quotes from stone suppliers
             </div>
-            <div className="flex items-center gap-2 text-[11px] text-[#006055] font-medium">
-              <span className="text-[#007065]">✓</span> Wholesale Stone Pricing
+            <div className="flex items-center gap-2 text-xs text-brand-700 font-medium">
+              <span className="text-brand-600">✓</span> Compare prices in one place
             </div>
           </div>
         </div>
@@ -307,7 +307,7 @@ export function SearchLeadModal({
                 Connecting you with verified stone suppliers now...
               </p>
               <div className="flex items-center gap-2 text-xs text-stone-400">
-                <Loader2 className="w-4 h-4 animate-spin text-[#007065]" />
+                <Loader2 className="w-4 h-4 animate-spin text-brand-600" />
                 Opening product search results...
               </div>
             </div>
@@ -316,8 +316,7 @@ export function SearchLeadModal({
             <div>
               <form onSubmit={handleRequirementSubmit} className="space-y-4 sm:space-y-5">
                 {error && (
-                  <div className="p-3 text-xs bg-red-50 border border-red-200 text-red-700 rounded-xl flex items-center gap-2">
-                    <span className="text-sm">⚠️</span> {error}
+                  <div className="p-3 text-xs bg-red-50 border border-red-200 text-red-700 rounded-xl flex items-center gap-2"> {error}
                   </div>
                 )}
 
@@ -331,7 +330,7 @@ export function SearchLeadModal({
                     value={productName}
                     onChange={(e) => setProductName(e.target.value)}
                     placeholder="Enter Product / Service name"
-                    className="w-full px-4 py-3 text-sm sm:text-base border border-stone-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#007065]/30 focus:border-[#007065] transition-all text-stone-900 placeholder:text-stone-400 bg-stone-50/50 focus:bg-white"
+                    className="w-full px-4 py-3 text-sm sm:text-base border border-stone-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-600/30 focus:border-brand-600 transition-all text-stone-900 placeholder:text-stone-400 bg-stone-50/50 focus:bg-white"
                     required
                   />
                 </div>
@@ -341,7 +340,7 @@ export function SearchLeadModal({
                   <label className="block text-xs sm:text-sm font-medium text-stone-700 mb-1.5">
                     Mobile Number<span className="text-red-500 font-bold">*</span>
                   </label>
-                  <div className="flex rounded-xl border border-stone-300 overflow-hidden focus-within:ring-2 focus-within:ring-[#007065]/30 focus-within:border-[#007065] transition-all bg-stone-50/50 focus-within:bg-white">
+                  <div className="flex rounded-xl border border-stone-300 overflow-hidden focus-within:ring-2 focus-within:ring-brand-600/30 focus-within:border-brand-600 transition-all bg-stone-50/50 focus-within:bg-white">
                     <div className="px-3.5 py-3 text-sm sm:text-base font-medium text-stone-600 border-r border-stone-300 bg-stone-100 flex items-center select-none">
                       +91
                     </div>
@@ -368,7 +367,7 @@ export function SearchLeadModal({
                     value={guestName}
                     onChange={(e) => setGuestName(e.target.value)}
                     placeholder="e.g. Ramesh Sharma / Architect"
-                    className="w-full px-4 py-2.5 text-xs sm:text-sm border border-stone-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#007065]/20 focus:border-[#007065] text-stone-800 placeholder:text-stone-400"
+                    className="w-full px-4 py-2.5 text-xs sm:text-sm border border-stone-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-600/20 focus:border-brand-600 text-stone-800 placeholder:text-stone-400"
                   />
                 </div>
 
@@ -376,7 +375,7 @@ export function SearchLeadModal({
                 <button
                   type="submit"
                   disabled={loading}
-                  className="w-full flex items-center justify-center gap-2.5 bg-[#007065] hover:bg-[#005a51] text-white font-semibold text-base py-3.5 px-6 rounded-xl shadow-md hover:shadow-lg transition-all active:scale-[0.99] disabled:opacity-70 disabled:cursor-not-allowed cursor-pointer"
+                  className="w-full flex items-center justify-center gap-2.5 bg-brand-600 hover:bg-brand-800 text-white font-semibold text-base py-3.5 px-6 rounded-xl shadow-md hover:shadow-lg transition-all active:scale-[0.99] disabled:opacity-70 disabled:cursor-not-allowed cursor-pointer"
                 >
                   {loading ? (
                     <>
@@ -398,7 +397,7 @@ export function SearchLeadModal({
                 <button
                   type="button"
                   onClick={() => setShowPasswordLogin(true)}
-                  className="text-[#007065] font-bold hover:underline inline-flex items-center gap-1 cursor-pointer"
+                  className="text-brand-600 font-bold hover:underline inline-flex items-center gap-1 cursor-pointer"
                 >
                   <Lock className="w-3.5 h-3.5" />
                   Sign in with Password
@@ -417,8 +416,7 @@ export function SearchLeadModal({
 
               <form onSubmit={handlePasswordLogin} className="space-y-3.5">
                 {error && (
-                  <div className="p-3 text-xs bg-red-50 border border-red-200 text-red-700 rounded-xl flex items-center gap-2">
-                    <span className="text-sm">⚠️</span> {error}
+                  <div className="p-3 text-xs bg-red-50 border border-red-200 text-red-700 rounded-xl flex items-center gap-2"> {error}
                   </div>
                 )}
 
@@ -432,7 +430,7 @@ export function SearchLeadModal({
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="buyer@gmail.com"
-                      className="w-full pl-9 pr-4 py-2.5 text-sm border border-stone-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#007065]/30 focus:border-[#007065]"
+                      className="w-full pl-9 pr-4 py-2.5 text-sm border border-stone-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-600/30 focus:border-brand-600"
                       required
                     />
                     <Mail className="w-4 h-4 text-stone-400 absolute left-3 top-3" />
@@ -447,7 +445,7 @@ export function SearchLeadModal({
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
                       placeholder="Password@123"
-                      className="w-full pl-9 pr-4 py-2.5 text-sm border border-stone-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#007065]/30 focus:border-[#007065]"
+                      className="w-full pl-9 pr-4 py-2.5 text-sm border border-stone-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-600/30 focus:border-brand-600"
                       required
                     />
                     <Lock className="w-4 h-4 text-stone-400 absolute left-3 top-3" />
@@ -457,7 +455,7 @@ export function SearchLeadModal({
                 <button
                   type="submit"
                   disabled={loading}
-                  className="w-full flex items-center justify-center gap-2 bg-[#007065] hover:bg-[#005a51] text-white font-semibold py-3 px-4 rounded-xl text-sm shadow transition-all disabled:opacity-60 cursor-pointer"
+                  className="w-full flex items-center justify-center gap-2 bg-brand-600 hover:bg-brand-800 text-white font-semibold py-3 px-4 rounded-xl text-sm shadow transition-all disabled:opacity-60 cursor-pointer"
                 >
                   {loading ? (
                     <>

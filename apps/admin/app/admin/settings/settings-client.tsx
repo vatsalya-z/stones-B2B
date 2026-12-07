@@ -158,7 +158,7 @@ export function SettingsClient({
       {/* Tab 1: Marketplace */}
       {activeTab === "marketplace" && (
         <div className="rounded-xl border border-stone-800 bg-stone-900/60 p-6 space-y-4 max-w-2xl">
-          <h2 className="text-sm font-semibold text-white">General Marketplace Configuration</h2>
+          <h2 className="text-sm font-semibold text-white">General</h2>
           <div>
             <label className="block text-xs font-medium text-stone-300">Platform Brand Name</label>
             <input
@@ -211,7 +211,7 @@ export function SettingsClient({
       {/* Tab 2: Contact */}
       {activeTab === "contact" && (
         <div className="rounded-xl border border-stone-800 bg-stone-900/60 p-6 space-y-4 max-w-2xl">
-          <h2 className="text-sm font-semibold text-white">Platform Official Contact Details</h2>
+          <h2 className="text-sm font-semibold text-white">Contact details</h2>
           <div>
             <label className="block text-xs font-medium text-stone-300">Support Email</label>
             <input
@@ -240,7 +240,7 @@ export function SettingsClient({
             />
           </div>
           <div>
-            <label className="block text-xs font-medium text-stone-300">Headquarters / Registered Address</label>
+            <label className="block text-xs font-medium text-stone-300">Registered address</label>
             <textarea
               rows={2}
               value={contact.address}
@@ -264,7 +264,7 @@ export function SettingsClient({
       {/* Tab 3: Homepage & Banner */}
       {activeTab === "homepage" && (
         <div className="rounded-xl border border-stone-800 bg-stone-900/60 p-6 space-y-4 max-w-2xl">
-          <h2 className="text-sm font-semibold text-white">Homepage & Global Notice Banner</h2>
+          <h2 className="text-sm font-semibold text-white">Site notice banner</h2>
           <div>
             <label className="block text-xs font-medium text-stone-300">Hero Section Main Headline</label>
             <input
@@ -336,7 +336,7 @@ export function SettingsClient({
       {/* Tab 4: SEO */}
       {activeTab === "seo" && (
         <div className="rounded-xl border border-stone-800 bg-stone-900/60 p-6 space-y-4 max-w-2xl">
-          <h2 className="text-sm font-semibold text-white">Default SEO & Social Open Graph Tags</h2>
+          <h2 className="text-sm font-semibold text-white">Default SEO and sharing tags</h2>
           <div>
             <label className="block text-xs font-medium text-stone-300">Default Meta Title</label>
             <input

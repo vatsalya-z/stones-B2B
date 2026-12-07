@@ -417,7 +417,7 @@ export const ProductImageUploader = forwardRef<
       {savedImages.length > 0 && (
         <div className="space-y-2.5">
           <div className="flex items-center justify-between">
-            <h4 className="text-xs font-semibold uppercase tracking-wider text-stone-500">
+            <h4 className="text-xs font-semibold text-stone-500">
               Uploaded Gallery ({savedImages.length})
             </h4>
             {isMutating && (
@@ -451,7 +451,7 @@ export const ProductImageUploader = forwardRef<
 
                   <div className="absolute left-2.5 top-2.5 flex items-center gap-1.5">
                     {img.is_primary ? (
-                      <Badge variant="warning" className="bg-amber-600 text-white ring-0">
+                      <Badge variant="warning" className="bg-warn-600 text-white ring-0">
                         ★ Primary Cover
                       </Badge>
                     ) : (
@@ -515,7 +515,7 @@ export const ProductImageUploader = forwardRef<
       {localItems.length > 0 && (
         <div className="space-y-2.5">
           <div className="flex items-center justify-between">
-            <h4 className="text-xs font-semibold uppercase tracking-wider text-amber-700">
+            <h4 className="text-xs font-semibold text-amber-700">
               {productId
                 ? `Pre-Upload Preview (${localItems.length} staged — click Upload above)`
                 : `Queued for Upload on Save (${localItems.length})`}
@@ -546,7 +546,7 @@ export const ProductImageUploader = forwardRef<
                   />
                   <div className="absolute left-2.5 top-2.5 flex items-center gap-1.5">
                     {item.isPrimary && (
-                      <Badge variant="warning" className="bg-amber-600 text-white ring-0">
+                      <Badge variant="warning" className="bg-warn-600 text-white ring-0">
                         ★ Primary
                       </Badge>
                     )}
@@ -563,7 +563,7 @@ export const ProductImageUploader = forwardRef<
 
                   {item.status === "uploading" && (
                     <div className="space-y-1">
-                      <div className="flex justify-between text-[11px] font-medium text-amber-700">
+                      <div className="flex justify-between text-xs font-medium text-amber-700">
                         <span>Uploading…</span>
                         <span>{item.progress}%</span>
                       </div>
@@ -578,12 +578,12 @@ export const ProductImageUploader = forwardRef<
 
                   {item.status === "error" && (
                     <div className="space-y-1.5 rounded-lg bg-red-50 p-2">
-                      <p className="text-[11px] font-medium text-red-700">{item.error}</p>
+                      <p className="text-xs font-medium text-red-700">{item.error}</p>
                       {productId && (
                         <button
                           type="button"
                           onClick={() => uploadSingleLocalItem(item, productId)}
-                          className="rounded-md bg-red-600 px-2.5 py-1 text-[11px] font-semibold text-white hover:bg-red-700"
+                          className="rounded-md bg-red-600 px-2.5 py-1 text-xs font-semibold text-white hover:bg-red-700"
                         >
                           Retry Upload
                         </button>

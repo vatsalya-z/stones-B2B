@@ -9,15 +9,15 @@ import { PUBLIC_ENV } from "../../src/lib/env";
 export default function BuyerSupportScreen() {
   return (
     <View style={styles.screen}>
-      <ScreenHeader title="Help & Trade Support" subtitle="StonesDekho Trade Desk" />
+      <ScreenHeader title="Help" subtitle="Contact StonesDekho" />
       <ScrollView contentContainerStyle={styles.content}>
         <Card>
-          <Text style={TYPOGRAPHY.sectionTitle}>StonesDekho B2B Trade Desk</Text>
+          <Text style={TYPOGRAPHY.sectionTitle}>Need help?</Text>
           <Text style={[TYPOGRAPHY.body, { marginTop: 6 }]}>
-            Need assistance matching a specialized architectural stone lot, calibrating container shipments, or resolving an enquiry?
+            For help with an enquiry, a quote, an order or your account, contact us on the website.
           </Text>
           <Button
-            title="Visit Help Center on Web"
+            title="Contact us"
             variant="outline"
             onPress={() => Linking.openURL(`${PUBLIC_ENV.siteUrl}/contact`)}
             style={{ marginTop: SPACING.md }}

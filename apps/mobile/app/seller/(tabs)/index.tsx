@@ -66,7 +66,7 @@ export default function SellerDashboardScreen() {
   const totalChecks = readiness.checks.length || 1;
   const readinessPct = Math.round((completedChecks / totalChecks) * 100);
   const firstPendingCheck = readiness.checks.find((c) => !c.complete);
-  const shortCheckLabels = ["Identity", "Contact", "GSTIN", "Address", "KYC Doc"];
+  const shortCheckLabels = ["Identity", "Contact", "GSTIN", "Address", "Documents"];
   const pipelineConversionPct =
     metrics.totalEnquiries > 0
       ? Math.min(
@@ -230,7 +230,7 @@ export default function SellerDashboardScreen() {
             <View style={styles.rowBetween}>
               <View style={{ flex: 1 }}>
                 <Text style={TYPOGRAPHY.eyebrow}>SUPPLIER VERIFICATION</Text>
-                <Text style={TYPOGRAPHY.cardTitle}>KYC & Quarry Readiness</Text>
+                <Text style={TYPOGRAPHY.cardTitle}>Verification checklist</Text>
               </View>
               <Badge label={`${completedChecks}/${totalChecks} · ${readinessPct}%`} tone="copper" />
             </View>
@@ -283,7 +283,7 @@ export default function SellerDashboardScreen() {
             ) : null}
 
             <Button
-              title="Open Verification & KYC"
+              title="Open verification"
               variant="copper"
               size="sm"
               onPress={() => router.push("/seller/verification")}
@@ -342,8 +342,8 @@ export default function SellerDashboardScreen() {
               },
               {
                 stageCode: "04",
-                label: "Active Escrow Orders",
-                subtitle: "Confirmed & in dispatch queue",
+                label: "Active orders",
+                subtitle: "Confirmed or being dispatched",
                 value: metrics.activeOrders,
                 icon: "cube-outline",
                 tone: "deepGreen",
@@ -513,7 +513,7 @@ export default function SellerDashboardScreen() {
                   style={styles.emptyActChip}
                 >
                   <Ionicons name="shield-checkmark-outline" size={14} color={COLORS.deepGreen} />
-                  <Text style={styles.emptyActChipText}>Complete KYC</Text>
+                  <Text style={styles.emptyActChipText}>Get verified</Text>
                 </Pressable>
               </View>
             </Card>
@@ -860,7 +860,7 @@ const styles = StyleSheet.create({
     color: COLORS.textSecondary,
   },
   opSubPrimary: {
-    color: "#D8EDE5",
+    color: "#D6EAE1",
   },
   emptyActivityCard: {
     gap: SPACING.sm,

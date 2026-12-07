@@ -39,7 +39,7 @@ export default async function AdminBuyerDetailPage({ params }: BuyerDetailPagePr
         <div className="mt-3 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <div className="flex items-center gap-3">
-              <h1 className="text-2xl font-bold tracking-tight text-white">
+              <h1 className="text-2xl font-bold text-white">
                 {buyer.full_name || "Buyer Profile"}
               </h1>
               <AccountStatusBadge status={buyer.account_status} />
@@ -119,18 +119,18 @@ export default async function AdminBuyerDetailPage({ params }: BuyerDetailPagePr
                       <span className="font-medium text-white">
                         {isRfq ? "Custom Architectural RFQ" : enq.product_name || "Product Enquiry"}
                       </span>
-                      <span className="rounded bg-stone-800 px-1.5 py-0.2 text-[10px] text-stone-400 uppercase font-mono">
+                      <span className="rounded bg-stone-800 px-1.5 py-0.2 text-xs text-stone-400 uppercase font-mono">
                         {isRfq ? "RFQ" : "Direct"}
                       </span>
                     </div>
-                    <p className="mt-0.5 text-[11px] text-stone-400">
+                    <p className="mt-0.5 text-xs text-stone-400">
                       To: {enq.seller_name} • {enq.quantity}{" "}
                       {enq.unit} • {new Date(enq.created_at).toLocaleDateString("en-IN")}
                     </p>
                   </div>
 
                   <div className="flex items-center gap-3">
-                    <span className="text-stone-400 text-[11px] font-mono">
+                    <span className="text-stone-400 text-xs font-mono">
                       {quotesCount} {quotesCount === 1 ? "quote" : "quotes"}
                     </span>
                     <EnquiryStatusBadge status={enq.status} />
@@ -162,11 +162,11 @@ export default async function AdminBuyerDetailPage({ params }: BuyerDetailPagePr
               <div key={item.id} className="py-2.5 text-xs">
                 <div className="flex items-center justify-between">
                   <span className="font-mono font-semibold text-amber-400">{item.action}</span>
-                  <span className="text-[10px] text-stone-500 font-mono">
+                  <span className="text-xs text-stone-500 font-mono">
                     {new Date(item.created_at).toLocaleString("en-IN")}
                   </span>
                 </div>
-                <p className="mt-0.5 text-[11px] text-stone-400 font-mono">
+                <p className="mt-0.5 text-xs text-stone-400 font-mono">
                   by {item.actor?.email || item.admin_user_id || "System"}
                 </p>
               </div>

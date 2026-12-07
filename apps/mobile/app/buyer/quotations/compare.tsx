@@ -85,7 +85,7 @@ export default function CompareQuotationsScreen() {
                         ["Shipping", formatMoneyAmount(item.shipping_charges, item.currency)],
                         ["Total Value", formatMoneyAmount(item.total_amount, item.currency)],
                         ["Validity", formatDateShort(item.valid_until)],
-                        ["Terms", item.terms || "Standard commercial terms"],
+                        ["Terms", item.terms || "Not specified"],
                       ].map(([label, val]) => (
                         <View key={label} style={styles.metricRow}>
                           <Text style={styles.metricLabel}>{label}</Text>

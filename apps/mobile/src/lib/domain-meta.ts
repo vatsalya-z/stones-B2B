@@ -131,7 +131,7 @@ export const ORDER_STATUS_LABELS: Record<OrderStatus, string> = {
 export const PAYMENT_STATUS_LABELS: Record<PaymentStatus, string> = {
   pending: "Payment Pending",
   processing: "Verifying Payment",
-  paid: "Paid (Escrow Verified)",
+  paid: "Paid",
   failed: "Payment Failed",
   refunded: "Refunded",
 };

@@ -24,7 +24,7 @@ export function ContactForm() {
         </div>
         <h2 className="text-lg font-bold text-stone-900">Message Received</h2>
         <p className="text-sm text-stone-600 max-w-xs">
-          Your message has been received. Our trade desk will respond within 1–2 business days.
+          Your message has been received. We will reply by email.
         </p>
       </div>
     );
@@ -35,8 +35,7 @@ export function ContactForm() {
       <h2 className="text-lg font-bold text-stone-900">Send an Inquiry</h2>
       <div className="space-y-3 text-xs text-stone-500">
         <p>
-          For immediate procurement or bulk lot verification, our team can connect you directly with
-          certified quarry representatives.
+          For a large order, tell us what you need and we will put you in touch with suppliers who deal in that stone.
         </p>
       </div>
       {state.error && !state.fieldErrors && (

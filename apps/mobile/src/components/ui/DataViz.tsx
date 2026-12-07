@@ -102,7 +102,7 @@ const PIPELINE_TONE: Record<
     bar: COLORS.accent,
     softBg: COLORS.accentSoft,
     border: COLORS.accentBorder,
-    fg: "#8A5E14",
+    fg: "#8E6535",
   },
   deepGreen: {
     bar: COLORS.deepGreen,
@@ -311,11 +311,11 @@ export function QuotaMeter({
           <Ionicons
             name={icon}
             size={15}
-            color={isAccent ? "#8A5E14" : COLORS.primary}
+            color={isAccent ? "#8E6535" : COLORS.primary}
           />
         </View>
         <View style={[styles.quotaPctChip, isAccent && styles.quotaPctAccent]}>
-          <Text style={[styles.quotaPctText, isAccent && { color: "#8A5E14" }]}>
+          <Text style={[styles.quotaPctText, isAccent && { color: "#8E6535" }]}>
             {isUnlimited ? "∞" : `${pct}% used`}
           </Text>
         </View>
@@ -372,7 +372,7 @@ export function FulfillmentStepper({ status }: { status: string }) {
       <View style={styles.cancelledBanner}>
         <Ionicons name="close-circle" size={18} color={COLORS.error} />
         <Text style={styles.cancelledText}>
-          Order Cancelled — Fulfillment halted under governance rules.
+          This order was cancelled.
         </Text>
       </View>
     );

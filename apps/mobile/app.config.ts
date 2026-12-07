@@ -27,7 +27,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     versionCode: 1,
     adaptiveIcon: {
       foregroundImage: "./assets/images/adaptive-icon.png",
-      backgroundColor: "#08302E",
+      backgroundColor: "#1F4D3F",
     },
     permissions: [
       "android.permission.CAMERA",
@@ -56,7 +56,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
       {
         image: "./assets/images/splash-icon.png",
         resizeMode: "contain",
-        backgroundColor: "#08302E",
+        backgroundColor: "#1F4D3F",
       },
     ],
     [
@@ -71,7 +71,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     [
       "expo-notifications",
       {
-        color: "#0F6245",
+        color: "#1F6B55",
       },
     ],
   ],

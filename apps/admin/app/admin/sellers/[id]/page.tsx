@@ -46,7 +46,7 @@ export default async function AdminSellerDetailPage({ params }: SellerDetailPage
         <div className="mt-3 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <div className="flex items-center gap-3">
-              <h1 className="text-2xl font-bold tracking-tight text-white">{seller.business_name}</h1>
+              <h1 className="text-2xl font-bold text-white">{seller.business_name}</h1>
               <SellerStatusBadge status={seller.verification_status} />
               <AccountStatusBadge status={user?.account_status || "active"} />
             </div>
@@ -166,7 +166,7 @@ export default async function AdminSellerDetailPage({ params }: SellerDetailPage
 
         <div className="mt-4 overflow-x-auto">
           <table className="w-full text-left text-xs">
-            <thead className="border-b border-stone-800 bg-stone-950/60 text-[11px] uppercase tracking-wider text-stone-400">
+            <thead className="border-b border-stone-800 bg-stone-950/60 text-xs text-stone-400">
               <tr>
                 <th className="py-2.5 px-3 font-semibold">Document Type</th>
                 <th className="py-2.5 px-3 font-semibold">Status</th>
@@ -190,7 +190,7 @@ export default async function AdminSellerDetailPage({ params }: SellerDetailPage
                     </td>
                     <td className="py-3 px-3">
                       <span
-                        className={`inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-semibold border ${
+                        className={`inline-flex items-center rounded-full px-2 py-0.5 text-xs font-semibold border ${
                           doc.verification_status === "approved"
                             ? "bg-emerald-500/10 text-emerald-400 border-emerald-500/30"
                             : doc.verification_status === "rejected"
@@ -201,7 +201,7 @@ export default async function AdminSellerDetailPage({ params }: SellerDetailPage
                         {doc.verification_status}
                       </span>
                     </td>
-                    <td className="py-3 px-3 text-stone-400 font-mono text-[11px]">
+                    <td className="py-3 px-3 text-stone-400 font-mono text-xs">
                       {new Date(doc.uploaded_at).toLocaleDateString("en-IN")}
                     </td>
                     <td className="py-3 px-3">
@@ -259,7 +259,7 @@ export default async function AdminSellerDetailPage({ params }: SellerDetailPage
                     >
                       {p.name}
                     </Link>
-                    <p className="text-[11px] text-stone-400">
+                    <p className="text-xs text-stone-400">
                       {p.category_name}
                     </p>
                   </div>
@@ -274,7 +274,7 @@ export default async function AdminSellerDetailPage({ params }: SellerDetailPage
         <div className="rounded-xl border border-stone-800 bg-stone-900/60 p-5">
           <div className="flex items-center justify-between pb-4 border-b border-stone-800">
             <h2 className="text-sm font-semibold text-white">Seller Audit History</h2>
-            <span className="text-[11px] text-stone-500 font-mono">Immutable</span>
+            <span className="text-xs text-stone-500 font-mono">Immutable</span>
           </div>
 
           <div className="mt-4 divide-y divide-stone-800 max-h-80 overflow-y-auto">
@@ -285,11 +285,11 @@ export default async function AdminSellerDetailPage({ params }: SellerDetailPage
                 <div key={item.id} className="py-2.5 text-xs">
                   <div className="flex items-center justify-between">
                     <span className="font-mono font-semibold text-amber-400">{item.action}</span>
-                    <span className="text-[10px] text-stone-500 font-mono">
+                    <span className="text-xs text-stone-500 font-mono">
                       {new Date(item.created_at).toLocaleString("en-IN")}
                     </span>
                   </div>
-                  <p className="mt-1 text-[11px] text-stone-400 font-mono">
+                  <p className="mt-1 text-xs text-stone-400 font-mono">
                     by {item.actor?.email || "System"}
                   </p>
                 </div>

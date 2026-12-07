@@ -40,7 +40,7 @@ export default async function AdminEditCategoryPage({ params }: EditCategoryPage
           </svg>
           Back to Categories
         </Link>
-        <h1 className="mt-3 text-2xl font-bold tracking-tight text-white">
+        <h1 className="mt-3 text-2xl font-bold text-white">
           Edit Category: {category.name}
         </h1>
       </div>

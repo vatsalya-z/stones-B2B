@@ -1,4 +1,5 @@
 import "server-only";
+import { DEMO_CATALOG_ENABLED } from "@/lib/demo-catalog";
 
 export interface MatchCriteria {
   materialType: string;
@@ -243,7 +244,7 @@ export async function findMatchingSuppliers(
 
       // A. Material Capability (40 pts)
       score += 40;
-      matchReasons.push(`Active certified supplier of ${criteria.materialType}`);
+      matchReasons.push(`Supplies ${criteria.materialType}`);
 
       // B. Verification Compliance (20 pts)
       if (seller.verification_status === "verified") {
@@ -329,6 +330,8 @@ export async function findMatchingSuppliers(
  * Fallback matcher using curated seed showcase sellers when database is empty.
  */
 function getFallbackSeedMatches(criteria: MatchCriteria, maxMatches: number): SupplierMatch[] {
+  // Never route real buyer leads to sample suppliers that do not exist.
+  if (!DEMO_CATALOG_ENABLED) return [];
   const targetTokens = tokenize(`${criteria.materialType} ${criteria.stoneVariety ?? ""}`);
   const matches: SupplierMatch[] = [];
 

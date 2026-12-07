@@ -164,10 +164,10 @@ export function AdminSubscriptionsTable({
       </div>
 
       {/* Subscriptions Table */}
-      <div className="overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm">
+      <div className="overflow-hidden rounded-xl border border-stone-200 bg-white shadow-sm">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
-            <thead className="border-b border-stone-200 bg-stone-50/75 font-semibold uppercase tracking-wider text-stone-600">
+            <thead className="border-b border-stone-200 bg-stone-50/75 font-semibold text-stone-600">
               <tr>
                 <th className="px-6 py-4">Seller Business</th>
                 <th className="px-6 py-4">Current Plan</th>
@@ -194,7 +194,7 @@ export function AdminSubscriptionsTable({
                     <tr key={sub.sellerId} className="hover:bg-stone-50/50 transition">
                       <td className="px-6 py-4">
                         <div className="font-medium text-stone-900">{sub.businessName}</div>
-                        <div className="text-[11px] text-stone-500">
+                        <div className="text-xs text-stone-500">
                           {sub.city && sub.state ? `${sub.city}, ${sub.state}` : "Location Unset"}
                         </div>
                       </td>
@@ -204,7 +204,7 @@ export function AdminSubscriptionsTable({
                           <span
                             className={`inline-flex items-center rounded-full px-2 py-0.5 text-xs font-semibold capitalize ${
                               sub.planCode === "enterprise"
-                                ? "bg-purple-100 text-purple-800"
+                                ? "bg-brand-100 text-brand-800"
                                 : sub.planCode === "pro"
                                   ? "bg-amber-100 text-amber-900"
                                   : "bg-stone-100 text-stone-800"
@@ -213,7 +213,7 @@ export function AdminSubscriptionsTable({
                             {sub.planName}
                           </span>
                           {sub.promotionalGrant && (
-                            <span className="rounded bg-emerald-50 px-1.5 py-0.5 text-[10px] font-medium text-emerald-700 border border-emerald-200">
+                            <span className="rounded bg-emerald-50 px-1.5 py-0.5 text-xs font-medium text-emerald-700 border border-emerald-200">
                               Promo
                             </span>
                           )}
@@ -222,7 +222,7 @@ export function AdminSubscriptionsTable({
 
                       <td className="px-6 py-4">
                         <span
-                          className={`inline-flex items-center rounded-full px-2 py-0.5 text-[11px] font-semibold uppercase ${
+                          className={`inline-flex items-center rounded-full px-2 py-0.5 text-xs font-semibold uppercase ${
                             sub.status === "active"
                               ? "bg-emerald-50 text-emerald-700"
                               : "bg-red-50 text-red-700"
@@ -243,7 +243,7 @@ export function AdminSubscriptionsTable({
                           </span>
                         </div>
                         {!isUnlimited && (
-                          <div className="text-[10px] text-stone-500">
+                          <div className="text-xs text-stone-500">
                             {sub.remainingListings} remaining
                           </div>
                         )}
@@ -258,7 +258,7 @@ export function AdminSubscriptionsTable({
                           </span>
                         </div>
                         {sub.maxMonthlyLeads !== null && (
-                          <div className="text-[10px] text-stone-500">
+                          <div className="text-xs text-stone-500">
                             {sub.remainingMonthlyLeads} remaining
                           </div>
                         )}
@@ -286,14 +286,14 @@ export function AdminSubscriptionsTable({
                           {sub.status === "active" ? (
                             <button
                               onClick={() => handleSuspend(sub.sellerId)}
-                              className="rounded-lg border border-red-200 bg-red-50 px-2 py-1 text-[11px] font-medium text-red-700 hover:bg-red-100"
+                              className="rounded-lg border border-red-200 bg-red-50 px-2 py-1 text-xs font-medium text-red-700 hover:bg-red-100"
                             >
                               Suspend
                             </button>
                           ) : (
                             <button
                               onClick={() => handleRestore(sub.sellerId)}
-                              className="rounded-lg border border-emerald-200 bg-emerald-50 px-2 py-1 text-[11px] font-medium text-emerald-700 hover:bg-emerald-100"
+                              className="rounded-lg border border-emerald-200 bg-emerald-50 px-2 py-1 text-xs font-medium text-emerald-700 hover:bg-emerald-100"
                             >
                               Restore
                             </button>
@@ -312,7 +312,7 @@ export function AdminSubscriptionsTable({
       {/* Plan Modification Modal */}
       {activeModalSeller && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
-          <div className="w-full max-w-lg rounded-2xl bg-white p-6 shadow-xl space-y-6">
+          <div className="w-full max-w-lg rounded-xl bg-white p-6 shadow-card space-y-6">
             <div>
               <h2 className="font-serif text-xl font-normal text-stone-900">
                 Modify Subscription Plan

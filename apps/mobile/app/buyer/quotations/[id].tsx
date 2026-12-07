@@ -243,11 +243,11 @@ export default function BuyerQuotationDetailScreen() {
       <BottomSheet
         visible={acceptOpen}
         onClose={() => setAcceptOpen(false)}
-        title="Confirm Billing & Delivery"
-        subtitle="Creates an order awaiting Payment Model B escrow verification"
+        title="Billing and delivery"
+        subtitle="Accepting creates an order with this supplier. Agree payment terms with them directly."
         footer={
           <Button
-            title="Confirm Order Initiation"
+            title="Accept quote"
             fullWidth
             loading={busy}
             onPress={handleAcceptOrder}

@@ -67,7 +67,7 @@ export default async function SellerOrderDetailPage({ params }: SellerOrderDetai
           >
             ← Back to Orders
           </Link>
-          <PrintButton label="Print Pro-Forma Invoice" />
+          <PrintButton label="Print order" />
         </div>
       </div>
 
@@ -76,10 +76,10 @@ export default async function SellerOrderDetailPage({ params }: SellerOrderDetai
         <div className="bg-stone-900 px-6 py-6 text-white sm:px-8">
           <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
             <div className="space-y-1">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-amber-400">
+              <span className="text-xs font-bold text-amber-400">
                 Supplier Order Fulfillment Sheet
               </span>
-              <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight font-mono">
+              <h1 className="text-2xl sm:text-3xl font-bold font-mono">
                 {order.orderNumber}
               </h1>
               <p className="text-xs text-stone-300">
@@ -106,15 +106,11 @@ export default async function SellerOrderDetailPage({ params }: SellerOrderDetai
           </div>
         </div>
 
-        {/* Model B Supplier Instructions */}
+        {/* Payment note */}
         <div className="border-b border-amber-200 bg-amber-50/80 px-6 py-4 sm:px-8 text-xs text-amber-950">
-          <p className="font-bold text-amber-900">Payment Model B Architecture Notice</p>
-          <p className="text-stone-700 leading-relaxed text-[11px] mt-0.5">
-            Platform payment integration is pending. No payment should be made using unverified platform
-            payment instructions. Payment confirmation will become available after the authorized payment
-            provider integration is activated. Commercial settlement will be processed through StoneB2B Payment
-            Model B after the authorized Payment Aggregator integration is activated. You may click
-            <strong>Confirm Order</strong> below to commit production, stone cutting, and logistical planning.
+          <p className="font-bold text-amber-900">About payment</p>
+          <p className="text-stone-700 leading-relaxed text-xs mt-0.5">
+            Online payment on StonesDekho is not live yet. Agree payment terms directly with the buyer. Click <strong>Confirm order</strong> once you have agreed the terms.
           </p>
         </div>
 
@@ -131,7 +127,7 @@ export default async function SellerOrderDetailPage({ params }: SellerOrderDetai
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 border-b border-stone-200 pb-6">
             {/* Buyer Details */}
             <div className="space-y-2 rounded-xl border border-stone-200 bg-stone-50/60 p-4">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-stone-500 block">
+              <span className="text-xs font-bold text-stone-500 block">
                 Purchasing Buyer Snapshot
               </span>
               <h3 className="font-bold text-stone-900 text-sm">
@@ -159,7 +155,7 @@ export default async function SellerOrderDetailPage({ params }: SellerOrderDetai
 
             {/* Supplier Details */}
             <div className="space-y-2 rounded-xl border border-stone-200 bg-stone-50/60 p-4">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-stone-500 block">
+              <span className="text-xs font-bold text-stone-500 block">
                 Seller Business Entity
               </span>
               <div className="flex items-center gap-2">
@@ -193,10 +189,10 @@ export default async function SellerOrderDetailPage({ params }: SellerOrderDetai
 
           {/* Line Items Table */}
           <div className="space-y-3">
-            <h3 className="font-bold text-stone-900 text-base">Consignment Scope &amp; Line Items</h3>
+            <h3 className="font-bold text-stone-900 text-base">Order items</h3>
             <div className="overflow-x-auto rounded-xl border border-stone-200">
               <table className="w-full text-left text-xs border-collapse">
-                <thead className="bg-stone-100 text-stone-700 uppercase tracking-wider text-[11px]">
+                <thead className="bg-stone-100 text-stone-700 text-xs">
                   <tr>
                     <th className="p-3 border-b border-stone-200">#</th>
                     <th className="p-3 border-b border-stone-200">Description</th>
@@ -214,7 +210,7 @@ export default async function SellerOrderDetailPage({ params }: SellerOrderDetai
                           {item.description}
                         </span>
                         {item.specifications && Object.keys(item.specifications).length > 0 && (
-                          <span className="text-[11px] text-stone-500">
+                          <span className="text-xs text-stone-500">
                             Specs: {JSON.stringify(item.specifications)}
                           </span>
                         )}
@@ -256,7 +252,7 @@ export default async function SellerOrderDetailPage({ params }: SellerOrderDetai
                 <span>Shipping &amp; Logistics</span>
                 <span className="font-mono">{shippingFormatted}</span>
               </div>
-              <div className="border-t border-stone-300 pt-2 flex justify-between font-extrabold text-sm text-stone-900">
+              <div className="border-t border-stone-300 pt-2 flex justify-between font-bold text-sm text-stone-900">
                 <span>Grand Total</span>
                 <span className="font-mono text-amber-900">{totalFormatted}</span>
               </div>
@@ -266,7 +262,7 @@ export default async function SellerOrderDetailPage({ params }: SellerOrderDetai
           {/* Address Cards */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 border-t border-stone-200 pt-6">
             <div className="rounded-xl border border-stone-200 p-4 space-y-1.5 text-xs">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-stone-500 block">
+              <span className="text-xs font-bold text-stone-500 block">
                 Buyer Invoicing Address
               </span>
               <p className="font-bold text-stone-900">{billing.contact_name || "—"}</p>
@@ -285,7 +281,7 @@ export default async function SellerOrderDetailPage({ params }: SellerOrderDetai
             </div>
 
             <div className="rounded-xl border border-stone-200 p-4 space-y-1.5 text-xs">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-stone-500 block">
+              <span className="text-xs font-bold text-stone-500 block">
                 Destination Freight Address
               </span>
               <p className="font-bold text-stone-900">{shipping.contact_name || "—"}</p>
@@ -314,18 +310,18 @@ export default async function SellerOrderDetailPage({ params }: SellerOrderDetai
                     key={hist.id}
                     className="flex items-start gap-3 rounded-lg border border-stone-200 bg-stone-50/50 p-3 text-xs"
                   >
-                    <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-stone-900 text-[11px] font-bold text-white">
+                    <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-stone-900 text-xs font-bold text-white">
                       {idx + 1}
                     </div>
                     <div className="space-y-0.5 flex-1">
                       <div className="flex items-center gap-2">
                         <OrderStatusBadge status={hist.newStatus} />
-                        <span className="text-[11px] text-stone-400">
+                        <span className="text-xs text-stone-400">
                           {formatDateTime(hist.createdAt)}
                         </span>
                       </div>
                       {hist.notes && (
-                        <p className="text-stone-700 italic text-[11px] mt-1">&quot;{hist.notes}&quot;</p>
+                        <p className="text-stone-700 italic text-xs mt-1">&quot;{hist.notes}&quot;</p>
                       )}
                     </div>
                   </div>

@@ -21,8 +21,8 @@ export interface BadgeProps {
 
 const TONE_MAP: Record<BadgeTone, { bg: string; border: string; text: string }> = {
   neutral: { bg: COLORS.stoneBeige, border: COLORS.border, text: COLORS.textPrimary },
-  primary: { bg: "#E6F2ED", border: "#B7DACB", text: COLORS.primary },
-  copper: { bg: "#FBF3E2", border: "#EAD09C", text: "#8A5E14" },
+  primary: { bg: "#EEF6F2", border: "#AFD4C4", text: COLORS.primary },
+  copper: { bg: "#FBF6EE", border: "#E9D5B6", text: "#8E6535" },
   success: { bg: COLORS.successSoft, border: "#B8E5C6", text: "#15803D" },
   info: { bg: COLORS.infoSoft, border: "#BAE6FD", text: "#0369A1" },
   warning: { bg: COLORS.warningSoft, border: "#FDE68A", text: "#B45309" },

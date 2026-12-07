@@ -50,7 +50,7 @@ function FilterCheckboxGroup({
 
   return (
     <div className="border-b border-stone-100 pb-5">
-      <h3 className="mb-3 text-xs font-bold uppercase tracking-wider text-stone-700">
+      <h3 className="mb-3 text-xs font-bold text-stone-700">
         {label}
       </h3>
       <div className="space-y-2 max-h-52 overflow-y-auto pr-1">
@@ -175,7 +175,7 @@ export function FilterSidebar({
         <div className="flex items-center gap-2">
           <h2 className="text-base font-bold text-stone-900">Filters</h2>
           {activeFilterCount > 0 && (
-            <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-amber-600 text-[11px] font-bold text-white">
+            <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-amber-600 text-xs font-bold text-white">
               {activeFilterCount}
             </span>
           )}
@@ -196,7 +196,7 @@ export function FilterSidebar({
         <label className="flex cursor-pointer items-center justify-between gap-3">
           <div className="space-y-0.5">
             <span className="text-xs font-bold text-stone-900 block">Verified Suppliers</span>
-            <span className="text-[11px] text-stone-500 block">Only certified quarries & exporters</span>
+            <span className="text-xs text-stone-500 block">Only suppliers with checked documents</span>
           </div>
           <input
             type="checkbox"
@@ -285,7 +285,7 @@ export function FilterSidebar({
 
       {/* Wholesale Price Range */}
       <div className="border-b border-stone-100 pb-5">
-        <h3 className="mb-3 text-xs font-bold uppercase tracking-wider text-stone-700">
+        <h3 className="mb-3 text-xs font-bold text-stone-700">
           Price Range (₹ / unit)
         </h3>
         <div className="flex items-center gap-2">
@@ -354,7 +354,7 @@ export function MobileFilterDrawerTrigger({
       </svg>
       <span>Filters</span>
       {activeFilterCount > 0 && (
-        <span className="flex h-4 min-w-4 items-center justify-center rounded-full bg-amber-600 px-1 text-[10px] font-bold text-white">
+        <span className="flex h-4 min-w-4 items-center justify-center rounded-full bg-amber-600 px-1 text-xs font-bold text-white">
           {activeFilterCount}
         </span>
       )}
@@ -388,7 +388,7 @@ export function MobileFilterDrawerModal({
     <div className="fixed inset-0 z-50 flex">
       {/* Backdrop */}
       <div
-        className="fixed inset-0 bg-stone-950/60 backdrop-blur-xs transition-opacity"
+        className="fixed inset-0 bg-stone-950/60 transition-opacity"
         onClick={onClose}
         aria-hidden="true"
       />
@@ -621,8 +621,8 @@ export function ProductSortSelector({ currentSort = "featured" }: { currentSort?
       </button>
 
       {isOpen && (
-        <div className="absolute right-0 top-full mt-1.5 z-50 w-52 rounded-2xl border border-stone-200/90 bg-white p-1.5 shadow-xl animate-in fade-in-50 zoom-in-95 duration-100 space-y-0.5">
-          <div className="px-2.5 py-1.5 text-[11px] font-bold uppercase tracking-wider text-stone-400 border-b border-stone-100 mb-1">
+        <div className="absolute right-0 top-full mt-1.5 z-50 w-52 rounded-xl border border-stone-200/90 bg-white p-1.5 shadow-card animate-in fade-in-50 zoom-in-95 duration-100 space-y-0.5">
+          <div className="px-2.5 py-1.5 text-xs font-bold text-stone-400 border-b border-stone-100 mb-1">
             Sort Stone Catalog
           </div>
           {sortOptions.map((opt) => {

@@ -44,12 +44,12 @@ export default async function SellerOrdersPage({ searchParams }: SellerOrdersPag
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <SectionHeading
           title={`Fulfillment Orders (${result.total})`}
-          subtitle="Manage buyer purchase orders initiated from accepted quotations, track payments, and dispatch consignments."
+          subtitle="Orders from buyers who accepted your quotes."
         />
       </div>
 
       {/* Model B Architecture Notice for Supplier */}
-      <div className="rounded-2xl border border-amber-200 bg-amber-50/70 p-4 text-xs text-amber-950 flex items-start gap-3">
+      <div className="rounded-xl border border-amber-200 bg-amber-50/70 p-4 text-xs text-amber-950 flex items-start gap-3">
         <svg
           className="h-5 w-5 shrink-0 text-amber-700 mt-0.5"
           fill="none"
@@ -64,13 +64,9 @@ export default async function SellerOrdersPage({ searchParams }: SellerOrdersPag
           />
         </svg>
         <div className="space-y-1">
-          <p className="font-bold text-amber-900">Payment Model B Architecture Notice</p>
-          <p className="text-stone-700 leading-relaxed text-[11px]">
-            Platform payment integration is pending. No payment should be made using unverified platform
-            payment instructions. Payment confirmation will become available after the authorized payment
-            provider integration is activated. Commercial settlement will be processed through StoneB2B Payment
-            Model B after the authorized Payment Aggregator integration is activated. Orders can be advanced to
-            <em>Confirmed</em> to commit production, slab processing, and logistical scheduling.
+          <p className="font-bold text-amber-900">About payment</p>
+          <p className="text-stone-700 leading-relaxed text-xs">
+            Online payment on StonesDekho is not live yet. Agree payment terms directly with the buyer. Mark an order as <em>Confirmed</em> once you have agreed the terms.
           </p>
         </div>
       </div>
@@ -126,7 +122,7 @@ export default async function SellerOrdersPage({ searchParams }: SellerOrdersPag
           <CardBody className="p-10">
             <EmptyState
               title="No orders yet"
-              description="When buyers accept your commercial quotations, initiated purchase orders will appear here."
+              description="When a buyer accepts your quote, the order will show here."
               action={
                 <Link
                   href="/seller/quotes"
@@ -165,7 +161,7 @@ export default async function SellerOrdersPage({ searchParams }: SellerOrdersPag
                     <div className="flex flex-wrap items-center gap-2 sm:text-right">
                       <div>
                         <p className="text-xs text-stone-500">Order Value</p>
-                        <p className="text-lg font-extrabold text-amber-800">{totalFormatted}</p>
+                        <p className="text-lg font-bold text-amber-800">{totalFormatted}</p>
                       </div>
                     </div>
                   </div>

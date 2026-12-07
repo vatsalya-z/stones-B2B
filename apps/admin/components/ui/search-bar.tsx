@@ -119,7 +119,7 @@ export function SearchBar({
           "placeholder-stone-400 transition-colors",
           "focus:border-stone-500 focus:outline-none focus:ring-2 focus:ring-stone-500/20",
           isHero
-            ? "py-3.5 sm:py-4 pl-12 pr-12 text-base shadow-lg"
+            ? "py-3.5 sm:py-4 pl-12 pr-12 text-base shadow-card"
             : "py-2.5 pl-10 pr-9 text-sm",
           value && "pr-10",
         )}

@@ -21,13 +21,13 @@ export default async function AdminDashboardPage() {
       {/* Welcome & Overview Header */}
       <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-white">Administrator Overview</h1>
+          <h1 className="text-2xl font-bold text-white">Overview</h1>
           <p className="mt-1 text-xs text-stone-400">
             Real-time platform governance, seller verifications, catalogue moderation & activity logs.
           </p>
         </div>
         <div className="flex items-center gap-2">
-          <span className="inline-flex items-center gap-1.5 rounded-lg border border-stone-800 bg-stone-900 px-3 py-1.5 text-[11px] font-mono text-stone-400">
+          <span className="inline-flex items-center gap-1.5 rounded-lg border border-stone-800 bg-stone-900 px-3 py-1.5 text-xs font-mono text-stone-400">
             <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
             Live DB Sync
           </span>
@@ -111,7 +111,7 @@ export default async function AdminDashboardPage() {
             <div className="flex items-center gap-2">
               <h2 className="text-sm font-semibold text-white">Pending Seller Verifications</h2>
               {pendingSellers.length > 0 && (
-                <span className="rounded-full bg-amber-500/20 px-2 py-0.5 text-[10px] font-bold text-amber-400">
+                <span className="rounded-full bg-amber-500/20 px-2 py-0.5 text-xs font-bold text-amber-400">
                   {metrics.sellers_pending}
                 </span>
               )}
@@ -134,7 +134,7 @@ export default async function AdminDashboardPage() {
                 <div key={s.id} className="flex items-center justify-between py-3">
                   <div>
                     <p className="text-xs font-medium text-white">{s.business_name}</p>
-                    <p className="text-[11px] text-stone-400">
+                    <p className="text-xs text-stone-400">
                       {s.city || "India"}, {s.state || ""} • {new Date(s.created_at).toLocaleDateString("en-IN")}
                     </p>
                   </div>
@@ -159,7 +159,7 @@ export default async function AdminDashboardPage() {
             <div className="flex items-center gap-2">
               <h2 className="text-sm font-semibold text-white">Pending Product Moderation</h2>
               {pendingProducts.length > 0 && (
-                <span className="rounded-full bg-amber-500/20 px-2 py-0.5 text-[10px] font-bold text-amber-400">
+                <span className="rounded-full bg-amber-500/20 px-2 py-0.5 text-xs font-bold text-amber-400">
                   {metrics.products_pending}
                 </span>
               )}
@@ -182,7 +182,7 @@ export default async function AdminDashboardPage() {
                 <div key={p.id} className="flex items-center justify-between py-3">
                   <div className="min-w-0 flex-1 pr-3">
                     <p className="truncate text-xs font-medium text-white">{p.name}</p>
-                    <p className="truncate text-[11px] text-stone-400">
+                    <p className="truncate text-xs text-stone-400">
                       by {p.seller_name} • {new Date(p.created_at).toLocaleDateString("en-IN")}
                     </p>
                   </div>
@@ -222,11 +222,11 @@ export default async function AdminDashboardPage() {
                   <div>
                     <span className="font-mono text-amber-400 font-semibold">{log.action}</span>
                     <span className="ml-2 text-stone-400">on {log.entity_type}</span>
-                    <p className="text-[11px] text-stone-500 font-mono">
+                    <p className="text-xs text-stone-500 font-mono">
                       by {log.actor?.email || "Admin"} • {new Date(log.created_at).toLocaleString("en-IN")}
                     </p>
                   </div>
-                  <span className="rounded bg-stone-800 px-1.5 py-0.5 text-[10px] text-stone-400 font-mono">
+                  <span className="rounded bg-stone-800 px-1.5 py-0.5 text-xs text-stone-400 font-mono">
                     {log.entity_id ? log.entity_id.slice(0, 8) : "global"}
                   </span>
                 </div>
@@ -254,7 +254,7 @@ export default async function AdminDashboardPage() {
                   <div key={u.id} className="py-2.5 flex items-center justify-between text-xs">
                     <div>
                       <p className="font-medium text-white">{u.full_name || "New User"}</p>
-                      <p className="text-[11px] text-stone-400 font-mono">{u.email}</p>
+                      <p className="text-xs text-stone-400 font-mono">{u.email}</p>
                     </div>
                     <div className="flex items-center gap-2">
                       <div className="flex gap-1">

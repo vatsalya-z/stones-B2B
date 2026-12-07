@@ -93,7 +93,7 @@ const styles = StyleSheet.create({
     left: 0,
     right: 0,
     bottom: 0,
-    backgroundColor: "rgba(8, 48, 46, 0.38)",
+    backgroundColor: "rgba(31, 77, 63, 0.38)",
   },
   compactLabelWrap: {
     position: "absolute",
@@ -110,7 +110,7 @@ const styles = StyleSheet.create({
   compactCount: {
     fontFamily: FONTS.bodyMedium,
     fontSize: 11,
-    color: "#E8E2D6",
+    color: "#E6E1D8",
     marginTop: 2,
   },
   card: {
@@ -143,7 +143,7 @@ const styles = StyleSheet.create({
     fontFamily: FONTS.bodySemiBold,
     fontSize: 11,
     color: COLORS.primary,
-    backgroundColor: "#E6F2ED",
+    backgroundColor: "#EEF6F2",
     paddingHorizontal: 8,
     paddingVertical: 2,
     borderRadius: RADII.xs,

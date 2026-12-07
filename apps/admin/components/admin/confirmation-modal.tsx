@@ -58,12 +58,12 @@ export function ConfirmationModal({
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
       {/* Backdrop */}
       <div
-        className="fixed inset-0 bg-black/70 backdrop-blur-sm transition-opacity"
+        className="fixed inset-0 bg-black/70 transition-opacity"
         onClick={() => !isSubmitting && onClose()}
       />
 
       {/* Modal Dialog */}
-      <div className="relative w-full max-w-lg rounded-2xl border border-stone-800 bg-stone-900 p-6 shadow-2xl">
+      <div className="relative w-full max-w-lg rounded-xl border border-stone-800 bg-stone-900 p-6 shadow-2xl">
         <h3 className="text-lg font-bold text-white">{title}</h3>
         <p className="mt-2 text-xs leading-relaxed text-stone-400">{description}</p>
 
@@ -79,7 +79,7 @@ export function ConfirmationModal({
               placeholder={reasonPlaceholder}
               className="mt-1.5 w-full rounded-lg border border-stone-700 bg-stone-950 p-3 text-xs text-stone-200 placeholder-stone-500 focus:border-amber-500 focus:outline-none focus:ring-1 focus:ring-amber-500"
             />
-            <div className="mt-1 flex justify-between text-[11px] text-stone-500">
+            <div className="mt-1 flex justify-between text-xs text-stone-500">
               <span>{reason.trim().length} / {reasonMinLength} min chars</span>
             </div>
           </div>

@@ -101,7 +101,7 @@ export function ProductGallery({ images, productName, className }: ProductGaller
     return (
       <div
         className={cn(
-          "flex aspect-product w-full items-center justify-center rounded-2xl border border-stone-200 bg-stone-100",
+          "flex aspect-product w-full items-center justify-center rounded-xl border border-stone-200 bg-stone-100",
           className,
         )}
         role="region"
@@ -138,7 +138,7 @@ export function ProductGallery({ images, productName, className }: ProductGaller
       aria-label="Product Image Gallery"
     >
       {/* Main Preview with Lightbox Trigger */}
-      <div className="group relative aspect-product w-full overflow-hidden rounded-2xl border border-stone-200 bg-stone-100 shadow-xs">
+      <div className="group relative aspect-product w-full overflow-hidden rounded-xl border border-stone-200 bg-stone-100 shadow-xs">
         {currentImage && (
           <Image
             src={currentImage.src}
@@ -156,11 +156,11 @@ export function ProductGallery({ images, productName, className }: ProductGaller
         )}
 
         {/* Top-left image counter pill */}
-        <div className="absolute top-3 left-3 z-10 flex items-center gap-1.5 rounded-full bg-stone-950/70 px-3 py-1 text-xs font-semibold text-white backdrop-blur-md shadow-xs">
+        <div className="absolute top-3 left-3 z-10 flex items-center gap-1.5 rounded-full bg-stone-950/70 px-3 py-1 text-xs font-semibold text-white shadow-xs">
           <span>{activeIndex + 1}</span>
           <span className="text-stone-400">/</span>
           <span>{images.length}</span>
-          <span className="text-[11px] font-normal text-stone-300 ml-1">
+          <span className="text-xs font-normal text-stone-300 ml-1">
             {currentImage.isPrimary ? "Primary Lot" : "Specification Detail"}
           </span>
         </div>
@@ -174,7 +174,7 @@ export function ProductGallery({ images, productName, className }: ProductGaller
                 e.stopPropagation();
                 goToPrev();
               }}
-              className="absolute left-3 top-1/2 -translate-y-1/2 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-white/90 text-stone-800 shadow-md backdrop-blur-sm transition-all hover:bg-white hover:scale-105 active:scale-95 sm:opacity-0 sm:group-hover:opacity-100 focus:opacity-100"
+              className="absolute left-3 top-1/2 -translate-y-1/2 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-white/90 text-stone-800 shadow-md transition-all hover:bg-white hover:scale-105 active:scale-95 sm:opacity-0 sm:group-hover:opacity-100 focus:opacity-100"
               aria-label="Previous slab image"
             >
               <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -187,7 +187,7 @@ export function ProductGallery({ images, productName, className }: ProductGaller
                 e.stopPropagation();
                 goToNext();
               }}
-              className="absolute right-3 top-1/2 -translate-y-1/2 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-white/90 text-stone-800 shadow-md backdrop-blur-sm transition-all hover:bg-white hover:scale-105 active:scale-95 sm:opacity-0 sm:group-hover:opacity-100 focus:opacity-100"
+              className="absolute right-3 top-1/2 -translate-y-1/2 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-white/90 text-stone-800 shadow-md transition-all hover:bg-white hover:scale-105 active:scale-95 sm:opacity-0 sm:group-hover:opacity-100 focus:opacity-100"
               aria-label="Next slab image"
             >
               <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -204,7 +204,7 @@ export function ProductGallery({ images, productName, className }: ProductGaller
             setIsLightboxOpen(true);
             setZoomLevel(1);
           }}
-          className="absolute bottom-3 right-3 z-10 inline-flex items-center gap-1.5 rounded-xl bg-stone-900/85 px-3 py-1.5 text-xs font-semibold text-white shadow-sm backdrop-blur-md transition-all hover:bg-stone-900 hover:scale-102 active:scale-98"
+          className="absolute bottom-3 right-3 z-10 inline-flex items-center gap-1.5 rounded-xl bg-stone-900/85 px-3 py-1.5 text-xs font-semibold text-white shadow-sm transition-all hover:bg-stone-900 hover:scale-102 active:scale-98"
           aria-label="Inspect slab in full screen high resolution"
         >
           <svg className="h-4 w-4 text-amber-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -250,7 +250,7 @@ export function ProductGallery({ images, productName, className }: ProductGaller
                   unoptimized={!img.src.includes(".supabase.co")}
                 />
                 {img.isPrimary && (
-                  <span className="absolute bottom-1 right-1 rounded-sm bg-stone-900/80 px-1 py-0.5 text-[9px] font-bold uppercase tracking-wider text-white">
+                  <span className="absolute bottom-1 right-1 rounded-sm bg-stone-900/80 px-1 py-0.5 text-xs font-bold text-white">
                     Primary
                   </span>
                 )}
@@ -263,7 +263,7 @@ export function ProductGallery({ images, productName, className }: ProductGaller
       {/* High-Resolution Slab Lightbox Modal */}
       {isLightboxOpen && (
         <div
-          className="fixed inset-0 z-50 flex flex-col justify-between bg-stone-950/95 backdrop-blur-md p-3 sm:p-6"
+          className="fixed inset-0 z-50 flex flex-col justify-between bg-stone-950/95 p-3 sm:p-6"
           role="dialog"
           aria-modal="true"
           aria-label="High-Resolution Slab Inspection Lightbox"
@@ -279,7 +279,7 @@ export function ProductGallery({ images, productName, className }: ProductGaller
                 <h3 className="text-sm font-semibold text-white truncate">
                   {currentImage.altText || productName}
                 </h3>
-                <p className="text-[11px] text-stone-400 hidden sm:block">
+                <p className="text-xs text-stone-400 hidden sm:block">
                   High-Resolution Architectural Specimen • Use arrow keys or zoom controls
                 </p>
               </div>
@@ -375,7 +375,7 @@ export function ProductGallery({ images, productName, className }: ProductGaller
               <button
                 type="button"
                 onClick={goToPrev}
-                className="fixed left-4 top-1/2 -translate-y-1/2 z-30 flex h-12 w-12 items-center justify-center rounded-full bg-stone-900/80 text-white shadow-xl backdrop-blur-md border border-stone-700 hover:bg-stone-800 hover:scale-110 active:scale-95 transition-all"
+                className="fixed left-4 top-1/2 -translate-y-1/2 z-30 flex h-12 w-12 items-center justify-center rounded-full bg-stone-900/80 text-white shadow-card border border-stone-700 hover:bg-stone-800 hover:scale-110 active:scale-95 transition-all"
                 aria-label="Previous slab image (Left arrow key)"
               >
                 <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -422,7 +422,7 @@ export function ProductGallery({ images, productName, className }: ProductGaller
               <button
                 type="button"
                 onClick={goToNext}
-                className="fixed right-4 top-1/2 -translate-y-1/2 z-30 flex h-12 w-12 items-center justify-center rounded-full bg-stone-900/80 text-white shadow-xl backdrop-blur-md border border-stone-700 hover:bg-stone-800 hover:scale-110 active:scale-95 transition-all"
+                className="fixed right-4 top-1/2 -translate-y-1/2 z-30 flex h-12 w-12 items-center justify-center rounded-full bg-stone-900/80 text-white shadow-card border border-stone-700 hover:bg-stone-800 hover:scale-110 active:scale-95 transition-all"
                 aria-label="Next slab image (Right arrow key)"
               >
                 <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -435,7 +435,7 @@ export function ProductGallery({ images, productName, className }: ProductGaller
           {/* Bottom Thumbnails Strip in Lightbox */}
           {images.length > 1 && (
             <div className="z-20 flex justify-center border-t border-stone-800/80 pt-3">
-              <div className="flex gap-2 overflow-x-auto p-1.5 bg-stone-900/80 rounded-2xl backdrop-blur-md border border-stone-800 scrollbar-none max-w-full">
+              <div className="flex gap-2 overflow-x-auto p-1.5 bg-stone-900/80 rounded-xl border border-stone-800 scrollbar-none max-w-full">
                 {images.map((img, idx) => (
                   <button
                     key={idx}

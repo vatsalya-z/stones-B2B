@@ -23,7 +23,7 @@ export async function GET() {
     `- [How Procurement Works](${base}/how-it-works): 4-step B2B procurement workflow, sampling, BOQ quotations, and container loading.`,
     `- [Request a Bulk Quote](${base}/request-quote): Submit direct B2B RFQs to verified quarries.`,
     `- [About StonesDekho](${base}/about): Platform mission, verification standards, and trade operations.`,
-    `- [Contact Trade Desk](${base}/contact): ${BUSINESS_INFO.streetAddress}, ${BUSINESS_INFO.city}, ${BUSINESS_INFO.region} ${BUSINESS_INFO.postalCode}, India (${BUSINESS_INFO.email}).`,
+    `- [Contact](${base}/contact): ${BUSINESS_INFO.streetAddress}, ${BUSINESS_INFO.city}, ${BUSINESS_INFO.region} ${BUSINESS_INFO.postalCode}, India (${BUSINESS_INFO.email}).`,
     "",
     `## Main Stone Categories`,
     ...categories.map(

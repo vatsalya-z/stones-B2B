@@ -442,7 +442,7 @@ export function ProductForm({
                     : "border-stone-200 bg-stone-50 text-stone-600"
                 }`}
               >
-                <span className="block text-[10px] font-bold uppercase tracking-wider opacity-75">
+                <span className="block text-xs font-bold opacity-75">
                   Step {step.id}
                 </span>
                 <span className="font-semibold">{step.title}</span>
@@ -521,7 +521,7 @@ export function ProductForm({
         <CardHeader className="border-b border-stone-100 pb-4">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-wider text-amber-700">
+              <p className="text-xs font-semibold text-amber-700">
                 Step 1 &amp; 2 of 6
               </p>
               <h2 className="text-lg font-semibold text-stone-900">
@@ -580,12 +580,12 @@ export function ProductForm({
                   <div className="flex items-center justify-between gap-1">
                     <span className="block text-sm font-bold">{cat.name}</span>
                     {active && (
-                      <span className="inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-amber-600 text-[10px] font-bold text-white">
+                      <span className="inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-amber-600 text-xs font-bold text-white">
                         ✓
                       </span>
                     )}
                   </div>
-                  <span className="block text-[11px] text-stone-500 mt-0.5">
+                  <span className="block text-xs text-stone-500 mt-0.5">
                     {childCount > 0 ? `${childCount} subcategories` : "Direct category"}
                   </span>
                 </button>
@@ -595,10 +595,10 @@ export function ProductForm({
 
           {/* Step 2: Inline Expanded Subcategory Drawer right under the selected category */}
           {selectedParent && (
-            <div className="rounded-2xl border border-amber-200/90 bg-amber-50/40 p-4 sm:p-5 space-y-3 transition-all">
+            <div className="rounded-xl border border-amber-200/90 bg-amber-50/40 p-4 sm:p-5 space-y-3 transition-all">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <div>
-                  <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-amber-800">
+                  <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-amber-800">
                     Step 2 of 6 · {selectedParent.name} Subcategories
                   </span>
                   <h3 className="text-sm font-bold text-stone-900 mt-0.5">
@@ -638,7 +638,7 @@ export function ProductForm({
                         }`}
                       >
                         <span className="truncate">{variety.name}</span>
-                        {active && <span className="text-[11px] shrink-0">✓</span>}
+                        {active && <span className="text-xs shrink-0">✓</span>}
                       </button>
                     );
                   })}
@@ -652,7 +652,7 @@ export function ProductForm({
       {/* STEP 3 — SELECT PRODUCT FORM */}
       <Card>
         <CardHeader className="border-b border-stone-100 pb-4">
-          <p className="text-xs font-semibold uppercase tracking-wider text-amber-700">
+          <p className="text-xs font-semibold text-amber-700">
             Step 3 of 6
           </p>
           <h2 className="text-lg font-semibold text-stone-900">Select Product Form</h2>
@@ -684,7 +684,7 @@ export function ProductForm({
                     }`}
                   >
                     <span className="block text-sm font-bold text-stone-900">{form.name}</span>
-                    <span className="block text-[11px] text-stone-500 mt-1">
+                    <span className="block text-xs text-stone-500 mt-1">
                       {form.description}
                     </span>
                   </button>
@@ -698,7 +698,7 @@ export function ProductForm({
       {/* STEP 4 — PRODUCT INFORMATION & FORM-SPECIFIC SPECS */}
       <Card>
         <CardHeader className="border-b border-stone-100 pb-4">
-          <p className="text-xs font-semibold uppercase tracking-wider text-amber-700">
+          <p className="text-xs font-semibold text-amber-700">
             Step 4 of 6
           </p>
           <h2 className="text-lg font-semibold text-stone-900">
@@ -814,7 +814,7 @@ export function ProductForm({
           {/* Conditional Form Fields */}
           {formSlug === "slabs" && (
             <div className="rounded-xl border border-amber-200/80 bg-amber-50/40 p-4 space-y-4">
-              <h3 className="text-xs font-bold uppercase tracking-wider text-amber-800">
+              <h3 className="text-xs font-bold text-amber-800">
                 Slabs Specifications
               </h3>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -865,7 +865,7 @@ export function ProductForm({
 
           {formSlug === "tiles" && (
             <div className="rounded-xl border border-amber-200/80 bg-amber-50/40 p-4 space-y-4">
-              <h3 className="text-xs font-bold uppercase tracking-wider text-amber-800">
+              <h3 className="text-xs font-bold text-amber-800">
                 Tiles Specifications
               </h3>
               <div className="grid grid-cols-1 sm:grid-cols-4 gap-4">
@@ -934,7 +934,7 @@ export function ProductForm({
 
           {formSlug === "blocks" && (
             <div className="rounded-xl border border-amber-200/80 bg-amber-50/40 p-4 space-y-4">
-              <h3 className="text-xs font-bold uppercase tracking-wider text-amber-800">
+              <h3 className="text-xs font-bold text-amber-800">
                 Quarry Block Specifications
               </h3>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -983,7 +983,7 @@ export function ProductForm({
 
           {formSlug === "articles" && (
             <div className="rounded-xl border border-amber-200/80 bg-amber-50/40 p-4 space-y-4">
-              <h3 className="text-xs font-bold uppercase tracking-wider text-amber-800">
+              <h3 className="text-xs font-bold text-amber-800">
                 Architectural Article Specifications
               </h3>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -1215,7 +1215,7 @@ export function ProductForm({
       {/* STEP 5 — MULTIPLE PRODUCT IMAGES */}
       <Card>
         <CardHeader className="border-b border-stone-100 pb-4">
-          <p className="text-xs font-semibold uppercase tracking-wider text-amber-700">
+          <p className="text-xs font-semibold text-amber-700">
             Step 5 of 6
           </p>
           <h2 className="text-lg font-semibold text-stone-900">Product Images</h2>
@@ -1236,7 +1236,7 @@ export function ProductForm({
       {/* STEP 6 — REVIEW, SEO & PUBLISH */}
       <Card>
         <CardHeader className="border-b border-stone-100 pb-4">
-          <p className="text-xs font-semibold uppercase tracking-wider text-amber-700">
+          <p className="text-xs font-semibold text-amber-700">
             Step 6 of 6
           </p>
           <h2 className="text-lg font-semibold text-stone-900">Review, SEO &amp; Publish</h2>
@@ -1313,7 +1313,7 @@ export function ProductForm({
       </Card>
 
       {/* Form Action Footer */}
-      <div className="sticky bottom-3 z-10 flex flex-col gap-3 rounded-xl border border-stone-200 bg-white/95 p-4 shadow-md backdrop-blur sm:flex-row sm:items-center sm:justify-between">
+      <div className="sticky bottom-3 z-10 flex flex-col gap-3 rounded-xl border border-stone-200 bg-white/95 p-4 shadow-md sm:flex-row sm:items-center sm:justify-between">
         <Link href="/seller/products" className="btn-ghost !justify-start">
           ← Back to Products
         </Link>

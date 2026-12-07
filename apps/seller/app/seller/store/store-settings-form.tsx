@@ -121,7 +121,7 @@ export function StoreSettingsForm({ seller, categoryNames }: StoreSettingsFormPr
               className="object-cover"
             />
           ) : (
-            <div className="flex h-full items-center justify-center bg-gradient-to-r from-stone-900 via-stone-800 to-amber-950 text-xs font-medium text-stone-300">
+            <div className="flex h-full items-center justify-center bg-stone-900 text-xs font-medium text-stone-300">
               Upload a wide 16:9 quarry or processing plant cover banner below
             </div>
           )}
@@ -131,7 +131,7 @@ export function StoreSettingsForm({ seller, categoryNames }: StoreSettingsFormPr
         <CardBody className="relative pt-0">
           <div className="-mt-10 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div className="flex items-end gap-4">
-              <div className="relative flex h-20 w-20 flex-shrink-0 items-center justify-center overflow-hidden rounded-2xl border-4 border-white bg-stone-100 text-xl font-bold text-stone-700 shadow-md">
+              <div className="relative flex h-20 w-20 flex-shrink-0 items-center justify-center overflow-hidden rounded-xl border-4 border-white bg-stone-100 text-xl font-bold text-stone-700 shadow-md">
                 {logoPreview ? (
                   <Image
                     src={logoPreview}
@@ -235,7 +235,7 @@ export function StoreSettingsForm({ seller, categoryNames }: StoreSettingsFormPr
                 className="input-base"
               />
               {isVerified && businessName !== seller.business_name && (
-                <p className="mt-1 text-[11px] text-amber-700">
+                <p className="mt-1 text-xs text-amber-700">
                   Note: Changing legal business name on a verified account triggers compliance
                   re-verification.
                 </p>

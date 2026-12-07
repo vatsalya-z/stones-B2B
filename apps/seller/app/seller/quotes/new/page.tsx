@@ -144,7 +144,7 @@ export default async function NewSellerQuotePage({
             { label: sourceQuote ? "Revise Quotation" : "New Quotation" },
           ]}
         />
-        <h1 className="text-2xl font-bold tracking-tight text-stone-900 sm:text-3xl">
+        <h1 className="text-2xl font-bold text-stone-900 sm:text-3xl">
           {sourceQuote
             ? `New Revision (from ${sourceQuote.quotation.quote_number})`
             : "Create Commercial Quotation"}
@@ -153,8 +153,8 @@ export default async function NewSellerQuotePage({
 
       {enquiryOptions.length === 0 ? (
         <EmptyState
-          title="No quotable buyer enquiries yet"
-          description="Quotations are issued against authorized incoming buyer enquiries (New, Viewed, In Discussion, or Quoted)."
+          title="No enquiries to quote on yet"
+          description="You can send a quote once a buyer sends you an enquiry."
           action={
             <Link href="/seller/enquiries" className="btn-secondary !py-2 !text-xs">
               Go to Enquiries Inbox →

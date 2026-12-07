@@ -1,6 +1,7 @@
 "use server";
 import { redirect } from "next/navigation";
 import { getSupabaseServerClient } from "@/lib/supabase";
+import { getTrustedRequestOrigin } from "@/lib/request-origin";
 import {
   loginSchema,
   registerSchema,
@@ -118,7 +119,7 @@ export async function forgotPassword(formData: FormData) {
   if (!email) return { error: "Email is required" };
   const supabase = await getSupabaseServerClient();
   const { error } = await supabase.auth.resetPasswordForEmail(email, {
-    redirectTo: `${process.env.NEXT_PUBLIC_SITE_URL ?? ""}/auth/reset-password`,
+    redirectTo: `${await getTrustedRequestOrigin()}/auth/reset-password`,
   });
   if (error) {
     console.error("[ForgotPassword Auth Error]:", error.name, error.message);
@@ -145,6 +146,9 @@ export async function resetPassword(formData: FormData) {
   if (password.length < 10) return { error: "Password must be at least 10 characters" };
   const supabase = await getSupabaseServerClient();
   const { error } = await supabase.auth.updateUser({ password });
+  if (error && /session/i.test(error.message)) {
+    return { error: "Your reset link has expired or was already used." };
+  }
   if (error) {
     console.error("[ResetPassword Auth Error]:", error.name, error.message);
     if (

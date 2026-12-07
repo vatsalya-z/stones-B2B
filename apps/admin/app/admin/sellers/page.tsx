@@ -32,7 +32,7 @@ export default async function AdminSellersPage({ searchParams }: SellersPageProp
       {/* Page Header */}
       <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-white">Seller Administration</h1>
+          <h1 className="text-2xl font-bold text-white">Sellers</h1>
           <p className="mt-1 text-xs text-stone-400">
             Verify B2B supplier onboarding, GST/PAN documentation, and platform access status.
           </p>
@@ -67,7 +67,7 @@ export default async function AdminSellersPage({ searchParams }: SellersPageProp
       <div className="overflow-hidden rounded-xl border border-stone-800 bg-stone-900/60">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
-            <thead className="border-b border-stone-800 bg-stone-950/60 text-[11px] uppercase tracking-wider text-stone-400">
+            <thead className="border-b border-stone-800 bg-stone-950/60 text-xs text-stone-400">
               <tr>
                 <th className="py-3.5 px-4 font-semibold">Business / Legal Name</th>
                 <th className="py-3.5 px-4 font-semibold">Location</th>
@@ -90,13 +90,13 @@ export default async function AdminSellersPage({ searchParams }: SellersPageProp
                     <td className="py-3.5 px-4">
                       <div className="font-medium text-white">{s.business_name}</div>
                       {s.owner_name && (
-                        <div className="text-[11px] text-stone-400">Owner: {s.owner_name}</div>
+                        <div className="text-xs text-stone-400">Owner: {s.owner_name}</div>
                       )}
                     </td>
                     <td className="py-3.5 px-4">
                       {s.city ? `${s.city}, ${s.state || "India"}` : "Not specified"}
                     </td>
-                    <td className="py-3.5 px-4 font-mono text-[11px]">
+                    <td className="py-3.5 px-4 font-mono text-xs">
                       <div>{s.gst_number || "—"}</div>
                     </td>
                     <td className="py-3.5 px-4">

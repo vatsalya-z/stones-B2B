@@ -23,6 +23,17 @@ const securityHeaders = [
   { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains; preload" },
 ];
 
+/**
+ * Public marketplace base URL. Mirrors getPortalBaseUrl("marketplace") in @stone/utils
+ * (next.config cannot import TS). The buyer area (/buyer/*) is part of the marketplace app.
+ */
+function marketplaceBaseUrl() {
+  const isProd = process.env.NODE_ENV === "production";
+  const root = process.env.NEXT_PUBLIC_ROOT_DOMAIN || "stonesdekho.com";
+  const url = process.env.NEXT_PUBLIC_MARKETPLACE_URL || (isProd ? `https://${root}` : "http://localhost:3000");
+  return url.replace(/\/+$/, "");
+}
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
@@ -51,6 +62,16 @@ const nextConfig = {
     serverActions: {
       bodySizeLimit: "16mb",
     },
+  },
+  /**
+   * Buyer pages (/buyer/*) are served by the public marketplace (www.stonesdekho.com/buyer/...).
+   * Shared components (messaging, seller shell) link to /buyer/..., so forward those there.
+   */
+  async redirects() {
+    return [
+      { source: "/buyer", destination: `${marketplaceBaseUrl()}/buyer/dashboard`, permanent: false },
+      { source: "/buyer/:path*", destination: `${marketplaceBaseUrl()}/buyer/:path*`, permanent: false },
+    ];
   },
   async headers() {
     return [

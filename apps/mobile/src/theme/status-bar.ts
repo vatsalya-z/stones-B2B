@@ -12,7 +12,7 @@ const LIGHT_STATUS_BAR_PATHS = new Set([
 
 /**
  * Selects high-contrast system status bar icon color per route:
- * - "light" (white icons) for Deep Green (#08302E) top-edge screens
+ * - "light" (white icons) for Deep Green (#1F4D3F) top-edge screens
  * - "dark" (dark icons) for Warm Ivory / Surface light-header screens
  */
 export function getStatusBarStyleForPath(pathname: string): "light" | "dark" {

@@ -12,7 +12,7 @@ export default function SellerErrorBoundary({
   return (
     <div className="py-8">
       <ErrorState
-        title="Unable to load Seller Portal data"
+        title="Could not load this page"
         description={
           error.message ||
           "A temporary issue prevented loading your seller workspace. Please retry."

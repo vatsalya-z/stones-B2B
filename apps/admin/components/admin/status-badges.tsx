@@ -3,11 +3,11 @@ import { cn } from "@stone/ui";
 export function SellerStatusBadge({ status }: { status: string }) {
   const styles: Record<string, string> = {
     verified: "bg-emerald-500/10 text-emerald-400 border-emerald-500/30",
-    under_review: "bg-amber-500/10 text-amber-400 border-amber-500/30",
+    under_review: "bg-warn-500/10 text-warn-400 border-warn-500/30",
     submitted: "bg-blue-500/10 text-blue-400 border-blue-500/30",
     draft: "bg-stone-500/10 text-stone-400 border-stone-500/30",
     rejected: "bg-red-500/10 text-red-400 border-red-500/30",
-    suspended: "bg-rose-500/10 text-rose-400 border-rose-500/30",
+    suspended: "bg-red-500/10 text-red-400 border-red-500/30",
   };
 
   const labels: Record<string, string> = {
@@ -37,10 +37,10 @@ export function SellerStatusBadge({ status }: { status: string }) {
 export function ProductModerationBadge({ status }: { status: string }) {
   const styles: Record<string, string> = {
     approved: "bg-emerald-500/10 text-emerald-400 border-emerald-500/30",
-    pending_review: "bg-amber-500/10 text-amber-400 border-amber-500/30",
+    pending_review: "bg-warn-500/10 text-warn-400 border-warn-500/30",
     draft: "bg-stone-500/10 text-stone-400 border-stone-500/30",
     rejected: "bg-red-500/10 text-red-400 border-red-500/30",
-    archived: "bg-zinc-500/10 text-zinc-400 border-zinc-500/30",
+    archived: "bg-stone-500/10 text-stone-400 border-stone-500/30",
   };
 
   const labels: Record<string, string> = {
@@ -69,8 +69,8 @@ export function ProductModerationBadge({ status }: { status: string }) {
 export function AccountStatusBadge({ status }: { status: string }) {
   const styles: Record<string, string> = {
     active: "bg-emerald-500/10 text-emerald-400 border-emerald-500/30",
-    pending: "bg-amber-500/10 text-amber-400 border-amber-500/30",
-    suspended: "bg-rose-500/10 text-rose-400 border-rose-500/30",
+    pending: "bg-warn-500/10 text-warn-400 border-warn-500/30",
+    suspended: "bg-red-500/10 text-red-400 border-red-500/30",
   };
 
   const labels: Record<string, string> = {
@@ -96,7 +96,7 @@ export function AccountStatusBadge({ status }: { status: string }) {
 
 export function EnquiryStatusBadge({ status }: { status: string }) {
   const styles: Record<string, string> = {
-    pending: "bg-amber-500/10 text-amber-400 border-amber-500/30",
+    pending: "bg-warn-500/10 text-warn-400 border-warn-500/30",
     quoted: "bg-blue-500/10 text-blue-400 border-blue-500/30",
     closed: "bg-emerald-500/10 text-emerald-400 border-emerald-500/30",
     rejected: "bg-red-500/10 text-red-400 border-red-500/30",
@@ -166,8 +166,8 @@ export function RoleBadge({ role }: { role: string }) {
     <span
       className={cn(
         "inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium border",
-        isSuper && "bg-purple-500/10 text-purple-300 border-purple-500/30 font-semibold",
-        isAdmin && "bg-indigo-500/10 text-indigo-300 border-indigo-500/30",
+        isSuper && "bg-brand-500/10 text-brand-300 border-brand-500/30 font-semibold",
+        isAdmin && "bg-brand-500/10 text-brand-300 border-brand-500/30",
         isSeller && "bg-amber-500/10 text-amber-300 border-amber-500/30",
         isBuyer && "bg-sky-500/10 text-sky-300 border-sky-500/30",
         !isSuper && !isAdmin && !isSeller && !isBuyer && "bg-stone-500/10 text-stone-400 border-stone-500/30",

@@ -86,7 +86,7 @@ export function MessageAttachmentCard({
             className="max-h-60 w-auto max-w-full object-contain transition-transform duration-200 group-hover:scale-[1.01]"
           />
         </button>
-        <div className="flex items-center justify-between gap-2 text-[11px]">
+        <div className="flex items-center justify-between gap-2 text-xs">
           <span
             className={`truncate max-w-[200px] ${
               isOwnMessage ? "text-stone-300" : "text-stone-500"
@@ -133,7 +133,7 @@ export function MessageAttachmentCard({
         <div className="min-w-0">
           <p className="truncate text-xs font-semibold">{displayName}</p>
           <p
-            className={`text-[11px] ${
+            className={`text-xs ${
               isOwnMessage ? "text-stone-400" : "text-stone-500"
             }`}
           >

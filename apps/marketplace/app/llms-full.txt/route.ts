@@ -29,7 +29,7 @@ export async function GET() {
     `## Organization & Trade Operations`,
     `- **Brand:** ${BUSINESS_INFO.name}`,
     `- **Headquarters:** ${BUSINESS_INFO.streetAddress}, ${BUSINESS_INFO.city}, ${BUSINESS_INFO.region} — ${BUSINESS_INFO.postalCode}, India`,
-    `- **Trade Desk Email:** ${BUSINESS_INFO.email}`,
+    `- **Email:** ${BUSINESS_INFO.email}`,
     `- **Support Email:** ${BUSINESS_INFO.supportEmail}`,
     `- **Commercial Model:** Direct B2B quotation & RFQ marketplace (no public retail price lists; custom thickness, finish, and container-load pricing quoted per project).`,
     `- **Markets Served:** India (${BUSINESS_INFO.areaServed.join(", ")})`,
@@ -58,11 +58,11 @@ export async function GET() {
   }
 
   sections.push(
-    `## B2B Procurement Workflow`,
+    `## How buying works`,
     `1. **Discovery & Specification Filtering:** Filter by geological stone type, quarry origin (Makrana, Kishangarh, Dholpur, Jodhpur, Kota, Ongole, Kund), thickness (10mm–50mm), finish (Mirror Polished, Honed, Natural Cleft, Flamed, Leathered, Sandblasted), and form.`,
-    `2. **Supplier Verification:** Suppliers undergo GST registration, processing machinery, and quarry verification.`,
-    `3. **BOQ & Quotation:** Buyers submit RFQ requirements; verified suppliers issue itemized Ex-Factory, FOB, or CIF quotations.`,
-    `4. **Export Crating & Logistics:** Standard 20ft container loading (27–28 MT) in seaworthy A-frame wooden bundles or crates.`,
+    `2. **Supplier Verification:** Suppliers with the Verified badge have had their GST registration and business documents checked by StonesDekho.`,
+    `3. **Requirement & Quotes:** Buyers post a requirement or send an enquiry; suppliers reply with quotes in the buyer dashboard.`,
+    `4. **Deal:** Buyer and supplier agree price, payment and delivery directly. StonesDekho does not take payments at present.`,
   );
 
   return new NextResponse(sections.join("\n"), {

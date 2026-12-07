@@ -85,11 +85,11 @@ export default function SellerOrderDetailScreen() {
 
           <View style={styles.statesRow}>
             <View style={styles.stateBox}>
-              <Text style={TYPOGRAPHY.caption}>Fulfillment</Text>
+              <Text style={TYPOGRAPHY.caption}>Order status</Text>
               <OrderStatusBadge status={order.status} />
             </View>
             <View style={styles.stateBox}>
-              <Text style={TYPOGRAPHY.caption}>Escrow Payment</Text>
+              <Text style={TYPOGRAPHY.caption}>Payment</Text>
               <PaymentStatusBadge status={order.payment_status} />
             </View>
           </View>

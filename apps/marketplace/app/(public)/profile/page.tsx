@@ -211,7 +211,7 @@ export default async function ProfilePage() {
           <div className="lg:col-span-4 space-y-6">
             {/* Quick Links Card */}
             <div className="bg-white rounded-2xl border border-stone-200 p-5 shadow-sm space-y-3">
-              <h3 className="text-xs font-bold uppercase tracking-wider text-stone-500 mb-2">
+              <h3 className="text-xs font-bold text-stone-500 mb-2">
                 Quick Shortcuts
               </h3>
               <Link
@@ -233,7 +233,7 @@ export default async function ProfilePage() {
                 <div className="flex items-center gap-2.5">
                   <Building2 className="w-4 h-4 text-amber-600" />
                   <span className="text-xs font-bold text-stone-800">
-                    Verified Exporters &amp; Factories
+                    Browse suppliers
                   </span>
                 </div>
                 <ArrowRight className="w-3.5 h-3.5 text-stone-400" />
@@ -245,26 +245,26 @@ export default async function ProfilePage() {
                 <div className="flex items-center gap-2.5">
                   <ShieldCheck className="w-4 h-4 text-emerald-600" />
                   <span className="text-xs font-bold text-stone-800">
-                    Buyer Protection Guarantee
+                    How buying works
                   </span>
                 </div>
                 <ArrowRight className="w-3.5 h-3.5 text-stone-400" />
               </Link>
             </div>
 
-            {/* Help / Trade Desk Box */}
-            <div className="rounded-2xl border border-amber-200 bg-amber-50/70 p-5">
-              <p className="text-xs font-bold text-amber-900 mb-1">
-                Need Help with Bulk Slabs?
+            {/* Help box */}
+            <div className="rounded-lg border border-stone-200 bg-stone-50 p-5">
+              <p className="mb-1 text-sm font-semibold text-stone-900">
+                Need help?
               </p>
-              <p className="text-xs text-amber-800 leading-relaxed mb-3">
-                Our trade desk assists with factory inspections, dry-lays, and seaport container dispatch.
+              <p className="mb-3 text-sm text-stone-600">
+                For a large order or a problem with your account, write to us.
               </p>
               <Link
                 href="/contact"
-                className="text-xs font-bold text-amber-900 underline hover:text-amber-950"
+                className="text-sm font-semibold text-brand-700 hover:underline"
               >
-                Contact Trade Desk Support →
+                Contact us →
               </Link>
             </div>
           </div>

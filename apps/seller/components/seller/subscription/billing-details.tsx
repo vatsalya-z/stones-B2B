@@ -19,8 +19,8 @@ export function BillingDetails({ data }: { data: SellerSubscriptionDetails }) {
       </div>
 
       {/* Provider Status Card */}
-      <div className="rounded-2xl border border-stone-200 bg-white p-6 shadow-sm sm:p-8">
-        <h2 className="text-sm font-semibold uppercase tracking-wider text-stone-500">
+      <div className="rounded-xl border border-stone-200 bg-white p-6 shadow-sm sm:p-8">
+        <h2 className="text-sm font-semibold text-stone-500">
           Payment Provider Status
         </h2>
 
@@ -76,8 +76,8 @@ export function BillingDetails({ data }: { data: SellerSubscriptionDetails }) {
       </div>
 
       {/* Tax & GST Compliance Section */}
-      <div className="rounded-2xl border border-stone-200 bg-white p-6 shadow-sm sm:p-8">
-        <h2 className="text-sm font-semibold uppercase tracking-wider text-stone-500">
+      <div className="rounded-xl border border-stone-200 bg-white p-6 shadow-sm sm:p-8">
+        <h2 className="text-sm font-semibold text-stone-500">
           GST & Business Invoicing Entity
         </h2>
         <p className="mt-2 text-xs text-stone-600">

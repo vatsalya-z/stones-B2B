@@ -2,6 +2,7 @@
 
 import { Suspense, useState } from "react";
 import Link from "next/link";
+import { BrandLogo } from "@stone/ui";
 import { useSearchParams } from "next/navigation";
 import { sanitizeNextPath } from "@stone/validation";
 import { getMarketplaceBaseUrl } from "@/lib/marketplace-url";
@@ -48,18 +49,14 @@ function AdminLoginForm() {
   }
 
   return (
-    <div className="bg-stone-900/90 backdrop-blur-md rounded-2xl shadow-2xl shadow-black/60 border border-stone-800 overflow-hidden text-stone-100">
-      {/* Top Banner Accent: High Security Violet & Indigo */}
-      <div className="h-2 bg-gradient-to-r from-purple-600 via-indigo-600 to-fuchsia-600" />
-
+    <div className="bg-stone-900/90 rounded-xl shadow-2xl shadow-black/60 border border-stone-800 overflow-hidden text-stone-100">
       <div className="p-8">
         {/* Portal Identification Header */}
         <div className="text-center mb-6">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-purple-950/80 text-purple-300 border border-purple-800/60 mb-3 shadow-2xs">
-            <span className="text-sm">👑</span>
-            <span>Operations Console • Restricted</span>
+          <div className="mb-5 flex justify-center">
+            <BrandLogo inverted markSize={40} textClassName="text-2xl" subtitle="Admin console" className="text-left" />
           </div>
-          <h1 className="text-2xl font-bold tracking-tight text-white">
+          <h1 className="text-2xl font-bold text-white">
             Admin Operations Console
           </h1>
           <p className="mt-1.5 text-xs text-stone-400 max-w-sm mx-auto">
@@ -68,14 +65,13 @@ function AdminLoginForm() {
         </div>
 
         {safeNext && safeNext !== "/admin/dashboard" && (
-          <div className="text-xs text-purple-300 bg-purple-950/60 border border-purple-800/60 rounded-lg px-3 py-2 mb-4">
+          <div className="text-xs text-brand-300 bg-brand-950/60 border border-brand-800/60 rounded-lg px-3 py-2 mb-4">
             Authenticate to access protected administrative path.
           </div>
         )}
 
         {error && (
           <div className="mb-4 rounded-lg bg-red-950/80 border border-red-800/80 px-4 py-3 text-xs text-red-200 flex items-start gap-2">
-            <span className="text-base leading-none">⚠️</span>
             <span>{error}</span>
           </div>
         )}
@@ -83,7 +79,7 @@ function AdminLoginForm() {
         {/* Login Form */}
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label htmlFor="email" className="block text-xs font-semibold uppercase tracking-wider text-stone-300 mb-1.5">
+            <label htmlFor="email" className="block text-xs font-semibold text-stone-300 mb-1.5">
               Administrator Email
             </label>
             <input
@@ -94,19 +90,19 @@ function AdminLoginForm() {
               onChange={(e) => setEmail(e.target.value)}
               autoComplete="email"
               required
-              className="w-full rounded-lg border border-stone-700 bg-stone-950/60 px-3.5 py-2.5 text-sm text-stone-100 placeholder-stone-500 focus:border-purple-500 focus:outline-hidden focus:ring-2 focus:ring-purple-500/20 transition-all"
+              className="w-full rounded-lg border border-stone-700 bg-stone-950/60 px-3.5 py-2.5 text-sm text-stone-100 placeholder-stone-500 focus:border-brand-500 focus:outline-hidden focus:ring-2 focus:ring-brand-500/20 transition-all"
               placeholder="admin@stonesdekho.com"
             />
           </div>
 
           <div>
             <div className="flex items-center justify-between mb-1.5">
-              <label htmlFor="password" className="block text-xs font-semibold uppercase tracking-wider text-stone-300">
+              <label htmlFor="password" className="block text-xs font-semibold text-stone-300">
                 Password
               </label>
               <Link
                 href="/forgot-password"
-                className="text-xs text-purple-400 hover:text-purple-300 font-medium transition-colors"
+                className="text-xs text-brand-400 hover:text-brand-300 font-medium transition-colors"
               >
                 Forgot password?
               </Link>
@@ -119,7 +115,7 @@ function AdminLoginForm() {
               onChange={(e) => setPassword(e.target.value)}
               autoComplete="current-password"
               required
-              className="w-full rounded-lg border border-stone-700 bg-stone-950/60 px-3.5 py-2.5 text-sm text-stone-100 placeholder-stone-500 focus:border-purple-500 focus:outline-hidden focus:ring-2 focus:ring-purple-500/20 transition-all"
+              className="w-full rounded-lg border border-stone-700 bg-stone-950/60 px-3.5 py-2.5 text-sm text-stone-100 placeholder-stone-500 focus:border-brand-500 focus:outline-hidden focus:ring-2 focus:ring-brand-500/20 transition-all"
               placeholder="••••••••••"
             />
           </div>
@@ -127,7 +123,7 @@ function AdminLoginForm() {
           <button
             type="submit"
             disabled={isPending}
-            className="w-full rounded-lg bg-purple-700 hover:bg-purple-600 text-white font-medium py-2.5 px-4 text-sm shadow-md transition-all hover:shadow-lg disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2 active:scale-[0.99]"
+            className="w-full rounded-lg bg-brand-700 hover:bg-brand-600 text-white font-medium py-2.5 px-4 text-sm shadow-md transition-all hover:shadow-card-hover disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2 active:scale-[0.99]"
           >
             {isPending ? (
               <>
@@ -147,10 +143,9 @@ function AdminLoginForm() {
         <div className="mt-6 pt-5 border-t border-stone-800 text-center">
           <div className="rounded-lg bg-stone-950/60 border border-stone-800/80 px-3.5 py-2.5 text-left">
             <div className="flex items-center gap-1.5 text-stone-300 font-semibold text-xs mb-1">
-              <span>🔒</span>
               <span>Platform Security Notice</span>
             </div>
-            <p className="text-[11px] text-stone-400 leading-relaxed">
+            <p className="text-xs text-stone-400 leading-relaxed">
               Public self-registration is disabled for administrative operations. System accounts are provisioned exclusively through internal platform governance.
             </p>
           </div>
@@ -158,9 +153,9 @@ function AdminLoginForm() {
 
         {/* Governance Badges */}
         <div className="mt-5 grid grid-cols-3 gap-1 pt-4 border-t border-stone-800/80 text-center">
-          <div className="text-[10px] text-stone-400 font-medium">🛡️ RBAC Enforced</div>
-          <div className="text-[10px] text-stone-400 font-medium">📋 Audit Logged</div>
-          <div className="text-[10px] text-stone-400 font-medium">🔐 TLS Secured</div>
+          <div className="text-xs text-stone-400 font-medium">RBAC Enforced</div>
+          <div className="text-xs text-stone-400 font-medium">Audit Logged</div>
+          <div className="text-xs text-stone-400 font-medium">TLS Secured</div>
         </div>
       </div>
 
@@ -181,7 +176,7 @@ export default function AdminLoginPage() {
   return (
     <Suspense
       fallback={
-        <div className="bg-stone-900 rounded-2xl shadow-xl border border-stone-800 p-8 animate-pulse w-full max-w-md mx-auto">
+        <div className="bg-stone-900 rounded-xl shadow-card border border-stone-800 p-8 animate-pulse w-full max-w-md mx-auto">
           <div className="h-6 w-48 rounded bg-stone-800 mb-6 mx-auto" />
           <div className="space-y-4">
             <div className="h-10 rounded bg-stone-800" />

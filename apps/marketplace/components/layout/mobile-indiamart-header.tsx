@@ -1,5 +1,6 @@
 "use client";
 
+import { BrandLogo } from "@stone/ui";
 import { useState, useRef } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -34,74 +35,6 @@ interface ISpeechRecognitionConstructor {
 }
 
 /**
- * StonesDekho cubic logo icon
- */
-function StoneLogoIcon({ className = "h-6 w-6" }: { className?: string }) {
-  return (
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      viewBox="0 0 24 24"
-      fill="currentColor"
-      className={className}
-      aria-hidden="true"
-    >
-      <path d="M12.378 1.602a.75.75 0 0 0-.756 0L3 6.632l9 5.25 9-5.25-8.622-5.03ZM21.75 7.93l-9 5.25v9l8.628-5.032a.75.75 0 0 0 .372-.648V7.93ZM11.25 22.18v-9l-9-5.25v8.57a.75.75 0 0 0 .372.648l8.628 5.033Z" />
-    </svg>
-  );
-}
-
-/**
- * Dual-color viewfinder camera icon matching IndiaMART's visual search style
- * with StonesDekho Amber & Red accent brackets
- */
-function IndiaMartCameraIcon({ className = "h-5 w-5" }: { className?: string }) {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      className={className}
-      aria-hidden="true"
-    >
-      {/* Top Left Amber Bracket */}
-      <path
-        d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8"
-        stroke="#d97706"
-        strokeWidth="2.2"
-        strokeLinecap="round"
-      />
-      {/* Top Right Amber Bracket */}
-      <path
-        d="M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8"
-        stroke="#d97706"
-        strokeWidth="2.2"
-        strokeLinecap="round"
-      />
-      {/* Bottom Left Red Bracket */}
-      <path
-        d="M4 16v2.5A1.5 1.5 0 0 0 5.5 20H8"
-        stroke="#ef4444"
-        strokeWidth="2.2"
-        strokeLinecap="round"
-      />
-      {/* Bottom Right Red Bracket */}
-      <path
-        d="M16 20h2.5a1.5 1.5 0 0 0 1.5-1.5V16"
-        stroke="#ef4444"
-        strokeWidth="2.2"
-        strokeLinecap="round"
-      />
-      {/* Camera Body in center */}
-      <path
-        d="M10 8.5h4l.8 1.5H16a1.5 1.5 0 0 1 1.5 1.5v4.5A1.5 1.5 0 0 1 16 17.5H8A1.5 1.5 0 0 1 6.5 16V11.5A1.5 1.5 0 0 1 8 10h1.2l.8-1.5Z"
-        fill="#d97706"
-      />
-      <circle cx="12" cy="13.5" r="1.8" fill="white" />
-    </svg>
-  );
-}
-
-/**
  * Microphone voice icon with dual-color accents (matching IndiaMART's red/teal mic)
  */
 function IndiaMartMicIcon({
@@ -126,7 +59,7 @@ function IndiaMartMicIcon({
         width="6"
         height="11"
         rx="3"
-        fill={isListening ? "#ef4444" : "#d97706"}
+        fill={isListening ? "#ef4444" : "#1F6B55"}
       />
       {/* Mic holder bracket */}
       <path
@@ -164,7 +97,6 @@ export function MobileIndiaMartHeader({
   const [isLeadModalOpen, setIsLeadModalOpen] = useState(false);
   const [modalQuery, setModalQuery] = useState("");
   const [isListening, setIsListening] = useState(false);
-  const fileInputRef = useRef<HTMLInputElement>(null);
   const searchInputRef = useRef<HTMLInputElement>(null);
 
   // Derive initial for avatar circle (e.g. 'S' or user name initial)
@@ -174,7 +106,8 @@ export function MobileIndiaMartHeader({
 
   function handleAvatarClick() {
     if (isLoggedIn) {
-      router.push("/buyer/dashboard");
+      // /dashboard sends each role to the right place (buyers to /buyer/dashboard).
+      router.push("/dashboard");
     } else {
       setIsAuthModalOpen(true);
     }
@@ -196,24 +129,6 @@ export function MobileIndiaMartHeader({
     }
   }
 
-  function handleCameraClick() {
-    fileInputRef.current?.click();
-  }
-
-  function handleFileSelected(e: React.ChangeEvent<HTMLInputElement>) {
-    const file = e.target.files?.[0];
-    if (!file) return;
-
-    const baseName = file.name.replace(/\.[^/.]+$/, "").replace(/[-_]/g, " ");
-    const visualQuery = baseName.trim() || "Natural Stone (Photo Match)";
-    setQuery(visualQuery);
-    if (isLoggedIn) {
-      router.push(`/products?q=${encodeURIComponent(visualQuery)}`);
-    } else {
-      setModalQuery(visualQuery);
-      setIsLeadModalOpen(true);
-    }
-  }
 
   function handleMicClick() {
     // Check SpeechRecognition browser API
@@ -279,12 +194,12 @@ export function MobileIndiaMartHeader({
     <>
       <div className="w-full flex flex-col print:hidden">
         {/* ── ROW 1: IndiaMART-Style Solid Top Bar ──────────────────── */}
-        <div className="h-12 bg-stone-900 text-white px-3 flex items-center justify-between relative z-10">
+        <div className="relative z-10 flex h-14 items-center justify-between bg-brand-800 px-3 text-white">
           {/* Left: Hamburger Icon */}
           <button
             type="button"
             onClick={() => setIsDrawerOpen(true)}
-            className="relative flex items-center justify-center p-2 rounded-lg text-white hover:bg-stone-800 active:scale-95 transition-all focus:outline-none"
+            className="relative flex h-10 w-10 items-center justify-center rounded-lg text-white hover:bg-white/10"
             aria-label="Open navigation menu"
           >
             <div className="flex flex-col gap-1 w-5" aria-hidden="true">
@@ -300,17 +215,14 @@ export function MobileIndiaMartHeader({
             className="flex items-center gap-2 focus:outline-none active:scale-98 transition-transform"
             aria-label="StonesDekho — Home"
           >
-            <StoneLogoIcon className="h-6 w-6 text-amber-500 shrink-0" />
-            <div className="text-xl font-black tracking-tight text-white leading-none">
-              Stones<span className="text-amber-500">Dekho</span>
-            </div>
+            <BrandLogo inverted markSize={30} textClassName="text-lg" />
           </Link>
 
           {/* Right: Circular Avatar Profile Button (Letter 'S' or User Initial) */}
           <button
             type="button"
             onClick={handleAvatarClick}
-            className="h-8 w-8 rounded-full bg-white text-stone-900 font-extrabold text-xs flex items-center justify-center shadow-xs border border-white/20 active:scale-95 transition-transform hover:bg-stone-100"
+            className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-sm font-bold text-brand-800 hover:bg-sand-100"
             aria-label={isLoggedIn ? "Account Profile" : "Sign In to StonesDekho"}
             title={isLoggedIn ? "Account Profile" : "Sign In to StonesDekho"}
           >
@@ -319,24 +231,15 @@ export function MobileIndiaMartHeader({
         </div>
 
         {/* ── ROW 2: High-Contrast Search Omnibar (No Bottom Border, Increased Height) ───────────────────── */}
-        <div className="bg-white px-3 py-2">
+        <div className="border-b border-stone-200 bg-white px-3 py-2.5">
           <form
             onSubmit={handleSearchSubmit}
-            className="relative flex items-center w-full h-12 rounded-xl border border-stone-300 bg-white px-3 shadow-2xs focus-within:border-amber-600 focus-within:ring-2 focus-within:ring-amber-500/20 transition-all"
+            className="relative flex h-11 w-full items-center rounded-lg border border-stone-300 bg-white px-3 focus-within:border-brand-600 focus-within:ring-2 focus-within:ring-brand-600/15"
             role="search"
           >
-            {/* Hidden file input for camera photo upload */}
-            <input
-              ref={fileInputRef}
-              type="file"
-              accept="image/*"
-              className="hidden"
-              onChange={handleFileSelected}
-              aria-label="Upload stone photo"
-            />
 
             {/* Left: Search Icon */}
-            <Search className="h-4.5 w-4.5 text-amber-700 shrink-0 mr-2.5 stroke-[2.2]" />
+            <Search className="mr-2.5 h-4 w-4 shrink-0 text-stone-500" aria-hidden="true" />
 
             {/* Middle: Text Input with IndiaMART-style placeholder */}
             <input
@@ -344,8 +247,8 @@ export function MobileIndiaMartHeader({
               type="text"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search suppliers, products, services"
-              className="w-full text-xs sm:text-sm font-medium text-stone-900 placeholder:text-stone-400 focus:outline-none bg-transparent pr-1"
+              placeholder="Search marble, granite, suppliers…"
+              className="w-full bg-transparent pr-1 text-base text-stone-900 placeholder:text-stone-500 focus:outline-none"
             />
 
             {/* Clear Button if query is typed */}
@@ -361,16 +264,6 @@ export function MobileIndiaMartHeader({
               </button>
             )}
 
-            {/* Right: Camera Visual Search Icon */}
-            <button
-              type="button"
-              onClick={handleCameraClick}
-              className="p-1 text-stone-600 hover:opacity-85 transition-opacity flex items-center justify-center shrink-0 cursor-pointer active:scale-95"
-              title="Search by stone photo / texture"
-              aria-label="Search by stone photo"
-            >
-              <IndiaMartCameraIcon className="w-5 h-5" />
-            </button>
 
             {/* Right: Microphone Voice Search Icon */}
             <button

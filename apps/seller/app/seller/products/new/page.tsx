@@ -26,7 +26,7 @@ export default async function NewSellerProductPage() {
             { label: "Add New Product" },
           ]}
         />
-        <h1 className="text-2xl font-bold tracking-tight text-stone-900 sm:text-3xl">
+        <h1 className="text-2xl font-bold text-stone-900 sm:text-3xl">
           Add Natural Stone Product
         </h1>
         <p className="text-sm text-stone-600">

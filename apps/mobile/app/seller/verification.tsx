@@ -50,11 +50,11 @@ export default function SellerVerificationScreen() {
   if (!sellerProfile) {
     return (
       <View style={styles.screen}>
-        <ScreenHeader overline="SUPPLIER COMPLIANCE" title="KYC & Verification" />
+        <ScreenHeader overline="SUPPLIER" title="Verification" />
         <EmptyState
           icon="shield-checkmark-outline"
           title="Business Profile Required"
-          description="Fill in your quarry company name, GSTIN, and facility address before uploading KYC documents."
+          description="Fill in your quarry company name, GSTIN, and facility address before uploading documents."
           actionLabel="Complete Business Profile"
           onAction={() => router.replace("/seller/storefront")}
         />
@@ -112,8 +112,8 @@ export default function SellerVerificationScreen() {
     <View style={styles.screen}>
       <ScreenHeader
         overline="COMPLIANCE VAULT"
-        title="KYC & Verification"
-        subtitle="RLS-protected quarry credential review"
+        title="Verification"
+        subtitle="We check your GST and business documents"
       />
       <ScrollView contentContainerStyle={styles.content}>
         {/* Executive Status Card */}
@@ -203,7 +203,7 @@ export default function SellerVerificationScreen() {
           {docsQ.isLoading ? (
             <ListScreenSkeleton count={2} />
           ) : docs.length === 0 ? (
-            <Text style={TYPOGRAPHY.caption}>No KYC documents uploaded yet.</Text>
+            <Text style={TYPOGRAPHY.caption}>No documents uploaded yet.</Text>
           ) : (
             docs.map((doc) => (
               <View key={doc.id} style={styles.docRow}>

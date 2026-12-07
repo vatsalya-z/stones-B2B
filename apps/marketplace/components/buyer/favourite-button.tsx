@@ -137,7 +137,7 @@ export function FavouriteButton({
         </svg>
       </button>
       {notice && (
-        <span className="mt-1 block rounded bg-stone-900/90 px-2 py-0.5 text-[10px] font-medium text-white shadow">
+        <span className="mt-1 block rounded bg-stone-900/90 px-2 py-0.5 text-xs font-medium text-white shadow">
           {notice}
         </span>
       )}

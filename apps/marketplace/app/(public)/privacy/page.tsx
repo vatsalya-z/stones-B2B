@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Breadcrumb } from "@stone/ui";
+import { DEFAULT_OG_IMAGE } from "@/lib/seo-defaults";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
@@ -8,6 +9,7 @@ export const metadata: Metadata = {
     canonical: "/privacy",
   },
   openGraph: {
+    images: [DEFAULT_OG_IMAGE],
     title: "Privacy Policy — StonesDekho",
     description: "StonesDekho Privacy Policy detailing data handling and compliance.",
     url: "/privacy",

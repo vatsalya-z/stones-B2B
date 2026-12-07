@@ -4,13 +4,13 @@ export type PortalName = "marketplace" | "buyer" | "seller" | "admin";
  * Derives the base URL for any of the four StoneB2B portal applications.
  * In production:
  * - marketplace -> https://stonesdekho.com
- * - buyer -> https://buyer.stonesdekho.com
+ * - buyer -> https://stonesdekho.com (buyer area is /buyer/* on the public site)
  * - seller -> https://seller.stonesdekho.com
  * - admin -> https://admin.stonesdekho.com
  *
  * In local development:
  * - marketplace -> http://localhost:3000
- * - buyer -> http://localhost:3001
+ * - buyer -> http://localhost:3000 (same app as marketplace)
  * - seller -> http://localhost:3002
  * - admin -> http://localhost:3003
  */
@@ -25,10 +25,8 @@ export function getPortalBaseUrl(portal: PortalName): string {
         (isProd ? `https://${rootDomain}` : "http://localhost:3000")
       );
     case "buyer":
-      return (
-        process.env.NEXT_PUBLIC_BUYER_URL ||
-        (isProd ? `https://buyer.${rootDomain}` : "http://localhost:3001")
-      );
+      // No buyer subdomain: the buyer area is /buyer/* on the public marketplace.
+      return getPortalBaseUrl("marketplace");
     case "seller":
       return (
         process.env.NEXT_PUBLIC_SELLER_URL ||

@@ -24,7 +24,7 @@ export async function requestNotificationPermissions(): Promise<boolean> {
         name: "StonesDekho Trade Updates",
         importance: Notifications.AndroidImportance.HIGH,
         vibrationPattern: [0, 250, 250, 250],
-        lightColor: "#0F6245",
+        lightColor: "#1F6B55",
       });
     }
     return req.granted;

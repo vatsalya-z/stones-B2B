@@ -194,7 +194,7 @@ export function UsersClient({
       <div className="overflow-hidden rounded-xl border border-stone-800 bg-stone-900/60">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
-            <thead className="border-b border-stone-800 bg-stone-950/60 text-[11px] uppercase tracking-wider text-stone-400">
+            <thead className="border-b border-stone-800 bg-stone-950/60 text-xs text-stone-400">
               <tr>
                 <th className="py-3.5 px-4 font-semibold">User / Profile</th>
                 <th className="py-3.5 px-4 font-semibold">Assigned Roles</th>
@@ -216,18 +216,18 @@ export function UsersClient({
                       <div className="font-medium text-white flex items-center gap-1.5">
                         <span>{u.full_name || "Unnamed User"}</span>
                         {isSelf && (
-                          <span className="rounded bg-amber-500/20 px-1 py-0.2 text-[9px] font-bold text-amber-400">
+                          <span className="rounded bg-amber-500/20 px-1 py-0.2 text-xs font-bold text-amber-400">
                             YOU
                           </span>
                         )}
                       </div>
-                      <div className="text-[11px] text-stone-400 font-mono">{u.email}</div>
+                      <div className="text-xs text-stone-400 font-mono">{u.email}</div>
                     </td>
 
                     <td className="py-3.5 px-4">
                       <div className="flex flex-wrap gap-1">
                         {roles.length === 0 ? (
-                          <span className="text-stone-500 text-[11px]">No roles</span>
+                          <span className="text-stone-500 text-xs">No roles</span>
                         ) : (
                           roles.map((r) => <RoleBadge key={r} role={r} />)
                         )}
@@ -238,7 +238,7 @@ export function UsersClient({
                       <AccountStatusBadge status={u.account_status} />
                     </td>
 
-                    <td className="py-3.5 px-4 text-stone-400 font-mono text-[11px]">
+                    <td className="py-3.5 px-4 text-stone-400 font-mono text-xs">
                       {new Date(u.created_at).toLocaleDateString("en-IN")}
                     </td>
 
@@ -251,7 +251,7 @@ export function UsersClient({
                               <button
                                 type="button"
                                 onClick={() => handleOpenGrantRole(u, "admin")}
-                                className="rounded bg-stone-800 px-2 py-1 text-[11px] font-medium text-stone-300 hover:bg-stone-700 hover:text-white"
+                                className="rounded bg-stone-800 px-2 py-1 text-xs font-medium text-stone-300 hover:bg-stone-700 hover:text-white"
                               >
                                 + Admin
                               </button>
@@ -259,7 +259,7 @@ export function UsersClient({
                               <button
                                 type="button"
                                 onClick={() => handleOpenRevokeRole(u, "admin")}
-                                className="rounded bg-amber-500/10 px-2 py-1 text-[11px] font-medium text-amber-400 hover:bg-amber-500/20"
+                                className="rounded bg-amber-500/10 px-2 py-1 text-xs font-medium text-amber-400 hover:bg-amber-500/20"
                               >
                                 - Admin
                               </button>
@@ -269,7 +269,7 @@ export function UsersClient({
                               <button
                                 type="button"
                                 onClick={() => handleOpenGrantRole(u, "super_admin")}
-                                className="rounded bg-purple-500/10 px-2 py-1 text-[11px] font-medium text-purple-400 hover:bg-purple-500/20"
+                                className="rounded bg-brand-500/10 px-2 py-1 text-xs font-medium text-brand-400 hover:bg-brand-500/20"
                               >
                                 + Super
                               </button>
@@ -277,7 +277,7 @@ export function UsersClient({
                               <button
                                 type="button"
                                 onClick={() => handleOpenRevokeRole(u, "super_admin")}
-                                className="rounded bg-purple-500/20 px-2 py-1 text-[11px] font-medium text-purple-300 hover:bg-purple-500/30"
+                                className="rounded bg-brand-500/20 px-2 py-1 text-xs font-medium text-brand-300 hover:bg-brand-500/30"
                               >
                                 - Super
                               </button>
@@ -291,7 +291,7 @@ export function UsersClient({
                             <button
                               type="button"
                               onClick={() => handleOpenSuspendAccount(u)}
-                              className="rounded border border-red-500/30 bg-red-500/10 px-2 py-1 text-[11px] font-medium text-red-400 hover:bg-red-500/20"
+                              className="rounded border border-red-500/30 bg-red-500/10 px-2 py-1 text-xs font-medium text-red-400 hover:bg-red-500/20"
                             >
                               Suspend
                             </button>
@@ -299,7 +299,7 @@ export function UsersClient({
                             <button
                               type="button"
                               onClick={() => handleOpenActivateAccount(u)}
-                              className="rounded border border-emerald-500/30 bg-emerald-500/10 px-2 py-1 text-[11px] font-medium text-emerald-400 hover:bg-emerald-500/20"
+                              className="rounded border border-emerald-500/30 bg-emerald-500/10 px-2 py-1 text-xs font-medium text-emerald-400 hover:bg-emerald-500/20"
                             >
                               Unlock
                             </button>

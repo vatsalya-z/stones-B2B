@@ -101,7 +101,7 @@ const styles = StyleSheet.create({
   markAll: { fontFamily: FONTS.bodySemiBold, fontSize: 12, color: COLORS.primary },
   list: { padding: SPACING.md, paddingBottom: SPACING.xxl },
   card: { gap: 4 },
-  unreadCard: { borderColor: COLORS.primary, backgroundColor: "#F6FBF8" },
+  unreadCard: { borderColor: COLORS.primary, backgroundColor: "#EEF6F2" },
   top: { flexDirection: "row", justifyContent: "space-between", alignItems: "center", gap: 8 },
   title: { flex: 1, fontFamily: FONTS.bodySemiBold, fontSize: 14, color: COLORS.textPrimary },
   date: { fontFamily: FONTS.bodyRegular, fontSize: 11, color: COLORS.textSecondary },

@@ -143,12 +143,12 @@ export default function SellerOrdersScreen() {
           ListEmptyComponent={
             <EmptyState
               icon="cube-outline"
-              title="No supplier orders in this stage"
-              description="When a buyer accepts your quotation, the escrow-governed order appears here for dispatch and fulfillment."
+              title="No orders here yet"
+              description="When a buyer accepts your quote, the order shows here."
               steps={[
-                "Issue a commercial quotation from any buyer lead",
-                "Wait for buyer acceptance & Payment Model B escrow verification",
-                "Confirm dispatch milestones and update LR crating notes",
+                "Send a quote on a buyer enquiry",
+                "Wait for the buyer to accept it",
+                "Update the order as you dispatch",
               ]}
             />
           }

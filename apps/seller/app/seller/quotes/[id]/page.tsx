@@ -90,7 +90,7 @@ export default async function SellerQuoteDetailPage({
           />
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex flex-wrap items-center gap-3">
-              <h1 className="text-2xl font-bold tracking-tight text-stone-900 sm:text-3xl">
+              <h1 className="text-2xl font-bold text-stone-900 sm:text-3xl">
                 Edit Draft Quotation {quotation.quote_number}
               </h1>
               <QuotationStatusBadge status={quotation.status} />
@@ -175,7 +175,7 @@ export default async function SellerQuoteDetailPage({
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <div className="flex flex-wrap items-center gap-2.5">
-              <h1 className="text-2xl font-bold tracking-tight text-stone-900 sm:text-3xl">
+              <h1 className="text-2xl font-bold text-stone-900 sm:text-3xl">
                 {quotation.quote_number}
               </h1>
               <QuotationStatusBadge status={quotation.status} />
@@ -234,7 +234,7 @@ export default async function SellerQuoteDetailPage({
         <CardBody className="space-y-6">
           <div className="overflow-x-auto">
             <table className="min-w-full divide-y divide-stone-200 text-left text-sm">
-              <thead className="bg-stone-50 text-xs font-semibold uppercase tracking-wider text-stone-500">
+              <thead className="bg-stone-50 text-xs font-semibold text-stone-500">
                 <tr>
                   <th className="px-3 py-2.5">#</th>
                   <th className="px-3 py-2.5">Description</th>
@@ -271,7 +271,7 @@ export default async function SellerQuoteDetailPage({
 
           <div className="grid grid-cols-1 gap-6 border-t border-stone-100 pt-5 lg:grid-cols-12">
             <div className="lg:col-span-7">
-              <h3 className="text-xs font-semibold uppercase tracking-wider text-stone-500">
+              <h3 className="text-xs font-semibold text-stone-500">
                 Terms &amp; Conditions
               </h3>
               <p className="mt-2 whitespace-pre-line text-xs leading-relaxed text-stone-700">
@@ -304,7 +304,7 @@ export default async function SellerQuoteDetailPage({
                   + {formatAmt(Number(quotation.shipping_charges))}
                 </span>
               </div>
-              <div className="flex justify-between border-t border-stone-200 pt-2.5 text-base font-extrabold text-stone-900">
+              <div className="flex justify-between border-t border-stone-200 pt-2.5 text-base font-bold text-stone-900">
                 <span>Total Amount</span>
                 <span className="text-amber-700">
                   {formatAmt(Number(quotation.total_amount))}

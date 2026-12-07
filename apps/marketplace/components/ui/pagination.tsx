@@ -136,7 +136,7 @@ export function Pagination({
           <span
             key={p}
             aria-current="page"
-            className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-stone-900 bg-stone-900 text-sm font-medium text-white"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-brand-600 bg-brand-600 text-sm font-semibold text-white"
           >
             {p}
           </span>

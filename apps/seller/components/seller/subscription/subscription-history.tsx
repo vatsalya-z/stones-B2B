@@ -51,7 +51,7 @@ export function SubscriptionHistory({ events }: { events: SubscriptionEventRow[]
       </div>
 
       {/* Events Timeline / Table */}
-      <div className="overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm">
+      <div className="overflow-hidden rounded-xl border border-stone-200 bg-white shadow-sm">
         {events.length === 0 ? (
           <div className="p-12 text-center text-sm text-stone-500">
             No subscription events recorded yet.
@@ -59,7 +59,7 @@ export function SubscriptionHistory({ events }: { events: SubscriptionEventRow[]
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="border-b border-stone-100 bg-stone-50/60 font-semibold uppercase tracking-wider text-stone-600">
+              <thead className="border-b border-stone-100 bg-stone-50/60 font-semibold text-stone-600">
                 <tr>
                   <th className="px-6 py-4">Event Date</th>
                   <th className="px-6 py-4">Action</th>

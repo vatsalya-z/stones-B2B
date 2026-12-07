@@ -13,11 +13,9 @@ import {
   MapPin,
   Phone,
   Send,
-  Sparkles,
   ArrowRight,
   ChevronDown,
   ChevronUp,
-  Zap,
 } from "lucide-react";
 import { submitPublicRfq, type RfqActionResult } from "./public-rfq-actions";
 import type { RfqPrefilledData } from "./rfq-modal-context";
@@ -183,38 +181,38 @@ export function SharedRfqForm({
   // 1. Success Screen (Displays when quotation is logged with live RFQ reference)
   if (state.success) {
     return (
-      <div className="rounded-3xl border border-stone-200/90 bg-white p-6 sm:p-10 text-center shadow-lg shadow-stone-900/5 space-y-4 my-auto">
-        <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-600 ring-6 ring-emerald-50/60">
+      <div className="rounded-lg border border-stone-200/90 bg-white p-6 sm:p-10 text-center shadow-lg shadow-stone-900/5 space-y-4 my-auto">
+        <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-lg bg-emerald-50 text-emerald-600 ring-6 ring-emerald-50/60">
           <CheckCircle2 className="h-8 w-8 stroke-[2.2]" />
         </div>
 
         <div className="space-y-1.5">
-          <span className="inline-block rounded-full bg-emerald-100/90 px-3 py-0.5 text-[11px] font-extrabold text-emerald-800 uppercase tracking-wider border border-emerald-200">
-            Quotation Request Transmitted
+          <span className="inline-block rounded-full bg-emerald-100/90 px-3 py-0.5 text-sm font-semibold text-emerald-800 border border-emerald-200">
+            Requirement posted
           </span>
-          <h3 className="text-xl sm:text-2xl font-black tracking-tight text-stone-900">
-            RFQ Dispatched to Verified Quarries
+          <h3 className="text-xl sm:text-2xl font-bold text-stone-900">
+            Your requirement has been sent
           </h3>
           <p className="mx-auto max-w-md text-xs text-stone-600 leading-relaxed">
-            Your requirement has been sent directly to verified quarry owners. You will receive transparent, factory-gate pro-forma quotes shortly.
+            We are sharing it with suppliers who deal in this stone. Their quotes will come to your buyer dashboard.
           </p>
         </div>
 
         {/* Reference Pill */}
         {state.referenceNumber && (
-          <div className="mx-auto inline-flex items-center gap-3 rounded-2xl border border-stone-200/90 bg-stone-50 px-4 py-2.5 shadow-2xs">
+          <div className="mx-auto inline-flex items-center gap-3 rounded-lg border border-stone-200/90 bg-stone-50 px-4 py-2.5">
             <div className="text-left">
-              <span className="block text-[9.5px] font-bold text-stone-500 uppercase tracking-widest">
-                Official RFQ Reference
+              <span className="block text-xs font-bold text-stone-500">
+                Reference number
               </span>
-              <span className="font-mono text-sm font-extrabold text-stone-900 tracking-wider">
+              <span className="font-mono text-sm font-semibold text-stone-900">
                 {state.referenceNumber}
               </span>
             </div>
             <button
               type="button"
               onClick={() => copyRefNumber(state.referenceNumber!)}
-              className="rounded-xl p-1.5 text-stone-500 hover:bg-stone-200/80 hover:text-stone-900 transition-colors cursor-pointer"
+              className="rounded-lg p-1.5 text-stone-500 hover:bg-stone-200/80 hover:text-stone-900 transition-colors cursor-pointer"
               title="Copy Reference"
             >
               {copied ? <Check className="h-4 w-4 text-emerald-600 stroke-[2.4]" /> : <Copy className="h-4 w-4" />}
@@ -224,24 +222,23 @@ export function SharedRfqForm({
 
         {/* Guest conversion banner */}
         {!authData.authenticated && (
-          <div className="rounded-2xl border border-amber-200/90 bg-amber-50/80 p-3.5 text-left text-xs space-y-1.5">
+          <div className="rounded-lg border border-brand-200/90 bg-brand-50/80 p-3.5 text-left text-xs space-y-1.5">
             <div className="flex items-start gap-2">
-              <Sparkles className="h-4 w-4 text-amber-700 shrink-0 mt-0.5" />
               <div>
-                <strong className="font-bold text-amber-950 text-xs">
-                  Track Quotes &amp; Compare Factory Rates:
+                <strong className="font-bold text-brand-950 text-xs">
+                  Track your quotes
                 </strong>
-                <p className="text-stone-700 text-[11px] leading-tight mt-0.5">
-                  Register as a buyer to review dry-lay slab photos and compare itemized pro-formas.
+                <p className="text-stone-700 text-sm leading-tight mt-0.5">
+                  Create a buyer account to see and compare every quote in one place.
                 </p>
               </div>
             </div>
-            <div className="flex items-center justify-end gap-1 border-t border-amber-200/60 pt-2">
+            <div className="flex items-center justify-end gap-1 border-t border-brand-200/60 pt-2">
               <Link
                 href="/register"
-                className="inline-flex items-center gap-1 text-[11px] font-bold text-amber-900 hover:text-amber-950 hover:underline"
+                className="inline-flex items-center gap-1 text-sm font-bold text-brand-900 hover:text-brand-950 hover:underline"
               >
-                <span>Create Buyer Account</span>
+                <span>Create a buyer account</span>
                 <ArrowRight className="h-3 w-3" />
               </Link>
             </div>
@@ -254,7 +251,7 @@ export function SharedRfqForm({
             <button
               type="button"
               onClick={onCancel}
-              className="inline-flex items-center justify-center rounded-xl bg-stone-900 px-5 py-2 text-xs font-bold text-white shadow-xs hover:bg-stone-800 transition-colors cursor-pointer"
+              className="inline-flex items-center justify-center rounded-lg bg-stone-900 px-5 py-2 text-xs font-bold text-white hover:bg-stone-800 transition-colors cursor-pointer"
             >
               Done
             </button>
@@ -262,15 +259,15 @@ export function SharedRfqForm({
             <>
               <Link
                 href="/products"
-                className="inline-flex items-center justify-center rounded-xl bg-gradient-to-r from-amber-600 to-amber-700 hover:from-amber-500 hover:to-amber-600 text-white px-5 py-2 text-xs font-bold shadow-md shadow-amber-600/20 transition-all"
+                className="inline-flex items-center justify-center rounded-lg bg-brand-600 hover:bg-brand-700 text-white px-5 py-2 text-xs font-bold transition-all"
               >
-                Explore Stone Catalogue
+                Browse products
               </Link>
               <Link
                 href="/suppliers"
-                className="inline-flex items-center justify-center rounded-xl border border-stone-200 bg-white hover:bg-stone-50 px-5 py-2 text-xs font-bold text-stone-800 transition-all"
+                className="inline-flex items-center justify-center rounded-lg border border-stone-200 bg-white hover:bg-stone-50 px-5 py-2 text-xs font-bold text-stone-800 transition-all"
               >
-                Browse Verified Suppliers
+                Browse suppliers
               </Link>
             </>
           )}
@@ -318,20 +315,20 @@ export function SharedRfqForm({
         </div>
 
         {state.error && (
-          <div className="rounded-xl border border-red-200 bg-red-50 p-3 text-xs font-semibold text-red-700">
+          <div className="rounded-lg border border-red-200 bg-red-50 p-3 text-xs font-semibold text-red-700">
             {state.error}
           </div>
         )}
 
         {/* Compact 3 Core Fields */}
-        <div className="rounded-xl border border-[#EDE6DC] bg-white p-3.5 sm:p-4 shadow-2xs space-y-3">
+        <div className="space-y-4">
           {/* Field 1: Product / Stone Name */}
           <div>
-            <label className="block text-xs font-semibold text-stone-800 mb-1">
-              Product / Stone Name <span className="text-[#E04F16]">*</span>
+            <label className="mb-1.5 block text-sm font-medium text-stone-800">
+              Stone or product <span className="text-red-600">*</span>
             </label>
             <div className="relative">
-              <div className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[#D95F18]">
+              <div className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-brand-600">
                 <Search className="h-4 w-4" />
               </div>
               <input
@@ -346,10 +343,10 @@ export function SharedRfqForm({
                 onBlur={() => {
                   setTimeout(() => setShowSuggestions(false), 200);
                 }}
-                placeholder="Search or enter stone name (e.g. Makrana White, Black Galaxy)..."
+                placeholder="e.g. Makrana white marble, Black galaxy granite"
                 required
                 autoComplete="off"
-                className="w-full h-9 rounded-lg border border-[#DCD5CB] bg-white pl-10 pr-3 text-xs text-stone-900 placeholder-stone-400 focus:border-[#D95F18] focus:outline-none focus:ring-1 focus:ring-[#D95F18] shadow-2xs transition-colors font-medium"
+                className="w-full h-11 rounded-lg border border-stone-300 bg-white pl-10 pr-3 text-sm text-stone-900 placeholder-stone-400 focus:border-brand-600 focus:outline-none focus:ring-1 focus:ring-brand-600 transition-colors font-medium"
               />
 
               {showSuggestions && filteredSuggestions.length > 0 && (
@@ -363,10 +360,10 @@ export function SharedRfqForm({
                         setProductQuery(stone);
                         setShowSuggestions(false);
                       }}
-                      className="w-full text-left px-3 py-1.5 hover:bg-[#FFF9F3] hover:text-[#D95F18] flex items-center justify-between text-stone-700 transition-colors cursor-pointer"
+                      className="w-full text-left px-3 py-1.5 hover:bg-stone-50 hover:text-brand-600 flex items-center justify-between text-stone-700 transition-colors cursor-pointer"
                     >
                       <span>{stone}</span>
-                      <span className="text-[10px] text-stone-400">Select</span>
+                      <span className="text-xs text-stone-400">Select</span>
                     </button>
                   ))}
                 </div>
@@ -374,13 +371,13 @@ export function SharedRfqForm({
             </div>
 
             <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
-              <span className="text-[10px] text-stone-500 font-medium">Popular:</span>
+              <span className="text-xs text-stone-500 font-medium">Popular:</span>
               {POPULAR_STONES.slice(0, 4).map((stone) => (
                 <button
                   key={stone}
                   type="button"
                   onClick={() => setProductQuery(stone)}
-                  className="inline-flex items-center rounded-md bg-[#FAF5EE] hover:bg-[#F3EADF] border border-[#E9DFD2] px-2 py-0.5 text-[10px] text-stone-700 hover:text-[#C85D26] transition-colors cursor-pointer"
+                  className="inline-flex items-center rounded-md bg-stone-50 hover:bg-stone-100 border border-stone-200 px-2 py-0.5 text-xs text-stone-700 hover:text-brand-600 transition-colors cursor-pointer"
                 >
                   {stone}
                 </button>
@@ -391,8 +388,8 @@ export function SharedRfqForm({
           {/* Row 2: Mobile Number & Delivery Location */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-3.5">
             <div>
-              <label className="block text-xs font-semibold text-stone-800 mb-1">
-                Mobile Number <span className="text-[#E04F16]">*</span>
+              <label className="mb-1.5 block text-sm font-medium text-stone-800">
+                Mobile number <span className="text-red-600">*</span>
               </label>
               <div className="relative">
                 <div className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-stone-400">
@@ -404,17 +401,17 @@ export function SharedRfqForm({
                   defaultValue={effectiveUserPhone}
                   placeholder="e.g. +91 98765 43210"
                   required
-                  className="w-full h-9 rounded-lg border border-[#DCD5CB] bg-white pl-10 pr-3 text-xs text-stone-900 placeholder-stone-400 focus:border-[#D95F18] focus:outline-none focus:ring-1 focus:ring-[#D95F18] shadow-2xs transition-colors"
+                  className="w-full h-11 rounded-lg border border-stone-300 bg-white pl-10 pr-3 text-sm text-stone-900 placeholder-stone-400 focus:border-brand-600 focus:outline-none focus:ring-1 focus:ring-brand-600 transition-colors"
                 />
               </div>
               {state.fieldErrors?.phone && (
-                <p className="mt-1 text-[10px] text-red-600">{state.fieldErrors.phone}</p>
+                <p className="mt-1 text-xs text-red-600">{state.fieldErrors.phone}</p>
               )}
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-stone-800 mb-1">
-                Delivery Location <span className="text-[#E04F16]">*</span>
+              <label className="mb-1.5 block text-sm font-medium text-stone-800">
+                Delivery city <span className="text-red-600">*</span>
               </label>
               <div className="relative">
                 <div className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-stone-400">
@@ -426,11 +423,11 @@ export function SharedRfqForm({
                   defaultValue={prefilledLocation}
                   placeholder="e.g. Delhi NCR, Jaipur, Mumbai"
                   required
-                  className="w-full h-9 rounded-lg border border-[#DCD5CB] bg-white pl-10 pr-3 text-xs text-stone-900 placeholder-stone-400 focus:border-[#D95F18] focus:outline-none focus:ring-1 focus:ring-[#D95F18] shadow-2xs transition-colors"
+                  className="w-full h-11 rounded-lg border border-stone-300 bg-white pl-10 pr-3 text-sm text-stone-900 placeholder-stone-400 focus:border-brand-600 focus:outline-none focus:ring-1 focus:ring-brand-600 transition-colors"
                 />
               </div>
               {state.fieldErrors?.deliveryLocation && (
-                <p className="mt-1 text-[10px] text-red-600">{state.fieldErrors.deliveryLocation}</p>
+                <p className="mt-1 text-xs text-red-600">{state.fieldErrors.deliveryLocation}</p>
               )}
             </div>
           </div>
@@ -440,29 +437,29 @@ export function SharedRfqForm({
         </div>
 
         {/* Bottom Submission Bar */}
-        <div className="pt-1 flex flex-col sm:flex-row items-center justify-between gap-2">
-          <div className="flex items-center gap-1.5 text-[#554E48] text-[10px] sm:text-[10.5px]">
-            <div className="flex h-4.5 w-4.5 items-center justify-center rounded-md bg-[#FFEFE3] text-[#D95F18] shrink-0">
+        <div className="flex flex-col-reverse items-stretch justify-between gap-3 border-t border-stone-200 pt-4 sm:flex-row sm:items-center">
+          <div className="flex items-center gap-1.5 text-xs text-stone-500">
+            <div className="flex h-4.5 w-4.5 items-center justify-center rounded-md bg-brand-50 text-brand-600 shrink-0">
               <Lock className="h-2.5 w-2.5 stroke-[2.2]" />
             </div>
-            <span>Shared only with relevant verified suppliers.</span>
+            <span>Shared only with suppliers who deal in this stone.</span>
           </div>
 
           <button
             type="button"
             onClick={handlePrimaryButtonClick}
             disabled={isPending}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#E05A12] hover:bg-[#C94F0E] text-white px-4.5 py-1.5 text-xs font-semibold shadow-xs shadow-[#E05A12]/20 transition-all hover:scale-[1.01] active:scale-[0.99] disabled:opacity-50 cursor-pointer h-8"
+            className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-brand-600 px-6 text-sm font-semibold text-white hover:bg-brand-700 disabled:opacity-50 sm:w-auto"
           >
             {isPending ? (
               <>
-                <div className="h-2.5 w-2.5 animate-spin rounded-full border-2 border-white border-t-transparent" />
-                <span>Transmitting…</span>
+                <div className="h-4 w-4 animate-spin rounded-full border-2 border-white border-t-transparent" />
+                <span>Sending…</span>
               </>
             ) : (
               <>
-                <Send className="h-3 w-3" />
-                <span>Get Supplier Quotes →</span>
+                <Send className="h-4 w-4" aria-hidden="true" />
+                <span>Get quotes</span>
               </>
             )}
           </button>
@@ -480,7 +477,7 @@ export function SharedRfqForm({
       action={formAction}
       onInput={handleUserInteraction}
       onChange={handleUserInteraction}
-      className="rounded-2xl sm:rounded-3xl border border-stone-200/90 bg-white p-4 sm:p-7 shadow-xl shadow-stone-900/5 space-y-4"
+      className="rounded-lg border border-stone-200/90 bg-white p-4 sm:p-7 shadow-xl shadow-stone-900/5 space-y-4"
     >
       {/* Backend hidden fields */}
       <input type="hidden" name="supplier_slug" value={supplier?.slug ?? ""} />
@@ -492,27 +489,27 @@ export function SharedRfqForm({
       </div>
 
       {state.error && (
-        <div className="rounded-2xl border border-red-200 bg-red-50 p-3.5 text-xs font-semibold text-red-800">
+        <div className="rounded-lg border border-red-200 bg-red-50 p-3.5 text-xs font-semibold text-red-800">
           {state.error}
         </div>
       )}
 
       {/* Target Supplier Banner if Requesting from a specific seller */}
       {supplier && (
-        <div className="rounded-2xl bg-amber-50/90 border border-amber-200/80 p-3.5 flex items-center justify-between gap-3">
+        <div className="rounded-lg bg-brand-50/90 border border-brand-200/80 p-3.5 flex items-center justify-between gap-3">
           <div className="space-y-0.5">
-            <span className="text-[9.5px] font-bold uppercase tracking-wider text-amber-800 bg-amber-100/90 px-2 py-0.2 rounded-md">
-              Targeted Inquiry
+            <span className="text-xs font-bold text-brand-800 bg-brand-100/90 px-2 py-0.2 rounded-md">
+              Sending to
             </span>
-            <h4 className="text-sm font-extrabold text-stone-900">{supplier.name}</h4>
-            <p className="text-[11px] text-stone-600 flex items-center gap-1">
-              <MapPin className="h-3 w-3 text-amber-700" />
+            <h4 className="text-sm font-semibold text-stone-900">{supplier.name}</h4>
+            <p className="text-sm text-stone-600 flex items-center gap-1">
+              <MapPin className="h-3 w-3 text-brand-700" />
               <span>{supplier.location}</span>
             </p>
           </div>
-          <div className="flex items-center gap-1 text-[11px] font-semibold text-emerald-800 bg-emerald-50 px-2.5 py-1 rounded-xl border border-emerald-200/80">
+          <div className="flex items-center gap-1 text-sm font-semibold text-emerald-800 bg-emerald-50 px-2.5 py-1 rounded-lg border border-emerald-200/80">
             <ShieldCheck className="h-3.5 w-3.5 text-emerald-600" />
-            <span>Direct Mill</span>
+            <span>Supplier</span>
           </div>
         </div>
       )}
@@ -520,26 +517,21 @@ export function SharedRfqForm({
       {/* Form Top Title & Fast-Fill Badge */}
       <div className="flex items-center justify-between pb-3 border-b border-stone-100">
         <div>
-          <h3 className="text-base sm:text-lg font-black text-stone-900 tracking-tight">
-            Direct Quarry Quotation Form
+          <h3 className="text-base sm:text-lg font-bold text-stone-900">
+            Your requirement
           </h3>
           <p className="text-xs text-stone-500 font-medium">
-            Fill 3 quick fields below to receive transparent factory-gate quotes.
+            Stone, quantity, delivery city and mobile number are enough to start.
           </p>
-        </div>
-        <div className="hidden sm:inline-flex items-center gap-1 text-[11px] font-extrabold text-amber-800 bg-amber-50 border border-amber-200/80 px-2.5 py-1 rounded-full">
-          <Zap className="h-3.5 w-3.5 text-amber-600 fill-amber-500" />
-          <span>Quick 30s Fill</span>
         </div>
       </div>
 
       {/* ── STEP 1: STONE VARIETY ── */}
       <div className="space-y-1.5">
-        <label className="block text-xs font-bold text-stone-800">
-          1. Stone Name or Category <span className="text-amber-600">*</span>
+        <label className="block text-sm font-medium text-stone-800">Stone or product <span className="text-red-600">*</span>
         </label>
         <div className="relative">
-          <Search className="h-4 w-4 text-amber-600 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none stroke-[2.2]" />
+          <Search className="h-4 w-4 text-brand-600 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none stroke-[2.2]" />
           <input
             type="text"
             name="product_name"
@@ -552,15 +544,15 @@ export function SharedRfqForm({
             onBlur={() => {
               setTimeout(() => setShowSuggestions(false), 200);
             }}
-            placeholder="Search stone (e.g. Makrana White Marble, Black Galaxy, Kota Blue)..."
+            placeholder="e.g. Makrana white marble, Black galaxy granite, Kota blue"
             required
             autoComplete="off"
-            className="w-full h-11 sm:h-12 rounded-xl sm:rounded-2xl border border-stone-200/90 bg-stone-50/70 hover:bg-stone-50 focus:bg-white pl-10 pr-4 text-xs sm:text-sm font-medium text-stone-900 placeholder:text-stone-400 focus:border-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-500/20 shadow-2xs transition-all"
+            className="w-full h-11 rounded-lg border border-stone-300 bg-white pl-10 pr-4 text-sm text-stone-900 placeholder:text-stone-400 focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-600/15"
           />
 
           {/* Autocomplete Dropdown */}
           {showSuggestions && filteredSuggestions.length > 0 && (
-            <div className="absolute z-30 left-0 right-0 top-full mt-1.5 max-h-48 overflow-y-auto rounded-2xl border border-stone-200 bg-white py-1 shadow-xl text-xs sm:text-sm">
+            <div className="absolute z-30 left-0 right-0 top-full mt-1.5 max-h-48 overflow-y-auto rounded-lg border border-stone-200 bg-white py-1 shadow-xl text-xs sm:text-sm">
               {filteredSuggestions.map((stone) => (
                 <button
                   key={stone}
@@ -570,10 +562,10 @@ export function SharedRfqForm({
                     setProductQuery(stone);
                     setShowSuggestions(false);
                   }}
-                  className="w-full text-left px-3.5 py-2 hover:bg-amber-50 hover:text-amber-800 flex items-center justify-between text-stone-700 transition-colors cursor-pointer"
+                  className="w-full text-left px-3.5 py-2 hover:bg-brand-50 hover:text-brand-800 flex items-center justify-between text-stone-700 transition-colors cursor-pointer"
                 >
                   <span className="font-semibold">{stone}</span>
-                  <span className="text-[10px] text-stone-400">Select</span>
+                  <span className="text-xs text-stone-400">Select</span>
                 </button>
               ))}
             </div>
@@ -583,8 +575,7 @@ export function SharedRfqForm({
 
       {/* ── STEP 2: QUANTITY & UNIT (COMPACT ROW) ── */}
       <div className="space-y-1.5">
-        <label className="block text-xs font-bold text-stone-800">
-          2. Estimated Quantity <span className="text-amber-600">*</span>
+        <label className="block text-sm font-medium text-stone-800">Quantity <span className="text-red-600">*</span>
         </label>
         <div className="flex gap-2.5">
           <div className="w-1/2 relative">
@@ -596,7 +587,7 @@ export function SharedRfqForm({
               min={1}
               step="any"
               required
-              className="w-full h-11 sm:h-12 rounded-xl sm:rounded-2xl border border-stone-200/90 bg-stone-50/70 focus:bg-white px-3.5 text-xs sm:text-sm font-bold text-stone-900 focus:border-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-500/20 shadow-2xs transition-all"
+              className="w-full h-11 rounded-lg border border-stone-300 bg-white px-3.5 text-sm text-stone-900 focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-600/15"
             />
           </div>
           <div className="w-1/2 relative">
@@ -604,7 +595,7 @@ export function SharedRfqForm({
               name="unit"
               value={unit}
               onChange={(e) => setUnit(e.target.value)}
-              className="w-full h-11 sm:h-12 rounded-xl sm:rounded-2xl border border-stone-200/90 bg-stone-50/70 focus:bg-white px-3 text-xs sm:text-sm font-semibold text-stone-800 focus:border-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-500/20 shadow-2xs transition-all cursor-pointer"
+              className="w-full h-11 rounded-lg border border-stone-300 bg-white px-3 text-sm text-stone-800 focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-600/15 cursor-pointer"
             >
               {UNIT_OPTIONS.map((u) => (
                 <option key={u.value} value={u.value}>
@@ -622,9 +613,9 @@ export function SharedRfqForm({
               key={q.value}
               type="button"
               onClick={() => setQuantity(q.value)}
-              className={`w-full py-1 text-center text-[10.5px] sm:text-xs font-semibold transition-colors border rounded-xl cursor-pointer ${
+              className={`w-full py-1 text-center text-xs sm:text-xs font-semibold transition-colors border rounded-lg cursor-pointer ${
                 quantity === q.value
-                  ? "bg-amber-100 border-amber-300 text-amber-900 font-bold shadow-2xs"
+                  ? "bg-brand-100 border-brand-300 text-brand-900 font-bold "
                   : "bg-stone-50 border-stone-200 text-stone-600 hover:bg-stone-100"
               }`}
             >
@@ -638,22 +629,21 @@ export function SharedRfqForm({
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
         {/* Delivery Location */}
         <div>
-          <label className="block text-xs font-bold text-stone-800 mb-1">
-            3. Delivery City / Destination <span className="text-amber-600">*</span>
+          <label className="mb-1.5 block text-sm font-medium text-stone-800">Delivery city <span className="text-red-600">*</span>
           </label>
           <div className="relative">
-            <MapPin className="h-4 w-4 text-amber-600 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none stroke-[2]" />
+            <MapPin className="h-4 w-4 text-brand-600 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none stroke-[2]" />
             <input
               type="text"
               name="delivery_location"
               defaultValue={prefilledLocation}
               placeholder="e.g. Delhi NCR, Bangalore, Mumbai"
               required
-              className="w-full h-11 sm:h-12 rounded-xl sm:rounded-2xl border border-stone-200/90 bg-stone-50/70 focus:bg-white pl-9 pr-3 text-xs sm:text-sm font-medium text-stone-900 focus:border-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-500/20 shadow-2xs transition-all"
+              className="w-full h-11 rounded-lg border border-stone-300 bg-white pl-9 pr-3 text-sm text-stone-900 focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-600/15"
             />
           </div>
           {state.fieldErrors?.deliveryLocation && (
-            <p className="mt-1 text-[11px] text-red-600 font-semibold">
+            <p className="mt-1 text-sm text-red-600 font-semibold">
               {state.fieldErrors.deliveryLocation}
             </p>
           )}
@@ -661,22 +651,21 @@ export function SharedRfqForm({
 
         {/* Mobile Number */}
         <div>
-          <label className="block text-xs font-bold text-stone-800 mb-1">
-            4. Mobile Number (WhatsApp) <span className="text-amber-600">*</span>
+          <label className="mb-1.5 block text-sm font-medium text-stone-800">Mobile number (WhatsApp) <span className="text-red-600">*</span>
           </label>
           <div className="relative">
-            <Phone className="h-4 w-4 text-amber-600 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none stroke-[2]" />
+            <Phone className="h-4 w-4 text-brand-600 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none stroke-[2]" />
             <input
               type="tel"
               name="phone"
               defaultValue={effectiveUserPhone}
               placeholder="e.g. +91 98765 43210"
               required
-              className="w-full h-11 sm:h-12 rounded-xl sm:rounded-2xl border border-stone-200/90 bg-stone-50/70 focus:bg-white pl-9 pr-3 text-xs sm:text-sm font-medium text-stone-900 focus:border-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-500/20 shadow-2xs transition-all"
+              className="w-full h-11 rounded-lg border border-stone-300 bg-white pl-9 pr-3 text-sm text-stone-900 focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-600/15"
             />
           </div>
           {state.fieldErrors?.phone && (
-            <p className="mt-1 text-[11px] text-red-600 font-semibold">{state.fieldErrors.phone}</p>
+            <p className="mt-1 text-sm text-red-600 font-semibold">{state.fieldErrors.phone}</p>
           )}
         </div>
       </div>
@@ -686,11 +675,10 @@ export function SharedRfqForm({
         <button
           type="button"
           onClick={() => setShowMoreSpecs(!showMoreSpecs)}
-          className="w-full flex items-center justify-between p-3 rounded-xl sm:rounded-2xl bg-stone-50 hover:bg-stone-100 border border-stone-200/80 text-xs font-bold text-stone-700 transition-colors cursor-pointer"
+          className="w-full flex items-center justify-between p-3 rounded-lg bg-stone-50 hover:bg-stone-100 border border-stone-200/80 text-xs font-bold text-stone-700 transition-colors cursor-pointer"
         >
           <div className="flex items-center gap-2">
-            <Sparkles className="h-3.5 w-3.5 text-amber-600" />
-            <span>{showMoreSpecs ? "Hide Optional Details" : "+ Add Thickness, Finish & BOQ Notes (Optional)"}</span>
+            <span>{showMoreSpecs ? "Hide optional details" : "+ Add thickness, finish and notes (optional)"}</span>
           </div>
           {showMoreSpecs ? (
             <ChevronUp className="h-4 w-4 text-stone-400" />
@@ -700,18 +688,18 @@ export function SharedRfqForm({
         </button>
 
         {showMoreSpecs && (
-          <div className="mt-3 space-y-3.5 p-3.5 sm:p-4 rounded-xl sm:rounded-2xl bg-stone-50/60 border border-stone-200/70 text-xs animate-in fade-in-50 duration-200">
+          <div className="mt-3 space-y-3.5 p-3.5 sm:p-4 rounded-lg bg-stone-50/60 border border-stone-200/70 text-xs animate-in fade-in-50 duration-200">
             {/* Thickness & Finish */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label className="block text-[11px] font-bold text-stone-700 mb-1">
-                  Thickness / Calibration
+                <label className="mb-1.5 block text-sm font-medium text-stone-800">
+                  Thickness
                 </label>
                 <select
                   name="thickness"
                   value={selectedThickness}
                   onChange={(e) => setSelectedThickness(e.target.value)}
-                  className="w-full h-10 rounded-xl border border-stone-200 bg-white px-2.5 text-xs font-semibold text-stone-800 focus:outline-none focus:border-amber-500"
+                  className="w-full h-11 rounded-lg border border-stone-300 bg-white px-3 text-sm text-stone-900 focus:outline-none focus:border-brand-600"
                 >
                   {THICKNESS_OPTIONS.map((t) => (
                     <option key={t.value} value={t.value}>
@@ -722,14 +710,14 @@ export function SharedRfqForm({
               </div>
 
               <div>
-                <label className="block text-[11px] font-bold text-stone-700 mb-1">
-                  Surface Finish
+                <label className="mb-1.5 block text-sm font-medium text-stone-800">
+                  Finish
                 </label>
                 <select
                   name="finish"
                   value={selectedFinish}
                   onChange={(e) => setSelectedFinish(e.target.value)}
-                  className="w-full h-10 rounded-xl border border-stone-200 bg-white px-2.5 text-xs font-semibold text-stone-800 focus:outline-none focus:border-amber-500"
+                  className="w-full h-11 rounded-lg border border-stone-300 bg-white px-3 text-sm text-stone-900 focus:outline-none focus:border-brand-600"
                 >
                   {FINISH_OPTIONS.map((f) => (
                     <option key={f.value} value={f.value}>
@@ -743,52 +731,52 @@ export function SharedRfqForm({
             {/* Contact Name & Email */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label className="block text-[11px] font-bold text-stone-700 mb-1">
-                  Contact Person Name
+                <label className="mb-1.5 block text-sm font-medium text-stone-800">
+                  Your name
                 </label>
                 <input
                   type="text"
                   name="name"
                   defaultValue={effectiveUserName}
                   placeholder="e.g. Rajesh Sharma"
-                  className="w-full h-10 rounded-xl border border-stone-200 bg-white px-3 text-xs text-stone-900 focus:outline-none focus:border-amber-500"
+                  className="w-full h-11 rounded-lg border border-stone-300 bg-white px-3 text-sm text-stone-900 focus:outline-none focus:border-brand-600"
                 />
               </div>
 
               <div>
-                <label className="block text-[11px] font-bold text-stone-700 mb-1">
-                  Email (For Pro-Forma PDF)
+                <label className="mb-1.5 block text-sm font-medium text-stone-800">
+                  Email
                 </label>
                 <input
                   type="email"
                   name="email"
                   defaultValue={effectiveUserEmail}
                   placeholder="e.g. buyer@company.com"
-                  className="w-full h-10 rounded-xl border border-stone-200 bg-white px-3 text-xs text-stone-900 focus:outline-none focus:border-amber-500"
+                  className="w-full h-11 rounded-lg border border-stone-300 bg-white px-3 text-sm text-stone-900 focus:outline-none focus:border-brand-600"
                 />
               </div>
             </div>
 
             {/* Company & Notes */}
             <div>
-              <label className="block text-[11px] font-bold text-stone-700 mb-1">
-                Company / Architect Firm (Optional)
+              <label className="mb-1.5 block text-sm font-medium text-stone-800">
+                Company (optional)
               </label>
               <input
                 type="text"
                 name="company_name"
                 placeholder="e.g. Skyline Architecture"
-                className="w-full h-10 rounded-xl border border-stone-200 bg-white px-3 text-xs text-stone-900 focus:outline-none focus:border-amber-500 mb-2.5"
+                className="w-full h-11 rounded-lg border border-stone-300 bg-white px-3 text-sm text-stone-900 focus:outline-none focus:border-brand-600 mb-2.5"
               />
 
-              <label className="block text-[11px] font-bold text-stone-700 mb-1">
-                Project Notes / Cut-to-Size Specs
+              <label className="mb-1.5 block text-sm font-medium text-stone-800">
+                Notes
               </label>
               <textarea
                 name="project_notes"
                 rows={2}
-                placeholder="Special slab dimensions, bookmatched layout, edge profiling..."
-                className="w-full rounded-xl border border-stone-200 bg-white p-2.5 text-xs text-stone-900 placeholder:text-stone-400 focus:outline-none focus:border-amber-500"
+                placeholder="Sizes, bookmatching, edge profile, anything else suppliers should know"
+                className="w-full rounded-lg border border-stone-300 bg-white p-3 text-sm text-stone-900 placeholder:text-stone-400 focus:outline-none focus:border-brand-600"
               />
             </div>
           </div>
@@ -811,24 +799,24 @@ export function SharedRfqForm({
           type="button"
           onClick={handlePrimaryButtonClick}
           disabled={isPending}
-          className="w-full h-12 sm:h-13 bg-gradient-to-r from-amber-600 via-amber-700 to-amber-800 hover:from-amber-500 hover:to-amber-700 active:scale-[0.99] text-white font-extrabold text-xs sm:text-sm rounded-xl sm:rounded-2xl px-5 shadow-lg shadow-amber-700/20 hover:shadow-xl transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+          className="flex h-12 w-full items-center justify-center gap-2 rounded-lg bg-brand-600 px-5 text-base font-semibold text-white hover:bg-brand-700 disabled:opacity-50"
         >
           {isPending ? (
             <>
               <div className="h-4 w-4 animate-spin rounded-full border-2 border-white border-t-transparent" />
-              <span>Transmitting RFQ to Quarries…</span>
+              <span>Sending…</span>
             </>
           ) : (
             <>
               <Send className="h-4 w-4 stroke-[2.2]" />
-              <span>Get Direct Factory Quotes Now →</span>
+              <span>Get quotes</span>
             </>
           )}
         </button>
 
-        <div className="flex items-center justify-center gap-2 text-[11px] text-stone-500 text-center font-medium">
-          <Lock className="h-3 w-3 text-amber-700 stroke-[2.2]" />
-          <span>100% Free • Direct Quarry Rates • Zero Broker Markup</span>
+        <div className="flex items-center justify-center gap-2 text-sm text-stone-500 text-center font-medium">
+          <Lock className="h-3 w-3 text-brand-700 stroke-[2.2]" />
+          <span>Posting a requirement is free.</span>
         </div>
       </div>
     </form>
