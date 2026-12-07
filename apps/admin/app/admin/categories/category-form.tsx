@@ -196,7 +196,7 @@ export function CategoryForm({ initialData, availableParents }: CategoryFormProp
               <button
                 type="button"
                 onClick={() => setSlug(slugify(name))}
-                className="text-[11px] text-amber-500 hover:text-amber-400"
+                className="text-xs text-amber-500 hover:text-amber-400"
               >
                 Generate from Name
               </button>
@@ -323,7 +323,7 @@ export function CategoryForm({ initialData, availableParents }: CategoryFormProp
       <div className="rounded-xl border border-stone-800 bg-stone-900/60 p-6 space-y-3">
         <div>
           <h2 className="text-sm font-semibold text-white">Allowed Product Forms</h2>
-          <p className="text-[11px] text-stone-400 mt-0.5">
+          <p className="text-xs text-stone-400 mt-0.5">
             Configure which forms sellers can list and buyers can browse for this variety (Articles should only be enabled where approved).
           </p>
         </div>
@@ -349,7 +349,7 @@ export function CategoryForm({ initialData, availableParents }: CategoryFormProp
                   />
                   <span className="text-xs font-semibold">{meta.label}</span>
                 </div>
-                <span className="text-[10px] text-stone-400">{meta.hint}</span>
+                <span className="text-xs text-stone-400">{meta.hint}</span>
               </label>
             );
           })}

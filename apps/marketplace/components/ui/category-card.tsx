@@ -42,8 +42,7 @@ export function CategoryCard({
     <Link
       href={href || `/categories/${slug}`}
       className={cn(
-        "group block overflow-hidden rounded-xl border border-stone-200 bg-white shadow-card",
-        "transition-all duration-300 hover:shadow-card-hover hover:scale-[1.01]",
+        "group block h-full overflow-hidden rounded-lg border border-stone-200 bg-white transition-shadow hover:shadow-card-hover",
       )}
       aria-label={`Browse ${name} category`}
     >
@@ -65,7 +64,7 @@ export function CategoryCard({
         {/* Product count badge */}
         {productCount !== undefined && productCount > 0 && (
           <div className="absolute right-2.5 top-2.5">
-            <span className="inline-flex items-center rounded-full bg-stone-900/75 px-2.5 py-0.5 text-xs font-medium text-white backdrop-blur-sm">
+            <span className="inline-flex items-center rounded-full bg-stone-900/75 px-2.5 py-0.5 text-xs font-medium text-white">
               {productCount.toLocaleString("en-IN")}
             </span>
           </div>
@@ -77,11 +76,11 @@ export function CategoryCard({
 
       {/* Content */}
       <div className="p-4">
-        <h3 className="text-sm font-semibold text-stone-900 transition-colors group-hover:text-amber-700">
+        <h3 className="text-base font-semibold text-stone-900 transition-colors group-hover:text-brand-700">
           {name}
         </h3>
         {description && (
-          <p className="mt-1 line-clamp-2 text-xs text-stone-500 leading-relaxed">
+          <p className="mt-1 line-clamp-2 text-sm text-stone-600">
             {description}
           </p>
         )}

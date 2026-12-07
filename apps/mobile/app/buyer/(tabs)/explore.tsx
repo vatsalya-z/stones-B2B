@@ -548,7 +548,7 @@ const styles = StyleSheet.create({
     marginBottom: 4,
   },
   sortRowActive: {
-    backgroundColor: "#E6F2ED",
+    backgroundColor: "#EEF6F2",
   },
   sortText: {
     fontFamily: FONTS.bodyMedium,

@@ -20,7 +20,6 @@ export default async function RegisterPage({ searchParams }: RegisterPageProps) 
           href={`/register/buyer${nextQuery}`}
           className="group flex flex-col gap-2 rounded-xl border-2 border-stone-200 p-5 hover:border-stone-400 transition-colors"
         >
-          <span className="text-2xl">🏗️</span>
           <span className="font-semibold text-stone-900">Buyer</span>
           <span className="text-sm text-stone-500 leading-relaxed">
             Architect, contractor, builder, interior designer or importer looking to source natural stone.
@@ -31,7 +30,6 @@ export default async function RegisterPage({ searchParams }: RegisterPageProps) 
           href={`/register/seller${nextQuery}`}
           className="group flex flex-col gap-2 rounded-xl border-2 border-stone-200 p-5 hover:border-stone-400 transition-colors"
         >
-          <span className="text-2xl">🪨</span>
           <span className="font-semibold text-stone-900">Seller</span>
           <span className="text-sm text-stone-500 leading-relaxed">
             Manufacturer, mine owner, supplier, exporter or wholesaler of natural stone products.

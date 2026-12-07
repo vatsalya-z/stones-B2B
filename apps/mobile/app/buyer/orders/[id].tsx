@@ -174,7 +174,7 @@ export default function BuyerOrderDetailScreen() {
       <ConfirmDialog
         visible={Boolean(pendingAction)}
         title={pendingAction?.label ?? "Confirm Order Update"}
-        message="This updates fulfillment status only. Payment verification remains governed strictly by StonesDekho Payment Model B server webhooks."
+        message="This changes the order status only. It does not record a payment."
         destructive={pendingAction?.destructive}
         loading={busy}
         onCancel={() => setPendingAction(null)}

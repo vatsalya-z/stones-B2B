@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
+import { Breadcrumb } from "@stone/ui";
 import { ProductsCatalogSection } from "@/components/products/products-catalog-section";
 import { getCurrentUserFavouriteIds } from "@/features/buyer/queries";
 import { getProducts, getActiveCategories } from "@/lib/db";
+import { DEFAULT_OG_IMAGE } from "@/lib/seo-defaults";
 
 export const metadata: Metadata = {
   title: "Natural Stone Slabs & Tiles — Indian Quarry Wholesale Directory",
@@ -11,6 +13,7 @@ export const metadata: Metadata = {
     canonical: "/products",
   },
   openGraph: {
+    images: [DEFAULT_OG_IMAGE],
     title: "Natural Stone Products & Gangsaw Slabs | StonesDekho Directory",
     description:
       "Source factory-direct Indian marble, granite, sandstone, limestone, slate, quartzite, and travertine. Standard thicknesses and export-grade packaging.",
@@ -87,21 +90,35 @@ export default async function ProductsPage({ searchParams }: ProductsPageProps) 
     },
   };
 
+  const categoryName = sp.category ? categories.find((c) => c.slug === sp.category)?.name : undefined;
+  const heading = sp.q
+    ? `Results for “${sp.q}”`
+    : categoryName
+      ? `${categoryName}${sp.location ? ` in ${sp.location}` : ""}`
+      : sp.location
+        ? `Natural stone in ${sp.location}`
+        : "All stone products";
+
   return (
-    <div className="section-pad bg-stone-50 min-h-screen">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(productListingJsonLd) }}
-      />
-      <div className="container-wide space-y-6">
-        <header>
-          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-stone-900">
-            Natural Stone Slabs, Tiles &amp; Quarry Blocks Directory
-          </h1>
-          <p className="mt-1.5 text-sm text-stone-600 max-w-3xl">
-            Filter verified Indian marble, granite, sandstone, limestone, slate, and travertine by thickness, surface finish, and quarry origin.
+    <div className="min-h-screen bg-white">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(productListingJsonLd) }} />
+      <div className="border-b border-stone-200 bg-stone-50">
+        <div className="container-wide py-6 sm:py-8">
+          <Breadcrumb
+            items={[
+              { label: "Home", href: "/" },
+              { label: "Products", href: categoryName || sp.q ? "/products" : undefined },
+              ...(categoryName || sp.q ? [{ label: categoryName ?? "Search" }] : []),
+            ]}
+          />
+          <h1 className="mt-3 text-2xl font-bold tracking-tight text-stone-900 sm:text-3xl">{heading}</h1>
+          <p className="mt-1.5 max-w-3xl text-stone-600">
+            Compare slabs, tiles and blocks from Indian suppliers. Filter by thickness, finish and origin, then ask
+            suppliers for their best price.
           </p>
-        </header>
+        </div>
+      </div>
+      <div className="container-wide py-6 sm:py-8">
         <ProductsCatalogSection
           categories={categories}
           products={products}
@@ -110,7 +127,6 @@ export default async function ProductsPage({ searchParams }: ProductsPageProps) 
           page={page}
           searchParams={sp}
           favouriteIds={favouriteIds}
-          showBreadcrumbs={true}
           baseUrl="/products"
         />
       </div>

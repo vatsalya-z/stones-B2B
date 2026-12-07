@@ -1,12 +1,13 @@
 import { COLORS } from "./tokens";
 
 export const FONTS = {
-  displaySemiBold: "PlayfairDisplay_600SemiBold",
-  displayBold: "PlayfairDisplay_700Bold",
-  bodyRegular: "Inter_400Regular",
-  bodyMedium: "Inter_500Medium",
-  bodySemiBold: "Inter_600SemiBold",
-  bodyBold: "Inter_700Bold",
+  // One typeface everywhere (same as the website): Plus Jakarta Sans.
+  displaySemiBold: "PlusJakartaSans_700Bold",
+  displayBold: "PlusJakartaSans_800ExtraBold",
+  bodyRegular: "PlusJakartaSans_400Regular",
+  bodyMedium: "PlusJakartaSans_500Medium",
+  bodySemiBold: "PlusJakartaSans_600SemiBold",
+  bodyBold: "PlusJakartaSans_700Bold",
 } as const;
 
 export const TYPOGRAPHY = {

@@ -119,7 +119,7 @@ export default function SellerQuotationsScreen() {
             <EmptyState
               icon="pricetags-outline"
               title="No quotations issued yet"
-              description="Open any buyer lead and tap Create Quote to prepare itemized commercial terms."
+              description="Open a buyer enquiry and tap Create quote."
               steps={[
                 "Review material grade, volume, and destination on a lead",
                 "Enter per-unit stone rate, GST, freight & validity",

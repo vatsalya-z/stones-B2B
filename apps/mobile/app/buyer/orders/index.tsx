@@ -45,7 +45,7 @@ export default function BuyerOrdersScreen() {
 
   return (
     <View style={styles.screen}>
-      <ScreenHeader title="My Orders" subtitle="Fulfillment & Escrow Tracking" />
+      <ScreenHeader title="My orders" subtitle="Orders from accepted quotes" />
 
       <View style={styles.tabsWrap}>
         <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.tabs}>

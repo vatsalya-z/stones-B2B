@@ -1,5 +1,7 @@
 # StoneB2B — Vercel Four-Application Deployment & Infrastructure Guide
 
+> **Update 2026-12-07:** There is no separate buyer app or `buyer.stonesdekho.com`. The buyer area is served by the marketplace app at `https://www.stonesdekho.com/buyer/*`. Only three Vercel projects are needed: marketplace, seller, admin. Ignore the buyer rows below; `NEXT_PUBLIC_BUYER_URL` is no longer used.
+
 This guide documents the architecture, configuration, environment variables, and deployment settings required to deploy StoneB2B as **four independent applications** from this single monorepo to Vercel.
 
 ---

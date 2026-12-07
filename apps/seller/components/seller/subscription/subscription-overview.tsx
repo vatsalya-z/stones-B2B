@@ -27,9 +27,8 @@ export function SubscriptionOverview({ data }: { data: SellerSubscriptionDetails
     <div className="space-y-8">
       {/* 1. Critical Status Banners */}
       {entitlements.isSuspended && (
-        <div className="rounded-2xl border border-red-300 bg-red-50 p-5 text-sm text-red-900 shadow-sm">
+        <div className="rounded-xl border border-red-300 bg-red-50 p-5 text-sm text-red-900 shadow-sm">
           <div className="flex items-start gap-3">
-            <span className="text-xl">⚠️</span>
             <div>
               <h3 className="font-semibold text-red-950">Subscription Administratively Suspended</h3>
               <p className="mt-1 text-xs text-red-800">
@@ -41,7 +40,7 @@ export function SubscriptionOverview({ data }: { data: SellerSubscriptionDetails
       )}
 
       {entitlements.isInGracePeriod && (
-        <div className="rounded-2xl border border-amber-300 bg-amber-50 p-5 text-sm text-amber-900 shadow-sm">
+        <div className="rounded-xl border border-amber-300 bg-amber-50 p-5 text-sm text-amber-900 shadow-sm">
           <div className="flex items-start gap-3">
             <span className="text-xl">⏳</span>
             <div>
@@ -65,7 +64,7 @@ export function SubscriptionOverview({ data }: { data: SellerSubscriptionDetails
       )}
 
       {entitlements.isOverListingLimit && (
-        <div className="rounded-2xl border border-blue-200 bg-blue-50/80 p-5 text-sm text-blue-900 shadow-sm">
+        <div className="rounded-xl border border-blue-200 bg-blue-50/80 p-5 text-sm text-blue-900 shadow-sm">
           <div className="flex items-start gap-3">
             <span className="text-xl">ℹ️</span>
             <div>
@@ -85,7 +84,7 @@ export function SubscriptionOverview({ data }: { data: SellerSubscriptionDetails
       )}
 
       {/* 2. Main Subscription Header Card */}
-      <div className="rounded-2xl border border-stone-200 bg-white p-6 shadow-sm sm:p-8">
+      <div className="rounded-xl border border-stone-200 bg-white p-6 shadow-sm sm:p-8">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
           <div className="space-y-2">
             <div className="flex flex-wrap items-center gap-3">
@@ -93,9 +92,9 @@ export function SubscriptionOverview({ data }: { data: SellerSubscriptionDetails
                 Current Plan
               </span>
               <span
-                className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold uppercase tracking-wider ${
+                className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold  ${
                   entitlements.planCode === "enterprise"
-                    ? "bg-purple-100 text-purple-800 border border-purple-200"
+                    ? "bg-brand-100 text-brand-800 border border-brand-200"
                     : entitlements.planCode === "pro"
                       ? "bg-amber-100 text-amber-900 border border-amber-200"
                       : "bg-stone-100 text-stone-700 border border-stone-200"
@@ -199,7 +198,7 @@ export function SubscriptionOverview({ data }: { data: SellerSubscriptionDetails
                     ? "bg-red-500"
                     : usedLeads >= maxLeads * 0.8
                       ? "bg-amber-500"
-                      : "bg-indigo-600"
+                      : "bg-brand-600"
                 }`}
                 style={{ width: `${leadPct}%` }}
               />
@@ -222,7 +221,7 @@ export function SubscriptionOverview({ data }: { data: SellerSubscriptionDetails
       <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
         {/* Card 1: Features & Commercial Privileges */}
         <div className="rounded-xl border border-stone-200 bg-white p-6 shadow-sm">
-          <h2 className="text-sm font-semibold uppercase tracking-wider text-stone-500">
+          <h2 className="text-sm font-semibold text-stone-500">
             Storefront & Features
           </h2>
           <ul className="mt-4 space-y-3 text-sm">
@@ -255,7 +254,7 @@ export function SubscriptionOverview({ data }: { data: SellerSubscriptionDetails
 
         {/* Card 2: Billing & Cycle Card */}
         <div className="rounded-xl border border-stone-200 bg-white p-6 shadow-sm">
-          <h2 className="text-sm font-semibold uppercase tracking-wider text-stone-500">
+          <h2 className="text-sm font-semibold text-stone-500">
             Billing & Renewal
           </h2>
           <div className="mt-4 space-y-3 text-sm">
@@ -296,7 +295,7 @@ export function SubscriptionOverview({ data }: { data: SellerSubscriptionDetails
 
         {/* Card 3: Quick Navigation */}
         <div className="rounded-xl border border-stone-200 bg-white p-6 shadow-sm">
-          <h2 className="text-sm font-semibold uppercase tracking-wider text-stone-500">
+          <h2 className="text-sm font-semibold text-stone-500">
             Subscription Options
           </h2>
           <div className="mt-4 space-y-2">

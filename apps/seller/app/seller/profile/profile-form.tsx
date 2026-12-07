@@ -387,17 +387,17 @@ export function SellerProfileForm({
               />
               <div>
                 <span className="block text-sm font-semibold text-stone-900">
-                  Export Capability
+                  We export
                 </span>
                 <span className="text-xs text-stone-500">
-                  IEC-enabled container stuffing, seaworthy packaging &amp; port dispatch
+                  You hold an IEC and export stone
                 </span>
               </div>
             </label>
           </div>
 
           <div>
-            <p className="label-base mb-2">Primary Stone Categories Supplied</p>
+            <p className="label-base mb-2">Stones you supply</p>
             <div className="flex flex-wrap gap-2">
               {categoryNames.map((cat) => {
                 const active = selectedCategories.includes(cat);
@@ -434,7 +434,7 @@ export function SellerProfileForm({
                 Required to submit your account for Verified Supplier status.
               </p>
             </div>
-            <Badge variant="outline">🔒 Private — Never Exposed Publicly</Badge>
+            <Badge variant="outline">Private — Never Exposed Publicly</Badge>
           </div>
         </CardHeader>
         <CardBody className="space-y-4">

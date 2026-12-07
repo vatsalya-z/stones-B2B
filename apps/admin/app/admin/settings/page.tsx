@@ -12,8 +12,8 @@ export default async function AdminSettingsPage() {
     <div className="space-y-6">
       <div>
         <div className="flex items-center gap-2">
-          <h1 className="text-2xl font-bold tracking-tight text-white">Platform Settings</h1>
-          <span className="rounded-full bg-purple-500/10 px-2 py-0.5 text-[10px] font-semibold text-purple-300 border border-purple-500/30">
+          <h1 className="text-2xl font-bold text-white">Settings</h1>
+          <span className="rounded-full bg-brand-500/10 px-2 py-0.5 text-xs font-semibold text-brand-300 border border-brand-500/30">
             Super Admin Only
           </span>
         </div>

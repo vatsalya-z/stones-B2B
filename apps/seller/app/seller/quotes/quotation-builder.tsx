@@ -353,7 +353,7 @@ export function QuotationBuilder({
                 className="space-y-3 rounded-xl border border-stone-200 bg-stone-50/70 p-4"
               >
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold uppercase tracking-wider text-stone-500">
+                  <span className="text-xs font-bold text-stone-500">
                     Item #{idx + 1}
                   </span>
                   {items.length > 1 && (
@@ -532,21 +532,21 @@ export function QuotationBuilder({
                 <button
                   type="button"
                   onClick={() => applyGstPreset(18)}
-                  className="rounded border border-stone-200 px-2 py-0.5 text-[11px] text-stone-600 hover:bg-stone-100"
+                  className="rounded border border-stone-200 px-2 py-0.5 text-xs text-stone-600 hover:bg-stone-100"
                 >
                   Apply 18% GST
                 </button>
                 <button
                   type="button"
                   onClick={() => applyGstPreset(12)}
-                  className="rounded border border-stone-200 px-2 py-0.5 text-[11px] text-stone-600 hover:bg-stone-100"
+                  className="rounded border border-stone-200 px-2 py-0.5 text-xs text-stone-600 hover:bg-stone-100"
                 >
                   12%
                 </button>
                 <button
                   type="button"
                   onClick={() => setTaxAmount("0")}
-                  className="rounded border border-stone-200 px-2 py-0.5 text-[11px] text-stone-600 hover:bg-stone-100"
+                  className="rounded border border-stone-200 px-2 py-0.5 text-xs text-stone-600 hover:bg-stone-100"
                 >
                   0% (Export LUT)
                 </button>
@@ -574,7 +574,7 @@ export function QuotationBuilder({
 
             <div className="flex items-center justify-between border-t border-stone-200 pt-3">
               <span className="text-base font-bold text-stone-900">Grand Total</span>
-              <span className="text-lg font-extrabold text-amber-700">
+              <span className="text-lg font-bold text-amber-700">
                 {formatAmt(calculation.summary?.totalAmount ?? 0)}
               </span>
             </div>

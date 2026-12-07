@@ -19,6 +19,7 @@ import { FONTS, TYPOGRAPHY } from "../../src/theme/typography";
 import { Button, Card, Input } from "../../src/components/ui";
 import { useAuthStore } from "../../src/store/auth-store";
 import { canAccessWorkspace } from "../../src/lib/role-utils";
+import { BrandLogo } from "../../src/components/brand/BrandLogo";
 import { DEV_QA_ACCOUNTS } from "../../src/lib/dev-demo-accounts";
 
 export default function SignInScreen() {
@@ -90,10 +91,10 @@ export default function SignInScreen() {
         keyboardShouldPersistTaps="handled"
       >
         <View style={styles.brandBlock}>
-          <Text style={TYPOGRAPHY.overline}>ARCHITECTURAL B2B STONE TRADE</Text>
-          <Text style={[TYPOGRAPHY.heroTitle, styles.brandTitle]}>Welcome back to StonesDekho</Text>
+          <BrandLogo size={30} />
+          <Text style={[TYPOGRAPHY.heroTitle, styles.brandTitle]}>Welcome back</Text>
           <Text style={[TYPOGRAPHY.caption, styles.brandSub]}>
-            Sign in with your Buyer, Architect, or Quarry Supplier account.
+            Sign in with your buyer or supplier account.
           </Text>
         </View>
 
@@ -110,7 +111,7 @@ export default function SignInScreen() {
             name="email"
             render={({ field: { onChange, onBlur, value } }) => (
               <Input
-                label="Business Email"
+                label="Email"
                 required
                 placeholder="name@company.com"
                 keyboardType="email-address"
@@ -162,18 +163,18 @@ export default function SignInScreen() {
               onPress={() => router.push("/(auth)/forgot-password")}
               style={styles.inlineBtn}
             >
-              <Text style={styles.linkText}>Forgot Password?</Text>
+              <Text style={styles.linkText}>Forgot password?</Text>
             </Pressable>
             <Pressable
               onPress={() => router.push("/(auth)/verify-otp")}
               style={styles.inlineBtn}
             >
-              <Text style={styles.linkText}>Verify Email OTP</Text>
+              <Text style={styles.linkText}>Verify email</Text>
             </Pressable>
           </View>
 
           <Button
-            title="Sign In"
+            title="Sign in"
             fullWidth
             loading={isSubmitting}
             onPress={handleSubmit(onSubmit)}
@@ -182,7 +183,7 @@ export default function SignInScreen() {
           <View style={styles.phoneNotice}>
             <Ionicons name="information-circle-outline" size={16} color={COLORS.primary} />
             <Text style={styles.phoneNoticeText}>
-              Phone SMS OTP sign-in is disabled on the backend; use your registered business email.
+              Sign in with the email you registered with. Phone sign-in is not available yet.
             </Text>
           </View>
         </Card>

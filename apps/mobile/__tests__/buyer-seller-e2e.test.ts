@@ -378,7 +378,7 @@ describe("Phase M2 Buyer-Seller End-to-End Integration", () => {
         state.orders[0]!.status,
         state.orders[0]!.payment_status,
       ),
-    ).rejects.toThrow(/Payment Model B/);
+    ).rejects.toThrow(/until payment is recorded/);
 
     // 6. Seller CANNOT skip stages directly to dispatched
     await expect(

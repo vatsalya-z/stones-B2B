@@ -5,6 +5,7 @@ import { COLORS, SPACING } from "../src/theme/tokens";
 import { FONTS } from "../src/theme/typography";
 import { useAuthStore } from "../src/store/auth-store";
 import { canAccessWorkspace } from "../src/lib/role-utils";
+import { BrandLogo } from "../src/components/brand/BrandLogo";
 
 export default function IndexGate() {
   const initialized = useAuthStore((s) => s.initialized);
@@ -16,8 +17,8 @@ export default function IndexGate() {
   if (!initialized) {
     return (
       <View style={styles.splash}>
-        <Text style={styles.brand}>StonesDekho</Text>
-        <Text style={styles.tagline}>ARCHITECTURAL NATURAL STONE EXCHANGE</Text>
+        <BrandLogo size={44} inverted />
+        <Text style={styles.tagline}>Natural stone from Indian suppliers</Text>
         <ActivityIndicator color={COLORS.accent} size="large" style={styles.spinner} />
       </View>
     );
@@ -46,18 +47,11 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     padding: SPACING.lg,
   },
-  brand: {
-    fontFamily: FONTS.displayBold,
-    fontSize: 34,
-    color: COLORS.white,
-    letterSpacing: 0.4,
-  },
   tagline: {
     fontFamily: FONTS.bodySemiBold,
-    fontSize: 11,
-    letterSpacing: 2,
-    color: COLORS.accent,
-    marginTop: 8,
+    fontSize: 14,
+    color: COLORS.textOnDarkMuted,
+    marginTop: 12,
   },
   spinner: {
     marginTop: SPACING.xl,

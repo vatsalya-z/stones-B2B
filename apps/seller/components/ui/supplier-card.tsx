@@ -80,13 +80,13 @@ export function SupplierCard({
             </Link>
             <div className="mt-1 flex flex-wrap items-center gap-1.5">
               {(businessName.includes("[TEST]") || slug.includes("test")) && (
-                <span className="inline-flex items-center gap-1 rounded-md bg-amber-600 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white shadow-xs">
+                <span className="inline-flex items-center gap-1 rounded-md bg-amber-600 px-2 py-0.5 text-xs font-bold text-white shadow-xs">
                   <span className="h-1.5 w-1.5 rounded-full bg-amber-200 animate-pulse" />
                   PUBLIC QA TEST RECORD
                 </span>
               )}
               {isVerified && <VerifiedBadge label="Verified" />}
-              <Badge variant="secondary" className="text-[10px] capitalize font-medium">
+              <Badge variant="secondary" className="text-xs capitalize font-medium">
                 {formattedType}
               </Badge>
             </div>
@@ -139,13 +139,13 @@ export function SupplierCard({
             {materialCapabilities.slice(0, 3).map((mat) => (
               <span
                 key={mat}
-                className="inline-flex items-center rounded-md bg-stone-100 px-2 py-0.5 text-[10px] font-medium text-stone-700 ring-1 ring-inset ring-stone-200"
+                className="inline-flex items-center rounded-md bg-stone-100 px-2 py-0.5 text-xs font-medium text-stone-700 ring-1 ring-inset ring-stone-200"
               >
                 {mat}
               </span>
             ))}
             {materialCapabilities.length > 3 && (
-              <span className="text-[10px] font-semibold text-stone-400">
+              <span className="text-xs font-semibold text-stone-400">
                 +{materialCapabilities.length - 3}
               </span>
             )}
@@ -159,8 +159,7 @@ export function SupplierCard({
 
         {/* Product Count Pill */}
         {productCount !== undefined && productCount > 0 && (
-          <div className="inline-flex items-center gap-1.5 text-[11px] font-medium text-stone-600 bg-stone-50 px-2 py-0.5 rounded-md border border-stone-200/70">
-            <span className="text-amber-700 font-bold">📦</span>
+          <div className="inline-flex items-center gap-1.5 text-xs font-medium text-stone-600 bg-stone-50 px-2 py-0.5 rounded-md border border-stone-200/70">
             <span>{productCount} {productCount === 1 ? "Product" : "Products"} Listed</span>
           </div>
         )}

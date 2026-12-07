@@ -23,7 +23,7 @@ export default async function AdminNewCategoryPage() {
           </svg>
           Back to Categories
         </Link>
-        <h1 className="mt-3 text-2xl font-bold tracking-tight text-white">Add New Natural Stone Category</h1>
+        <h1 className="mt-3 text-2xl font-bold text-white">Add category</h1>
       </div>
 
       <CategoryForm availableParents={availableParents} />

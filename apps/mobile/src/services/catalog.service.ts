@@ -108,7 +108,7 @@ export async function fetchCategoriesWithCounts(): Promise<CategoryCardItem[]> {
       description:
         c.description ||
         matchingCanonical?.shortDescription ||
-        "Architectural natural stone lots from verified quarries.",
+        "Natural stone listed by Indian suppliers.",
       imageSource: resolved || fallback,
       productCount: countsByRoot.get(c.id) ?? 0,
     };

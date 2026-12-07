@@ -42,7 +42,6 @@ export default function RegisterSellerPage() {
 
       {error && (
         <div className="mb-4 rounded-xl bg-red-50 border border-red-200 p-3.5 text-xs sm:text-sm text-red-700 font-semibold flex items-start gap-2">
-          <span>⚠️</span>
           <span>{error}</span>
         </div>
       )}
@@ -108,7 +107,7 @@ export default function RegisterSellerPage() {
         <button
           type="submit"
           disabled={isPending}
-          className="w-full h-12 rounded-xl sm:rounded-2xl bg-gradient-to-r from-amber-600 via-amber-700 to-amber-800 hover:from-amber-500 hover:to-amber-700 active:scale-[0.99] text-xs sm:text-sm font-extrabold text-white shadow-lg shadow-amber-700/20 hover:shadow-xl transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
+          className="w-full h-12 rounded-xl sm:rounded-2xl bg-amber-600 hover:bg-amber-700 active:scale-[0.99] text-xs sm:text-sm font-extrabold text-white shadow-lg shadow-amber-700/20 hover:shadow-xl transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
         >
           {isPending ? (
             <>

@@ -211,7 +211,7 @@ export function ChatThreadView({
                   </Pressable>
                 ) : null}
 
-                <Text style={[styles.time, isMine && { color: "#D5E5DE" }]}>
+                <Text style={[styles.time, isMine && { color: "#D6EAE1" }]}>
                   {new Date(item.createdAt).toLocaleTimeString([], {
                     hour: "2-digit",
                     minute: "2-digit",

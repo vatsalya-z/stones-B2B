@@ -31,7 +31,7 @@ const COMMERCIAL_MENU: MenuRow[] = [
 ];
 
 const COMPLIANCE_MENU: MenuRow[] = [
-  { label: "KYC & Verification", subtitle: "GSTIN, mining lease & admin review", icon: "shield-checkmark-outline", route: "/seller/verification" },
+  { label: "Verification", subtitle: "GST and business documents", icon: "shield-checkmark-outline", route: "/seller/verification" },
   { label: "Subscription & Lead Credits", subtitle: "Plan tier, listings & monthly lead quotas", icon: "ribbon-outline", route: "/seller/subscription" },
 ];
 

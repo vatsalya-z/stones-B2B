@@ -68,24 +68,24 @@ export function SvgLineAreaChart({
 
   const colors = {
     amber: {
-      stroke: "#f59e0b",
-      fillStart: "#f59e0b",
+      stroke: "#2B8063",
+      fillStart: "#2B8063",
       dot: "bg-amber-400",
     },
     emerald: {
-      stroke: "#10b981",
-      fillStart: "#10b981",
-      dot: "bg-emerald-400",
+      stroke: "#C99A5B",
+      fillStart: "#C99A5B",
+      dot: "bg-sand-500",
     },
     blue: {
-      stroke: "#3b82f6",
-      fillStart: "#3b82f6",
-      dot: "bg-blue-400",
+      stroke: "#5B8BB0",
+      fillStart: "#5B8BB0",
+      dot: "bg-[#5B8BB0]",
     },
     purple: {
-      stroke: "#a855f7",
-      fillStart: "#a855f7",
-      dot: "bg-purple-400",
+      stroke: "#7FB8A1",
+      fillStart: "#7FB8A1",
+      dot: "bg-brand-300",
     },
   }[accent];
 
@@ -103,7 +103,7 @@ export function SvgLineAreaChart({
             <span className="text-xs font-semibold text-white">
               {valueFormatter(hoveredPoint.value)}
             </span>
-            <span className="ml-1 text-[11px] text-stone-400">({hoveredPoint.label})</span>
+            <span className="ml-1 text-xs text-stone-400">({hoveredPoint.label})</span>
           </div>
         ) : (
           <div className="text-right text-xs text-stone-500">
@@ -135,7 +135,7 @@ export function SvgLineAreaChart({
                 y1={y}
                 x2={width - paddingX}
                 y2={y}
-                stroke="#292524"
+                stroke="#2A2E2B"
                 strokeWidth="1"
                 strokeDasharray="4 4"
               />
@@ -163,7 +163,7 @@ export function SvgLineAreaChart({
                 cy={p.y}
                 r={hoveredIdx === i ? 5 : 2.5}
                 fill={hoveredIdx === i ? "#ffffff" : colors.stroke}
-                stroke="#1c1917"
+                stroke="#18231F"
                 strokeWidth="1.5"
                 className="transition-all"
               />
@@ -183,7 +183,7 @@ export function SvgLineAreaChart({
         </svg>
 
         {/* X-axis labels (first, middle, last) */}
-        <div className="mt-2 flex justify-between text-[11px] text-stone-500 font-mono">
+        <div className="mt-2 flex justify-between text-xs text-stone-500 font-mono">
           <span>{data[0]?.label}</span>
           {data.length > 2 && <span>{data[Math.floor(data.length / 2)]?.label}</span>}
           <span>{data[data.length - 1]?.label}</span>
@@ -286,7 +286,7 @@ export function SvgBarChart({
           })}
         </svg>
 
-        <div className="mt-1 flex justify-between text-[11px] text-stone-500 font-mono">
+        <div className="mt-1 flex justify-between text-xs text-stone-500 font-mono">
           <span>{data[0]?.label}</span>
           <span>{data[data.length - 1]?.label}</span>
         </div>
@@ -313,14 +313,14 @@ export interface SvgDonutChartProps {
 }
 
 const DEFAULT_DONUT_COLORS = [
-  "#f59e0b", // amber
-  "#10b981", // emerald
-  "#3b82f6", // blue
-  "#8b5cf6", // purple
-  "#ec4899", // pink
-  "#64748b", // slate
-  "#e11d48", // rose
-  "#06b6d4", // cyan
+  "#2B8063", // brand green
+  "#C99A5B", // sandstone
+  "#5B8BB0", // slate blue
+  "#7FB8A1", // light green
+  "#B07F42", // deep sand
+  "#787167", // neutral
+  "#B5523B", // red clay
+  "#1F4D3F", // deep green
 ];
 
 export function SvgDonutChart({
@@ -369,7 +369,7 @@ export function SvgDonutChart({
               cy={size / 2}
               r={radius}
               fill="transparent"
-              stroke="#292524"
+              stroke="#2A2E2B"
               strokeWidth={strokeWidth}
             />
             {/* Value arcs */}
@@ -392,8 +392,8 @@ export function SvgDonutChart({
 
           {/* Centered Total */}
           <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
-            <span className="text-xl font-bold tracking-tight text-white">{sum.toLocaleString("en-IN")}</span>
-            <span className="text-[10px] uppercase tracking-wider text-stone-400">{totalLabel}</span>
+            <span className="text-xl font-bold text-white">{sum.toLocaleString("en-IN")}</span>
+            <span className="text-xs text-stone-400">{totalLabel}</span>
           </div>
         </div>
 
@@ -410,7 +410,7 @@ export function SvgDonutChart({
               </div>
               <div className="flex items-center gap-2 font-mono">
                 <span className="font-medium text-stone-100">{seg.total.toLocaleString("en-IN")}</span>
-                <span className="text-[11px] text-stone-500">
+                <span className="text-xs text-stone-500">
                   ({sum > 0 ? ((seg.total / sum) * 100).toFixed(0) : 0}%)
                 </span>
               </div>

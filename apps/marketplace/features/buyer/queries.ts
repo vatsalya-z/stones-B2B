@@ -63,10 +63,10 @@ export interface PublicSupplierSummary {
 
 const fallbackGeneralSupplier: PublicSupplierSummary = {
   id: "general-rfq",
-  businessName: "StonesDekho Trade Desk",
+  businessName: "StonesDekho",
   slug: null,
   businessType: "marketplace",
-  city: "Verified Network",
+  city: null,
   state: null,
   country: "India",
   website: null,

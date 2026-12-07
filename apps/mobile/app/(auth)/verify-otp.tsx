@@ -46,10 +46,10 @@ export default function VerifyOtpScreen() {
       behavior={Platform.OS === "ios" ? "padding" : undefined}
       style={styles.flex}
     >
-      <ScreenHeader title="Email Verification" subtitle="6-Digit OTP Verification" />
+      <ScreenHeader title="Verify email" subtitle="Enter the 6-digit code we emailed you" />
       <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
         <Card>
-          <Text style={TYPOGRAPHY.sectionTitle}>Enter Verification Code</Text>
+          <Text style={TYPOGRAPHY.sectionTitle}>Enter your code</Text>
           <Text style={[TYPOGRAPHY.caption, styles.desc]}>
             Enter the 6-digit verification code sent to your email address.
           </Text>
@@ -61,7 +61,7 @@ export default function VerifyOtpScreen() {
           ) : null}
 
           <Input
-            label="Email Address"
+            label="Email"
             required
             keyboardType="email-address"
             autoCapitalize="none"
@@ -70,7 +70,7 @@ export default function VerifyOtpScreen() {
           />
 
           <Input
-            label="6-Digit OTP Code"
+            label="6-digit code"
             required
             keyboardType="number-pad"
             maxLength={8}
@@ -80,7 +80,7 @@ export default function VerifyOtpScreen() {
           />
 
           <Button
-            title="Verify & Continue"
+            title="Verify and continue"
             fullWidth
             loading={loading}
             onPress={handleVerify}

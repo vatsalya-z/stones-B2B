@@ -27,13 +27,13 @@ export default async function SellerMessagesPage({
       <div className="space-y-6">
         <SectionHeading
           title="Buyer Messages"
-          subtitle="Complete your seller business profile to receive and respond to buyer stone enquiries and direct trade messages."
+          subtitle="Complete your business profile to get enquiries and messages from buyers."
         />
         <Card>
           <CardBody className="p-10">
             <EmptyState
-              title="Complete your Business Profile first"
-              description="Once your seller profile is created and verified, buyers can contact your business directly from your storefront, products, and enquiries."
+              title="Complete your business profile first"
+              description="Once your profile is set up, buyers can contact you from your profile and products."
               action={
                 <Link
                   href="/seller/profile"

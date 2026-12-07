@@ -69,16 +69,16 @@ export function PlanComparison({ data }: { data: SellerSubscriptionDetails }) {
           return (
             <div
               key={p.code}
-              className={`relative flex flex-col justify-between rounded-2xl border p-6 shadow-sm transition-all sm:p-8 ${
+              className={`relative flex flex-col justify-between rounded-xl border p-6 shadow-sm transition-all sm:p-8 ${
                 isCurrent
                   ? "border-stone-900 ring-2 ring-stone-900 bg-white"
                   : isPro
-                    ? "border-amber-300 bg-gradient-to-b from-amber-50/30 to-white"
+                    ? "border-amber-300 bg-white"
                     : "border-stone-200 bg-white"
               }`}
             >
               {isCurrent && (
-                <span className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-stone-900 px-3 py-0.5 text-xs font-semibold uppercase tracking-wider text-white">
+                <span className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-stone-900 px-3 py-0.5 text-xs font-semibold text-white">
                   Current Plan
                 </span>
               )}
@@ -101,7 +101,7 @@ export function PlanComparison({ data }: { data: SellerSubscriptionDetails }) {
 
                 <div className="mt-6 border-b border-t border-stone-100 py-4">
                   <div className="flex items-baseline gap-1">
-                    <span className="text-3xl font-bold tracking-tight text-stone-900">
+                    <span className="text-3xl font-bold text-stone-900">
                       {p.priceMonthly !== null ? `₹${p.priceMonthly}` : "Preview Access"}
                     </span>
                     {p.priceMonthly !== null && (
@@ -161,7 +161,7 @@ export function PlanComparison({ data }: { data: SellerSubscriptionDetails }) {
                 {isCurrent ? (
                   <button
                     disabled
-                    className="w-full rounded-lg bg-stone-100 py-2.5 text-xs font-semibold uppercase tracking-wider text-stone-500 cursor-default"
+                    className="w-full rounded-lg bg-stone-100 py-2.5 text-xs font-semibold text-stone-500 cursor-default"
                   >
                     Active on this Plan
                   </button>
@@ -169,7 +169,7 @@ export function PlanComparison({ data }: { data: SellerSubscriptionDetails }) {
                   <button
                     onClick={() => handleSelectPlan(p.code as "free" | "pro" | "enterprise")}
                     disabled={loading}
-                    className={`w-full rounded-lg py-2.5 text-xs font-semibold uppercase tracking-wider transition ${
+                    className={`w-full rounded-lg py-2.5 text-xs font-semibold  transition ${
                       isPro
                         ? "bg-amber-600 text-white hover:bg-amber-700 shadow-sm"
                         : isEnterprise

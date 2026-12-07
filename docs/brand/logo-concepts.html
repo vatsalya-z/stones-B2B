@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StonesDekho Logo Concepts</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a brand review sheet a studio sends a founder before the pick
+   IDEA a printed logo board — each mark shown big, tiny, on light, on dark, in the header
+   PICTURE the live header mock at the top wearing the selected mark and palette
+   COLOUR white sheet, ink text; the concepts carry the palette under review
+   TYPE Plus Jakarta Sans (wordmark + headings) + Inter (text)
+   LAYOUT laptop: header mock full width, palette bar, 3-col concept grid; phone: one column */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141413);--ink:light-dark(#1b1b1a,#f1efeb);--mute:light-dark(#5d5b57,#a9a6a0);--line:light-dark(#e6e4e0,#2c2b29);--card:light-dark(#ffffff,#1c1c1b);--soft:light-dark(#f6f5f3,#22211f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.wm{font-family:"Plus Jakarta Sans",Inter,system-ui,sans-serif}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(30px,4.4vw,46px);line-height:1.05;letter-spacing:-.02em;margin:0 0 10px;font-weight:800;text-wrap:balance}
+h2{font-size:24px;letter-spacing:-.01em;margin:0 0 6px}
+h3{font-size:18px;margin:0}
+p{margin:0 0 10px;max-width:70ch}
+.mute{color:var(--mute)}
+a{color:inherit}
+/* header mock */
+.mock{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card)}
+.mockbar{display:flex;align-items:center;gap:20px;padding:14px 20px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.mocknav{display:flex;gap:18px;font-size:14px;color:var(--mute);flex-wrap:wrap}
+.mockcta{margin-left:auto;background:var(--hi);color:#fff;font-weight:600;font-size:14px;padding:9px 16px;border-radius:8px;white-space:nowrap}
+.mockbody{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;padding:28px 20px;background:var(--soft)}
+.mockbody h3{font-size:clamp(22px,2.6vw,30px);line-height:1.1;letter-spacing:-.02em}
+.search{display:flex;margin-top:14px;border:1px solid var(--line);border-radius:10px;background:var(--card);overflow:hidden}
+.search span{flex:1;padding:12px 14px;color:var(--mute);font-size:14px}
+.search b{background:var(--ink-b);color:#fff;padding:12px 18px;font-size:14px;font-weight:600}
+.phone{justify-self:center;width:200px;border-radius:26px;border:6px solid #1b1b1a;background:#1b1b1a;padding:20px 14px;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.phone div{display:grid;gap:4px;justify-items:center;font-size:9px;color:#d9d6d0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;max-width:100%}
+.phone svg{width:36px;height:36px;border-radius:9px}
+.phone .ghost{width:36px;height:36px;border-radius:9px;background:#3a3936}
+/* palette bar */
+.bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:12px max(5vw,16px)}
+.pal{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 14px 8px 8px;font:500 14px Inter,sans-serif;cursor:pointer;min-height:44px}
+.pal i{display:flex;width:44px;height:22px;border-radius:999px;overflow:hidden}
+.pal i b{flex:1}
+.pal[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.pal:focus-visible,.card:focus-visible{outline:2px solid var(--hi);outline-offset:2px}
+/* concept grid */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:20px}
+.card{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:20px;display:grid;gap:16px;cursor:pointer;text-align:left;color:var(--ink);font:inherit}
+.card[aria-pressed=true]{border-color:var(--hi);box-shadow:0 0 0 2px var(--hi)}
+.top{display:flex;gap:16px;align-items:center}
+.top svg{width:96px;height:96px;flex:none}
+.tag{font-size:13px;color:var(--mute)}
+.rec{display:inline-block;font-size:12px;font-weight:600;color:var(--hi);margin-left:6px}
+.lock{display:flex;align-items:center;gap:10px;padding:14px;border-radius:10px}
+.lock svg{width:34px;height:34px;flex:none}
+.lock .wm{font-size:22px;font-weight:700;letter-spacing:-.02em;line-height:1}
+.light{background:#fff;border:1px solid #ecebe8}.light .wm{color:var(--ink-b)}
+.dark{background:#161615}.dark .wm{color:#f6f3ee}
+.wm em{font-style:normal;color:var(--hi)}
+.dark .wm em{color:var(--hi-d)}
+.sizes{display:flex;align-items:flex-end;gap:14px;font-size:12px;color:var(--mute)}
+.sizes div{display:grid;justify-items:center;gap:4px}
+.why{font-size:14px;margin:0}
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:20px}
+.note{border-top:2px solid var(--ink);padding-top:12px}
+.note p{font-size:15px}
+ul{margin:6px 0 0;padding-left:18px}li{margin-bottom:4px;font-size:15px}
+@media(max-width:700px){.mockbody{grid-template-columns:1fr}.mocknav{display:none}}
+@media (prefers-reduced-motion:no-preference){.card{transition:box-shadow .15s,border-color .15s}}
+</style>
+</head>
+<body>
+
+<section class="band">
+  <div class="wrap">
+    <h1>StonesDekho logo and icon concepts</h1>
+    <p class="mute">Six marks, each shown in four colour options. Choose a palette above the grid and tap a concept to try it in the header, app icon and favicon. Tell me the letter and palette you like (for example “C + Charcoal &amp; Terracotta”).</p>
+    <div class="mock" style="margin-top:20px" aria-label="Header preview">
+      <div class="mockbar">
+        <span class="lock" style="padding:0"><span id="mockMark"></span><span class="wm" style="font-size:22px;font-weight:700;letter-spacing:-.02em">Stones<em>Dekho</em></span></span>
+        <nav class="mocknav"><span>Categories</span><span>Suppliers</span><span>Stone hubs</span><span>Guides</span></nav>
+        <span class="mockcta">Get best price</span>
+      </div>
+      <div class="mockbody">
+        <div>
+          <h3>Find marble, granite and sandstone suppliers across India</h3>
+          <div class="search"><span>Search Makrana white marble, slabs, 18 mm…</span><b>Search</b></div>
+          <p class="mute" style="margin-top:12px;font-size:14px">Sample content for the preview.</p>
+        </div>
+        <div class="phone" aria-label="App icon on a phone home screen" id="phone"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="bar"><div class="wrap" id="pals" role="group" aria-label="Colour palette"></div></div>
+
+<section class="band">
+  <div class="wrap">
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section class="band" style="background:var(--soft)">
+  <div class="wrap">
+    <h2>What the research says</h2>
+    <p class="mute">How comparable Indian listing brands present themselves, and what a marketplace mark has to survive.</p>
+    <div class="notes" style="margin-top:16px">
+      <div class="note"><h3>Dekho-family brands</h3><p>CarDekho dropped the car drawn inside its old logo for an abstract mark (a circle with two cuts) so the brand could grow beyond one product, and built its group guidelines around trust and expertise, with one primary colour. A stone mark should likewise hint at stone without drawing a literal slab picture.</p></div>
+      <div class="note"><h3>B2B marketplaces</h3><p>IndiaMART positions on ease of doing business (“Bada Aasaan Hai”) and is recognised mainly by its wordmark. For a listing site, the name is read far more than the mark, so the wordmark must stay clean and legible; the mark mostly works as favicon and app icon.</p></div>
+      <div class="note"><h3>Small-size rules</h3><p>Favicons render at 16 and 32 px. The guidance is consistent: use a simple mark (not the wordmark), few colours, no fine lines, and test it small first. Every concept here is drawn on a 64 grid and previewed at 16 and 32 px below it.</p></div>
+      <div class="note"><h3>Choosing colours</h3><ul><li><b>Charcoal &amp; Terracotta</b>: earth, sandstone and fired clay; warm and trustworthy.</li><li><b>Quarry Green &amp; Sandstone</b>: natural and premium; stands apart from orange/red competitors.</li><li><b>Ink Blue &amp; Saffron</b>: classic Indian trade trust, highest familiarity.</li><li><b>Basalt &amp; Sindoor</b>: bold black and red, most striking on screen.</li></ul></div>
+    </div>
+    <p class="mute" style="margin-top:20px;font-size:14px">Sources: <a href="https://www.cardekho.com/india-car-news/cardekhos-new-logo-old-vs-new-23253.htm?amp=1">CarDekho new logo (2019)</a> · <a href="https://ajuniorvc.com/?p=7249">CarDekho rebrand notes</a> · <a href="https://s3images.coroflot.com/user_files/individual_files/original_pdf_333650_9jla2pkddiorgwpswfk7q8fm8.pdf">CarDekho Group brand guidelines (unverified PDF)</a> · <a href="https://corporate.indiamart.com/2019/11/27/indiamart-launches-brand-re-positioning-campaign-bada-aasaan-hai/">IndiaMART “Bada Aasaan Hai”</a> · <a href="https://brandfetch.com/ayushsafety.com">IndiaMART on Brandfetch</a> · <a href="https://dev.to/alphashark/what-makes-a-logo-work-at-16x16-pixels-c4i">What makes a logo work at 16×16</a> · <a href="https://webflow.com/blog/favicon-guide">Favicon guide</a></p>
+  </div>
+</section>
+
+<script>
+{
+const PALS=[
+  {id:"terra",name:"Charcoal & Terracotta",p:"#A84E31",l:"#FBF7F3",a:"#1F1E1C",ink:"#1F1E1C",hi:"#A84E31",hiD:"#E08A66"},
+  {id:"green",name:"Quarry Green & Sandstone",p:"#1F4D3F",l:"#F4EADB",a:"#C99A5B",ink:"#17302A",hi:"#1F6B55",hiD:"#D8B07A"},
+  {id:"saffron",name:"Ink Blue & Saffron",p:"#1B3A6B",l:"#FFFFFF",a:"#F08A24",ink:"#142B50",hi:"#D9731A",hiD:"#F5A24E"},
+  {id:"basalt",name:"Basalt & Sindoor",p:"#151515",l:"#FFFFFF",a:"#C8321E",ink:"#151515",hi:"#C8321E",hiD:"#F0614A"}
+];
+const tile='<rect width="64" height="64" rx="14" fill="var(--p)"/>';
+const C=[
+  {k:"A",name:"Quarry Steps",tag:"Three cut stone benches, like a quarry face",
+   why:"Reads as stone and supply at once; very clear at 16 px. Risk: close to generic “stairs” or chart icons.",
+   svg:tile+'<path d="M14 50V39H24V29H35V19H50V50Z" fill="var(--l)"/><path d="M14 39H50M24 29H50" stroke="var(--p)" stroke-width="2"/>'},
+  {k:"B",name:"Dekho Eye",tag:"An eye cut into a slab, with a marble vein",
+   why:"Carries the name: Dekho means look. Most ownable story; the vein keeps it about stone. Slightly busier at 16 px.",
+   svg:tile+'<path d="M10 33C18 19 46 19 54 33C46 47 18 47 10 33Z" fill="var(--l)"/><circle cx="32" cy="33" r="8.5" fill="var(--a)"/><circle cx="35" cy="30" r="2.4" fill="var(--l)"/><path d="M10 33C20 37 26 29 34 33S48 39 54 33" fill="none" stroke="var(--p)" stroke-width="1.6"/>'},
+  {k:"C",name:"Stone S",tag:"An S built from cut blocks with mortar joints",
+   why:"A letter mark like big marketplace brands use: own-able, sharp at every size, works as app icon. Says stone through the joints.",
+   svg:tile+'<g fill="var(--l)"><rect x="16" y="13" width="32" height="8" rx="1.5"/><rect x="16" y="23" width="11" height="6" rx="1.5"/><rect x="16" y="31" width="32" height="8" rx="1.5"/><rect x="37" y="41" width="11" height="6" rx="1.5"/><rect x="16" y="49" width="32" height="8" rx="1.5"/></g>'},
+  {k:"D",name:"Stone Pin",tag:"A map pin holding a cut stone",
+   why:"Says “find suppliers near the source” (Makrana, Kishangarh, Jalore). Good for stone-hub and city pages; pins are common in listing apps.",
+   svg:tile+'<path d="M32 8C21.5 8 14 15.6 14 26C14 39.5 32 57 32 57S50 39.5 50 26C50 15.6 42.5 8 32 8Z" fill="var(--l)"/><path d="M23 24L32 16L41 24L37.5 35H26.5Z" fill="var(--p)"/><path d="M23 24H41M32 16L29.5 35" stroke="var(--l)" stroke-width="1.5" fill="none"/>'},
+  {k:"E",name:"Facet Stone",tag:"A rough-cut stone with one coloured facet",
+   why:"Covers every category, from granite blocks to semi-precious stones. Premium and distinctive; the most “crafted” feel.",
+   svg:tile+'<path d="M13 36L21 17L40 12L53 25L49 46L29 53Z" fill="var(--l)"/><path d="M21 17L40 12L31 31Z" fill="var(--a)"/><path d="M31 31L13 36M31 31L53 25M31 31L49 46M31 31L29 53M31 31L21 17M31 31L40 12" stroke="var(--p)" stroke-width="1.6" fill="none"/>'},
+  {k:"F",name:"Slab Lens",tag:"A magnifier whose glass is a veined slab",
+   why:"Direct “search and see” meaning for a discovery site. Familiar, but search icons are widely used, so it is the least own-able.",
+   svg:tile+'<path d="M39 39L51 51" stroke="var(--l)" stroke-width="7" stroke-linecap="round"/><circle cx="28" cy="28" r="15" fill="var(--l)"/><path d="M15 31C21 25 27 34 33 27S40 24 42 25" fill="none" stroke="var(--p)" stroke-width="2"/><path d="M19 37C24 34 29 38 35 35" fill="none" stroke="var(--a)" stroke-width="1.6"/>'}
+];
+const mk=(c,cls)=>`<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${c.name} mark"${cls?` class="${cls}"`:''}>${c.svg}</svg>`;
+let pal=PALS[0],pick="C";
+try{const s=JSON.parse(localStorage.getItem("sd-logo")||"{}");if(s.p)pal=PALS.find(x=>x.id===s.p)||pal;if(s.c)pick=s.c}catch(e){}
+const root=document.documentElement;
+function applyPal(){
+  for(const [k,v] of Object.entries({"--p":pal.p,"--l":pal.l,"--a":pal.a,"--ink-b":pal.ink,"--hi":pal.hi,"--hi-d":pal.hiD}))root.style.setProperty(k,v);
+}
+function renderPals(){
+  document.getElementById("pals").innerHTML=PALS.map(x=>`<button type="button" class="pal" id="pal-${x.id}" data-p="${x.id}" aria-pressed="${x.id===pal.id}"><i><b style="background:${x.p}"></b><b style="background:${x.hi}"></b><b style="background:${x.l}"></b></i>${x.name}</button>`).join("");
+}
+function renderGrid(){
+  document.getElementById("grid").innerHTML=C.map(c=>`
+  <button type="button" class="card" id="c-${c.k}" data-c="${c.k}" aria-pressed="${c.k===pick}">
+    <div class="top">${mk(c)}<div><h3>${c.k}. ${c.name}${c.k==="C"?'<span class="rec">Recommended</span>':c.k==="B"?'<span class="rec">Runner-up</span>':''}</h3><div class="tag">${c.tag}</div></div></div>
+    <div class="lock light">${mk(c)}<span class="wm">Stones<em>Dekho</em></span></div>
+    <div class="lock dark">${mk(c)}<span class="wm">Stones<em>Dekho</em></span></div>
+    <div class="sizes"><div>${mk(c).replace('<svg','<svg width="16" height="16"')}16 px</div><div>${mk(c).replace('<svg','<svg width="32" height="32"')}32 px</div><div>${mk(c).replace('<svg','<svg width="48" height="48"')}48 px</div></div>
+    <p class="why">${c.why}</p>
+  </button>`).join("");
+}
+function renderMock(){
+  const c=C.find(x=>x.k===pick)||C[2];
+  document.getElementById("mockMark").innerHTML=mk(c).replace('<svg','<svg width="34" height="34"');
+  const others=["#3a3936","#3a3936","#3a3936","#3a3936","#3a3936","#3a3936","#3a3936"];
+  const names=["Maps","Mail","Photos","Notes","Bank","Chat","Camera"];
+  document.getElementById("phone").innerHTML=`<div>${mk(c)}StonesDekho</div>`+others.map((g,i)=>`<div><span class="ghost"></span>${names[i]}</div>`).join("");
+}
+function save(){try{localStorage.setItem("sd-logo",JSON.stringify({p:pal.id,c:pick}))}catch(e){}}
+function all(){applyPal();renderPals();renderGrid();renderMock()}
+document.getElementById("pals").addEventListener("click",e=>{const b=e.target.closest("[data-p]");if(!b)return;pal=PALS.find(x=>x.id===b.dataset.p);save();all()});
+document.getElementById("grid").addEventListener("click",e=>{const b=e.target.closest("[data-c]");if(!b)return;pick=b.dataset.c;save();renderGrid();renderMock();document.getElementById("mockMark").scrollIntoView({behavior:"smooth",block:"center"})});
+all();
+}
+</script>
+</body>
+</html>

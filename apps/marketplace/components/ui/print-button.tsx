@@ -8,7 +8,7 @@ interface PrintButtonProps {
 }
 
 export function PrintButton({
-  label = "Print Pro-Forma Order",
+  label = "Print order",
   className,
 }: PrintButtonProps) {
   return (

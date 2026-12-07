@@ -26,7 +26,7 @@ export default function AdminError({
           />
         </svg>
       </div>
-      <h2 className="mt-4 text-base font-bold text-white">Administrative Operation Failed</h2>
+      <h2 className="mt-4 text-base font-bold text-white">Something went wrong</h2>
       <p className="mt-2 max-w-md text-xs text-stone-400">
         {error.message || "An unexpected error occurred while processing administrative data."}
       </p>

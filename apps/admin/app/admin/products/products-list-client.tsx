@@ -37,7 +37,7 @@ function AdminProductThumbnail({
       );
     }
     return (
-      <div className="flex h-full w-full items-center justify-center text-[9px] text-stone-600">
+      <div className="flex h-full w-full items-center justify-center text-xs text-stone-600">
         No Img
       </div>
     );
@@ -194,7 +194,7 @@ export function ProductsListClient({ products }: { products: AdminProductRow[] }
       <div className="overflow-hidden rounded-xl border border-stone-800 bg-stone-900/60">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
-            <thead className="border-b border-stone-800 bg-stone-950/60 text-[11px] uppercase tracking-wider text-stone-400">
+            <thead className="border-b border-stone-800 bg-stone-950/60 text-xs text-stone-400">
               <tr>
                 <th className="py-3.5 px-4 w-10">
                   <input
@@ -254,13 +254,13 @@ export function ProductsListClient({ products }: { products: AdminProductRow[] }
                             >
                               {p.name}
                             </Link>
-                            <p className="text-[11px] text-stone-500 font-mono">/{p.slug}</p>
+                            <p className="text-xs text-stone-500 font-mono">/{p.slug}</p>
                           </div>
                         </div>
                       </td>
                       <td className="py-3.5 px-4">
                         <div>{p.category?.name || "Uncategorized"}</div>
-                        <div className="text-[11px] text-stone-500">{p.stone_type || "Natural Stone"}</div>
+                        <div className="text-xs text-stone-500">{p.stone_type || "Natural Stone"}</div>
                       </td>
                       <td className="py-3.5 px-4">
                         {p.seller ? (

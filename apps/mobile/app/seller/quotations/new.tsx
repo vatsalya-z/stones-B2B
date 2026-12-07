@@ -30,7 +30,7 @@ export default function SellerCreateQuotationScreen() {
   const [shippingCharges, setShippingCharges] = useState("0");
   const [validUntil, setValidUntil] = useState("");
   const [terms, setTerms] = useState(
-    "Payment Terms: 100% via StonesDekho Escrow\nDelivery Terms: Ex-Works / Dispatch within 14 days",
+    "Payment terms: \nDelivery terms: Ex-works, dispatch within 14 days",
   );
   const [saving, setSaving] = useState(false);
   const [err, setErr] = useState<string | null>(null);
@@ -170,14 +170,14 @@ export default function SellerCreateQuotationScreen() {
             <Text style={styles.breakdownVal}>{formatMoneyAmount(taxNum, "INR")}</Text>
           </View>
           <View style={styles.breakdownRow}>
-            <Text style={styles.breakdownLabel}>Freight & Crating</Text>
+            <Text style={styles.breakdownLabel}>Freight</Text>
             <Text style={styles.breakdownVal}>{formatMoneyAmount(freightNum, "INR")}</Text>
           </View>
 
           <View style={styles.grandRow}>
             <View>
-              <Text style={styles.grandLabel}>Grand Commercial Total</Text>
-              <Text style={styles.escrowSub}>Settlement governed via Payment Model B</Text>
+              <Text style={styles.grandLabel}>Total</Text>
+              <Text style={styles.escrowSub}>Including tax and freight</Text>
             </View>
             <Text style={styles.totalAmt}>{formatMoneyAmount(previewTotal, "INR")}</Text>
           </View>

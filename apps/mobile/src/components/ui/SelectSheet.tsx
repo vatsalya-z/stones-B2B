@@ -204,7 +204,7 @@ const styles = StyleSheet.create({
     marginBottom: 4,
   },
   optionSelected: {
-    backgroundColor: "#E6F2ED",
+    backgroundColor: "#EEF6F2",
   },
   optionTextWrap: {
     flex: 1,

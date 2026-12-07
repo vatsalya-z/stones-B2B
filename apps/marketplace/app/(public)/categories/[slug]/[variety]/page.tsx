@@ -26,7 +26,7 @@ export async function generateMetadata({ params }: VarietyPageProps): Promise<Me
   ]);
 
   if (!parent || !child) {
-    return { title: "Stone Variety Not Found" };
+    return { title: "Variety not found" };
   }
 
   const title =
@@ -35,7 +35,7 @@ export async function generateMetadata({ params }: VarietyPageProps): Promise<Me
   const description =
     child.seo_description ||
     child.description ||
-    `Source verified ${child.name} (${parent.name}) direct from Indian quarries and stone processors. Request quotes for slabs, tiles, blocks and custom cut sizes.`;
+    `${child.name} (${parent.name}) slabs, tiles and blocks from Indian suppliers. Compare listings and ask suppliers for prices.`;
 
   return {
     title,
@@ -91,45 +91,42 @@ export default async function VarietyDetailPage({ params }: VarietyPageProps) {
         />
 
         {/* Variety Hero */}
-        <div className="relative overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-card">
+        <div className="relative overflow-hidden rounded-lg border border-stone-200 bg-white">
           <div className="grid grid-cols-1 lg:grid-cols-12">
             <div className="p-6 sm:p-10 lg:col-span-7 flex flex-col justify-center space-y-4">
-              <div className="inline-flex items-center gap-2 self-start rounded-full bg-amber-100/80 px-3 py-1 text-xs font-semibold text-amber-800 border border-amber-200">
-                <span>{parent.name} Variety</span>
-                <span>•</span>
-                <span>{enabledForms.length} Supply Forms</span>
-              </div>
+              <p className="text-sm font-medium text-brand-700">{parent.name}</p>
 
-              <h1 className="text-3xl font-bold tracking-tight text-stone-900 sm:text-4xl">
+              <h1 className="text-3xl font-bold text-stone-900 sm:text-4xl">
                 {child.name}
               </h1>
 
               <p className="text-base text-stone-600 leading-relaxed max-w-2xl">
                 {child.description ||
-                  `Direct B2B sourcing of ${child.name} (${parent.name}) from verified quarry owners and export processors across India.`}
+                  `${child.name} (${parent.name}) slabs, tiles and blocks from Indian suppliers.`}
               </p>
 
               <div className="pt-2 flex flex-wrap gap-3">
                 <Link
-                  href={`/request-quote?category=${encodeURIComponent(child.name)}`}
-                  className="btn-accent"
+                  href={`/request-quote?material=${encodeURIComponent(child.name)}`}
+                  className="inline-flex h-11 items-center rounded-lg bg-brand-600 px-5 text-sm font-semibold text-white hover:bg-brand-700"
                 >
-                  Request a Quote
+                  Get quotes
                 </Link>
                 <Link
-                  href={`/suppliers?category=${parent.slug}`}
-                  className="btn-secondary"
+                  href={`/suppliers?q=${encodeURIComponent(parent.name)}`}
+                  className="inline-flex h-11 items-center rounded-lg border border-stone-300 bg-white px-5 text-sm font-semibold text-stone-800 hover:bg-stone-100"
                 >
-                  Contact Suppliers
+                  Find suppliers
                 </Link>
               </div>
             </div>
 
-            <div className="relative aspect-[16/10] lg:aspect-auto lg:col-span-5 bg-stone-100">
+            <div className="relative aspect-[16/10] bg-stone-100 lg:col-span-5 lg:aspect-auto lg:min-h-[300px]">
               {heroImage && (
                 <Image
                   src={heroImage}
                   alt={`${child.name} ${parent.name} natural stone`}
+                  sizes="(max-width: 1024px) 100vw, 520px"
                   fill
                   className="object-cover"
                   priority
@@ -143,11 +140,8 @@ export default async function VarietyDetailPage({ params }: VarietyPageProps) {
         {/* Product Forms Selector */}
         <section className="space-y-4">
           <div>
-            <span className="text-[11px] font-bold uppercase tracking-wider text-amber-700">
-              Available Product Forms
-            </span>
             <h2 className="text-xl sm:text-2xl font-bold text-stone-900 mt-0.5">
-              Browse {child.name} by Form
+              {child.name} by product type
             </h2>
           </div>
 
@@ -156,21 +150,18 @@ export default async function VarietyDetailPage({ params }: VarietyPageProps) {
               <Link
                 key={form.slug}
                 href={`/categories/${parent.slug}/${child.slug}/${form.slug}`}
-                className="group rounded-2xl border border-stone-200 bg-white p-5 shadow-2xs hover:border-amber-400 hover:shadow-card transition-all flex flex-col justify-between"
+                className="group flex flex-col justify-between rounded-lg border border-stone-200 bg-white p-5 transition-colors hover:border-brand-400"
               >
                 <div>
-                  <span className="inline-block rounded-full bg-amber-50 border border-amber-200 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-amber-800">
-                    {child.name}
-                  </span>
-                  <h3 className="mt-2.5 text-lg font-bold text-stone-900 group-hover:text-amber-800 transition-colors">
+                  <h3 className="text-base font-semibold text-stone-900 group-hover:text-brand-700">
                     {form.name}
                   </h3>
-                  <p className="mt-1 text-xs text-stone-500 leading-relaxed">
+                  <p className="mt-1 text-sm text-stone-600">
                     {form.description}
                   </p>
                 </div>
-                <span className="mt-4 inline-flex items-center gap-1 text-xs font-bold text-amber-800">
-                  Explore {form.name} →
+                <span className="mt-4 text-sm font-semibold text-brand-700">
+                  See {form.name.toLowerCase()} →
                 </span>
               </Link>
             ))}
@@ -181,24 +172,21 @@ export default async function VarietyDetailPage({ params }: VarietyPageProps) {
         <section className="space-y-5">
           <div>
             <h2 className="text-xl font-bold text-stone-900">
-              {child.name} Listed Lots ({total})
+              {child.name} products ({total})
             </h2>
-            <p className="text-xs text-stone-500">
-              Verified quarry &amp; processor lots — click Request Quote for best project pricing
-            </p>
           </div>
 
           {products.length === 0 ? (
-            <div className="rounded-2xl border border-stone-200 bg-white p-8">
+            <div className="rounded-lg border border-stone-200 bg-stone-50 p-8">
               <EmptyState
-                title={`Direct Sourcing for ${child.name}`}
-                description={`We source ${child.name} (${parent.name}) directly from verified Indian quarries in ${enabledForms.map((f) => f.name).join(", ")}. Submit your BOQ or dimensions to receive supplier quotes.`}
+                title={`No ${child.name} listings yet`}
+                description={`Post your requirement and we will share it with suppliers who deal in ${parent.name}.`}
                 action={
                   <Link
-                    href={`/request-quote?category=${encodeURIComponent(child.name)}`}
-                    className="btn-accent"
+                    href={`/request-quote?material=${encodeURIComponent(child.name)}`}
+                    className="inline-flex h-10 items-center rounded-lg bg-brand-600 px-4 text-sm font-semibold text-white hover:bg-brand-700"
                   >
-                    Get Best Price / Send RFQ
+                    Post a requirement
                   </Link>
                 }
               />
@@ -241,13 +229,13 @@ export default async function VarietyDetailPage({ params }: VarietyPageProps) {
           <section className="space-y-4">
             <div className="flex items-center justify-between">
               <h2 className="text-lg font-bold text-stone-900">
-                More {parent.name} Varieties
+                More {parent.name} varieties
               </h2>
               <Link
                 href={`/categories/${parent.slug}`}
-                className="text-xs font-bold text-amber-800 hover:underline"
+                className="text-sm font-semibold text-brand-700 hover:underline"
               >
-                View all {parent.name} →
+                All {parent.name}
               </Link>
             </div>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">

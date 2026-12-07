@@ -74,10 +74,10 @@ export default async function SellerProductsPage({
       {/* Header */}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-wider text-amber-700">
+          <p className="text-xs font-semibold text-amber-700">
             Catalogue
           </p>
-          <h1 className="mt-1 text-2xl font-bold tracking-tight text-stone-900 sm:text-3xl">
+          <h1 className="mt-1 text-2xl font-bold text-stone-900 sm:text-3xl">
             Product Management
           </h1>
           <p className="mt-1 text-sm text-stone-600">
@@ -128,7 +128,7 @@ export default async function SellerProductsPage({
                   <span>{tab.label}</span>
                   <span
                     className={cn(
-                      "rounded-full px-1.5 py-0.2 text-[11px]",
+                      "rounded-full px-1.5 py-0.2 text-xs",
                       selected ? "bg-white/20 text-white" : "bg-stone-100 text-stone-600",
                     )}
                   >

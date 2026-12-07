@@ -1,5 +1,6 @@
 "use client";
 
+import { BrandLogo } from "@stone/ui";
 import { useState, useRef, useEffect } from "react";
 import { createPortal } from "react-dom";
 import { X, CheckCircle2, Lock, Mail, Phone, Loader2, ArrowRight } from "lucide-react";
@@ -196,7 +197,7 @@ export function BuyerSignInModal({
 
   return createPortal(
     <div
-      className="fixed inset-0 z-[9999] flex items-center justify-center p-4 overflow-y-auto bg-stone-950/70 backdrop-blur-xs animate-in fade-in duration-200"
+      className="fixed inset-0 z-[9999] flex items-center justify-center p-4 overflow-y-auto bg-stone-950/70 animate-in fade-in duration-200"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
@@ -206,7 +207,7 @@ export function BuyerSignInModal({
       {/* Modal Dialog Card (Matches StonesDekho Obsidian & Warm Amber Theme) */}
       <div className="relative w-full max-w-[440px] my-auto bg-white rounded-2xl sm:rounded-3xl shadow-2xl overflow-hidden border border-stone-200 animate-in zoom-in-95 duration-200">
         {/* Top Accent Gold Strip */}
-        <div className="h-1.5 w-full bg-gradient-to-r from-amber-600 via-amber-400 to-amber-600" />
+        <div className="h-1.5 w-full bg-amber-600 hover:bg-amber-700" />
 
         {/* 1. Header (Deep Obsidian Stone 950 with Warm Amber Accents) */}
         <div className="relative bg-stone-950 px-6 py-5 text-white border-b border-stone-800">
@@ -267,7 +268,6 @@ export function BuyerSignInModal({
         <div className="p-6">
           {error && (
             <div className="mb-4 p-3 text-xs bg-red-50 border border-red-200 text-red-700 rounded-xl flex items-center gap-2">
-              <span className="text-sm">⚠️</span>
               <span>{error}</span>
             </div>
           )}
@@ -339,7 +339,7 @@ export function BuyerSignInModal({
                     OTP sent to <strong>+91 {phone}</strong>.
                     {testOtpHint && (
                       <span className="block mt-1 text-[11px] text-amber-800">
-                        ⚡ Demo OTP: <strong>{testOtpHint}</strong>
+                        Demo OTP: <strong>{testOtpHint}</strong>
                       </span>
                     )}
                   </div>
@@ -449,22 +449,10 @@ export function BuyerSignInModal({
 
           {/* 4. Bottom Branding (StonesDekho Logo with Amber accent) */}
           <div className="mt-4 pt-3 flex items-center justify-between border-t border-stone-100">
-            <span className="text-[10px] text-stone-400 font-medium">
+            <span className="text-xs text-stone-400 font-medium">
               Verified B2B Stone Network
             </span>
-            <div className="flex items-center gap-1.5">
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                viewBox="0 0 24 24"
-                fill="currentColor"
-                className="h-4 w-4 text-amber-600"
-              >
-                <path d="M12.378 1.602a.75.75 0 0 0-.756 0L3 6.632l9 5.25 9-5.25-8.622-5.03ZM21.75 7.93l-9 5.25v9l8.628-5.032a.75.75 0 0 0 .372-.648V7.93ZM11.25 22.18v-9l-9-5.25v8.57a.75.75 0 0 0 .372.648l8.628 5.033Z" />
-              </svg>
-              <span className="text-xs font-extrabold tracking-tight text-stone-900">
-                Stones<span className="text-amber-600">Dekho</span>
-              </span>
-            </div>
+            <BrandLogo markSize={20} textClassName="text-sm" />
           </div>
         </div>
       </div>

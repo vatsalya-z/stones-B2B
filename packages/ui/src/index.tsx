@@ -21,7 +21,7 @@ export function Badge({ className, variant = "default", ...props }: BadgeProps) 
     default: "bg-stone-900 text-white",
     secondary: "bg-stone-100 text-stone-700",
     success: "bg-green-50 text-green-700 ring-1 ring-inset ring-green-600/20",
-    warning: "bg-amber-50 text-amber-700 ring-1 ring-inset ring-amber-600/20",
+    warning: "bg-warn-50 text-warn-700 ring-1 ring-inset ring-warn-600/20",
     destructive: "bg-red-50 text-red-700 ring-1 ring-inset ring-red-600/20",
     outline: "border border-stone-300 text-stone-700 bg-white",
   };
@@ -459,4 +459,5 @@ export function VerifiedBadge({
 // Shared Status Badges & Formatters
 // ---------------------------------------------------------------------------
 export * from "./status-badges";
+export * from "./brand";
 

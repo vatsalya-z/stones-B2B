@@ -463,7 +463,7 @@ const styles = StyleSheet.create({
     borderColor: COLORS.accentBorder,
   },
   matText: { fontFamily: FONTS.bodyMedium, fontSize: 11, color: COLORS.textSecondary },
-  matTextActive: { color: "#8A5E14", fontFamily: FONTS.bodySemiBold },
+  matTextActive: { color: "#8E6535", fontFamily: FONTS.bodySemiBold },
   errBanner: {
     flexDirection: "row",
     alignItems: "center",
@@ -492,7 +492,7 @@ const styles = StyleSheet.create({
     right: 0,
     bottom: 0,
     height: 54,
-    backgroundColor: "rgba(8,48,46,0.28)",
+    backgroundColor: "rgba(31,77,63,0.28)",
   },
   mediaTopRow: {
     position: "absolute",
@@ -507,7 +507,7 @@ const styles = StyleSheet.create({
     position: "absolute",
     bottom: SPACING.xs,
     left: SPACING.xs,
-    backgroundColor: "rgba(8,48,46,0.82)",
+    backgroundColor: "rgba(31,77,63,0.82)",
     borderRadius: RADII.xs,
     paddingHorizontal: 8,
     paddingVertical: 3,

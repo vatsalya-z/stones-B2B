@@ -46,7 +46,7 @@ export default async function AdminReportsPage({ searchParams }: ReportsPageProp
       {/* Header */}
       <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-white">Platform Analytics & Reports</h1>
+          <h1 className="text-2xl font-bold text-white">Analytics</h1>
           <p className="mt-1 text-xs text-stone-400">
             Real-time PostgreSQL aggregated metrics, time series trends, and category performance.
           </p>
@@ -94,7 +94,7 @@ export default async function AdminReportsPage({ searchParams }: ReportsPageProp
         />
 
         <SvgLineAreaChart
-          title="Buyer Enquiries & RFQs Volume"
+          title="Enquiries and requirements"
           subtitle={`Commercial stone requirements submitted in the last ${days} days`}
           data={enquiryChartData}
           accent="purple"
@@ -104,22 +104,22 @@ export default async function AdminReportsPage({ searchParams }: ReportsPageProp
       {/* Status Distributions Grid */}
       <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
         <SvgDonutChart
-          title="Supplier Verification States"
+          title="Suppliers by verification status"
           subtitle="All onboarded suppliers"
           data={data.sellerDist.map((d) => ({ label: d.label, total: Number(d.total) }))}
           totalLabel="Suppliers"
         />
 
         <SvgDonutChart
-          title="Product Moderation States"
+          title="Products by review status"
           subtitle="All catalogue items"
           data={data.productDist.map((d) => ({ label: d.label, total: Number(d.total) }))}
           totalLabel="Products"
         />
 
         <SvgDonutChart
-          title="Enquiry Lifecycle Distribution"
-          subtitle="All RFQs & direct enquiries"
+          title="Enquiries by status"
+          subtitle="Requirements and direct enquiries"
           data={data.enquiryDist.map((d) => ({ label: d.label, total: Number(d.total) }))}
           totalLabel="Enquiries"
         />
@@ -128,8 +128,8 @@ export default async function AdminReportsPage({ searchParams }: ReportsPageProp
       {/* Category Performance Bar Chart */}
       <div>
         <SvgBarChart
-          title="Stone Catalogue Distribution by Category"
-          subtitle="Total product listings mapped per natural stone category"
+          title="Products by category"
+          subtitle="Number of listings in each category"
           data={categoryBarData}
           barColor="fill-amber-500"
         />

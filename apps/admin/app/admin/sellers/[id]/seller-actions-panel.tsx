@@ -107,7 +107,7 @@ export function SellerActionsPanel({
 
   return (
     <div className="rounded-xl border border-stone-800 bg-stone-900/60 p-5">
-      <h3 className="text-sm font-semibold text-white">Administrator Moderation Actions</h3>
+      <h3 className="text-sm font-semibold text-white">Moderation actions</h3>
       <p className="mt-1 text-xs text-stone-400">
         Review documentation, adjust verification state, or restrict platform capabilities.
       </p>
@@ -323,7 +323,7 @@ export function DocumentReviewButtons({ documentId }: { documentId: string }) {
         type="button"
         disabled={loading}
         onClick={() => handleReview("approved")}
-        className="rounded bg-emerald-500/20 px-2 py-0.5 text-[10px] font-semibold text-emerald-400 hover:bg-emerald-500/30 transition-colors"
+        className="rounded bg-emerald-500/20 px-2 py-0.5 text-xs font-semibold text-emerald-400 hover:bg-emerald-500/30 transition-colors"
       >
         Approve Doc
       </button>
@@ -331,7 +331,7 @@ export function DocumentReviewButtons({ documentId }: { documentId: string }) {
         type="button"
         disabled={loading}
         onClick={() => handleReview("rejected")}
-        className="rounded bg-red-500/20 px-2 py-0.5 text-[10px] font-semibold text-red-400 hover:bg-red-500/30 transition-colors"
+        className="rounded bg-red-500/20 px-2 py-0.5 text-xs font-semibold text-red-400 hover:bg-red-500/30 transition-colors"
       >
         Reject Doc
       </button>

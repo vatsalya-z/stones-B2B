@@ -41,7 +41,7 @@ export function ContactSupplierModal({
       <button
         type="button"
         onClick={handleOpen}
-        className="inline-flex items-center justify-center gap-2 rounded-xl border border-stone-300 bg-white px-5 py-2.5 text-sm font-semibold text-stone-800 shadow-xs transition-colors hover:bg-stone-50 active:scale-[0.98]"
+        className="inline-flex h-11 items-center justify-center gap-2 rounded-lg border border-stone-300 bg-white px-5 text-sm font-semibold text-stone-800 transition-colors hover:bg-stone-100"
       >
         <svg
           className="h-4 w-4 text-stone-600"
@@ -56,7 +56,7 @@ export function ContactSupplierModal({
             d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"
           />
         </svg>
-        <span>Contact Factory</span>
+        <span>Contact supplier</span>
       </button>
 
       {/* Modal Dialog */}
@@ -69,13 +69,13 @@ export function ContactSupplierModal({
         >
           {/* Backdrop */}
           <div
-            className="fixed inset-0 bg-stone-950/60 backdrop-blur-xs transition-opacity"
+            className="fixed inset-0 bg-stone-950/60 transition-opacity"
             onClick={handleClose}
             aria-hidden="true"
           />
 
           {/* Modal Container */}
-          <div className="relative w-full max-w-xl max-h-[92vh] flex flex-col rounded-2xl bg-white shadow-2xl border border-stone-200 overflow-hidden">
+          <div className="relative w-full max-w-xl max-h-[92vh] flex flex-col rounded-lg bg-white shadow-2xl border border-stone-200 overflow-hidden">
             {/* Header */}
             <div className="flex items-center justify-between border-b border-stone-200 px-6 py-4 bg-stone-50/70">
               <div>
@@ -83,7 +83,7 @@ export function ContactSupplierModal({
                   Contact {sellerName}
                 </h2>
                 <p className="text-xs text-stone-500">
-                  Direct Factory Trade Sourcing • Direct Quotations
+                  Your enquiry goes straight to the supplier.
                 </p>
               </div>
               <button
@@ -108,29 +108,29 @@ export function ContactSupplierModal({
                       <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5" />
                     </svg>
                   </div>
-                  <h3 className="text-lg font-bold text-stone-900">Enquiry Transmitted Successfully</h3>
+                  <h3 className="text-lg font-bold text-stone-900">Enquiry sent</h3>
                   <p className="text-sm text-stone-600 max-w-md mx-auto leading-relaxed">
                     Your sourcing requirement has been sent directly to{" "}
-                    <span className="font-semibold text-stone-800">{sellerName}</span> and recorded with the StonesDekho Trade Desk.
+                    <span className="font-semibold text-stone-800">{sellerName}</span>.
                   </p>
                   <div className="inline-block rounded-lg bg-stone-100 border border-stone-200 px-4 py-2 text-xs font-mono font-semibold text-stone-800">
                     Ref ID: {state.referenceNumber}
                   </div>
 
                   {state.isGuest && (
-                    <div className="mt-4 rounded-xl border border-amber-200 bg-amber-50/80 p-4 text-left space-y-2">
-                      <p className="text-xs font-semibold text-amber-900">
-                        Want real-time quotation tracking?
+                    <div className="mt-4 rounded-lg border border-brand-200 bg-brand-50 p-4 text-left space-y-2">
+                      <p className="text-sm font-semibold text-brand-900">
+                        Track replies in one place
                       </p>
-                      <p className="text-xs text-amber-800 leading-relaxed">
-                        Create a free verified Buyer Account to compare incoming quotations side-by-side, inspect crate packaging details, and track shipment dispatch.
+                      <p className="text-sm text-brand-800 leading-relaxed">
+                        Create a buyer account to see supplier replies and quotes in your dashboard.
                       </p>
                       <div className="pt-1">
                         <Link
                           href="/register"
-                          className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-900 hover:text-amber-950 hover:underline"
+                          className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-700 hover:underline"
                         >
-                          Register Free as a Stone Buyer →
+                          Create a buyer account →
                         </Link>
                       </div>
                     </div>
@@ -140,7 +140,7 @@ export function ContactSupplierModal({
                     <button
                       type="button"
                       onClick={handleClose}
-                      className="inline-flex items-center justify-center rounded-xl bg-stone-900 px-6 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-stone-800"
+                      className="inline-flex items-center justify-center rounded-lg bg-brand-600 px-6 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-brand-700"
                     >
                       Done
                     </button>
@@ -160,7 +160,7 @@ export function ContactSupplierModal({
                   </div>
 
                   {state.error && (
-                    <div className="rounded-xl border border-red-200 bg-red-50 p-3 text-xs font-medium text-red-700">
+                    <div className="rounded-lg border border-red-200 bg-red-50 p-3 text-xs font-medium text-red-700">
                       {state.error}
                     </div>
                   )}
@@ -306,12 +306,12 @@ export function ContactSupplierModal({
                   {/* Delivery Location / Port */}
                   <div>
                     <label className="block text-xs font-semibold text-stone-700 mb-1">
-                      Target Delivery Destination / Sea Port (Optional)
+                      Delivery city / port (optional)
                     </label>
                     <input
                       type="text"
                       name="delivery_location"
-                      placeholder="e.g. Mundra Port (FOB) or Delhi Site Delivery"
+                      placeholder="e.g. Jaipur, Delhi NCR"
                       className="input-base"
                     />
                     {state.fieldErrors?.deliveryLocation && (
@@ -341,14 +341,14 @@ export function ContactSupplierModal({
                     <button
                       type="button"
                       onClick={handleClose}
-                      className="rounded-xl px-4 py-2.5 text-xs font-semibold text-stone-700 hover:bg-stone-100"
+                      className="rounded-lg px-4 py-2.5 text-xs font-semibold text-stone-700 hover:bg-stone-100"
                     >
                       Cancel
                     </button>
                     <button
                       type="submit"
                       disabled={isPending}
-                      className="inline-flex items-center justify-center gap-2 rounded-xl bg-stone-900 px-5 py-2.5 text-xs font-semibold text-white shadow-sm transition-colors hover:bg-stone-800 disabled:opacity-50"
+                      className="inline-flex items-center justify-center gap-2 rounded-lg bg-brand-600 px-5 py-2.5 text-xs font-semibold text-white shadow-sm transition-colors hover:bg-brand-700 disabled:opacity-50"
                     >
                       {isPending ? (
                         <>

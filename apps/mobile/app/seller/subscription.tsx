@@ -123,14 +123,14 @@ export default function SellerSubscriptionScreen() {
                   </View>
                   <Text style={styles.planPrice}>
                     {plan.price_monthly === null
-                      ? "Managed Desk"
+                      ? "Contact us"
                       : `${formatMoneyAmount(plan.price_monthly, plan.currency)}/mo`}
                   </Text>
                 </View>
               );
             })}
             <Text style={[TYPOGRAPHY.caption, { marginTop: SPACING.sm }]}>
-              Plan upgrades & promotional grants are activated by StonesDekho Trade Operations in compliance with server billing governance.
+              Plan changes are made by the StonesDekho team. Contact us to change your plan.
             </Text>
           </Card>
 
@@ -185,7 +185,7 @@ const styles = StyleSheet.create({
   },
   planItemTitle: { fontFamily: FONTS.bodySemiBold, fontSize: 15, color: COLORS.textPrimary },
   planLimits: { fontFamily: FONTS.bodyMedium, fontSize: 12, color: COLORS.primary, marginTop: 4 },
-  planPrice: { fontFamily: FONTS.bodyBold, fontSize: 12, color: "#8A5E14", fontVariant: ["tabular-nums"] },
+  planPrice: { fontFamily: FONTS.bodyBold, fontSize: 12, color: "#8E6535", fontVariant: ["tabular-nums"] },
   evRow: { paddingVertical: 8, borderTopWidth: 1, borderTopColor: COLORS.stoneBeige },
   evType: { fontFamily: FONTS.bodySemiBold, fontSize: 12, color: COLORS.textPrimary },
 });

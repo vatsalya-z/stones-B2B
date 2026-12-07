@@ -1,16 +1,18 @@
 import type { Metadata } from "next";
 import { Breadcrumb } from "@stone/ui";
 import { ContactForm } from "./contact-form";
+import { DEFAULT_OG_IMAGE } from "@/lib/seo-defaults";
 
 export const metadata: Metadata = {
-  title: "Contact Us — Trade Desk",
+  title: "Contact Us",
   description:
-    "Get in touch with the StonesDekho trade desk in Jaipur, Rajasthan for bulk sourcing support, platform inquiries, or supplier onboarding assistance.",
+    "Contact StonesDekho for help with buying, your account, or listing as a supplier.",
   alternates: {
     canonical: "/contact",
   },
   openGraph: {
-    title: "Contact Us — StonesDekho Trade Desk",
+    images: [DEFAULT_OG_IMAGE],
+    title: "Contact StonesDekho",
     description:
       "Get in touch with the StonesDekho team for support, platform inquiries, or supplier onboarding assistance.",
     url: "/contact",
@@ -52,7 +54,7 @@ export default function ContactPage() {
         />
         <header>
           <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-stone-900">
-            Contact Our Trade Desk
+            Contact us
           </h1>
           <p className="mt-2 text-sm sm:text-base text-stone-600">
             Assisting architects, builders, and stone exporters with enterprise sourcing.

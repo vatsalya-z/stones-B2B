@@ -83,10 +83,10 @@ export default function SignUpScreen() {
         keyboardShouldPersistTaps="handled"
       >
         <View style={styles.headerBlock}>
-          <Text style={TYPOGRAPHY.overline}>ENROLLMENT</Text>
-          <Text style={[TYPOGRAPHY.heroTitle, styles.title]}>Create Your Account</Text>
+          <Text style={TYPOGRAPHY.overline}>STONESDEKHO</Text>
+          <Text style={[TYPOGRAPHY.heroTitle, styles.title]}>Create your account</Text>
           <Text style={TYPOGRAPHY.caption}>
-            Choose your primary B2B trade role. Dual-role authorization is managed securely on the server.
+            Are you buying stone or selling it?
           </Text>
         </View>
 
@@ -117,7 +117,7 @@ export default function SignUpScreen() {
                       value === "buyer" && styles.roleTextActive,
                     ]}
                   >
-                    Buyer / Architect
+                    Buyer
                   </Text>
                 </Pressable>
 
@@ -141,7 +141,7 @@ export default function SignUpScreen() {
                       value === "seller" && styles.roleTextActive,
                     ]}
                   >
-                    Quarry / Seller
+                    Supplier
                   </Text>
                 </Pressable>
               </View>
@@ -149,8 +149,8 @@ export default function SignUpScreen() {
           />
           <Text style={styles.roleHelper}>
             {accountType === "seller"
-              ? "Opens Quarry & Supplier Portal to list stone lots, reply to RFQs, and manage orders."
-              : "Opens StonesDekho Sourcing Marketplace to discover blocks/slabs and request quotes."}
+              ? "List your stone, reply to buyer requirements and manage orders."
+              : "Find stone, post requirements and compare supplier quotes."}
           </Text>
 
           {serverError ? (
@@ -165,9 +165,9 @@ export default function SignUpScreen() {
             name="fullName"
             render={({ field: { onChange, onBlur, value } }) => (
               <Input
-                label={accountType === "seller" ? "Owner / Contact Person Name" : "Full Name"}
+                label={accountType === "seller" ? "Contact person name" : "Full name"}
                 required
-                placeholder="e.g. Vikram Singh Rathore"
+                placeholder="Your name"
                 value={value}
                 onChangeText={onChange}
                 onBlur={onBlur}
@@ -181,7 +181,7 @@ export default function SignUpScreen() {
             name="email"
             render={({ field: { onChange, onBlur, value } }) => (
               <Input
-                label="Business Email"
+                label="Email"
                 required
                 placeholder="name@company.com"
                 keyboardType="email-address"
@@ -216,8 +216,8 @@ export default function SignUpScreen() {
           <Button
             title={
               accountType === "seller"
-                ? "Create Quarry / Seller Account"
-                : "Create Buyer Account"
+                ? "Create supplier account"
+                : "Create buyer account"
             }
             fullWidth
             loading={isSubmitting}
@@ -227,7 +227,7 @@ export default function SignUpScreen() {
 
         <View style={styles.footerRow}>
           <Pressable onPress={() => router.replace("/(auth)/sign-in")} style={styles.inlineBtn}>
-            <Text style={styles.signInLink}>Already registered? Sign In →</Text>
+            <Text style={styles.signInLink}>Already have an account? Sign in</Text>
           </Pressable>
         </View>
       </ScrollView>

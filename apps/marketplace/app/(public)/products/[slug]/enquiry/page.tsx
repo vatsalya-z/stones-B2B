@@ -62,8 +62,8 @@ export default async function ProductEnquiryPage({ params }: EnquiryPageProps) {
           title={`Request Quotation for ${product.name}`}
           subtitle={
             isShowcase
-              ? "Architectural quarry benchmark. Enquiries are broadcast to certified stone processors."
-              : `Direct communication with verified manufacturer ${product.seller.business_name}.`
+              ? "Sample listing. Your enquiry is shared with suppliers who deal in this stone."
+              : `Your enquiry goes to ${product.seller.business_name}.`
           }
         />
 

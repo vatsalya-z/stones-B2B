@@ -1,4 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
+import { getPortalBaseUrl } from "@stone/utils";
 import { getSupabaseServerClient } from "@/lib/supabase";
 
 export async function GET(request: NextRequest) {
@@ -35,19 +36,15 @@ export async function GET(request: NextRequest) {
     }
 
     if (roles.includes("admin")) {
-      const adminUrl = process.env.NEXT_PUBLIC_ADMIN_URL;
-      if (adminUrl && adminUrl !== origin) {
+      const adminUrl = getPortalBaseUrl("admin");
+      if (adminUrl && !adminUrl.includes(origin)) {
         return NextResponse.redirect(new URL("/admin/dashboard", adminUrl));
       }
       return NextResponse.redirect(new URL("/", origin));
     }
 
-    // Buyer or default user
-    const buyerUrl = process.env.NEXT_PUBLIC_BUYER_URL;
-    if (buyerUrl && buyerUrl !== origin) {
-      return NextResponse.redirect(new URL("/buyer/dashboard", buyerUrl));
-    }
-    return NextResponse.redirect(new URL("/profile", origin));
+    // Buyer or default user: the buyer area lives on the public site itself.
+    return NextResponse.redirect(new URL("/buyer/dashboard", origin));
   } catch (err) {
     console.error("[Dashboard Route Error]:", err);
     return NextResponse.redirect(new URL("/profile", origin));

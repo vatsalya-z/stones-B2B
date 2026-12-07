@@ -40,7 +40,7 @@ export default async function AdminProductDetailPage({ params }: ProductDetailPa
         <div className="mt-3 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <div className="flex items-center gap-3">
-              <h1 className="text-2xl font-bold tracking-tight text-white">{product.name}</h1>
+              <h1 className="text-2xl font-bold text-white">{product.name}</h1>
               <ProductModerationBadge status={product.moderation_status} />
             </div>
             <p className="mt-1 text-xs text-stone-400 font-mono">
@@ -203,11 +203,11 @@ export default async function AdminProductDetailPage({ params }: ProductDetailPa
               <div key={item.id} className="py-2.5 text-xs">
                 <div className="flex items-center justify-between">
                   <span className="font-mono font-semibold text-amber-400">{item.action}</span>
-                  <span className="text-[10px] text-stone-500 font-mono">
+                  <span className="text-xs text-stone-500 font-mono">
                     {new Date(item.created_at).toLocaleString("en-IN")}
                   </span>
                 </div>
-                <p className="mt-0.5 text-[11px] text-stone-400 font-mono">
+                <p className="mt-0.5 text-xs text-stone-400 font-mono">
                   by {item.actor?.email || item.admin_user_id || "System"}
                 </p>
               </div>

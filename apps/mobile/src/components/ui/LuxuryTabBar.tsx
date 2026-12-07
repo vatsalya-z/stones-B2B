@@ -217,8 +217,8 @@ function FeaturedTabButton({
   const labelColor = isFocused
     ? COLORS.accent
     : isSeller
-      ? "#F5DFB0"
-      : "#E4EFEA";
+      ? "#E9D5B6"
+      : "#D6EAE1";
 
   return (
     <Pressable
@@ -504,12 +504,12 @@ const styles = StyleSheet.create({
   medallionBuyerFocused: {
     backgroundColor: COLORS.accent,
     borderWidth: 1.5,
-    borderColor: "#FFF4D6",
+    borderColor: "#FBF6EE",
   },
   medallionSellerIdle: {
     backgroundColor: COLORS.accent,
     borderWidth: 1.5,
-    borderColor: "#F2CE85",
+    borderColor: "#DDBD8E",
   },
   medallionSellerFocused: {
     backgroundColor: COLORS.deepGreenElevated,

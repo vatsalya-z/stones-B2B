@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Breadcrumb } from "@stone/ui";
+import { DEFAULT_OG_IMAGE } from "@/lib/seo-defaults";
 
 export const metadata: Metadata = {
   title: "Terms of Service",
@@ -8,6 +9,7 @@ export const metadata: Metadata = {
     canonical: "/terms",
   },
   openGraph: {
+    images: [DEFAULT_OG_IMAGE],
     title: "Terms of Service — StonesDekho",
     description: "Terms and conditions governing the use of the StonesDekho marketplace platform.",
     url: "/terms",
@@ -184,8 +186,8 @@ export default function TermsPage() {
             <h2 className="text-base font-bold text-stone-900">11. Contact &amp; Disputes</h2>
             <p>
               For questions regarding these Terms or to raise a platform dispute, contact us at{" "}
-              <span className="text-amber-600 font-medium">support@stonesdekho.com</span>. Disputes
-              between buyers and suppliers must first be reported to the StonesDekho trade desk, which
+              <span className="text-brand-700 font-medium">support@stonesdekho.com</span>. Disputes
+              between buyers and suppliers must first be reported to the StonesDekho support team, which
               will endeavour to facilitate resolution within 10 business days. StonesDekho reserves the
               right to suspend accounts of either party during an active dispute investigation.
             </p>

@@ -48,7 +48,7 @@ export default async function EditSellerProductPage({
             { label: product.name },
           ]}
         />
-        <h1 className="text-2xl font-bold tracking-tight text-stone-900 sm:text-3xl">
+        <h1 className="text-2xl font-bold text-stone-900 sm:text-3xl">
           Edit Product: {product.name}
         </h1>
       </div>

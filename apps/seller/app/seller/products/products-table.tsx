@@ -112,7 +112,7 @@ export function SellerProductsTable({ products, isFiltered }: SellerProductsTabl
       <div className="hidden overflow-hidden rounded-xl border border-stone-200 bg-white shadow-xs xl:block">
         <div className="overflow-x-auto">
           <table className="min-w-full divide-y divide-stone-200 text-left text-sm">
-            <thead className="bg-stone-50 text-xs font-semibold uppercase tracking-wider text-stone-500">
+            <thead className="bg-stone-50 text-xs font-semibold text-stone-500">
               <tr>
                 <th className="px-4 py-3.5">Product</th>
                 <th className="px-3 py-3.5">SKU</th>
@@ -143,7 +143,7 @@ export function SellerProductsTable({ products, isFiltered }: SellerProductsTabl
                               className="object-cover"
                             />
                           ) : (
-                            <div className="flex h-full items-center justify-center text-[10px] font-medium text-stone-400">
+                            <div className="flex h-full items-center justify-center text-xs font-medium text-stone-400">
                               No Img
                             </div>
                           )}
@@ -177,7 +177,7 @@ export function SellerProductsTable({ products, isFiltered }: SellerProductsTabl
                           item.unit,
                         )}
                       </p>
-                      <p className="text-[11px] text-stone-500">
+                      <p className="text-xs text-stone-500">
                         {formatPriceTypeShort(item.priceType)}
                       </p>
                     </td>
@@ -194,7 +194,7 @@ export function SellerProductsTable({ products, isFiltered }: SellerProductsTabl
                         <ModerationStatusBadge status={item.moderationStatus} />
                         {item.moderationStatus === "rejected" && item.rejectionReason && (
                           <p
-                            className="max-w-[160px] truncate text-[11px] text-red-600"
+                            className="max-w-[160px] truncate text-xs text-red-600"
                             title={item.rejectionReason}
                           >
                             {item.rejectionReason}
@@ -286,7 +286,7 @@ export function SellerProductsTable({ products, isFiltered }: SellerProductsTabl
                         className="object-cover"
                       />
                     ) : (
-                      <div className="flex h-full items-center justify-center text-[10px] text-stone-400">
+                      <div className="flex h-full items-center justify-center text-xs text-stone-400">
                         No Img
                       </div>
                     )}
@@ -329,7 +329,7 @@ export function SellerProductsTable({ products, isFiltered }: SellerProductsTabl
                         : "—"}
                     </span>
                   </div>
-                  <div className="col-span-2 text-[11px] text-stone-500">
+                  <div className="col-span-2 text-xs text-stone-500">
                     {formatPriceTypeShort(item.priceType)} • Updated{" "}
                     {formatShortDate(item.updatedAt)}
                   </div>
@@ -400,7 +400,7 @@ export function SellerProductsTable({ products, isFiltered }: SellerProductsTabl
           role="dialog"
           aria-modal="true"
         >
-          <div className="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-2xl bg-white shadow-2xl">
+          <div className="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-xl bg-white shadow-2xl">
             <div className="flex items-center justify-between border-b border-stone-200 px-5 py-3.5">
               <div className="flex items-center gap-2">
                 <h3 className="text-sm font-bold text-stone-900">Product Preview</h3>
@@ -434,7 +434,7 @@ export function SellerProductsTable({ products, isFiltered }: SellerProductsTabl
               </div>
 
               <div>
-                <p className="text-xs font-semibold uppercase tracking-wider text-amber-700">
+                <p className="text-xs font-semibold text-amber-700">
                   {previewItem.categoryName || previewItem.materialType || "Natural Stone"}
                 </p>
                 <h4 className="mt-1 text-lg font-bold text-stone-900">{previewItem.name}</h4>

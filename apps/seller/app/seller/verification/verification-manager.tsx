@@ -332,7 +332,7 @@ export function VerificationManager({
                   PDF, JPG, or PNG up to 10 MB per document
                 </p>
               </div>
-              <Badge variant="outline">🔒 Private Signed-URL Vault</Badge>
+              <Badge variant="outline">Private Signed-URL Vault</Badge>
             </div>
           </CardHeader>
           <CardBody className="space-y-4">
@@ -509,11 +509,11 @@ export function VerificationManager({
           role="dialog"
           aria-modal="true"
         >
-          <div className="flex max-h-[90vh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl bg-white shadow-2xl">
+          <div className="flex max-h-[90vh] w-full max-w-3xl flex-col overflow-hidden rounded-xl bg-white shadow-2xl">
             <div className="flex items-center justify-between border-b border-stone-200 px-5 py-3.5">
               <div>
                 <h3 className="text-sm font-bold text-stone-900">{previewModal.title}</h3>
-                <p className="text-[11px] text-stone-500">
+                <p className="text-xs text-stone-500">
                   Temporary signed URL (expires in 5 minutes)
                 </p>
               </div>

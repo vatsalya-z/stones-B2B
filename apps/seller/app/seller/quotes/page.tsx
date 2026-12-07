@@ -49,10 +49,10 @@ export default async function SellerQuotesPage({ searchParams }: SellerQuotesPag
       {/* Header */}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-wider text-amber-700">
+          <p className="text-xs font-semibold text-amber-700">
             Commercial Proposals
           </p>
-          <h1 className="mt-1 text-2xl font-bold tracking-tight text-stone-900 sm:text-3xl">
+          <h1 className="mt-1 text-2xl font-bold text-stone-900 sm:text-3xl">
             Quotation Management
           </h1>
           <p className="mt-1 text-sm text-stone-600">
@@ -96,7 +96,7 @@ export default async function SellerQuotesPage({ searchParams }: SellerQuotesPag
               ? "No quotations in this status"
               : "No quotations created yet"
           }
-          description="Prepare your first commercial quotation for an authorized buyer enquiry."
+          description="Open an enquiry and send your first quote."
           action={
             <Link href="/seller/quotes/new" className="btn-primary !py-2 !text-xs">
               + Create Quotation
@@ -132,7 +132,7 @@ export default async function SellerQuotesPage({ searchParams }: SellerQuotesPag
                 <div className="flex flex-wrap items-center justify-between gap-3 sm:justify-end">
                   <div className="text-left sm:text-right">
                     <p className="text-xs text-stone-500">Grand Total</p>
-                    <p className="text-base font-extrabold text-stone-900">
+                    <p className="text-base font-bold text-stone-900">
                       {q.currency} {Number(q.total_amount).toLocaleString("en-IN")}
                     </p>
                   </div>

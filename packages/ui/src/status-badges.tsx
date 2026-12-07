@@ -64,7 +64,7 @@ export const QUOTATION_STATUS_LABELS: Record<QuotationStatus, string> = {
 };
 
 export const ORDER_STATUS_LABELS: Record<OrderStatus, string> = {
-  pending_payment: "Pending Payment / Pro-Forma",
+  pending_payment: "Awaiting payment",
   confirmed: "Order Confirmed",
   processing: "Processing / Cutting",
   dispatched: "Consignment Dispatched",

@@ -1,5 +1,6 @@
 "use client";
 
+import { BrandLogo } from "@stone/ui";
 import { useState, type ReactNode } from "react";
 import Link from "next/link";
 import Image from "next/image";
@@ -219,20 +220,12 @@ export function SellerShell({
       {!hideBrandHeader && (
         <div className="flex h-16 flex-shrink-0 items-center justify-between border-b border-stone-200 px-5 bg-white">
           <Link href="/seller/dashboard" onClick={onNavigate} className="flex items-center gap-2.5">
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-stone-900 font-bold text-white text-sm shadow-xs">
-              S
-            </span>
-            <div className="flex flex-col">
-              <span className="font-bold text-sm tracking-tight text-stone-900">StonesDekho</span>
-              <span className="text-[10px] uppercase font-semibold text-amber-700 tracking-wider">
-                Seller Portal
-              </span>
-            </div>
+            <BrandLogo markSize={32} textClassName="text-base" subtitle="Seller portal" />
           </Link>
           <Link
             href="/"
             onClick={onNavigate}
-            className="text-[11px] font-medium text-stone-500 hover:text-amber-700 hover:underline"
+            className="text-xs font-medium text-stone-500 hover:text-amber-700 hover:underline"
             title="Go to Public Marketplace"
           >
             Marketplace ↗
@@ -281,7 +274,7 @@ export function SellerShell({
 
           {hasBuyerRole && (
             <div className="mt-2.5 flex items-center justify-between border-t border-stone-200/80 pt-2.5">
-              <span className="text-[11px] font-medium text-stone-500">Dual Account</span>
+              <span className="text-xs font-medium text-stone-500">Dual Account</span>
               <Link
                 href="/buyer/dashboard"
                 onClick={onNavigate}
@@ -328,7 +321,7 @@ export function SellerShell({
                   <span>{item.label}</span>
                 </span>
                 {typeof item.badgeCount === "number" && item.badgeCount > 0 && (
-                  <span className="inline-flex min-w-[1.35rem] items-center justify-center rounded-full bg-amber-600 px-1.5 py-0.5 text-[11px] font-bold text-white">
+                  <span className="inline-flex min-w-[1.35rem] items-center justify-center rounded-full bg-amber-600 px-1.5 py-0.5 text-xs font-bold text-white">
                     {item.badgeCount}
                   </span>
                 )}
@@ -363,7 +356,7 @@ export function SellerShell({
   return (
     <div className="min-h-screen bg-stone-50">
       {/* Mobile / Tablet Seller Sub-header */}
-      <div className="sticky top-0 z-20 flex items-center justify-between gap-2 border-b border-stone-200 bg-white/95 px-4 py-2.5 backdrop-blur lg:hidden">
+      <div className="sticky top-0 z-20 flex items-center justify-between gap-2 border-b border-stone-200 bg-white/95 px-4 py-2.5 lg:hidden">
         <button
           type="button"
           onClick={() => setMobileOpen(true)}
@@ -392,7 +385,7 @@ export function SellerShell({
               <path strokeLinecap="round" strokeLinejoin="round" d="M8.625 12a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H8.25m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H12m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0h-.375M21 12c0 4.556-4.03 8.25-9 8.25a9.764 9.764 0 01-2.555-.337A5.972 5.972 0 015.41 20.97a5.969 5.969 0 01-.474-.065 4.48 4.48 0 00.978-2.025c.09-.457-.133-.901-.467-1.226C3.93 16.178 3 14.189 3 12c0-4.556 4.03-8.25 9-8.25s9 3.694 9 8.25z" />
             </svg>
             {liveUnreadMessages > 0 && (
-              <span className="absolute -right-1 -top-1 inline-flex min-w-[1.15rem] items-center justify-center rounded-full bg-amber-600 px-1 text-[10px] font-bold text-white">
+              <span className="absolute -right-1 -top-1 inline-flex min-w-[1.15rem] items-center justify-center rounded-full bg-amber-600 px-1 text-xs font-bold text-white">
                 {liveUnreadMessages}
               </span>
             )}
@@ -407,7 +400,7 @@ export function SellerShell({
               <path strokeLinecap="round" strokeLinejoin="round" d="M14.857 17.082a23.848 23.848 0 005.454-1.31A8.967 8.967 0 0118 9.75v-.7V9A6 6 0 006 9v.75a8.967 8.967 0 01-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 01-5.714 0m5.714 0a3 3 0 11-5.714 0" />
             </svg>
             {liveUnreadNotifications > 0 && (
-              <span className="absolute -right-1 -top-1 inline-flex min-w-[1.15rem] items-center justify-center rounded-full bg-amber-600 px-1 text-[10px] font-bold text-white">
+              <span className="absolute -right-1 -top-1 inline-flex min-w-[1.15rem] items-center justify-center rounded-full bg-amber-600 px-1 text-xs font-bold text-white">
                 {liveUnreadNotifications}
               </span>
             )}
@@ -429,22 +422,14 @@ export function SellerShell({
       {mobileOpen && (
         <div className="fixed inset-0 z-50 flex lg:hidden" role="dialog" aria-modal="true">
           <div
-            className="fixed inset-0 bg-stone-950/50 backdrop-blur-xs"
+            className="fixed inset-0 bg-stone-950/50"
             onClick={() => setMobileOpen(false)}
             aria-hidden="true"
           />
-          <aside className="relative flex h-full w-80 max-w-[85vw] flex-col bg-white shadow-xl">
+          <aside className="relative flex h-full w-80 max-w-[85vw] flex-col bg-white shadow-card">
             <div className="flex h-16 flex-shrink-0 items-center justify-between border-b border-stone-200 px-4">
               <div className="flex items-center gap-2.5">
-                <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-stone-900 font-bold text-white text-sm shadow-xs">
-                  S
-                </span>
-                <div className="flex flex-col">
-                  <span className="font-bold text-sm tracking-tight text-stone-900">StonesDekho</span>
-                  <span className="text-[10px] uppercase font-semibold text-amber-700 tracking-wider">
-                    Seller Portal
-                  </span>
-                </div>
+                <BrandLogo markSize={32} textClassName="text-base" subtitle="Seller portal" />
               </div>
               <button
                 type="button"
@@ -474,7 +459,7 @@ export function SellerShell({
         <main className="flex-1 px-4 py-5 sm:px-6 lg:px-8 lg:py-7">
           <div className="mx-auto w-full max-w-6xl space-y-6">
             {/* Desktop Workspace Header Bar (Breadcrumbs + Actions) */}
-            <div className="hidden lg:flex items-center justify-between gap-4 rounded-2xl border border-stone-200/80 bg-white px-5 py-3 shadow-xs">
+            <div className="hidden lg:flex items-center justify-between gap-4 rounded-xl border border-stone-200/80 bg-white px-5 py-3 shadow-xs">
               <nav aria-label="Portal breadcrumb" className="flex items-center gap-2 text-xs text-stone-500">
                 <Link href="/seller/dashboard" className="font-medium text-stone-700 hover:text-amber-700">
                   Seller Portal
@@ -503,7 +488,7 @@ export function SellerShell({
                   </svg>
                   <span>Messages</span>
                   {liveUnreadMessages > 0 && (
-                    <span className="inline-flex min-w-[1.15rem] items-center justify-center rounded-full bg-amber-600 px-1 text-[10px] font-bold text-white">
+                    <span className="inline-flex min-w-[1.15rem] items-center justify-center rounded-full bg-amber-600 px-1 text-xs font-bold text-white">
                       {liveUnreadMessages}
                     </span>
                   )}
@@ -518,7 +503,7 @@ export function SellerShell({
                   </svg>
                   <span>Alerts</span>
                   {liveUnreadNotifications > 0 && (
-                    <span className="inline-flex min-w-[1.15rem] items-center justify-center rounded-full bg-amber-600 px-1 text-[10px] font-bold text-white">
+                    <span className="inline-flex min-w-[1.15rem] items-center justify-center rounded-full bg-amber-600 px-1 text-xs font-bold text-white">
                       {liveUnreadNotifications}
                     </span>
                   )}

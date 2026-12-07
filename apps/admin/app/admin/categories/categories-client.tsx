@@ -131,7 +131,7 @@ export function CategoriesClient({
             placeholder="Search category or variety..."
             className="rounded-lg border border-stone-700 bg-stone-950 px-3 py-1.5 text-xs text-stone-200 placeholder:text-stone-500 focus:border-amber-500 focus:outline-none"
           />
-          <div className="inline-flex rounded-lg border border-stone-800 bg-stone-950 p-0.5 text-[11px]">
+          <div className="inline-flex rounded-lg border border-stone-800 bg-stone-950 p-0.5 text-xs">
             {(
               [
                 { id: "all", label: `All (${categories.length})` },
@@ -178,7 +178,7 @@ export function CategoriesClient({
       <div className="overflow-hidden rounded-xl border border-stone-800 bg-stone-900/60">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
-            <thead className="border-b border-stone-800 bg-stone-950/60 text-[11px] uppercase tracking-wider text-stone-400">
+            <thead className="border-b border-stone-800 bg-stone-950/60 text-xs text-stone-400">
               <tr>
                 <th className="py-3.5 px-4 font-semibold">Category / Variety</th>
                 <th className="py-3.5 px-4 font-semibold">Parent</th>
@@ -218,7 +218,7 @@ export function CategoriesClient({
                                 unoptimized
                               />
                             ) : (
-                              <div className="flex h-full w-full items-center justify-center text-[10px] text-stone-600">
+                              <div className="flex h-full w-full items-center justify-center text-xs text-stone-600">
                                 No Img
                               </div>
                             )}
@@ -227,12 +227,12 @@ export function CategoriesClient({
                             <div className="flex items-center gap-1.5">
                               <p className="font-semibold text-white">{cat.name}</p>
                               {cat.is_featured && (
-                                <span className="rounded bg-amber-500/15 border border-amber-500/30 px-1.5 py-0.5 text-[9px] font-semibold text-amber-300">
+                                <span className="rounded bg-amber-500/15 border border-amber-500/30 px-1.5 py-0.5 text-xs font-semibold text-amber-300">
                                   Featured
                                 </span>
                               )}
                             </div>
-                            <p className="text-[11px] text-stone-500 font-mono">/{cat.slug}</p>
+                            <p className="text-xs text-stone-500 font-mono">/{cat.slug}</p>
                           </div>
                         </div>
                       </td>
@@ -244,7 +244,7 @@ export function CategoriesClient({
                           {forms.map((f) => (
                             <span
                               key={f}
-                              className={`rounded px-1.5 py-0.5 text-[10px] font-medium capitalize ${
+                              className={`rounded px-1.5 py-0.5 text-xs font-medium capitalize ${
                                 f === "articles"
                                   ? "bg-amber-500/15 text-amber-300 border border-amber-500/30"
                                   : "bg-stone-800 text-stone-300"
@@ -258,7 +258,7 @@ export function CategoriesClient({
                       <td className="py-3.5 px-4 font-mono">{cat.display_order}</td>
                       <td className="py-3.5 px-4">
                         <span
-                          className={`inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold border ${
+                          className={`inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold border ${
                             cat.is_active
                               ? "bg-emerald-500/10 text-emerald-400 border-emerald-500/30"
                               : "bg-stone-500/10 text-stone-400 border-stone-500/30"
@@ -269,7 +269,7 @@ export function CategoriesClient({
                       </td>
                       <td className="py-3.5 px-4 font-mono">
                         <span className="font-semibold text-white">{cat.total_products}</span>
-                        <span className="text-stone-500 text-[11px]">
+                        <span className="text-stone-500 text-xs">
                           {" "}
                           ({cat.approved_products} live)
                         </span>
@@ -280,7 +280,7 @@ export function CategoriesClient({
                             href={previewHref}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="rounded-lg border border-stone-700 bg-stone-900 px-2 py-1 text-[11px] font-medium text-stone-300 hover:text-white"
+                            className="rounded-lg border border-stone-700 bg-stone-900 px-2 py-1 text-xs font-medium text-stone-300 hover:text-white"
                           >
                             Preview ↗
                           </a>
@@ -302,7 +302,7 @@ export function CategoriesClient({
                                   toId: "",
                                 })
                               }
-                              className="rounded-lg border border-amber-500/30 bg-amber-500/10 px-2 py-1 text-[11px] font-medium text-amber-300 hover:bg-amber-500/20"
+                              className="rounded-lg border border-amber-500/30 bg-amber-500/10 px-2 py-1 text-xs font-medium text-amber-300 hover:bg-amber-500/20"
                             >
                               Move Products
                             </button>

@@ -61,7 +61,7 @@ export function CategoryCard({
         {/* Product count badge */}
         {productCount !== undefined && productCount > 0 && (
           <div className="absolute right-2.5 top-2.5">
-            <span className="inline-flex items-center rounded-full bg-stone-900/75 px-2.5 py-0.5 text-xs font-medium text-white backdrop-blur-sm">
+            <span className="inline-flex items-center rounded-full bg-stone-900/75 px-2.5 py-0.5 text-xs font-medium text-white">
               {productCount.toLocaleString("en-IN")}
             </span>
           </div>

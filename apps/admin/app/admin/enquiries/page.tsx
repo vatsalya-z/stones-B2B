@@ -33,7 +33,7 @@ export default async function AdminEnquiriesPage({ searchParams }: EnquiriesPage
     <div className="space-y-6">
       <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-white">Enquiries & RFQ Monitoring</h1>
+          <h1 className="text-2xl font-bold text-white">Enquiries and requirements</h1>
           <p className="mt-1 text-xs text-stone-400">
             Read-only platform oversight for architectural RFQs and direct stone enquiries.
           </p>
@@ -74,7 +74,7 @@ export default async function AdminEnquiriesPage({ searchParams }: EnquiriesPage
       <div className="overflow-hidden rounded-xl border border-stone-800 bg-stone-900/60">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
-            <thead className="border-b border-stone-800 bg-stone-950/60 text-[11px] uppercase tracking-wider text-stone-400">
+            <thead className="border-b border-stone-800 bg-stone-950/60 text-xs text-stone-400">
               <tr>
                 <th className="py-3.5 px-4 font-semibold">Type & Requirement</th>
                 <th className="py-3.5 px-4 font-semibold">Buyer</th>
@@ -120,7 +120,7 @@ export default async function AdminEnquiriesPage({ searchParams }: EnquiriesPage
                             {productName}
                           </span>
                           <span
-                            className={`rounded px-1.5 py-0.2 text-[9px] font-bold uppercase font-mono ${
+                            className={`rounded px-1.5 py-0.2 text-xs font-bold uppercase font-mono ${
                               isRfq
                                 ? "bg-amber-500/15 text-amber-400 border border-amber-500/30"
                                 : "bg-stone-800 text-stone-400"
@@ -129,7 +129,7 @@ export default async function AdminEnquiriesPage({ searchParams }: EnquiriesPage
                             {isRfq ? "RFQ" : "Product"}
                           </span>
                         </div>
-                        <p className="mt-0.5 line-clamp-1 max-w-xs text-[11px] text-stone-400 font-mono">
+                        <p className="mt-0.5 line-clamp-1 max-w-xs text-xs text-stone-400 font-mono">
                           {specs.product_name ? `Requirement: ${specs.product_name}` : enq.description}
                         </p>
                       </td>
@@ -137,7 +137,7 @@ export default async function AdminEnquiriesPage({ searchParams }: EnquiriesPage
                         <div className="font-medium text-stone-200">
                           {buyerName}
                         </div>
-                        <div className="text-[11px] text-stone-500">
+                        <div className="text-xs text-stone-500">
                           {buyerLocation}
                           {buyerPhone && <span className="ml-1 text-amber-400/90 font-mono">({buyerPhone})</span>}
                         </div>
@@ -151,12 +151,12 @@ export default async function AdminEnquiriesPage({ searchParams }: EnquiriesPage
                       <td className="py-3.5 px-4">
                         <EnquiryStatusBadge status={enq.status} />
                         {quotesCount > 0 && (
-                          <div className="mt-0.5 text-[10px] text-stone-500 font-mono">
+                          <div className="mt-0.5 text-xs text-stone-500 font-mono">
                             {quotesCount} {quotesCount === 1 ? "quote" : "quotes"}
                           </div>
                         )}
                       </td>
-                      <td className="py-3.5 px-4 text-stone-400 font-mono text-[11px]">
+                      <td className="py-3.5 px-4 text-stone-400 font-mono text-xs">
                         {new Date(enq.created_at).toLocaleDateString("en-IN")}
                       </td>
                       <td className="py-3.5 px-4 text-right">

@@ -8,27 +8,28 @@ import { FONTS, TYPOGRAPHY } from "../../src/theme/typography";
 import { STONE_ASSETS } from "../../src/theme/assets";
 import { Button } from "../../src/components/ui/Button";
 import { useAuthStore } from "../../src/store/auth-store";
+import { BrandLogo } from "../../src/components/brand/BrandLogo";
 
 const SLIDES = [
   {
     key: "sourcing",
     overline: "DIRECT QUARRY SOURCING",
-    title: "Source Architectural Stone Direct From Quarries & Mills",
-    body: "Explore verified Indian & imported marble, granite, sandstone, limestone, quartzite, travertine, and onyx slabs tailored for commercial projects.",
+    title: "Buy natural stone direct from Indian suppliers",
+    body: "Marble, granite, sandstone, limestone, slate and more from quarries, processors and traders.",
     image: STONE_ASSETS.hero.slabs,
   },
   {
     key: "rfq",
     overline: "PRECISION SPECIFICATIONS",
-    title: "Technical RFQs, Cut-to-Size Lots & Structured Quotes",
-    body: "Specify exact slab thickness, finish, dimensions, and delivery timelines. Compare supplier commercial terms side-by-side in seconds.",
+    title: "Post a requirement, get quotes",
+    body: "Tell suppliers the stone, size, finish and quantity. Compare their quotes in one place.",
     image: STONE_ASSETS.hero.quarry,
   },
   {
-    key: "escrow",
+    key: "deal",
     overline: "GOVERNED B2B TRADE",
-    title: "Escrow-Protected Orders & Verified Quarry Trade",
-    body: "Track orders transparently with Payment Model B escrow governance, verified KYC credentials, and direct buyer-supplier messaging.",
+    title: "Deal directly with suppliers",
+    body: "Chat with suppliers, check their documents and track your orders.",
     image: STONE_ASSETS.hero.showroom,
   },
 ] as const;
@@ -50,7 +51,7 @@ export default function OnboardingScreen() {
   return (
     <View style={styles.container}>
       <View style={[styles.topRow, { paddingTop: Math.max(insets.top, 16) }]}>
-        <Text style={styles.logoText}>StonesDekho</Text>
+        <BrandLogo size={30} />
         <Pressable
           onPress={() => finish("/(auth)/sign-in")}
           style={styles.skipBtn}
@@ -116,12 +117,12 @@ export default function OnboardingScreen() {
         ) : (
           <View style={styles.ctaGroup}>
             <Button
-              title="Sign In to Your Account"
+              title="Sign in"
               fullWidth
               onPress={() => finish("/(auth)/sign-in")}
             />
             <Button
-              title="Register Buyer or Quarry Account"
+              title="Create an account"
               variant="outline"
               fullWidth
               onPress={() => finish("/(auth)/sign-up")}

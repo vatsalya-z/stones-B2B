@@ -38,15 +38,14 @@ export default async function SellerAnalyticsPage() {
   return (
     <div className="space-y-8">
       <div>
-        <p className="text-xs font-semibold uppercase tracking-wider text-amber-700">
+        <p className="text-xs font-semibold text-amber-700">
           Insights
         </p>
-        <h1 className="mt-1 text-2xl font-bold tracking-tight text-stone-900 sm:text-3xl">
-          Seller Analytics &amp; Funnel Performance
+        <h1 className="mt-1 text-2xl font-bold text-stone-900 sm:text-3xl">
+          Analytics
         </h1>
         <p className="mt-1 text-sm text-stone-600">
-          100% live commercial metrics computed directly from your Supabase catalogue,
-          enquiries, and quotations.
+          Views, enquiries and quotes for your listings.
         </p>
       </div>
 
@@ -65,8 +64,8 @@ export default async function SellerAnalyticsPage() {
 
       {!seller || !analytics ? (
         <EmptyState
-          title="Complete Seller Onboarding to Unlock Analytics"
-          description="Set up your business profile and add products to measure real buyer RFQ and quotation conversions."
+          title="Set up your profile to see analytics"
+          description="Add your business profile and products to start seeing views, enquiries and quotes."
           action={
             <Link href="/seller/profile" className="btn-primary !py-2 !text-xs">
               Complete Profile →
@@ -184,13 +183,13 @@ export default async function SellerAnalyticsPage() {
                   <CardBody className="p-0">
                     <SvgDonutChart
                       title="Quotation Conversion"
-                      subtitle="Accepted vs pending formal quotes sent"
+                      subtitle="Accepted and pending quotes"
                       totalLabel="Quotes"
                       data={[
                         {
                           label: "Accepted",
                           total: analytics.totalQuotationsAccepted,
-                          color: "#10b981",
+                          color: "#2B8063",
                         },
                         {
                           label: "Other / Pending",
@@ -198,7 +197,7 @@ export default async function SellerAnalyticsPage() {
                             0,
                             analytics.totalQuotationsSent - analytics.totalQuotationsAccepted,
                           ),
-                          color: "#f59e0b",
+                          color: "#C99A5B",
                         },
                       ].filter((seg) => seg.total > 0)}
                     />
@@ -206,10 +205,7 @@ export default async function SellerAnalyticsPage() {
                 </Card>
               </div>
             ) : (
-              <div className="rounded-2xl border border-stone-200 bg-white p-8 text-center shadow-xs">
-                <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-amber-100 text-xl text-amber-800">
-                  🔒
-                </div>
+              <div className="rounded-xl border border-stone-200 bg-white p-8 text-center shadow-xs">
                 <h3 className="mt-4 text-base font-semibold text-stone-900">
                   Deep Performance Analytics Locked
                 </h3>
@@ -322,7 +318,7 @@ export default async function SellerAnalyticsPage() {
                 ) : (
                   <div className="overflow-x-auto">
                     <table className="min-w-full divide-y divide-stone-100 text-left text-sm">
-                      <thead className="text-xs font-semibold uppercase tracking-wider text-stone-500">
+                      <thead className="text-xs font-semibold text-stone-500">
                         <tr>
                           <th className="pb-2.5 pr-3">Product</th>
                           <th className="pb-2.5 px-2">Status</th>
@@ -385,7 +381,7 @@ export default async function SellerAnalyticsPage() {
                           </Link>
                           <p className="truncate text-xs text-stone-500">{item.subtitle}</p>
                         </div>
-                        <span className="flex-shrink-0 text-[11px] text-stone-400">
+                        <span className="flex-shrink-0 text-xs text-stone-400">
                           {formatShortDate(item.timestamp)}
                         </span>
                       </li>

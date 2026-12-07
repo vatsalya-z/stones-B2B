@@ -9,7 +9,6 @@ export default async function VerifyEmailPage({ searchParams }: { searchParams: 
     <div className="bg-white rounded-2xl shadow-sm border border-stone-200 p-8 text-center">
       {hasError ? (
         <>
-          <div className="text-4xl mb-4">⚠️</div>
           <h1 className="text-xl font-semibold text-stone-900 mb-2">Verification failed</h1>
           <p className="text-sm text-stone-500 mb-6">
             The link may have expired or already been used. Please request a new one.
@@ -23,7 +22,6 @@ export default async function VerifyEmailPage({ searchParams }: { searchParams: 
         </>
       ) : (
         <>
-          <div className="text-4xl mb-4">📧</div>
           <h1 className="text-xl font-semibold text-stone-900 mb-2">Verify your email</h1>
           <p className="text-sm text-stone-500 mb-6 leading-relaxed">
             We&apos;ve sent a confirmation link to your email address. Click the link to activate your account.

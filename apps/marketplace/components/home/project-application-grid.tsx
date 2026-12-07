@@ -55,16 +55,16 @@ const APPLICATIONS: ProjectApplicationItem[] = [
 
 export function ProjectApplicationGrid() {
   return (
-    <section className="py-8 sm:py-10">
+    <section className="border-t border-stone-200 bg-stone-50 py-12 sm:py-16">
       <div className="container-wide">
         {/* Header */}
         <div className="flex items-center justify-between gap-4 pb-5 sm:pb-6">
-          <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#211D1A] tracking-tight">
+          <h2 className="text-2xl font-bold tracking-tight text-stone-900 sm:text-[28px]">
             Popular Project Applications
           </h2>
           <Link
             href="/products"
-            className="inline-flex items-center gap-1 text-xs sm:text-sm font-semibold text-[#E87500] hover:text-[#C95D00] transition-colors group shrink-0"
+            className="inline-flex items-center gap-1 text-xs sm:text-sm font-semibold text-brand-600 hover:text-brand-700 transition-colors group shrink-0"
           >
             <span>View All Projects</span>
             <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
@@ -79,7 +79,7 @@ export function ProjectApplicationGrid() {
               <Link
                 key={item.id}
                 href={item.href}
-                className="group flex flex-col rounded-2xl border border-[#EAE3DB] bg-white overflow-hidden shadow-2xs hover:shadow-lg transition-all duration-300"
+                className="group flex flex-col rounded-lg border border-stone-200 bg-white overflow-hidden hover:shadow-card-hover transition-shadow"
               >
                 {/* Image Frame */}
                 <div className="relative aspect-[16/10] w-full overflow-hidden bg-stone-900">
@@ -95,21 +95,21 @@ export function ProjectApplicationGrid() {
                 {/* Bottom Information Panel */}
                 <div className="p-2.5 sm:p-4 flex items-center justify-between gap-2 sm:gap-3 bg-white">
                   <div className="flex items-center gap-2 sm:gap-3 min-w-0">
-                    <div className="flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-xl bg-[#FAF6F0] text-[#E87500] shrink-0 border border-[#EAE3DB]/80 transition-colors group-hover:bg-[#FFF2E5]">
+                    <div className="flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-xl bg-stone-50 text-brand-600 shrink-0 border border-stone-200/80 transition-colors group-hover:bg-brand-50">
                       <Icon className="h-4 w-4 sm:h-4.5 sm:w-4.5 stroke-[2]" />
                     </div>
                     <div className="min-w-0 space-y-0.5">
-                      <h3 className="text-xs sm:text-sm font-bold text-[#211D1A] group-hover:text-[#E87500] transition-colors truncate">
+                      <h3 className="text-sm font-semibold text-stone-900 sm:text-base group-hover:text-brand-600 transition-colors truncate">
                         {item.title}
                       </h3>
-                      <p className="text-[11px] sm:text-xs text-[#716A64] truncate hidden min-[360px]:block">
+                      <p className="text-xs text-stone-500 truncate hidden min-[360px]:block">
                         {item.description}
                       </p>
                     </div>
                   </div>
 
                   {/* Circular Arrow Button (Desktop/Tablet) */}
-                  <div className="hidden sm:flex h-7 w-7 items-center justify-center rounded-full border border-stone-200 text-stone-400 group-hover:border-[#E87500] group-hover:bg-[#E87500] group-hover:text-white transition-all duration-300 shrink-0">
+                  <div className="hidden sm:flex h-7 w-7 items-center justify-center rounded-full border border-stone-200 text-stone-400 group-hover:border-brand-600 group-hover:bg-brand-600 group-hover:text-white transition-all duration-300 shrink-0">
                     <ArrowRight className="h-3.5 w-3.5" />
                   </div>
                 </div>

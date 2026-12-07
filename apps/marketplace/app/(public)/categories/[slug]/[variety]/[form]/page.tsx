@@ -10,6 +10,7 @@ import {
   type ProductFormSlug,
 } from "@/lib/db";
 import { getCurrentUserFavouriteIds } from "@/features/buyer/queries";
+import { DEFAULT_OG_IMAGE } from "@/lib/seo-defaults";
 
 interface VarietyFormPageProps {
   params: Promise<{ slug: string; variety: string; form: string }>;
@@ -37,8 +38,8 @@ export async function generateMetadata({ params }: VarietyFormPageProps): Promis
     return { title: "Product Form Unavailable", robots: { index: false, follow: false } };
   }
 
-  const title = `${child.name} ${matchedForm.name} (${parent.name}) — Direct Quarry Sourcing`;
-  const description = `Source ${child.name} ${matchedForm.name} directly from verified Indian quarries and processors. Request quotes for custom thicknesses, finishes and export bulk orders.`;
+  const title = `${child.name} ${matchedForm.name} (${parent.name}) – Suppliers & Prices`;
+  const description = `${child.name} ${matchedForm.name} from Indian suppliers. Compare listings and ask for prices for your size, thickness and finish.`;
 
   return {
     title,
@@ -47,6 +48,7 @@ export async function generateMetadata({ params }: VarietyFormPageProps): Promis
       canonical: `/categories/${slug}/${variety}/${form}`,
     },
     openGraph: {
+      images: [DEFAULT_OG_IMAGE],
       title,
       description,
       url: `/categories/${slug}/${variety}/${form}`,
@@ -82,7 +84,7 @@ export default async function VarietyFormDetailPage({ params }: VarietyFormPageP
   ]);
 
   return (
-    <div className="section-pad bg-stone-50 min-h-screen">
+    <div className="bg-white py-6 sm:py-8">
       <div className="container-wide space-y-8">
         <Breadcrumb
           items={[
@@ -94,15 +96,15 @@ export default async function VarietyFormDetailPage({ params }: VarietyFormPageP
           ]}
         />
 
-        <div className="rounded-2xl border border-stone-200 bg-white p-6 sm:p-8 shadow-2xs space-y-4">
-          <span className="inline-block rounded-full bg-amber-50 border border-amber-200 px-3 py-1 text-xs font-semibold text-amber-800">
-            {parent.name} · {child.name} · {matchedForm.name}
-          </span>
+        <div className="space-y-4 rounded-lg border border-stone-200 bg-stone-50 p-6 sm:p-8">
+          <p className="text-sm font-medium text-brand-700">
+            {parent.name} · {child.name}
+          </p>
           <h1 className="text-2xl sm:text-4xl font-bold text-stone-900">
             {child.name} {matchedForm.name}
           </h1>
           <p className="text-sm sm:text-base text-stone-600 max-w-3xl leading-relaxed">
-            {matchedForm.description}. Direct B2B sourcing from verified {parent.name.toLowerCase()} processors and quarry owners in India.
+            {matchedForm.description}. Listed by Indian {parent.name.toLowerCase()} suppliers.
           </p>
 
           <div className="flex flex-wrap items-center gap-2 pt-2">
@@ -110,10 +112,10 @@ export default async function VarietyFormDetailPage({ params }: VarietyFormPageP
               <Link
                 key={f.slug}
                 href={`/categories/${parent.slug}/${child.slug}/${f.slug}`}
-                className={`rounded-xl px-3.5 py-2 text-xs font-bold border transition-colors ${
+                className={`rounded-lg border px-3.5 py-2 text-sm font-medium transition-colors ${
                   f.slug === form
-                    ? "bg-stone-900 text-white border-stone-900"
-                    : "bg-stone-50 text-stone-700 border-stone-200 hover:border-amber-400"
+                    ? "border-brand-600 bg-brand-600 text-white"
+                    : "border-stone-300 bg-white text-stone-700 hover:border-brand-400"
                 }`}
               >
                 {f.name}
@@ -123,23 +125,23 @@ export default async function VarietyFormDetailPage({ params }: VarietyFormPageP
         </div>
 
         {products.length === 0 ? (
-          <div className="rounded-2xl border border-stone-200 bg-white p-8">
+          <div className="rounded-lg border border-stone-200 bg-stone-50 p-8">
             <EmptyState
-              title={`Request Quotes for ${child.name} ${matchedForm.name}`}
-              description={`Verified suppliers are onboarding ${child.name} ${matchedForm.name} lots. Send your project BOQ, required dimensions, and quantity to get direct supplier quotations.`}
+              title={`No ${child.name} ${matchedForm.name.toLowerCase()} listed yet`}
+              description={`Post your requirement with size and quantity, and we will share it with suppliers who deal in ${parent.name}.`}
               action={
                 <Link
-                  href={`/request-quote?product=${encodeURIComponent(`${child.name} ${matchedForm.name}`)}`}
-                  className="btn-accent"
+                  href={`/request-quote?material=${encodeURIComponent(`${child.name} ${matchedForm.name}`)}`}
+                  className="inline-flex h-10 items-center rounded-lg bg-brand-600 px-4 text-sm font-semibold text-white hover:bg-brand-700"
                 >
-                  Request a Quote
+                  Post a requirement
                 </Link>
               }
             />
           </div>
         ) : (
           <div className="space-y-4">
-            <h2 className="text-lg font-bold text-stone-900">
+            <h2 className="text-xl font-semibold text-stone-900">
               {child.name} {matchedForm.name} ({total})
             </h2>
             <div className="grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-3 xl:grid-cols-4">
