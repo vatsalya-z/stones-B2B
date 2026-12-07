@@ -160,9 +160,6 @@ export function ProductGallery({ images, productName, className }: ProductGaller
           <span>{activeIndex + 1}</span>
           <span className="text-stone-400">/</span>
           <span>{images.length}</span>
-          <span className="text-[11px] font-normal text-stone-300 ml-1">
-            {currentImage.isPrimary ? "Primary Lot" : "Specification Detail"}
-          </span>
         </div>
 
         {/* Navigation arrows overlaid on main preview */}
@@ -205,12 +202,12 @@ export function ProductGallery({ images, productName, className }: ProductGaller
             setZoomLevel(1);
           }}
           className="absolute bottom-3 right-3 z-10 inline-flex items-center gap-1.5 rounded-xl bg-stone-900/85 px-3 py-1.5 text-xs font-semibold text-white shadow-sm transition-all hover:bg-stone-900 hover:scale-102 active:scale-98"
-          aria-label="Inspect slab in full screen high resolution"
+          aria-label="View full screen"
         >
           <svg className="h-4 w-4 text-amber-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7" />
           </svg>
-          <span>Inspect Slab & Veining</span>
+          <span>Zoom</span>
         </button>
       </div>
 
@@ -266,7 +263,7 @@ export function ProductGallery({ images, productName, className }: ProductGaller
           className="fixed inset-0 z-50 flex flex-col justify-between bg-stone-950/95 p-3 sm:p-6"
           role="dialog"
           aria-modal="true"
-          aria-label="High-Resolution Slab Inspection Lightbox"
+          aria-label="Product photos, full screen"
         >
           {/* Top Control Bar */}
           <div className="z-20 flex items-center justify-between gap-4 border-b border-stone-800/80 pb-3">
@@ -279,7 +276,7 @@ export function ProductGallery({ images, productName, className }: ProductGaller
                 <h3 className="text-sm font-semibold text-white truncate">
                   {currentImage.altText || productName}
                 </h3>
-                <p className="text-[11px] text-stone-400 hidden sm:block">
+                <p className="text-2xs text-stone-400 hidden sm:block">
                   High-Resolution Architectural Specimen • Use arrow keys or zoom controls
                 </p>
               </div>

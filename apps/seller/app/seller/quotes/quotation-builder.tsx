@@ -339,7 +339,7 @@ export function QuotationBuilder({
           <button
             type="button"
             onClick={addLineItem}
-            className="btn-secondary !px-3 !py-1.5 !text-xs"
+            className="btn-secondary btn-sm"
           >
             + Add Line Item
           </button>
@@ -375,7 +375,7 @@ export function QuotationBuilder({
                     <select
                       value={item.productId}
                       onChange={(e) => handleSelectCatalogProduct(idx, e.target.value)}
-                      className="input-base !py-2 !text-xs"
+                      className="input-base !h-9"
                     >
                       <option value="">Custom / Unlinked Stone Item</option>
                       {catalogProducts.map((p) => (
@@ -397,7 +397,7 @@ export function QuotationBuilder({
                       value={item.description}
                       onChange={(e) => updateItemField(idx, "description", e.target.value)}
                       placeholder="e.g. Makrana White 20mm Mirror Polished Gangsaw Slabs — Commercial First Lot"
-                      className="input-base !py-2 !text-xs"
+                      className="input-base !h-9"
                     />
                   </div>
                 </div>
@@ -414,7 +414,7 @@ export function QuotationBuilder({
                       required
                       value={item.quantity}
                       onChange={(e) => updateItemField(idx, "quantity", e.target.value)}
-                      className="input-base !py-2 !text-xs"
+                      className="input-base !h-9"
                     />
                   </div>
 
@@ -425,7 +425,7 @@ export function QuotationBuilder({
                     <select
                       value={item.unit}
                       onChange={(e) => updateItemField(idx, "unit", e.target.value)}
-                      className="input-base !py-2 !text-xs"
+                      className="input-base !h-9"
                     >
                       {(Object.keys(UNIT_LABELS) as CatalogUnit[]).map((u) => (
                         <option key={u} value={u}>
@@ -446,7 +446,7 @@ export function QuotationBuilder({
                       required
                       value={item.unitPrice}
                       onChange={(e) => updateItemField(idx, "unitPrice", e.target.value)}
-                      className="input-base !py-2 !text-xs"
+                      className="input-base !h-9"
                     />
                   </div>
 
@@ -479,7 +479,7 @@ export function QuotationBuilder({
               value={terms}
               onChange={(e) => setTerms(e.target.value)}
               placeholder="Include payment terms (e.g. 50% advance, 50% before factory dispatch), loading charges, wooden crate packaging, natural stone variation disclaimer, and transit insurance…"
-              className="input-base !text-xs"
+              className="input-base !h-9"
             />
           </CardBody>
         </Card>
@@ -509,7 +509,7 @@ export function QuotationBuilder({
                 min="0"
                 value={discountAmount}
                 onChange={(e) => setDiscountAmount(e.target.value)}
-                className="input-base !w-36 !py-1.5 text-right !text-xs"
+                className="input-base !h-9 !w-36 text-right"
               />
             </div>
 
@@ -525,7 +525,7 @@ export function QuotationBuilder({
                   min="0"
                   value={taxAmount}
                   onChange={(e) => setTaxAmount(e.target.value)}
-                  className="input-base !w-36 !py-1.5 text-right !text-xs"
+                  className="input-base !h-9 !w-36 text-right"
                 />
               </div>
               <div className="flex justify-end gap-1.5">
@@ -564,7 +564,7 @@ export function QuotationBuilder({
                 min="0"
                 value={shippingCharges}
                 onChange={(e) => setShippingCharges(e.target.value)}
-                className="input-base !w-36 !py-1.5 text-right !text-xs"
+                className="input-base !h-9 !w-36 text-right"
               />
             </div>
 

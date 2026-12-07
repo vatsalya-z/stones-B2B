@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { getAdminContext } from "@/features/admin/guard";
-import { getAdminDashboardData } from "@/features/admin/queries";
+import { getAdminDashboardData, getSiteLeadCounts } from "@/features/admin/queries";
 import { MetricCard } from "@/components/admin/metric-card";
 import {
   SellerStatusBadge,
@@ -13,32 +13,48 @@ export const dynamic = "force-dynamic";
 
 export default async function AdminDashboardPage() {
   const ctx = await getAdminContext();
-  const { metrics, recentRegistrations, recentAuditLogs, pendingSellers, pendingProducts } =
-    await getAdminDashboardData(ctx);
+  const [{ metrics, recentRegistrations, recentAuditLogs, pendingSellers, pendingProducts }, leadCounts] =
+    await Promise.all([getAdminDashboardData(ctx), getSiteLeadCounts(ctx)]);
 
   return (
     <div className="space-y-8">
       {/* Welcome & Overview Header */}
       <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-white">Overview</h1>
-          <p className="mt-1 text-xs text-stone-400">
-            Real-time platform governance, seller verifications, catalogue moderation & activity logs.
+          <h1 className="text-2xl font-bold text-stone-900">Overview</h1>
+          <p className="mt-1 text-xs text-stone-500">
+            Sellers, products, leads and activity at a glance.
           </p>
         </div>
         <div className="flex items-center gap-2">
-          <span className="inline-flex items-center gap-1.5 rounded-lg border border-stone-800 bg-stone-900 px-3 py-1.5 text-xs font-mono text-stone-400">
-            <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
-            Live DB Sync
-          </span>
           <Link
             href="/admin/reports"
-            className="rounded-lg border border-stone-700 bg-stone-800 px-3 py-1.5 text-xs font-medium text-stone-200 hover:bg-stone-700 hover:text-white"
+            className="rounded-lg border border-stone-300 bg-stone-100 px-3 py-1.5 text-xs font-medium text-stone-800 hover:bg-stone-200 hover:text-stone-900"
           >
-            Analytics & Reports →
+            Reports →
           </Link>
         </div>
       </div>
+
+      {leadCounts.new > 0 || leadCounts.due > 0 ? (
+        <Link
+          href={leadCounts.due > 0 ? "/admin/leads?view=due" : "/admin/leads?status=new"}
+          className="flex items-center justify-between gap-4 rounded-2xl border border-sky-200 bg-sky-50 px-5 py-4 transition-colors hover:border-sky-300"
+        >
+          <div>
+            <p className="font-semibold text-sky-900">
+              {[
+                leadCounts.new > 0 ? `${leadCounts.new} new ${leadCounts.new === 1 ? "lead" : "leads"}` : null,
+                leadCounts.due > 0 ? `${leadCounts.due} follow-up${leadCounts.due === 1 ? "" : "s"} due` : null,
+              ]
+                .filter(Boolean)
+                .join(" · ")}
+            </p>
+            <p className="text-sm text-sky-800/80">From the website chat assistant and contact form.</p>
+          </div>
+          <span className="btn-primary btn-sm">Open leads</span>
+        </Link>
+      ) : null}
 
       {/* Metrics Grid */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -106,25 +122,25 @@ export default async function AdminDashboardPage() {
       {/* Action Queues Section */}
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
         {/* Pending Seller Approvals Queue */}
-        <div className="rounded-xl border border-stone-800 bg-stone-900/60 p-5">
-          <div className="flex items-center justify-between pb-4 border-b border-stone-800">
+        <div className="rounded-xl border border-stone-200 bg-white p-5">
+          <div className="flex items-center justify-between pb-4 border-b border-stone-200">
             <div className="flex items-center gap-2">
-              <h2 className="text-sm font-semibold text-white">Pending Seller Verifications</h2>
+              <h2 className="text-sm font-semibold text-stone-900">Pending Seller Verifications</h2>
               {pendingSellers.length > 0 && (
-                <span className="rounded-full bg-amber-500/20 px-2 py-0.5 text-xs font-bold text-amber-400">
+                <span className="rounded-full bg-amber-500/20 px-2 py-0.5 text-xs font-bold text-amber-700">
                   {metrics.sellers_pending}
                 </span>
               )}
             </div>
             <Link
               href="/admin/sellers?status=submitted"
-              className="text-xs text-amber-500 hover:text-amber-400 font-medium"
+              className="text-xs text-amber-500 hover:text-amber-700 font-medium"
             >
               View All ({metrics.sellers_pending}) →
             </Link>
           </div>
 
-          <div className="mt-4 divide-y divide-stone-800">
+          <div className="mt-4 divide-y divide-stone-100">
             {pendingSellers.length === 0 ? (
               <p className="py-6 text-center text-xs text-stone-500">
                 No seller verifications pending review.
@@ -133,8 +149,8 @@ export default async function AdminDashboardPage() {
               pendingSellers.map((s) => (
                 <div key={s.id} className="flex items-center justify-between py-3">
                   <div>
-                    <p className="text-xs font-medium text-white">{s.business_name}</p>
-                    <p className="text-xs text-stone-400">
+                    <p className="text-xs font-medium text-stone-900">{s.business_name}</p>
+                    <p className="text-xs text-stone-500">
                       {s.city || "India"}, {s.state || ""} • {new Date(s.created_at).toLocaleDateString("en-IN")}
                     </p>
                   </div>
@@ -142,7 +158,7 @@ export default async function AdminDashboardPage() {
                     <SellerStatusBadge status={s.verification_status} />
                     <Link
                       href={`/admin/sellers/${s.id}`}
-                      className="rounded-lg bg-stone-800 px-2.5 py-1 text-xs font-medium text-stone-200 hover:bg-amber-600 hover:text-white transition-colors"
+                      className="rounded-lg bg-stone-100 px-2.5 py-1 text-xs font-medium text-stone-800 hover:bg-amber-600 hover:text-white transition-colors"
                     >
                       Review
                     </Link>
@@ -154,25 +170,25 @@ export default async function AdminDashboardPage() {
         </div>
 
         {/* Pending Product Approvals Queue */}
-        <div className="rounded-xl border border-stone-800 bg-stone-900/60 p-5">
-          <div className="flex items-center justify-between pb-4 border-b border-stone-800">
+        <div className="rounded-xl border border-stone-200 bg-white p-5">
+          <div className="flex items-center justify-between pb-4 border-b border-stone-200">
             <div className="flex items-center gap-2">
-              <h2 className="text-sm font-semibold text-white">Pending Product Moderation</h2>
+              <h2 className="text-sm font-semibold text-stone-900">Pending Product Moderation</h2>
               {pendingProducts.length > 0 && (
-                <span className="rounded-full bg-amber-500/20 px-2 py-0.5 text-xs font-bold text-amber-400">
+                <span className="rounded-full bg-amber-500/20 px-2 py-0.5 text-xs font-bold text-amber-700">
                   {metrics.products_pending}
                 </span>
               )}
             </div>
             <Link
               href="/admin/products?status=pending_review"
-              className="text-xs text-amber-500 hover:text-amber-400 font-medium"
+              className="text-xs text-amber-500 hover:text-amber-700 font-medium"
             >
               View All ({metrics.products_pending}) →
             </Link>
           </div>
 
-          <div className="mt-4 divide-y divide-stone-800">
+          <div className="mt-4 divide-y divide-stone-100">
             {pendingProducts.length === 0 ? (
               <p className="py-6 text-center text-xs text-stone-500">
                 No products waiting for moderation.
@@ -181,8 +197,8 @@ export default async function AdminDashboardPage() {
               pendingProducts.map((p) => (
                 <div key={p.id} className="flex items-center justify-between py-3">
                   <div className="min-w-0 flex-1 pr-3">
-                    <p className="truncate text-xs font-medium text-white">{p.name}</p>
-                    <p className="truncate text-xs text-stone-400">
+                    <p className="truncate text-xs font-medium text-stone-900">{p.name}</p>
+                    <p className="truncate text-xs text-stone-500">
                       by {p.seller_name} • {new Date(p.created_at).toLocaleDateString("en-IN")}
                     </p>
                   </div>
@@ -190,7 +206,7 @@ export default async function AdminDashboardPage() {
                     <ProductModerationBadge status={p.moderation_status} />
                     <Link
                       href={`/admin/products/${p.id}`}
-                      className="rounded-lg bg-stone-800 px-2.5 py-1 text-xs font-medium text-stone-200 hover:bg-amber-600 hover:text-white transition-colors"
+                      className="rounded-lg bg-stone-100 px-2.5 py-1 text-xs font-medium text-stone-800 hover:bg-amber-600 hover:text-white transition-colors"
                     >
                       Moderate
                     </Link>
@@ -205,28 +221,28 @@ export default async function AdminDashboardPage() {
       {/* Recent Activity & Registrations */}
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
         {/* Recent Audit Activity */}
-        <div className="rounded-xl border border-stone-800 bg-stone-900/60 p-5">
-          <div className="flex items-center justify-between pb-4 border-b border-stone-800">
-            <h2 className="text-sm font-semibold text-white">Recent Admin Activity</h2>
-            <Link href="/admin/audit" className="text-xs text-amber-500 hover:text-amber-400 font-medium">
+        <div className="rounded-xl border border-stone-200 bg-white p-5">
+          <div className="flex items-center justify-between pb-4 border-b border-stone-200">
+            <h2 className="text-sm font-semibold text-stone-900">Recent Admin Activity</h2>
+            <Link href="/admin/audit" className="text-xs text-amber-500 hover:text-amber-700 font-medium">
               Full Audit Trail →
             </Link>
           </div>
 
-          <div className="mt-4 divide-y divide-stone-800">
+          <div className="mt-4 divide-y divide-stone-100">
             {recentAuditLogs.length === 0 ? (
               <p className="py-6 text-center text-xs text-stone-500">No recent audit log entries.</p>
             ) : (
               recentAuditLogs.map((log) => (
                 <div key={log.id} className="py-2.5 flex items-center justify-between text-xs">
                   <div>
-                    <span className="font-mono text-amber-400 font-semibold">{log.action}</span>
-                    <span className="ml-2 text-stone-400">on {log.entity_type}</span>
+                    <span className="font-mono text-amber-700 font-semibold">{log.action}</span>
+                    <span className="ml-2 text-stone-500">on {log.entity_type}</span>
                     <p className="text-xs text-stone-500 font-mono">
                       by {log.actor?.email || "Admin"} • {new Date(log.created_at).toLocaleString("en-IN")}
                     </p>
                   </div>
-                  <span className="rounded bg-stone-800 px-1.5 py-0.5 text-xs text-stone-400 font-mono">
+                  <span className="rounded bg-stone-100 px-1.5 py-0.5 text-xs text-stone-500 font-mono">
                     {log.entity_id ? log.entity_id.slice(0, 8) : "global"}
                   </span>
                 </div>
@@ -236,15 +252,15 @@ export default async function AdminDashboardPage() {
         </div>
 
         {/* Recent Registrations */}
-        <div className="rounded-xl border border-stone-800 bg-stone-900/60 p-5">
-          <div className="flex items-center justify-between pb-4 border-b border-stone-800">
-            <h2 className="text-sm font-semibold text-white">Recent User Registrations</h2>
-            <Link href="/admin/users" className="text-xs text-amber-500 hover:text-amber-400 font-medium">
+        <div className="rounded-xl border border-stone-200 bg-white p-5">
+          <div className="flex items-center justify-between pb-4 border-b border-stone-200">
+            <h2 className="text-sm font-semibold text-stone-900">Recent User Registrations</h2>
+            <Link href="/admin/users" className="text-xs text-amber-500 hover:text-amber-700 font-medium">
               Manage Users →
             </Link>
           </div>
 
-          <div className="mt-4 divide-y divide-stone-800">
+          <div className="mt-4 divide-y divide-stone-100">
             {recentRegistrations.length === 0 ? (
               <p className="py-6 text-center text-xs text-stone-500">No users found.</p>
             ) : (
@@ -253,8 +269,8 @@ export default async function AdminDashboardPage() {
                 return (
                   <div key={u.id} className="py-2.5 flex items-center justify-between text-xs">
                     <div>
-                      <p className="font-medium text-white">{u.full_name || "New User"}</p>
-                      <p className="text-xs text-stone-400 font-mono">{u.email}</p>
+                      <p className="font-medium text-stone-900">{u.full_name || "New User"}</p>
+                      <p className="text-xs text-stone-500 font-mono">{u.email}</p>
                     </div>
                     <div className="flex items-center gap-2">
                       <div className="flex gap-1">

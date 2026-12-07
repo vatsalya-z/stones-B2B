@@ -11,7 +11,7 @@ describe("migrations + schema", () => {
     const rows = await env.admin<{ n: string }>(
       "select count(*)::text n from information_schema.tables where table_schema = 'public' and table_type = 'BASE TABLE'",
     );
-    expect(Number(rows[0]?.n)).toBe(30);
+    expect(Number(rows[0]?.n)).toBe(31);
   });
 
   it("enables RLS on every public table", async () => {

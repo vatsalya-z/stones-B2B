@@ -163,14 +163,14 @@ export function StoreSettingsForm({ seller, categoryNames }: StoreSettingsFormPr
             {isVerified ? (
               <Link
                 href={`/suppliers/${slug}`}
-                className="btn-secondary !py-2 !text-xs self-start sm:self-auto"
+                className="btn-secondary btn-sm self-start sm:self-auto"
               >
                 Open Public Storefront ↗
               </Link>
             ) : (
               <Link
                 href="/seller/verification"
-                className="btn-accent !py-2 !text-xs self-start sm:self-auto"
+                className="btn-accent btn-sm self-start sm:self-auto"
               >
                 Complete Verification to Publish Store →
               </Link>

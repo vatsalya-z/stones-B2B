@@ -347,7 +347,7 @@ export function SellerProfileForm({
                 checked={hasManufacturing}
                 disabled={isSuspended}
                 onChange={(e) => setHasManufacturing(e.target.checked)}
-                className="mt-0.5 h-4 w-4 rounded border-stone-300 text-amber-600 focus:ring-amber-500"
+                className="mt-0.5 h-4 w-4 rounded border-stone-300 text-amber-600 focus:ring-brand-500"
               />
               <div>
                 <span className="block text-sm font-semibold text-stone-900">
@@ -365,7 +365,7 @@ export function SellerProfileForm({
                 checked={hasQuarry}
                 disabled={isSuspended}
                 onChange={(e) => setHasQuarry(e.target.checked)}
-                className="mt-0.5 h-4 w-4 rounded border-stone-300 text-amber-600 focus:ring-amber-500"
+                className="mt-0.5 h-4 w-4 rounded border-stone-300 text-amber-600 focus:ring-brand-500"
               />
               <div>
                 <span className="block text-sm font-semibold text-stone-900">
@@ -383,7 +383,7 @@ export function SellerProfileForm({
                 checked={hasExport}
                 disabled={isSuspended}
                 onChange={(e) => setHasExport(e.target.checked)}
-                className="mt-0.5 h-4 w-4 rounded border-stone-300 text-amber-600 focus:ring-amber-500"
+                className="mt-0.5 h-4 w-4 rounded border-stone-300 text-amber-600 focus:ring-brand-500"
               />
               <div>
                 <span className="block text-sm font-semibold text-stone-900">

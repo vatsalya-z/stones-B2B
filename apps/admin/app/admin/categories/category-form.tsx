@@ -154,20 +154,20 @@ export function CategoryForm({ initialData, availableParents }: CategoryFormProp
   return (
     <form onSubmit={handleSubmit} className="space-y-6 max-w-3xl">
       {error && (
-        <div className="rounded-lg border border-red-500/30 bg-red-500/10 p-3 text-xs text-red-300">
+        <div className="rounded-lg border border-red-500/30 bg-red-500/10 p-3 text-xs text-red-700">
           {error}
         </div>
       )}
 
       {/* Core Identity */}
-      <div className="rounded-xl border border-stone-800 bg-stone-900/60 p-6 space-y-4">
-        <div className="flex items-center justify-between border-b border-stone-800 pb-3">
-          <h2 className="text-sm font-semibold text-white">Category / Variety Identity</h2>
+      <div className="rounded-xl border border-stone-200 bg-white p-6 space-y-4">
+        <div className="flex items-center justify-between border-b border-stone-200 pb-3">
+          <h2 className="text-sm font-semibold text-stone-900">Category / Variety Identity</h2>
           <a
             href={previewUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-xs font-medium text-amber-400 hover:text-amber-300 underline underline-offset-2"
+            className="text-xs font-medium text-amber-700 hover:text-amber-700 underline underline-offset-2"
           >
             Preview Public Page ↗
           </a>
@@ -175,7 +175,7 @@ export function CategoryForm({ initialData, availableParents }: CategoryFormProp
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label className="block text-xs font-semibold text-stone-300">
+            <label className="block text-xs font-semibold text-stone-700">
               Name <span className="text-amber-500">*</span>
             </label>
             <input
@@ -184,19 +184,19 @@ export function CategoryForm({ initialData, availableParents }: CategoryFormProp
               value={name}
               onChange={(e) => handleNameChange(e.target.value)}
               placeholder="e.g. Agra Red, Indian White Marble"
-              className="mt-1.5 w-full rounded-lg border border-stone-700 bg-stone-950 p-2.5 text-xs text-stone-200 focus:border-amber-500 focus:outline-none focus:ring-1 focus:ring-amber-500"
+              className="mt-1.5 w-full rounded-lg border border-stone-300 bg-stone-50 p-2.5 text-xs text-stone-800 focus:border-amber-500 focus:outline-none focus:ring-1 focus:ring-amber-500"
             />
           </div>
 
           <div>
             <div className="flex items-center justify-between">
-              <label className="block text-xs font-semibold text-stone-300">
+              <label className="block text-xs font-semibold text-stone-700">
                 Canonical Slug <span className="text-amber-500">*</span>
               </label>
               <button
                 type="button"
                 onClick={() => setSlug(slugify(name))}
-                className="text-xs text-amber-500 hover:text-amber-400"
+                className="text-xs text-amber-500 hover:text-amber-700"
               >
                 Generate from Name
               </button>
@@ -207,17 +207,17 @@ export function CategoryForm({ initialData, availableParents }: CategoryFormProp
               value={slug}
               onChange={(e) => setSlug(e.target.value)}
               placeholder="e.g. agra-red"
-              className="mt-1.5 w-full rounded-lg border border-stone-700 bg-stone-950 p-2.5 text-xs font-mono text-stone-200 focus:border-amber-500 focus:outline-none focus:ring-1 focus:ring-amber-500"
+              className="mt-1.5 w-full rounded-lg border border-stone-300 bg-stone-50 p-2.5 text-xs font-mono text-stone-800 focus:border-amber-500 focus:outline-none focus:ring-1 focus:ring-amber-500"
             />
           </div>
         </div>
 
         <div>
-          <label className="block text-xs font-semibold text-stone-300">Parent Category</label>
+          <label className="block text-xs font-semibold text-stone-700">Parent Category</label>
           <select
             value={parentId}
             onChange={(e) => setParentId(e.target.value)}
-            className="mt-1.5 w-full rounded-lg border border-stone-700 bg-stone-950 p-2.5 text-xs text-stone-200 focus:border-amber-500 focus:outline-none focus:ring-1 focus:ring-amber-500"
+            className="mt-1.5 w-full rounded-lg border border-stone-300 bg-stone-50 p-2.5 text-xs text-stone-800 focus:border-amber-500 focus:outline-none focus:ring-1 focus:ring-amber-500"
           >
             <option value="">— None (Main Top-Level Stone Category) —</option>
             {availableParents.map((parent) => (
@@ -229,24 +229,24 @@ export function CategoryForm({ initialData, availableParents }: CategoryFormProp
         </div>
 
         <div>
-          <label className="block text-xs font-semibold text-stone-300">Description</label>
+          <label className="block text-xs font-semibold text-stone-700">Description</label>
           <textarea
             rows={3}
             value={description}
             onChange={(e) => setDescription(e.target.value)}
             placeholder="Brief architectural and quarry description..."
-            className="mt-1.5 w-full rounded-lg border border-stone-700 bg-stone-950 p-2.5 text-xs text-stone-200 focus:border-amber-500 focus:outline-none focus:ring-1 focus:ring-amber-500"
+            className="mt-1.5 w-full rounded-lg border border-stone-300 bg-stone-50 p-2.5 text-xs text-stone-800 focus:border-amber-500 focus:outline-none focus:ring-1 focus:ring-amber-500"
           />
         </div>
 
         {/* Image Upload / URL + Alt Text */}
         <div className="space-y-3">
-          <label className="block text-xs font-semibold text-stone-300">
+          <label className="block text-xs font-semibold text-stone-700">
             Category / Variety Image
           </label>
           <div className="flex items-center gap-4">
             {imageUrl && (
-              <div className="relative h-16 w-16 overflow-hidden rounded-lg border border-stone-700 bg-stone-950 flex-shrink-0">
+              <div className="relative h-16 w-16 overflow-hidden rounded-lg border border-stone-300 bg-stone-50 flex-shrink-0">
                 <Image
                   src={imageUrl}
                   alt={imageAlt || name || "Category preview"}
@@ -262,14 +262,14 @@ export function CategoryForm({ initialData, availableParents }: CategoryFormProp
                 accept="image/jpeg,image/png,image/webp"
                 onChange={handleImageFileChange}
                 disabled={uploading}
-                className="block w-full text-xs text-stone-400 file:mr-3 file:rounded-lg file:border-0 file:bg-stone-800 file:px-3 file:py-1.5 file:text-xs file:font-medium file:text-stone-200 hover:file:bg-stone-700"
+                className="block w-full text-xs text-stone-500 file:mr-3 file:rounded-lg file:border-0 file:bg-stone-100 file:px-3 file:py-1.5 file:text-xs file:font-medium file:text-stone-800 hover:file:bg-stone-200"
               />
               <input
                 type="url"
                 value={imageUrl}
                 onChange={(e) => setImageUrl(e.target.value)}
                 placeholder="Or paste an image URL or /images/... path"
-                className="w-full rounded-lg border border-stone-700 bg-stone-950 p-2 text-xs text-stone-300 focus:border-amber-500 focus:outline-none"
+                className="w-full rounded-lg border border-stone-300 bg-stone-50 p-2 text-xs text-stone-700 focus:border-amber-500 focus:outline-none"
               />
             </div>
           </div>
@@ -278,18 +278,18 @@ export function CategoryForm({ initialData, availableParents }: CategoryFormProp
             value={imageAlt}
             onChange={(e) => setImageAlt(e.target.value)}
             placeholder="Descriptive image alt text (e.g. Agra Red natural sandstone slab texture)"
-            className="w-full rounded-lg border border-stone-700 bg-stone-950 p-2 text-xs text-stone-300 focus:border-amber-500 focus:outline-none"
+            className="w-full rounded-lg border border-stone-300 bg-stone-50 p-2 text-xs text-stone-700 focus:border-amber-500 focus:outline-none"
           />
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
           <div>
-            <label className="block text-xs font-semibold text-stone-300">Display Order</label>
+            <label className="block text-xs font-semibold text-stone-700">Display Order</label>
             <input
               type="number"
               value={displayOrder}
               onChange={(e) => setDisplayOrder(Number(e.target.value))}
-              className="mt-1.5 w-full rounded-lg border border-stone-700 bg-stone-950 p-2.5 text-xs font-mono text-stone-200 focus:border-amber-500 focus:outline-none"
+              className="mt-1.5 w-full rounded-lg border border-stone-300 bg-stone-50 p-2.5 text-xs font-mono text-stone-800 focus:border-amber-500 focus:outline-none"
             />
           </div>
 
@@ -299,9 +299,9 @@ export function CategoryForm({ initialData, availableParents }: CategoryFormProp
                 type="checkbox"
                 checked={isActive}
                 onChange={(e) => setIsActive(e.target.checked)}
-                className="h-4 w-4 rounded border-stone-700 bg-stone-950 text-amber-500 focus:ring-amber-500"
+                className="h-4 w-4 rounded border-stone-300 bg-stone-50 text-amber-500 focus:ring-amber-500"
               />
-              <span className="text-xs font-medium text-stone-200">Active on Marketplace</span>
+              <span className="text-xs font-medium text-stone-800">Active on Marketplace</span>
             </label>
           </div>
 
@@ -311,19 +311,19 @@ export function CategoryForm({ initialData, availableParents }: CategoryFormProp
                 type="checkbox"
                 checked={isFeatured}
                 onChange={(e) => setIsFeatured(e.target.checked)}
-                className="h-4 w-4 rounded border-stone-700 bg-stone-950 text-amber-500 focus:ring-amber-500"
+                className="h-4 w-4 rounded border-stone-300 bg-stone-50 text-amber-500 focus:ring-amber-500"
               />
-              <span className="text-xs font-medium text-stone-200">Featured Highlight</span>
+              <span className="text-xs font-medium text-stone-800">Featured Highlight</span>
             </label>
           </div>
         </div>
       </div>
 
       {/* Product Forms Configuration */}
-      <div className="rounded-xl border border-stone-800 bg-stone-900/60 p-6 space-y-3">
+      <div className="rounded-xl border border-stone-200 bg-white p-6 space-y-3">
         <div>
-          <h2 className="text-sm font-semibold text-white">Allowed Product Forms</h2>
-          <p className="text-xs text-stone-400 mt-0.5">
+          <h2 className="text-sm font-semibold text-stone-900">Allowed Product Forms</h2>
+          <p className="text-xs text-stone-500 mt-0.5">
             Configure which forms sellers can list and buyers can browse for this variety (Articles should only be enabled where approved).
           </p>
         </div>
@@ -337,7 +337,7 @@ export function CategoryForm({ initialData, availableParents }: CategoryFormProp
                 className={`flex flex-col gap-1 rounded-lg border p-3 cursor-pointer transition-colors ${
                   checked
                     ? "border-amber-500/60 bg-amber-500/10 text-white"
-                    : "border-stone-800 bg-stone-950/60 text-stone-400 hover:border-stone-700"
+                    : "border-stone-200 bg-stone-50 text-stone-500 hover:border-stone-400"
                 }`}
               >
                 <div className="flex items-center gap-2">
@@ -345,11 +345,11 @@ export function CategoryForm({ initialData, availableParents }: CategoryFormProp
                     type="checkbox"
                     checked={checked}
                     onChange={() => toggleForm(formSlug)}
-                    className="h-4 w-4 rounded border-stone-700 bg-stone-950 text-amber-500 focus:ring-amber-500"
+                    className="h-4 w-4 rounded border-stone-300 bg-stone-50 text-amber-500 focus:ring-amber-500"
                   />
                   <span className="text-xs font-semibold">{meta.label}</span>
                 </div>
-                <span className="text-xs text-stone-400">{meta.hint}</span>
+                <span className="text-xs text-stone-500">{meta.hint}</span>
               </label>
             );
           })}
@@ -357,28 +357,28 @@ export function CategoryForm({ initialData, availableParents }: CategoryFormProp
       </div>
 
       {/* SEO Metadata */}
-      <div className="rounded-xl border border-stone-800 bg-stone-900/60 p-6 space-y-4">
-        <h2 className="text-sm font-semibold text-white">SEO &amp; Search Metadata</h2>
+      <div className="rounded-xl border border-stone-200 bg-white p-6 space-y-4">
+        <h2 className="text-sm font-semibold text-stone-900">SEO &amp; Search Metadata</h2>
         <div>
-          <label className="block text-xs font-semibold text-stone-300">SEO Title</label>
+          <label className="block text-xs font-semibold text-stone-700">SEO Title</label>
           <input
             type="text"
             maxLength={160}
             value={seoTitle}
             onChange={(e) => setSeoTitle(e.target.value)}
             placeholder="e.g. Agra Red Sandstone — Slabs, Tiles, Blocks & Articles | StonesDekho"
-            className="mt-1.5 w-full rounded-lg border border-stone-700 bg-stone-950 p-2.5 text-xs text-stone-200 focus:border-amber-500 focus:outline-none"
+            className="mt-1.5 w-full rounded-lg border border-stone-300 bg-stone-50 p-2.5 text-xs text-stone-800 focus:border-amber-500 focus:outline-none"
           />
         </div>
         <div>
-          <label className="block text-xs font-semibold text-stone-300">SEO Meta Description</label>
+          <label className="block text-xs font-semibold text-stone-700">SEO Meta Description</label>
           <textarea
             rows={2}
             maxLength={320}
             value={seoDescription}
             onChange={(e) => setSeoDescription(e.target.value)}
             placeholder="Unique meta description (120-160 chars recommended)..."
-            className="mt-1.5 w-full rounded-lg border border-stone-700 bg-stone-950 p-2.5 text-xs text-stone-200 focus:border-amber-500 focus:outline-none"
+            className="mt-1.5 w-full rounded-lg border border-stone-300 bg-stone-50 p-2.5 text-xs text-stone-800 focus:border-amber-500 focus:outline-none"
           />
         </div>
       </div>
@@ -386,7 +386,7 @@ export function CategoryForm({ initialData, availableParents }: CategoryFormProp
       <div className="flex items-center justify-end gap-3">
         <Link
           href="/admin/categories"
-          className="rounded-lg border border-stone-700 bg-stone-800 px-4 py-2 text-xs font-medium text-stone-300 hover:bg-stone-700"
+          className="rounded-lg border border-stone-300 bg-stone-100 px-4 py-2 text-xs font-medium text-stone-700 hover:bg-stone-200"
         >
           Cancel
         </Link>

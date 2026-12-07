@@ -146,7 +146,7 @@ export default async function BuyerCompareQuotationsPage({
                         name="ids"
                         value={q.id}
                         defaultChecked={selectedIdSet.has(q.id)}
-                        className="mt-0.5 h-4 w-4 rounded border-stone-300 text-amber-600 focus:ring-amber-600"
+                        className="mt-0.5 h-4 w-4 rounded border-stone-300 text-amber-600 focus:ring-brand-600"
                       />
                       <span className="min-w-0 flex-1">
                         <span className="font-bold text-stone-900 block">

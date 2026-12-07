@@ -38,7 +38,7 @@ function buildUrl(params: { q?: string; type?: string; state?: string }) {
 }
 
 const fieldClass =
-  "h-11 rounded-lg border border-stone-300 bg-white px-3 text-sm text-stone-900 focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-600/15";
+  "h-11 rounded-xl border border-stone-300 bg-white px-3 text-sm text-stone-900 focus:border-brand-600 focus:outline-none focus:ring-4 focus:ring-brand-600/10";
 
 export function SupplierFilterBar() {
   const router = useRouter();

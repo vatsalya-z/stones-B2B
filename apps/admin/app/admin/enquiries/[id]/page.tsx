@@ -88,7 +88,7 @@ export default async function AdminEnquiryDetailPage({ params }: EnquiryDetailPa
       <div>
         <Link
           href="/admin/enquiries"
-          className="inline-flex items-center gap-1.5 text-xs text-stone-400 hover:text-white transition-colors"
+          className="inline-flex items-center gap-1.5 text-xs text-stone-500 hover:text-stone-900 transition-colors"
         >
           <svg className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
@@ -102,8 +102,8 @@ export default async function AdminEnquiryDetailPage({ params }: EnquiryDetailPa
               <span
                 className={`rounded-full px-2.5 py-0.5 text-xs font-bold  font-mono ${
                   isRfq
-                    ? "bg-amber-500/15 text-amber-400 border border-amber-500/30"
-                    : "bg-stone-800 text-stone-400 border border-stone-700"
+                    ? "bg-amber-500/15 text-amber-700 border border-amber-500/30"
+                    : "bg-stone-100 text-stone-500 border border-stone-300"
                 }`}
               >
                 {isRfq ? "REQUEST A QUOTATION (RFQ)" : "PRODUCT DIRECT ENQUIRY"}
@@ -111,11 +111,11 @@ export default async function AdminEnquiryDetailPage({ params }: EnquiryDetailPa
               <EnquiryStatusBadge status={enquiry.status} />
             </div>
 
-            <h1 className="text-xl sm:text-2xl font-bold text-white">
+            <h1 className="text-xl sm:text-2xl font-bold text-stone-900">
               {isRfq ? "Request Custom Stone Quotation" : `Direct Enquiry: ${product?.name || "Product"}`}
             </h1>
 
-            <p className="text-xs text-stone-400">
+            <p className="text-xs text-stone-500">
               {isRfq
                 ? "Share your stone requirements and get competitive quotes from verified suppliers."
                 : "Direct manufacturer stone requirement submitted from product catalogue."}
@@ -126,17 +126,17 @@ export default async function AdminEnquiryDetailPage({ params }: EnquiryDetailPa
             </p>
           </div>
 
-          <div className="rounded-lg border border-amber-500/30 bg-amber-500/10 px-2.5 py-1 text-xs text-amber-300 font-medium">
+          <div className="rounded-lg border border-amber-500/30 bg-amber-500/10 px-2.5 py-1 text-xs text-amber-700 font-medium">
             Read-Only Audit Mode
           </div>
         </div>
       </div>
 
       {/* RFQ Core Specifications Card */}
-      <div className="rounded-xl border border-stone-800 bg-stone-900/60 p-4 sm:p-5 space-y-4">
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between pb-3 border-b border-stone-800 gap-2">
+      <div className="rounded-xl border border-stone-200 bg-white p-4 sm:p-5 space-y-4">
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between pb-3 border-b border-stone-200 gap-2">
           <div>
-            <h2 className="text-sm sm:text-base font-semibold text-white flex items-center gap-1.5">
+            <h2 className="text-sm sm:text-base font-semibold text-stone-900 flex items-center gap-1.5">
               <Sparkles className="h-4 w-4 text-amber-500" />
               <span>
                 {isRfq
@@ -144,7 +144,7 @@ export default async function AdminEnquiryDetailPage({ params }: EnquiryDetailPa
                   : "Product Direct Enquiry Requirements"}
               </span>
             </h2>
-            <p className="text-xs text-stone-400 mt-0.5">
+            <p className="text-xs text-stone-500 mt-0.5">
               {isRfq
                 ? "Core specifications submitted by buyer via Request Custom Stone Quotation"
                 : "Direct quotation request for catalog item"}
@@ -155,13 +155,13 @@ export default async function AdminEnquiryDetailPage({ params }: EnquiryDetailPa
             {buyer && buyer.id !== "guest" ? (
               <Link
                 href={`/admin/buyers/${buyer.id}`}
-                className="inline-flex items-center gap-1 text-xs text-amber-500 hover:text-amber-400 font-medium"
+                className="inline-flex items-center gap-1 text-xs text-amber-500 hover:text-amber-700 font-medium"
               >
                 <span>Inspect Buyer Profile</span>
                 <ArrowRight className="h-3.5 w-3.5" />
               </Link>
             ) : (
-              <span className="inline-flex items-center gap-1 rounded bg-stone-800 px-2 py-0.5 text-xs font-medium text-stone-300">
+              <span className="inline-flex items-center gap-1 rounded bg-stone-100 px-2 py-0.5 text-xs font-medium text-stone-700">
                 Guest Buyer Submission
               </span>
             )}
@@ -171,26 +171,26 @@ export default async function AdminEnquiryDetailPage({ params }: EnquiryDetailPa
         {/* Core Fields Display Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
           {/* Field 1: Product / Stone Name */}
-          <div className="sm:col-span-2 lg:col-span-2 rounded-xl border border-amber-500/30 bg-stone-950/80 p-3.5 relative overflow-hidden">
-            <div className="flex items-center gap-1.5 text-amber-400 text-xs font-semibold mb-1">
+          <div className="sm:col-span-2 lg:col-span-2 rounded-xl border border-amber-500/30 bg-stone-50 p-3.5 relative overflow-hidden">
+            <div className="flex items-center gap-1.5 text-amber-700 text-xs font-semibold mb-1">
               <Search className="h-3.5 w-3.5" />
               <span>1. Product / Stone Name</span>
             </div>
-            <p className="text-base sm:text-lg font-bold text-white">
+            <p className="text-base sm:text-lg font-bold text-stone-900">
               {productName}
             </p>
-            <p className="text-xs text-stone-400 mt-0.5">
+            <p className="text-xs text-stone-500 mt-0.5">
               Searched &amp; entered stone requirement
             </p>
           </div>
 
           {/* Field 2: Delivery Location */}
-          <div className="rounded-xl border border-stone-800/80 bg-stone-950/80 p-3.5">
-            <div className="flex items-center gap-1.5 text-stone-400 text-xs font-semibold mb-1">
+          <div className="rounded-xl border border-stone-200 bg-stone-50 p-3.5">
+            <div className="flex items-center gap-1.5 text-stone-500 text-xs font-semibold mb-1">
               <MapPin className="h-3.5 w-3.5 text-amber-500" />
               <span>2. Delivery Location</span>
             </div>
-            <p className="text-sm sm:text-base font-semibold text-stone-100">
+            <p className="text-sm sm:text-base font-semibold text-stone-900">
               {deliveryLocation}
             </p>
             <p className="text-xs text-stone-500 mt-0.5">
@@ -199,15 +199,15 @@ export default async function AdminEnquiryDetailPage({ params }: EnquiryDetailPa
           </div>
 
           {/* Field 3: Mobile Number (Clickable tel:) */}
-          <div className="rounded-xl border border-stone-800/80 bg-stone-950/80 p-3.5">
-            <div className="flex items-center gap-1.5 text-stone-400 text-xs font-semibold mb-1">
+          <div className="rounded-xl border border-stone-200 bg-stone-50 p-3.5">
+            <div className="flex items-center gap-1.5 text-stone-500 text-xs font-semibold mb-1">
               <Phone className="h-3.5 w-3.5 text-amber-500" />
               <span>3. Mobile Number</span>
             </div>
             {buyerPhone !== "—" ? (
               <a
                 href={`tel:${buyerPhone.replace(/\s+/g, "")}`}
-                className="text-sm sm:text-base font-mono font-bold text-amber-400 hover:text-amber-300 hover:underline block"
+                className="text-sm sm:text-base font-mono font-bold text-amber-700 hover:text-amber-700 hover:underline block"
               >
                 {buyerPhone}
               </a>
@@ -220,18 +220,18 @@ export default async function AdminEnquiryDetailPage({ params }: EnquiryDetailPa
           </div>
 
           {/* Requester Identity / Email */}
-          <div className="rounded-xl border border-stone-800/80 bg-stone-950/80 p-3.5">
-            <div className="flex items-center gap-1.5 text-stone-400 text-xs font-semibold mb-1">
+          <div className="rounded-xl border border-stone-200 bg-stone-50 p-3.5">
+            <div className="flex items-center gap-1.5 text-stone-500 text-xs font-semibold mb-1">
               <User className="h-3.5 w-3.5 text-amber-500" />
               <span>Buyer Details</span>
             </div>
-            <p className="text-sm font-semibold text-white">
+            <p className="text-sm font-semibold text-stone-900">
               {buyerName}
             </p>
             {buyerEmail !== "—" ? (
               <a
                 href={`mailto:${buyerEmail}`}
-                className="text-xs font-mono text-stone-300 hover:text-white hover:underline truncate block mt-0.5"
+                className="text-xs font-mono text-stone-700 hover:text-stone-900 hover:underline truncate block mt-0.5"
               >
                 {buyerEmail}
               </a>
@@ -245,12 +245,12 @@ export default async function AdminEnquiryDetailPage({ params }: EnquiryDetailPa
 
         {/* Project Notes (Only if custom remarks exist) */}
         {projectNotes && (
-          <div className="border-t border-stone-800/80 pt-4">
-            <span className="text-stone-400 text-xs font-semibold flex items-center gap-1.5 mb-2">
+          <div className="border-t border-stone-200 pt-4">
+            <span className="text-stone-500 text-xs font-semibold flex items-center gap-1.5 mb-2">
               <FileText className="h-3.5 w-3.5 text-amber-500" />
               <span>Requirement details</span>
             </span>
-            <div className="whitespace-pre-wrap rounded-lg border border-stone-800 bg-stone-950 p-3.5 font-mono text-xs leading-relaxed text-stone-300">
+            <div className="whitespace-pre-wrap rounded-lg border border-stone-200 bg-stone-50 p-3.5 font-mono text-xs leading-relaxed text-stone-700">
               {projectNotes}
             </div>
           </div>
@@ -258,8 +258,8 @@ export default async function AdminEnquiryDetailPage({ params }: EnquiryDetailPa
 
         {/* Attachments (If any uploaded) */}
         {attachments.length > 0 && (
-          <div className="border-t border-stone-800/80 pt-4">
-            <span className="text-stone-400 text-xs font-semibold flex items-center gap-1.5 mb-2">
+          <div className="border-t border-stone-200 pt-4">
+            <span className="text-stone-500 text-xs font-semibold flex items-center gap-1.5 mb-2">
               <Paperclip className="h-3.5 w-3.5 text-amber-500" />
               <span>Buyer Uploaded Documents / BOQ</span>
             </span>
@@ -270,7 +270,7 @@ export default async function AdminEnquiryDetailPage({ params }: EnquiryDetailPa
                   href={att.signedUrl || "#"}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-stone-700 bg-stone-800 px-3 py-1.5 text-xs text-stone-200 hover:border-amber-500 hover:text-white transition-colors"
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-stone-300 bg-stone-100 px-3 py-1.5 text-xs text-stone-800 hover:border-amber-500 hover:text-stone-900 transition-colors"
                 >
                   <Paperclip className="h-3.5 w-3.5 text-amber-500" />
                   <span>{att.file_name}</span>
@@ -285,13 +285,13 @@ export default async function AdminEnquiryDetailPage({ params }: EnquiryDetailPa
       </div>
 
       {/* Generated Quotations */}
-      <div className="rounded-xl border border-stone-800 bg-stone-900/60 p-5">
-        <div className="flex items-center justify-between pb-4 border-b border-stone-800">
-          <h2 className="text-sm font-semibold text-white">Quotes sent</h2>
-          <span className="text-xs text-stone-400 font-mono">{quotations.length} quote(s)</span>
+      <div className="rounded-xl border border-stone-200 bg-white p-5">
+        <div className="flex items-center justify-between pb-4 border-b border-stone-200">
+          <h2 className="text-sm font-semibold text-stone-900">Quotes sent</h2>
+          <span className="text-xs text-stone-500 font-mono">{quotations.length} quote(s)</span>
         </div>
 
-        <div className="mt-4 divide-y divide-stone-800">
+        <div className="mt-4 divide-y divide-stone-100">
           {quotations.length === 0 ? (
             <p className="py-6 text-center text-xs text-stone-500">
               No quotations submitted by supplier yet.
@@ -301,17 +301,17 @@ export default async function AdminEnquiryDetailPage({ params }: EnquiryDetailPa
               <div key={q.id} className="py-3.5 flex items-center justify-between text-xs">
                 <div>
                   <div className="flex items-center gap-2">
-                    <span className="font-mono font-bold text-white">#{q.quote_number}</span>
+                    <span className="font-mono font-bold text-stone-900">#{q.quote_number}</span>
                     <QuotationStatusBadge status={q.status} />
                   </div>
-                  <p className="mt-1 text-stone-400">
+                  <p className="mt-1 text-stone-500">
                     Validity: {q.valid_until ? new Date(q.valid_until).toLocaleDateString("en-IN") : "No expiry"} • Terms: {q.terms || "Ex-Factory"}
                   </p>
                 </div>
 
                 <div className="flex items-center gap-4">
                   <div className="text-right">
-                    <div className="text-base font-bold font-mono text-emerald-400">
+                    <div className="text-base font-bold font-mono text-emerald-700">
                       ₹{Number(q.total_amount).toLocaleString("en-IN")}
                     </div>
                     <div className="text-xs text-stone-500 font-mono">
@@ -320,7 +320,7 @@ export default async function AdminEnquiryDetailPage({ params }: EnquiryDetailPa
                   </div>
                   <Link
                     href={`/admin/quotes/${q.id}`}
-                    className="rounded-lg border border-stone-700 bg-stone-800 px-3 py-1.5 font-medium text-stone-200 hover:text-white"
+                    className="rounded-lg border border-stone-300 bg-stone-100 px-3 py-1.5 font-medium text-stone-800 hover:text-stone-900"
                   >
                     View Terms →
                   </Link>

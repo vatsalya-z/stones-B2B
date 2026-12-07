@@ -127,7 +127,7 @@ export default async function SupplierStorefrontPage({ params }: SupplierStorefr
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }} />
       ) : null}
 
-      <div className="border-b border-stone-200 bg-stone-50">
+      <div className="relative overflow-hidden bg-gradient-to-br from-sand-50 via-stone-50 to-brand-50/60">
         <div className="container-wide pt-5">
           <Breadcrumb
             items={[
@@ -146,7 +146,7 @@ export default async function SupplierStorefrontPage({ params }: SupplierStorefr
             </div>
           ) : null}
 
-          <div className="overflow-hidden rounded-lg border border-stone-200 bg-white">
+          <div className="overflow-hidden rounded-3xl border border-stone-200 bg-white">
             <div className="relative h-36 bg-stone-200 sm:h-56">
               {coverImage ? (
                 <Image
@@ -163,7 +163,7 @@ export default async function SupplierStorefrontPage({ params }: SupplierStorefr
 
             <div className="flex flex-col gap-5 p-4 sm:p-6 lg:flex-row lg:items-start lg:justify-between">
               <div className="flex items-start gap-4">
-                <div className="relative -mt-12 h-20 w-20 shrink-0 overflow-hidden rounded-lg border-4 border-white bg-stone-100 shadow-card sm:-mt-16 sm:h-24 sm:w-24">
+                <div className="relative -mt-12 h-20 w-20 shrink-0 overflow-hidden rounded-3xl border-4 border-white bg-stone-100 shadow-card sm:-mt-16 sm:h-24 sm:w-24">
                   {logoImage ? (
                     <Image
                       src={logoImage}
@@ -180,7 +180,7 @@ export default async function SupplierStorefrontPage({ params }: SupplierStorefr
                   )}
                 </div>
                 <div className="min-w-0">
-                  <h1 className="text-xl font-bold text-stone-900 sm:text-2xl">{seller.businessName}</h1>
+                  <h1 className="type-h1-sm">{seller.businessName}</h1>
                   <p className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-stone-600">
                     <span>{formatBusinessType(seller.businessType)}</span>
                     {location ? (
@@ -205,7 +205,7 @@ export default async function SupplierStorefrontPage({ params }: SupplierStorefr
                 />
                 <Link
                   href={`/request-quote?supplier=${encodeURIComponent(seller.slug)}`}
-                  className="inline-flex h-11 items-center justify-center rounded-lg bg-brand-600 px-5 text-sm font-semibold text-white hover:bg-brand-700"
+                  className="btn-primary"
                 >
                   Get a quote
                 </Link>
@@ -219,7 +219,7 @@ export default async function SupplierStorefrontPage({ params }: SupplierStorefr
         <div className="min-w-0 space-y-8">
           {cleanDescription ? (
             <section>
-              <h2 className="text-lg font-semibold text-stone-900">About {seller.businessName}</h2>
+              <h2 className="type-h2-sm">About {seller.businessName}</h2>
               <p className="mt-3 max-w-3xl whitespace-pre-line text-sm leading-relaxed text-stone-700 sm:text-base">
                 {cleanDescription}
               </p>
@@ -228,14 +228,14 @@ export default async function SupplierStorefrontPage({ params }: SupplierStorefr
 
           <section id="catalogue">
             <div className="flex items-baseline justify-between gap-3 border-b border-stone-200 pb-3">
-              <h2 className="text-lg font-semibold text-stone-900">Products</h2>
+              <h2 className="type-h2-sm">Products</h2>
               <span className="text-sm text-stone-500">
                 {products.length} {products.length === 1 ? "listing" : "listings"}
               </span>
             </div>
 
             {products.length === 0 ? (
-              <div className="mt-5 rounded-lg border border-stone-200 bg-stone-50 px-6 py-10 text-center">
+              <div className="mt-5 rounded-2xl border border-stone-200 bg-stone-50 px-6 py-10 text-center">
                 <p className="font-semibold text-stone-900">No products listed yet</p>
                 <p className="mt-1 text-sm text-stone-600">
                   You can still contact {seller.businessName} with your requirement.
@@ -278,7 +278,7 @@ export default async function SupplierStorefrontPage({ params }: SupplierStorefr
 
         <aside className="space-y-4 lg:sticky lg:top-24 lg:self-start">
           <div className="rounded-lg border border-stone-200 p-5">
-            <h2 className="text-base font-semibold text-stone-900">Company details</h2>
+            <h2 className="type-h3">Company details</h2>
             <dl className="mt-3 divide-y divide-stone-100 text-sm">
               {facts.map((f) => (
                 <div key={f.label} className="flex justify-between gap-4 py-2.5">
@@ -297,7 +297,7 @@ export default async function SupplierStorefrontPage({ params }: SupplierStorefr
               </ul>
             ) : null}
           </div>
-          <div className="rounded-lg border border-stone-200 bg-stone-50 p-5 text-sm text-stone-600">
+          <div className="rounded-2xl border border-stone-200 bg-stone-50 p-5 text-sm text-stone-600">
             {seller.verifiedAt
               ? "StonesDekho has checked this supplier's business documents. Always confirm quality, price and delivery terms before you pay."
               : "This supplier has not been verified yet. Confirm quality, price and delivery terms before you pay."}

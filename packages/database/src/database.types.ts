@@ -1285,6 +1285,77 @@ export interface Database {
         };
         Relationships: [];
       };
+      site_leads: {
+        Row: {
+          id: string;
+          source: "chatbot" | "contact_form" | "mobile_app" | "whatsapp";
+          status: "new" | "contacted" | "qualified" | "converted" | "closed";
+          name: string | null;
+          phone: string | null;
+          email: string | null;
+          city: string | null;
+          stone: string | null;
+          quantity: string | null;
+          message: string | null;
+          intent: "buy" | "sell" | "support" | "other" | null;
+          page_path: string | null;
+          user_id: string | null;
+          admin_notes: string | null;
+          assigned_to: string | null;
+          follow_up_at: string | null;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          source: "chatbot" | "contact_form" | "mobile_app" | "whatsapp";
+          status?: "new" | "contacted" | "qualified" | "converted" | "closed";
+          name?: string | null;
+          phone?: string | null;
+          email?: string | null;
+          city?: string | null;
+          stone?: string | null;
+          quantity?: string | null;
+          message?: string | null;
+          intent?: "buy" | "sell" | "support" | "other" | null;
+          page_path?: string | null;
+          user_id?: string | null;
+          admin_notes?: string | null;
+          assigned_to?: string | null;
+          follow_up_at?: string | null;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          status?: "new" | "contacted" | "qualified" | "converted" | "closed";
+          admin_notes?: string | null;
+        };
+        Relationships: [];
+      };
+      search_leads: {
+        Row: {
+          id: string;
+          query: string;
+          buyer_id: string | null;
+          guest_name: string | null;
+          guest_email: string | null;
+          guest_phone: string | null;
+          source: string;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          query: string;
+          buyer_id?: string | null;
+          guest_name?: string | null;
+          guest_email?: string | null;
+          guest_phone?: string | null;
+          source?: string;
+          created_at?: string;
+        };
+        Update: Record<string, never>;
+        Relationships: [];
+      };
     };
 
     Functions: {
@@ -1427,6 +1498,14 @@ export interface Database {
       set_conversation_archived: {
         Args: { _conversation_id: string; _archived: boolean };
         Returns: void;
+      };
+      admin_set_site_lead_followup: {
+        Args: { _lead_id: string; _assigned_to: string | null; _follow_up_at: string | null };
+        Returns: undefined;
+      };
+      admin_update_site_lead: {
+        Args: { _lead_id: string; _status: string; _admin_notes?: string | null };
+        Returns: undefined;
       };
       admin_set_platform_setting: {
         Args: { _key: string; _value: Json; _is_public?: boolean | null };

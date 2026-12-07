@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { Breadcrumb } from "@stone/ui";
+import { PageHero } from "@/components/layout/page-hero";
+import { Reveal } from "@/components/motion/reveal";
 import { HERO_IMAGES } from "@/lib/images";
 import { DEFAULT_OG_IMAGE } from "@/lib/seo-defaults";
 
@@ -26,14 +27,15 @@ const STONE_TYPES = ["Marble", "Granite", "Sandstone", "Limestone", "Quartzite",
 export default function AboutPage() {
   return (
     <div className="bg-white">
-      <div className="container-narrow py-8 sm:py-10">
-        <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "About us" }]} />
-        <h1 className="mt-3 text-2xl font-bold text-stone-900 sm:text-3xl">About StonesDekho</h1>
-        <p className="mt-2 text-sm text-stone-600 sm:text-base">
-          An online marketplace for natural stone, built in India.
-        </p>
-
-        <div className="relative mt-6 aspect-[16/7] w-full overflow-hidden rounded-lg bg-stone-200">
+      <PageHero
+        narrow
+        breadcrumb={[{ label: "Home", href: "/" }, { label: "About us" }]}
+        eyebrow="About"
+        title="About StonesDekho"
+        description="An online marketplace for natural stone, built in India."
+      />
+      <div className="container-narrow pb-16 pt-4 sm:pb-20">
+        <Reveal className="relative aspect-[16/7] w-full overflow-hidden rounded-4xl bg-stone-200">
           <Image
             src={HERO_IMAGES.showroom}
             alt="Natural stone slabs on display"
@@ -43,7 +45,7 @@ export default function AboutPage() {
             className="object-cover"
             unoptimized
           />
-        </div>
+        </Reveal>
 
         <div className="mt-8 space-y-5 text-sm leading-relaxed text-stone-700 sm:text-base">
           <p>
@@ -61,20 +63,20 @@ export default function AboutPage() {
             otherwise.
           </p>
 
-          <h2 className="pt-3 text-xl font-semibold text-stone-900">What the Verified badge means</h2>
+          <h2 className="type-h2 pt-6 !text-2xl">What the Verified badge means</h2>
           <p>
             A supplier with the Verified badge has sent us their GST registration and business documents, and we
             have checked them. The badge does not guarantee quality, so always check samples or photos of the
             actual lot before you order.
           </p>
 
-          <h2 className="pt-3 text-xl font-semibold text-stone-900">Stones on StonesDekho</h2>
+          <h2 className="type-h2 pt-6 !text-2xl">Stones on StonesDekho</h2>
           <ul className="flex flex-wrap gap-2">
             {STONE_TYPES.map((stone) => (
               <li key={stone}>
                 <Link
                   href={`/products?q=${encodeURIComponent(stone)}`}
-                  className="inline-flex rounded-full border border-stone-200 px-3 py-1 text-sm text-stone-700 hover:border-brand-400 hover:text-brand-700"
+                  className="inline-flex rounded-full border border-stone-200 px-4 py-2 text-sm font-medium text-stone-700 transition-colors hover:border-brand-600 hover:bg-brand-50 hover:text-brand-800"
                 >
                   {stone}
                 </Link>
@@ -86,13 +88,13 @@ export default function AboutPage() {
         <div className="mt-10 flex flex-wrap gap-3 border-t border-stone-200 pt-6">
           <Link
             href="/how-it-works"
-            className="inline-flex h-11 items-center rounded-lg bg-brand-600 px-5 text-sm font-semibold text-white hover:bg-brand-700"
+            className="btn-primary"
           >
             How it works
           </Link>
           <Link
             href="/contact"
-            className="inline-flex h-11 items-center rounded-lg border border-stone-300 bg-white px-5 text-sm font-semibold text-stone-800 hover:bg-stone-100"
+            className="btn-secondary"
           >
             Contact us
           </Link>

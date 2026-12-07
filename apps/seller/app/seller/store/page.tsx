@@ -147,7 +147,7 @@ export default async function SellerStorePage() {
                   description="Add stone products so buyers visiting your storefront can browse your slabs, blocks, and tiles."
                   className="py-10"
                   action={
-                    <Link href="/seller/products/new" className="btn-primary !py-2 !text-xs">
+                    <Link href="/seller/products/new" className="btn-primary btn-sm">
                       + Add Product
                     </Link>
                   }

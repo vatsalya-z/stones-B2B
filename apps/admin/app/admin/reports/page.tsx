@@ -1,5 +1,5 @@
 import { getAdminContext } from "@/features/admin/guard";
-import { getAdminAnalytics } from "@/features/admin/queries";
+import { getAdminAnalytics, getAdminFunnel } from "@/features/admin/queries";
 import {
   SvgLineAreaChart,
   SvgBarChart,
@@ -19,7 +19,8 @@ export default async function AdminReportsPage({ searchParams }: ReportsPageProp
   const params = await searchParams;
   const days = Number(params.days) || 30;
 
-  const data = await getAdminAnalytics(days, ctx);
+  const [data, funnel] = await Promise.all([getAdminAnalytics(days, ctx), getAdminFunnel(days, ctx)]);
+  const funnelMax = Math.max(1, ...funnel.map((f) => f.value));
 
   // Format point dates for charts
   const formatPoints = (points: { bucket_date: string; bucket_total: number }[]) =>
@@ -46,14 +47,14 @@ export default async function AdminReportsPage({ searchParams }: ReportsPageProp
       {/* Header */}
       <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-white">Analytics</h1>
-          <p className="mt-1 text-xs text-stone-400">
+          <h1 className="text-2xl font-bold text-stone-900">Analytics</h1>
+          <p className="mt-1 text-xs text-stone-500">
             Real-time PostgreSQL aggregated metrics, time series trends, and category performance.
           </p>
         </div>
 
         {/* Days Range Selector */}
-        <div className="flex items-center gap-1.5 rounded-lg border border-stone-800 bg-stone-900 p-1 text-xs">
+        <div className="flex items-center gap-1.5 rounded-lg border border-stone-200 bg-white p-1 text-xs">
           {[7, 14, 30, 90].map((d) => (
             <a
               key={d}
@@ -61,7 +62,7 @@ export default async function AdminReportsPage({ searchParams }: ReportsPageProp
               className={`rounded-md px-2.5 py-1 text-xs font-medium transition-colors ${
                 days === d
                   ? "bg-amber-600 text-black font-semibold"
-                  : "text-stone-400 hover:text-white"
+                  : "text-stone-500 hover:text-stone-900"
               }`}
             >
               {d} Days
@@ -69,6 +70,38 @@ export default async function AdminReportsPage({ searchParams }: ReportsPageProp
           ))}
         </div>
       </div>
+
+      {/* Funnel: first contact to delivered order */}
+      <section className="surface-card p-5 sm:p-6">
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <h2 className="type-h3">From enquiry to order</h2>
+          <p className="text-sm text-stone-500">Last {days} days</p>
+        </div>
+        <ol className="mt-5 space-y-3">
+          {funnel.map((step, i) => {
+            const prev = i > 0 ? funnel[i - 1]!.value : null;
+            const rate = prev && prev > 0 ? Math.round((step.value / prev) * 100) : null;
+            return (
+              <li key={step.key} className="grid grid-cols-[minmax(0,11rem)_1fr_auto] items-center gap-3 text-sm sm:grid-cols-[minmax(0,14rem)_1fr_auto]">
+                <span className="truncate text-stone-700">{step.label}</span>
+                <span className="h-3 overflow-hidden rounded-full bg-stone-100">
+                  <span
+                    className="block h-full rounded-full bg-brand-600"
+                    style={{ width: `${Math.max(step.value > 0 ? 3 : 0, (step.value / funnelMax) * 100)}%` }}
+                  />
+                </span>
+                <span className="w-24 text-right">
+                  <span className="font-semibold text-stone-900">{step.value.toLocaleString("en-IN")}</span>
+                  {rate !== null && i > 1 ? <span className="ml-1.5 text-xs text-stone-500">{rate}%</span> : null}
+                </span>
+              </li>
+            );
+          })}
+        </ol>
+        <p className="mt-4 text-xs text-stone-500">
+          Percentages compare each step with the one above it. Chat and contact leads are counted separately from enquiries.
+        </p>
+      </section>
 
       {/* Time Series Trends Grid */}
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">

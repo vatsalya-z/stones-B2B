@@ -447,7 +447,7 @@ export function ConversationThread({ initialData }: ConversationThreadProps) {
               {/* Live Realtime Connection Pill */}
               <span
                 className={cn(
-                  "inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-semibold",
+                  "inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-2xs font-semibold",
                   connectionStatus === "live" &&
                     "border-emerald-200 bg-emerald-50 text-emerald-800",
                   connectionStatus === "connecting" &&
@@ -619,7 +619,7 @@ export function ConversationThread({ initialData }: ConversationThreadProps) {
                   <div key={msg.clientMessageId ?? msg.id} className="space-y-3">
                     {showDayDivider && (
                       <div className="flex items-center justify-center py-1">
-                        <span className="rounded-full border border-stone-200 bg-white px-3 py-0.5 text-[11px] font-medium text-stone-500">
+                        <span className="rounded-full border border-stone-200 bg-white px-3 py-0.5 text-2xs font-medium text-stone-500">
                           {dayLabel}
                         </span>
                       </div>
@@ -661,7 +661,7 @@ export function ConversationThread({ initialData }: ConversationThreadProps) {
                       </div>
 
                       {/* Timestamp & Read Receipt Row */}
-                      <div className="mt-1 flex items-center gap-2 px-1 text-[11px] text-stone-400">
+                      <div className="mt-1 flex items-center gap-2 px-1 text-2xs text-stone-400">
                         <span>{formatTimeShort(msg.createdAt)}</span>
                         {isOwn && readStatus === "sending" && (
                           <span className="text-stone-400">· Sending...</span>
@@ -726,7 +726,7 @@ export function ConversationThread({ initialData }: ConversationThreadProps) {
                 <p className="truncate font-semibold text-stone-900">
                   Attached: {stagedAttachment.attachmentName}
                 </p>
-                <p className="text-[11px] text-stone-500">
+                <p className="text-2xs text-stone-500">
                   {stagedAttachment.attachmentMime === "application/pdf"
                     ? "PDF Document"
                     : "Image"}{" "}
@@ -792,7 +792,7 @@ export function ConversationThread({ initialData }: ConversationThreadProps) {
                     : "Write a message... (Enter to send, Shift+Enter for new line)"
                 }
                 aria-label="Message body"
-                className="block w-full resize-none rounded-xl border border-stone-300 bg-white px-3.5 py-2.5 text-sm text-stone-900 placeholder:text-stone-400 focus:border-amber-600 focus:outline-none focus:ring-2 focus:ring-amber-600/15"
+                className="block w-full resize-none rounded-xl border border-stone-300 bg-white px-3.5 py-2.5 text-sm text-stone-900 placeholder:text-stone-400 focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-600/15"
               />
             </div>
 
@@ -820,7 +820,7 @@ export function ConversationThread({ initialData }: ConversationThreadProps) {
             </button>
           </form>
 
-          <p className="mt-1.5 text-[11px] text-stone-400">
+          <p className="mt-1.5 text-2xs text-stone-400">
             Supports JPG, PNG, WebP slab photos & PDF drawings/BOQs up to 10 MB · Private encrypted storage
           </p>
         </div>

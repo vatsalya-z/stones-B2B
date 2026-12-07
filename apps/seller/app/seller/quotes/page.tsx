@@ -98,7 +98,7 @@ export default async function SellerQuotesPage({ searchParams }: SellerQuotesPag
           }
           description="Open an enquiry and send your first quote."
           action={
-            <Link href="/seller/quotes/new" className="btn-primary !py-2 !text-xs">
+            <Link href="/seller/quotes/new" className="btn-primary btn-sm">
               + Create Quotation
             </Link>
           }
@@ -139,7 +139,7 @@ export default async function SellerQuotesPage({ searchParams }: SellerQuotesPag
 
                   <Link
                     href={`/seller/quotes/${q.id}`}
-                    className="btn-secondary !px-3.5 !py-2 !text-xs"
+                    className="btn-secondary btn-sm"
                   >
                     {q.status === "draft" ? "Edit / Send" : "View Details"}
                   </Link>

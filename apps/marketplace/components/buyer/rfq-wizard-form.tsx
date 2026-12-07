@@ -474,7 +474,7 @@ export function RfqWizardForm({
             </div>
           ) : (
             <div className="space-y-2">
-              <label htmlFor="rfq-sellerId" className="block text-xs font-semibold text-stone-700">
+              <label htmlFor="rfq-sellerId" className="label-base">
                 Verified Stone Manufacturer / Exporter *
               </label>
               <select
@@ -513,7 +513,7 @@ export function RfqWizardForm({
         </CardHeader>
         <CardBody className="space-y-4">
           <div>
-            <label htmlFor="rfq-title" className="block text-xs font-semibold text-stone-700 mb-1">
+            <label htmlFor="rfq-title" className="label-base">
               RFQ Title *
             </label>
             <input
@@ -531,7 +531,7 @@ export function RfqWizardForm({
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
             <div>
-              <label htmlFor="rfq-category" className="block text-xs font-semibold text-stone-700 mb-1">
+              <label htmlFor="rfq-category" className="label-base">
                 Product Category
               </label>
               <select
@@ -550,7 +550,7 @@ export function RfqWizardForm({
             </div>
 
             <div>
-              <label htmlFor="rfq-material" className="block text-xs font-semibold text-stone-700 mb-1">
+              <label htmlFor="rfq-material" className="label-base">
                 Material Type
               </label>
               <input
@@ -571,7 +571,7 @@ export function RfqWizardForm({
             </div>
 
             <div>
-              <label htmlFor="rfq-origin" className="block text-xs font-semibold text-stone-700 mb-1">
+              <label htmlFor="rfq-origin" className="label-base">
                 Required Stone Origin
               </label>
               <input
@@ -587,7 +587,7 @@ export function RfqWizardForm({
           </div>
 
           <div>
-            <label htmlFor="rfq-description" className="block text-xs font-semibold text-stone-700 mb-1">
+            <label htmlFor="rfq-description" className="label-base">
               Detailed Stone &amp; Project Description *
             </label>
             <textarea
@@ -616,7 +616,7 @@ export function RfqWizardForm({
         <CardBody className="space-y-4">
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
             <div>
-              <label htmlFor="rfq-colour" className="block text-xs font-semibold text-stone-700 mb-1">
+              <label htmlFor="rfq-colour" className="label-base">
                 Colour / Tone
               </label>
               <input
@@ -637,7 +637,7 @@ export function RfqWizardForm({
             </div>
 
             <div>
-              <label htmlFor="rfq-finish" className="block text-xs font-semibold text-stone-700 mb-1">
+              <label htmlFor="rfq-finish" className="label-base">
                 Surface Finish
               </label>
               <input
@@ -658,7 +658,7 @@ export function RfqWizardForm({
             </div>
 
             <div>
-              <label htmlFor="rfq-thickness" className="block text-xs font-semibold text-stone-700 mb-1">
+              <label htmlFor="rfq-thickness" className="label-base">
                 Thickness
               </label>
               <input
@@ -673,7 +673,7 @@ export function RfqWizardForm({
             </div>
 
             <div>
-              <label htmlFor="rfq-length" className="block text-xs font-semibold text-stone-700 mb-1">
+              <label htmlFor="rfq-length" className="label-base">
                 Length
               </label>
               <input
@@ -688,7 +688,7 @@ export function RfqWizardForm({
             </div>
 
             <div>
-              <label htmlFor="rfq-width" className="block text-xs font-semibold text-stone-700 mb-1">
+              <label htmlFor="rfq-width" className="label-base">
                 Width
               </label>
               <input
@@ -705,7 +705,7 @@ export function RfqWizardForm({
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
-              <label htmlFor="rfq-surface" className="block text-xs font-semibold text-stone-700 mb-1">
+              <label htmlFor="rfq-surface" className="label-base">
                 Surface &amp; Edge Requirements
               </label>
               <input
@@ -720,7 +720,7 @@ export function RfqWizardForm({
             </div>
 
             <div>
-              <label htmlFor="rfq-custom-specs" className="block text-xs font-semibold text-stone-700 mb-1">
+              <label htmlFor="rfq-custom-specs" className="label-base">
                 Custom Technical / Tolerance Specifications
               </label>
               <input
@@ -748,7 +748,7 @@ export function RfqWizardForm({
         <CardBody>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
             <div>
-              <label htmlFor="rfq-quantity" className="block text-xs font-semibold text-stone-700 mb-1">
+              <label htmlFor="rfq-quantity" className="label-base">
                 Required Quantity *
               </label>
               <input
@@ -765,7 +765,7 @@ export function RfqWizardForm({
             </div>
 
             <div>
-              <label htmlFor="rfq-unit" className="block text-xs font-semibold text-stone-700 mb-1">
+              <label htmlFor="rfq-unit" className="label-base">
                 Unit of Measure *
               </label>
               <select
@@ -783,7 +783,7 @@ export function RfqWizardForm({
             </div>
 
             <div>
-              <label htmlFor="rfq-budget" className="block text-xs font-semibold text-stone-700 mb-1">
+              <label htmlFor="rfq-budget" className="label-base">
                 Expected Total Budget (Optional)
               </label>
               <input
@@ -799,7 +799,7 @@ export function RfqWizardForm({
             </div>
 
             <div>
-              <label htmlFor="rfq-currency" className="block text-xs font-semibold text-stone-700 mb-1">
+              <label htmlFor="rfq-currency" className="label-base">
                 Currency *
               </label>
               <select
@@ -830,7 +830,7 @@ export function RfqWizardForm({
         <CardBody className="space-y-4">
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
             <div>
-              <label htmlFor="rfq-country" className="block text-xs font-semibold text-stone-700 mb-1">
+              <label htmlFor="rfq-country" className="label-base">
                 Delivery Country *
               </label>
               <select
@@ -848,7 +848,7 @@ export function RfqWizardForm({
             </div>
 
             <div>
-              <label htmlFor="rfq-state" className="block text-xs font-semibold text-stone-700 mb-1">
+              <label htmlFor="rfq-state" className="label-base">
                 State / Province
               </label>
               <input
@@ -863,7 +863,7 @@ export function RfqWizardForm({
             </div>
 
             <div>
-              <label htmlFor="rfq-city" className="block text-xs font-semibold text-stone-700 mb-1">
+              <label htmlFor="rfq-city" className="label-base">
                 City or Destination Port *
               </label>
               <input
@@ -880,7 +880,7 @@ export function RfqWizardForm({
             </div>
 
             <div>
-              <label htmlFor="rfq-delivery-date" className="block text-xs font-semibold text-stone-700 mb-1">
+              <label htmlFor="rfq-delivery-date" className="label-base">
                 Required Delivery Date
               </label>
               <input
@@ -894,7 +894,7 @@ export function RfqWizardForm({
           </div>
 
           <div>
-            <label htmlFor="rfq-address" className="block text-xs font-semibold text-stone-700 mb-1">
+            <label htmlFor="rfq-address" className="label-base">
               Project Site Address / Unloading Location
             </label>
             <input
@@ -1032,7 +1032,7 @@ export function RfqWizardForm({
               type="checkbox"
               checked={confirmedReview}
               onChange={(e) => setConfirmedReview(e.target.checked)}
-              className="mt-0.5 h-4 w-4 rounded border-stone-300 text-amber-600 focus:ring-amber-600"
+              className="mt-0.5 h-4 w-4 rounded border-stone-300 text-amber-600 focus:ring-brand-600"
             />
             <span className="text-xs text-stone-700 leading-relaxed">
               I confirm these commercial and technical specifications are accurate and authorize

@@ -1,8 +1,8 @@
 "use client";
 
+import { BrandLogo, PasswordInput } from "@stone/ui";
 import { Suspense, useState } from "react";
 import Link from "next/link";
-import { BrandLogo } from "@stone/ui";
 import { useSearchParams } from "next/navigation";
 import { sanitizeNextPath } from "@stone/validation";
 import { getMarketplaceBaseUrl } from "@/lib/marketplace-url";
@@ -37,50 +37,37 @@ function AdminLoginForm() {
 
       const json = await res.json();
       if (!res.ok || json.error) {
-        setError(json.error || "Invalid administrator credentials or insufficient clearance");
+        setError(json.error || "Wrong email or password.");
         setIsPending(false);
       } else if (json.redirectTo) {
         window.location.href = json.redirectTo;
       }
     } catch {
-      setError("An unexpected network error occurred. Please verify backend connectivity.");
+      setError("Could not reach the server. Check your connection and try again.");
       setIsPending(false);
     }
   }
 
   return (
-    <div className="bg-stone-900/90 rounded-xl shadow-2xl shadow-black/60 border border-stone-800 overflow-hidden text-stone-100">
-      <div className="p-8">
-        {/* Portal Identification Header */}
-        <div className="text-center mb-6">
-          <div className="mb-5 flex justify-center">
-            <BrandLogo inverted markSize={40} textClassName="text-2xl" subtitle="Admin console" className="text-left" />
-          </div>
-          <h1 className="text-2xl font-bold text-white">
-            Admin Operations Console
-          </h1>
-          <p className="mt-1.5 text-xs text-stone-400 max-w-sm mx-auto">
-            Authorized StonesDekho platform administrators and operations governance personnel only.
+    <div className="rise">
+      <div className="mb-8 flex justify-center">
+        <BrandLogo markSize={40} textClassName="text-2xl" subtitle="Admin console" className="text-left" />
+      </div>
+
+      <div className="surface-card p-6 shadow-soft sm:p-8">
+        <h1 className="type-h2">Admin sign in</h1>
+        <p className="mt-1.5 text-sm text-stone-600">For StonesDekho team members only.</p>
+
+        {error ? (
+          <p role="alert" className="mt-5 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+            {error}
           </p>
-        </div>
+        ) : null}
 
-        {safeNext && safeNext !== "/admin/dashboard" && (
-          <div className="text-xs text-brand-300 bg-brand-950/60 border border-brand-800/60 rounded-lg px-3 py-2 mb-4">
-            Authenticate to access protected administrative path.
-          </div>
-        )}
-
-        {error && (
-          <div className="mb-4 rounded-lg bg-red-950/80 border border-red-800/80 px-4 py-3 text-xs text-red-200 flex items-start gap-2">
-            <span>{error}</span>
-          </div>
-        )}
-
-        {/* Login Form */}
-        <form onSubmit={handleSubmit} className="space-y-4">
+        <form onSubmit={handleSubmit} className="mt-6 space-y-5">
           <div>
-            <label htmlFor="email" className="block text-xs font-semibold text-stone-300 mb-1.5">
-              Administrator Email
+            <label htmlFor="email" className="label-base">
+              Email
             </label>
             <input
               id="email"
@@ -90,102 +77,61 @@ function AdminLoginForm() {
               onChange={(e) => setEmail(e.target.value)}
               autoComplete="email"
               required
-              className="w-full rounded-lg border border-stone-700 bg-stone-950/60 px-3.5 py-2.5 text-sm text-stone-100 placeholder-stone-500 focus:border-brand-500 focus:outline-hidden focus:ring-2 focus:ring-brand-500/20 transition-all"
-              placeholder="admin@stonesdekho.com"
+              className="input-base"
+              placeholder="you@stonesdekho.com"
             />
           </div>
 
           <div>
-            <div className="flex items-center justify-between mb-1.5">
-              <label htmlFor="password" className="block text-xs font-semibold text-stone-300">
+            <div className="mb-1.5 flex items-center justify-between">
+              <label htmlFor="password" className="text-sm font-semibold text-stone-800">
                 Password
               </label>
-              <Link
-                href="/forgot-password"
-                className="text-xs text-brand-400 hover:text-brand-300 font-medium transition-colors"
-              >
+              <Link href="/forgot-password" className="text-sm font-medium text-brand-700 hover:underline">
                 Forgot password?
               </Link>
             </div>
-            <input
+            <PasswordInput
               id="password"
               name="password"
-              type="password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               autoComplete="current-password"
               required
-              className="w-full rounded-lg border border-stone-700 bg-stone-950/60 px-3.5 py-2.5 text-sm text-stone-100 placeholder-stone-500 focus:border-brand-500 focus:outline-hidden focus:ring-2 focus:ring-brand-500/20 transition-all"
-              placeholder="••••••••••"
+              className="input-base"
             />
           </div>
 
-          <button
-            type="submit"
-            disabled={isPending}
-            className="w-full rounded-lg bg-brand-700 hover:bg-brand-600 text-white font-medium py-2.5 px-4 text-sm shadow-md transition-all hover:shadow-card-hover disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2 active:scale-[0.99]"
-          >
+          <button type="submit" disabled={isPending} className="btn-primary btn-lg w-full">
             {isPending ? (
               <>
-                <svg className="animate-spin h-4 w-4 text-white" fill="none" viewBox="0 0 24 24">
+                <svg className="h-4 w-4 animate-spin" fill="none" viewBox="0 0 24 24" aria-hidden="true">
                   <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
                   <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z" />
                 </svg>
-                <span>Verifying Security Clearance...</span>
+                Signing in…
               </>
             ) : (
-              <span>Authenticate & Access Console →</span>
+              "Sign in"
             )}
           </button>
         </form>
 
-        {/* Security Notice: Strictly NO Public Registration */}
-        <div className="mt-6 pt-5 border-t border-stone-800 text-center">
-          <div className="rounded-lg bg-stone-950/60 border border-stone-800/80 px-3.5 py-2.5 text-left">
-            <div className="flex items-center gap-1.5 text-stone-300 font-semibold text-xs mb-1">
-              <span>Platform Security Notice</span>
-            </div>
-            <p className="text-xs text-stone-400 leading-relaxed">
-              Public self-registration is disabled for administrative operations. System accounts are provisioned exclusively through internal platform governance.
-            </p>
-          </div>
-        </div>
-
-        {/* Governance Badges */}
-        <div className="mt-5 grid grid-cols-3 gap-1 pt-4 border-t border-stone-800/80 text-center">
-          <div className="text-xs text-stone-400 font-medium">RBAC Enforced</div>
-          <div className="text-xs text-stone-400 font-medium">Audit Logged</div>
-          <div className="text-xs text-stone-400 font-medium">TLS Secured</div>
-        </div>
+        <p className="mt-6 text-center text-sm text-stone-500">Admin accounts are created by the StonesDekho team.</p>
       </div>
 
-      {/* Return to Marketplace link */}
-      <div className="bg-stone-950/80 px-8 py-3.5 border-t border-stone-800 text-center">
-        <a
-          href={marketplaceUrl}
-          className="text-xs text-stone-400 hover:text-stone-200 inline-flex items-center gap-1 transition-colors font-medium"
-        >
-          <span>←</span> Return to Public Marketplace (stonesdekho.com)
+      <p className="mt-6 text-center">
+        <a href={marketplaceUrl} className="text-sm text-stone-500 transition-colors hover:text-stone-800">
+          ← Back to stonesdekho.com
         </a>
-      </div>
+      </p>
     </div>
   );
 }
 
 export default function AdminLoginPage() {
   return (
-    <Suspense
-      fallback={
-        <div className="bg-stone-900 rounded-xl shadow-card border border-stone-800 p-8 animate-pulse w-full max-w-md mx-auto">
-          <div className="h-6 w-48 rounded bg-stone-800 mb-6 mx-auto" />
-          <div className="space-y-4">
-            <div className="h-10 rounded bg-stone-800" />
-            <div className="h-10 rounded bg-stone-800" />
-            <div className="h-10 rounded bg-stone-700" />
-          </div>
-        </div>
-      }
-    >
+    <Suspense fallback={<div className="surface-card h-96 animate-pulse" />}>
       <AdminLoginForm />
     </Suspense>
   );

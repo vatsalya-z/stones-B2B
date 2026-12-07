@@ -151,7 +151,7 @@ export function ProductEnquiryForm({
 
           <Link
             href={`/request-quote?product=${encodeURIComponent(productSlug)}&supplier=${encodeURIComponent(supplierSlug || "")}`}
-            className="inline-flex w-full sm:w-auto items-center justify-center rounded-lg border border-stone-300 bg-white px-4 py-2.5 text-xs font-semibold text-stone-700 hover:bg-stone-50"
+            className="inline-flex w-full sm:w-auto items-center justify-center rounded-xl border border-stone-300 bg-white px-4 py-2.5 text-xs font-semibold text-stone-700 hover:bg-stone-50"
           >
             Post a detailed requirement
           </Link>
@@ -241,7 +241,7 @@ export function ProductEnquiryForm({
         {/* Row 1: Quantity & Unit */}
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <div>
-            <label htmlFor="rfq_quantity" className="block text-xs font-semibold text-stone-800 mb-1">
+            <label htmlFor="rfq_quantity" className="label-base">
               Quantity *
             </label>
             <input
@@ -253,7 +253,7 @@ export function ProductEnquiryForm({
               required
               defaultValue={moq || 500}
               placeholder="e.g. 1000"
-              className="w-full rounded-lg border border-stone-300 bg-white px-3.5 py-2 text-sm text-stone-900 placeholder-stone-400 focus:border-brand-600 focus:outline-none focus:ring-1 focus:ring-brand-600"
+              className="input-base"
             />
             {state.fieldErrors?.quantity && (
               <p className="mt-1 text-xs text-red-600">{state.fieldErrors.quantity}</p>
@@ -261,14 +261,14 @@ export function ProductEnquiryForm({
           </div>
 
           <div>
-            <label htmlFor="rfq_unit" className="block text-xs font-semibold text-stone-800 mb-1">
+            <label htmlFor="rfq_unit" className="label-base">
               Unit
             </label>
             <select
               id="rfq_unit"
               name="unit"
               defaultValue={unit || "sq_ft"}
-              className="w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-sm text-stone-900 focus:border-brand-600 focus:outline-none focus:ring-1 focus:ring-brand-600"
+              className="input-base"
             >
               {COMMON_UNITS.map((u) => (
                 <option key={u.value} value={u.value}>
@@ -282,14 +282,14 @@ export function ProductEnquiryForm({
         {/* Custom Specifications Fields (Always visible or highlighted in Custom tab) */}
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
           <div>
-            <label htmlFor="rfq_thickness" className="block text-xs font-semibold text-stone-800 mb-1">
+            <label htmlFor="rfq_thickness" className="label-base">
               Thickness
             </label>
             <select
               id="rfq_thickness"
               name="thickness"
               defaultValue={initialThickness}
-              className="w-full rounded-lg border border-stone-300 bg-white px-3 py-2.5 text-sm text-stone-900 focus:border-brand-600 focus:outline-none focus:ring-1 focus:ring-brand-600"
+              className="input-base"
             >
               {THICKNESS_OPTIONS.map((th) => (
                 <option key={th} value={th}>
@@ -300,14 +300,14 @@ export function ProductEnquiryForm({
           </div>
 
           <div>
-            <label htmlFor="rfq_finish" className="block text-xs font-semibold text-stone-800 mb-1">
+            <label htmlFor="rfq_finish" className="label-base">
               Finish
             </label>
             <select
               id="rfq_finish"
               name="finish"
               defaultValue={finish || "Mirror Polished"}
-              className="w-full rounded-lg border border-stone-300 bg-white px-3 py-2.5 text-sm text-stone-900 focus:border-brand-600 focus:outline-none focus:ring-1 focus:ring-brand-600"
+              className="input-base"
             >
               {FINISH_OPTIONS.map((f) => (
                 <option key={f} value={f}>
@@ -318,7 +318,7 @@ export function ProductEnquiryForm({
           </div>
 
           <div>
-            <label htmlFor="rfq_dimensions" className="block text-xs font-semibold text-stone-800 mb-1">
+            <label htmlFor="rfq_dimensions" className="label-base">
               Size
             </label>
             <input
@@ -327,7 +327,7 @@ export function ProductEnquiryForm({
               type="text"
               defaultValue={initialDimensions}
               placeholder="e.g. 2800 × 1600 mm or Gangsaw"
-              className="w-full rounded-lg border border-stone-300 bg-white px-3 py-2.5 text-sm text-stone-900 placeholder-stone-400 focus:border-brand-600 focus:outline-none focus:ring-1 focus:ring-brand-600"
+              className="input-base"
             />
           </div>
         </div>
@@ -335,7 +335,7 @@ export function ProductEnquiryForm({
         {/* Row 3: Delivery Location & Timeline */}
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <div>
-            <label htmlFor="rfq_delivery" className="block text-xs font-semibold text-stone-800 mb-1">
+            <label htmlFor="rfq_delivery" className="label-base">
               Delivery city *
             </label>
             <input
@@ -344,7 +344,7 @@ export function ProductEnquiryForm({
               type="text"
               required
               placeholder="e.g. Mumbai, Mundra Port, or Dubai"
-              className="w-full rounded-lg border border-stone-300 bg-white px-3.5 py-2 text-sm text-stone-900 placeholder-stone-400 focus:border-brand-600 focus:outline-none focus:ring-1 focus:ring-brand-600"
+              className="input-base"
             />
             {state.fieldErrors?.deliveryLocation && (
               <p className="mt-1 text-xs text-red-600">{state.fieldErrors.deliveryLocation}</p>
@@ -352,21 +352,21 @@ export function ProductEnquiryForm({
           </div>
 
           <div>
-            <label htmlFor="rfq_date" className="block text-xs font-semibold text-stone-800 mb-1">
+            <label htmlFor="rfq_date" className="label-base">
               Needed by (optional)
             </label>
             <input
               id="rfq_date"
               name="required_delivery_date"
               type="date"
-              className="w-full rounded-lg border border-stone-300 bg-white px-3.5 py-2 text-sm text-stone-900 focus:border-brand-600 focus:outline-none focus:ring-1 focus:ring-brand-600"
+              className="input-base"
             />
           </div>
         </div>
 
         {/* Project Notes & Technical Specifications */}
         <div>
-          <label htmlFor="rfq_notes" className="block text-xs font-semibold text-stone-800 mb-1">
+          <label htmlFor="rfq_notes" className="label-base">
             Message *
           </label>
           <textarea
@@ -376,7 +376,7 @@ export function ProductEnquiryForm({
             required
             defaultValue={`Please share your best price for ${productName}.`}
             placeholder="Sizes, finish, edge profile, packing or anything else the supplier should know"
-            className="w-full rounded-lg border border-stone-300 bg-white p-3 text-sm text-stone-900 placeholder-stone-400 focus:border-brand-600 focus:outline-none focus:ring-1 focus:ring-brand-600"
+            className="input-base"
           />
           {state.fieldErrors?.projectNotes && (
             <p className="mt-1 text-xs text-red-600">{state.fieldErrors.projectNotes}</p>
@@ -402,7 +402,7 @@ export function ProductEnquiryForm({
 
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <div>
-              <label htmlFor="rfq_name" className="block text-xs font-medium text-stone-700 mb-1">
+              <label htmlFor="rfq_name" className="label-base">
                 Your name *
               </label>
               <input
@@ -412,7 +412,7 @@ export function ProductEnquiryForm({
                 required
                 defaultValue={currentUser?.name || ""}
                 placeholder="e.g. Rajesh Sharma"
-                className="w-full rounded-lg border border-stone-300 bg-white px-3 py-2.5 text-sm text-stone-900 focus:border-brand-600 focus:outline-none focus:ring-1 focus:ring-brand-600"
+                className="input-base"
               />
               {state.fieldErrors?.name && (
                 <p className="mt-1 text-xs text-red-600">{state.fieldErrors.name}</p>
@@ -420,7 +420,7 @@ export function ProductEnquiryForm({
             </div>
 
             <div>
-              <label htmlFor="rfq_company" className="block text-xs font-medium text-stone-700 mb-1">
+              <label htmlFor="rfq_company" className="label-base">
                 Company (optional)
               </label>
               <input
@@ -429,12 +429,12 @@ export function ProductEnquiryForm({
                 type="text"
                 defaultValue={currentUser?.companyName || ""}
                 placeholder="e.g. Studio Vista Architecture"
-                className="w-full rounded-lg border border-stone-300 bg-white px-3 py-2.5 text-sm text-stone-900 focus:border-brand-600 focus:outline-none focus:ring-1 focus:ring-brand-600"
+                className="input-base"
               />
             </div>
 
             <div>
-              <label htmlFor="rfq_email" className="block text-xs font-medium text-stone-700 mb-1">
+              <label htmlFor="rfq_email" className="label-base">
                 Email *
               </label>
               <input
@@ -444,7 +444,7 @@ export function ProductEnquiryForm({
                 required
                 defaultValue={currentUser?.email || ""}
                 placeholder="procurement@company.com"
-                className="w-full rounded-lg border border-stone-300 bg-white px-3 py-2.5 text-sm text-stone-900 focus:border-brand-600 focus:outline-none focus:ring-1 focus:ring-brand-600"
+                className="input-base"
               />
               {state.fieldErrors?.email && (
                 <p className="mt-1 text-xs text-red-600">{state.fieldErrors.email}</p>
@@ -452,7 +452,7 @@ export function ProductEnquiryForm({
             </div>
 
             <div>
-              <label htmlFor="rfq_phone" className="block text-xs font-medium text-stone-700 mb-1">
+              <label htmlFor="rfq_phone" className="label-base">
                 Mobile number *
               </label>
               <input
@@ -462,7 +462,7 @@ export function ProductEnquiryForm({
                 required
                 defaultValue={currentUser?.phone || ""}
                 placeholder="+91 98765 43210"
-                className="w-full rounded-lg border border-stone-300 bg-white px-3 py-2.5 text-sm text-stone-900 focus:border-brand-600 focus:outline-none focus:ring-1 focus:ring-brand-600"
+                className="input-base"
               />
               {state.fieldErrors?.phone && (
                 <p className="mt-1 text-xs text-red-600">{state.fieldErrors.phone}</p>

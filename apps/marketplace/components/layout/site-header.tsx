@@ -9,6 +9,8 @@ import { MobileIndiaMartHeader } from "./mobile-indiamart-header";
 import { BuyerNavMenu } from "./buyer-nav-menu";
 import { NavbarGetPriceButton } from "./navbar-get-price-button";
 import { CategoriesMegaMenu } from "./categories-megamenu";
+import { HeaderShell } from "./header-shell";
+import { MobileTabBar } from "./mobile-tab-bar";
 
 const QUICK_LINKS = [
   { href: "/products?category=marble", label: "Marble" },
@@ -26,7 +28,8 @@ export async function SiteHeader() {
     (user?.user_metadata?.full_name as string) || (user?.user_metadata?.name as string) || null;
 
   return (
-    <header className="sticky top-0 z-30 border-b border-stone-200 bg-white print:hidden">
+    <>
+    <HeaderShell>
       {/* Phones and tablets */}
       <div className="lg:hidden">
         <MobileIndiaMartHeader isLoggedIn={isLoggedIn} userEmail={user?.email ?? null} userName={userName} />
@@ -61,31 +64,33 @@ export async function SiteHeader() {
         </div>
 
         {/* Category strip */}
-        <nav aria-label="Browse" className="border-t border-stone-200">
+        <nav aria-label="Browse" className="border-t border-stone-200/70">
           <div className="container-wide flex h-11 items-center gap-6 text-sm">
             <CategoriesMegaMenu />
             <span className="h-5 w-px bg-stone-200" aria-hidden="true" />
             {QUICK_LINKS.map((link) => (
-              <Link key={link.href} href={link.href} className="font-medium text-stone-700 hover:text-brand-700">
+              <Link key={link.href} href={link.href} className="nav-link">
                 {link.label}
               </Link>
             ))}
             <span className="h-5 w-px bg-stone-200" aria-hidden="true" />
-            <Link href="/suppliers" className="font-medium text-stone-700 hover:text-brand-700">
+            <Link href="/suppliers" className="nav-link">
               Suppliers
             </Link>
-            <Link href="/request-quote" className="font-medium text-stone-700 hover:text-brand-700">
+            <Link href="/request-quote" className="nav-link">
               Get quotes
             </Link>
             <a
               href={getPortalUrl("seller", "/register")}
-              className="ml-auto font-semibold text-brand-700 hover:underline"
+              className="nav-link ml-auto !font-semibold !text-brand-700"
             >
               Sell on StonesDekho
             </a>
           </div>
         </nav>
       </div>
-    </header>
+    </HeaderShell>
+    <MobileTabBar isLoggedIn={isLoggedIn} />
+    </>
   );
 }

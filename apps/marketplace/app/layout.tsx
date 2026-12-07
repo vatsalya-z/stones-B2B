@@ -6,6 +6,7 @@ import { CookieSanitizer } from "@/components/common/CookieSanitizer";
 import { GoogleAnalytics } from "@/components/analytics/google-analytics";
 import "../styles/globals.css";
 import { DEFAULT_OG_IMAGE } from "@/lib/seo-defaults";
+import { MotionProvider } from "@/components/motion/reveal";
 
 const brandSans = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -76,7 +77,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       >
         <CookieSanitizer />
         <GoogleAnalytics />
-        {children}
+        <MotionProvider>{children}</MotionProvider>
       </body>
     </html>
   );

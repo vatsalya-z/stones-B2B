@@ -403,20 +403,18 @@ export function BuyerShell({
       {mobileOpen && (
         <div className="fixed inset-0 z-50 flex lg:hidden print:hidden" role="dialog" aria-modal="true">
           <div
-            className="fixed inset-0 bg-stone-950/50"
+            className="fade-in fixed inset-0 bg-brand-950/55 backdrop-blur-[2px]"
             onClick={() => setMobileOpen(false)}
             aria-hidden="true"
           />
-          <aside className="relative flex w-80 max-w-[85vw] flex-col bg-white shadow-card">
-            <div className="flex items-center justify-between border-b border-stone-200 px-4 py-3.5">
-              <span className="text-sm font-bold text-stone-900">
-                Buyer Workspace
-              </span>
+          <aside className="drawer-left relative flex w-80 max-w-[85vw] flex-col rounded-r-3xl bg-white shadow-2xl">
+            <div className="flex items-center justify-between border-b border-stone-100 px-5 py-4">
+              <BrandLogo markSize={28} textClassName="text-base" subtitle="Buyer account" />
               <button
                 type="button"
                 onClick={() => setMobileOpen(false)}
-                className="rounded-lg p-1.5 text-stone-500 hover:bg-stone-100 hover:text-stone-800"
-                aria-label="Close buyer menu"
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-stone-200 text-stone-600 transition-all hover:rotate-90 hover:text-stone-900"
+                aria-label="Close menu"
               >
                 <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                   <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />

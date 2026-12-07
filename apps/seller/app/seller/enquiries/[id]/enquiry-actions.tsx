@@ -100,7 +100,7 @@ export function SellerEnquiryActions({
                 value={notes}
                 onChange={(e) => setNotes(e.target.value)}
                 placeholder="Add availability confirmation, slab block remarks, dispatch schedule, or reason…"
-                className="input-base !text-xs"
+                className="input-base !h-9"
               />
             </div>
 

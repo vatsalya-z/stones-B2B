@@ -1,6 +1,6 @@
 "use client";
 
-import { BrandLogo } from "@stone/ui";
+import { BrandLogo, PasswordInput } from "@stone/ui";
 import { Suspense, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
@@ -13,9 +13,7 @@ function SellerLoginForm() {
   const searchParams = useSearchParams();
   const rawNext = searchParams.get("next");
   const safeNext = rawNext ? sanitizeNextPath(rawNext, "/seller/dashboard") : "/seller/dashboard";
-  const registerHref = safeNext
-    ? `/register?next=${encodeURIComponent(safeNext)}`
-    : `/register`;
+  const registerHref = `/register?next=${encodeURIComponent(safeNext)}`;
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -40,50 +38,37 @@ function SellerLoginForm() {
 
       const json = await res.json();
       if (!res.ok || json.error) {
-        setError(json.error || "Invalid supplier email or password");
+        setError(json.error || "Wrong email or password.");
         setIsPending(false);
       } else if (json.redirectTo) {
         window.location.href = json.redirectTo;
       }
     } catch {
-      setError("An unexpected network error occurred. Please try again.");
+      setError("Could not reach the server. Check your connection and try again.");
       setIsPending(false);
     }
   }
 
   return (
-    <div className="bg-white rounded-xl shadow-card border border-stone-200 overflow-hidden">
-      <div className="p-8">
-        {/* Portal Identification Header */}
-        <div className="text-center mb-6">
-          <div className="mb-5 flex justify-center">
-            <BrandLogo markSize={40} textClassName="text-2xl" subtitle="Seller portal" className="text-left" />
-          </div>
-          <h1 className="text-2xl font-bold text-stone-900">
-            Sign in to Supplier Portal
-          </h1>
-          <p className="mt-1.5 text-xs text-stone-500 max-w-sm mx-auto">
-            Manage your natural stone catalogue, receive direct buyer RFQs, and issue commercial quotations.
+    <div className="rise">
+      <div className="mb-8 flex justify-center">
+        <BrandLogo markSize={40} textClassName="text-2xl" subtitle="Seller portal" className="text-left" />
+      </div>
+
+      <div className="surface-card p-6 shadow-soft sm:p-8">
+        <h1 className="type-h2">Sign in to sell</h1>
+        <p className="mt-1.5 text-sm text-stone-600">Manage your listings, enquiries and quotes.</p>
+
+        {error ? (
+          <p role="alert" className="mt-5 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+            {error}
           </p>
-        </div>
+        ) : null}
 
-        {safeNext && safeNext !== "/seller/dashboard" && (
-          <div className="text-xs text-amber-800 bg-amber-50/80 border border-amber-200 rounded-lg px-3 py-2 mb-4">
-            Sign in to continue to your requested supplier management page.
-          </div>
-        )}
-
-        {error && (
-          <div className="mb-4 rounded-lg bg-red-50 border border-red-200 px-4 py-3 text-xs text-red-700 flex items-start gap-2">
-            <span>{error}</span>
-          </div>
-        )}
-
-        {/* Login Form */}
-        <form onSubmit={handleSubmit} className="space-y-4">
+        <form onSubmit={handleSubmit} className="mt-6 space-y-5">
           <div>
-            <label htmlFor="email" className="block text-xs font-semibold text-stone-700 mb-1.5">
-              Supplier / Business Email
+            <label htmlFor="email" className="label-base">
+              Email
             </label>
             <input
               id="email"
@@ -93,104 +78,66 @@ function SellerLoginForm() {
               onChange={(e) => setEmail(e.target.value)}
               autoComplete="email"
               required
-              className="w-full rounded-lg border border-stone-300 px-3.5 py-2.5 text-sm text-stone-900 placeholder-stone-400 focus:border-amber-600 focus:outline-hidden focus:ring-2 focus:ring-amber-600/20 transition-all"
-              placeholder="quarry@makranamarble.com"
+              className="input-base"
+              placeholder="you@company.com"
             />
           </div>
 
           <div>
-            <div className="flex items-center justify-between mb-1.5">
-              <label htmlFor="password" className="block text-xs font-semibold text-stone-700">
+            <div className="mb-1.5 flex items-center justify-between">
+              <label htmlFor="password" className="text-sm font-semibold text-stone-800">
                 Password
               </label>
-              <Link
-                href="/forgot-password"
-                className="text-xs text-amber-700 hover:text-amber-900 font-medium transition-colors"
-              >
+              <Link href="/forgot-password" className="text-sm font-medium text-brand-700 hover:underline">
                 Forgot password?
               </Link>
             </div>
-            <input
+            <PasswordInput
               id="password"
               name="password"
-              type="password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               autoComplete="current-password"
               required
-              className="w-full rounded-lg border border-stone-300 px-3.5 py-2.5 text-sm text-stone-900 placeholder-stone-400 focus:border-amber-600 focus:outline-hidden focus:ring-2 focus:ring-amber-600/20 transition-all"
-              placeholder="••••••••••"
+              className="input-base"
             />
           </div>
 
-          <button
-            type="submit"
-            disabled={isPending}
-            className="w-full rounded-lg bg-amber-700 hover:bg-amber-800 text-white font-medium py-2.5 px-4 text-sm shadow-sm transition-all hover:shadow-md disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2 active:scale-[0.99]"
-          >
+          <button type="submit" disabled={isPending} className="btn-primary btn-lg w-full">
             {isPending ? (
               <>
-                <svg className="animate-spin h-4 w-4 text-white" fill="none" viewBox="0 0 24 24">
+                <svg className="h-4 w-4 animate-spin" fill="none" viewBox="0 0 24 24" aria-hidden="true">
                   <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
                   <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z" />
                 </svg>
-                <span>Authenticating Supplier...</span>
+                Signing in…
               </>
             ) : (
-              <span>Sign In to Supplier Portal →</span>
+              "Sign in"
             )}
           </button>
         </form>
 
-        {/* Portal Registration Callout */}
-        <div className="mt-6 pt-5 border-t border-stone-200 text-center space-y-2.5">
-          <p className="text-xs text-stone-600 font-medium">
-            Don&apos;t have a seller account yet?
-          </p>
-          <Link
-            href={registerHref}
-            className="w-full inline-flex items-center justify-center gap-2 rounded-xl border border-amber-300 bg-amber-50/90 hover:bg-amber-100 hover:border-amber-400 py-2.5 px-4 text-xs sm:text-sm font-bold text-amber-950 transition-all shadow-2xs hover:shadow-xs active:scale-[0.99]"
-          >
-            <span>New Seller? Create Account Here</span>
-            <span>→</span>
+        <p className="mt-6 text-center text-sm text-stone-600">
+          New supplier?{" "}
+          <Link href={registerHref} className="font-semibold text-brand-700 hover:underline">
+            Create an account
           </Link>
-        </div>
-
-        {/* Trust Badges */}
-        <div className="mt-5 grid grid-cols-3 gap-1 pt-4 border-t border-stone-100 text-center">
-          <div className="text-xs text-stone-500 font-medium">✓ Direct Buyer RFQs</div>
-          <div className="text-xs text-stone-500 font-medium">✓ Quotation tools</div>
-          <div className="text-xs text-stone-500 font-medium">✓ Verified Supplier</div>
-        </div>
+        </p>
       </div>
 
-      {/* Return to Marketplace link */}
-      <div className="bg-stone-50 px-8 py-3.5 border-t border-stone-200/80 text-center">
-        <a
-          href={marketplaceUrl}
-          className="text-xs text-stone-500 hover:text-stone-800 inline-flex items-center gap-1 transition-colors font-medium"
-        >
-          <span>←</span> Return to Public Marketplace (stonesdekho.com)
+      <p className="mt-6 text-center">
+        <a href={marketplaceUrl} className="text-sm text-stone-500 transition-colors hover:text-stone-800">
+          ← Back to stonesdekho.com
         </a>
-      </div>
+      </p>
     </div>
   );
 }
 
 export default function SellerLoginPage() {
   return (
-    <Suspense
-      fallback={
-        <div className="bg-white rounded-xl shadow-card border border-stone-200 p-8 animate-pulse w-full max-w-md mx-auto">
-          <div className="h-6 w-48 rounded bg-stone-200 mb-6 mx-auto" />
-          <div className="space-y-4">
-            <div className="h-10 rounded bg-stone-100" />
-            <div className="h-10 rounded bg-stone-100" />
-            <div className="h-10 rounded bg-stone-200" />
-          </div>
-        </div>
-      }
-    >
+    <Suspense fallback={<div className="surface-card h-96 animate-pulse" />}>
       <SellerLoginForm />
     </Suspense>
   );

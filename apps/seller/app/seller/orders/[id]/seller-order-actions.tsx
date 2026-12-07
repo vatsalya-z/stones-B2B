@@ -150,7 +150,7 @@ export function SellerOrderActions({
               className="space-y-3"
             >
               <div>
-                <label className="block text-xs font-semibold text-stone-700 mb-1">
+                <label className="label-base">
                   Logistics &amp; Transport Details *
                 </label>
                 <textarea
@@ -159,7 +159,7 @@ export function SellerOrderActions({
                   value={dispatchNotes}
                   onChange={(e) => setDispatchNotes(e.target.value)}
                   placeholder="e.g. Transporter: VRL Logistics, LR No: 9812411, Vehicle: RJ-14-GA-9999, Driver: +91 98222 33333"
-                  className="w-full rounded-lg border border-stone-300 p-2.5 text-xs focus:border-amber-600 focus:outline-none"
+                  className="w-full rounded-lg border border-stone-300 p-2.5 text-xs focus:border-brand-600 focus:outline-none"
                 />
               </div>
 

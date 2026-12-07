@@ -33,14 +33,14 @@ export default async function AdminEditCategoryPage({ params }: EditCategoryPage
       <div>
         <Link
           href="/admin/categories"
-          className="inline-flex items-center gap-1.5 text-xs text-stone-400 hover:text-white transition-colors"
+          className="inline-flex items-center gap-1.5 text-xs text-stone-500 hover:text-stone-900 transition-colors"
         >
           <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
           </svg>
           Back to Categories
         </Link>
-        <h1 className="mt-3 text-2xl font-bold text-white">
+        <h1 className="mt-3 text-2xl font-bold text-stone-900">
           Edit Category: {category.name}
         </h1>
       </div>

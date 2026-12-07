@@ -53,9 +53,9 @@ export function BuyerActionsPanel({ userId, accountStatus }: BuyerActionsPanelPr
   };
 
   return (
-    <div className="rounded-xl border border-stone-800 bg-stone-900/60 p-5">
-      <h3 className="text-sm font-semibold text-white">Buyer Account Status Controls</h3>
-      <p className="mt-1 text-xs text-stone-400">
+    <div className="rounded-xl border border-stone-200 bg-white p-5">
+      <h3 className="text-sm font-semibold text-stone-900">Buyer Account Status Controls</h3>
+      <p className="mt-1 text-xs text-stone-500">
         Suspend or reactivate this buyer account. Suspended buyers cannot place new enquiries or communicate.
       </p>
 
@@ -63,8 +63,8 @@ export function BuyerActionsPanel({ userId, accountStatus }: BuyerActionsPanelPr
         <div
           className={`mt-4 rounded-lg border p-3 text-xs ${
             feedback.type === "success"
-              ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-300"
-              : "border-red-500/30 bg-red-500/10 text-red-300"
+              ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-700"
+              : "border-red-500/30 bg-red-500/10 text-red-700"
           }`}
         >
           {feedback.text}

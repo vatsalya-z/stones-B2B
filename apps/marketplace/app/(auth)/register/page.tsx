@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ShoppingBag, Store } from "lucide-react";
 import { sanitizeNextPath } from "@stone/validation";
 
 interface RegisterPageProps {
@@ -11,35 +12,37 @@ export default async function RegisterPage({ searchParams }: RegisterPageProps) 
   const nextQuery = safeNext ? `?next=${encodeURIComponent(safeNext)}` : "";
 
   return (
-    <div className="bg-white rounded-2xl shadow-sm border border-stone-200 p-8">
-      <h1 className="text-xl font-semibold text-stone-900 mb-2">Create your account</h1>
-      <p className="text-sm text-stone-500 mb-8">Choose the account type that describes you best.</p>
+    <div className="surface-card p-6 shadow-soft sm:p-8">
+      <h1 className="mb-1.5 text-2xl font-extrabold tracking-tight text-stone-900">Create your account</h1>
+      <p className="mb-8 text-sm text-stone-600">Are you buying stone or selling it?</p>
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <Link
           href={`/register/buyer${nextQuery}`}
-          className="group flex flex-col gap-2 rounded-xl border-2 border-stone-200 p-5 hover:border-stone-400 transition-colors"
+          className="group surface-card hover-lift flex flex-col gap-2 p-5"
         >
-          <span className="font-semibold text-stone-900">Buyer</span>
-          <span className="text-sm text-stone-500 leading-relaxed">
-            Architect, contractor, builder, interior designer or importer looking to source natural stone.
+          <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-brand-50 text-brand-700 transition-colors group-hover:bg-brand-600 group-hover:text-white">
+            <ShoppingBag className="h-5 w-5" aria-hidden="true" />
           </span>
+          <span className="mt-2 text-lg font-bold text-stone-900">I&apos;m buying</span>
+          <span className="text-sm text-stone-600">Find stone and get quotes.</span>
         </Link>
 
         <Link
           href={`/register/seller${nextQuery}`}
-          className="group flex flex-col gap-2 rounded-xl border-2 border-stone-200 p-5 hover:border-stone-400 transition-colors"
+          className="group surface-card hover-lift flex flex-col gap-2 p-5"
         >
-          <span className="font-semibold text-stone-900">Seller</span>
-          <span className="text-sm text-stone-500 leading-relaxed">
-            Manufacturer, mine owner, supplier, exporter or wholesaler of natural stone products.
+          <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-sand-100 text-sand-700 transition-colors group-hover:bg-sand-500 group-hover:text-white">
+            <Store className="h-5 w-5" aria-hidden="true" />
           </span>
+          <span className="mt-2 text-lg font-bold text-stone-900">I&apos;m selling</span>
+          <span className="text-sm text-stone-600">List stone and reply to buyers.</span>
         </Link>
       </div>
 
-      <p className="mt-6 text-center text-sm text-stone-500">
+      <p className="mt-6 text-center text-sm text-stone-600">
         Already have an account?{" "}
-        <Link href={`/login${nextQuery}`} className="font-medium text-stone-900 hover:underline">
+        <Link href={`/login${nextQuery}`} className="font-semibold text-brand-700 hover:underline">
           Sign in
         </Link>
       </p>

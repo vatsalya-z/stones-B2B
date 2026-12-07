@@ -131,13 +131,13 @@ export function ProductsCatalogSection({
             <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
               <Link
                 href={baseUrl}
-                className="inline-flex h-11 items-center rounded-lg border border-stone-300 bg-white px-5 font-semibold text-stone-800 hover:bg-stone-50"
+                className="btn-secondary"
               >
                 Clear filters
               </Link>
               <Link
                 href="/request-quote"
-                className="inline-flex h-11 items-center rounded-lg bg-brand-600 px-5 font-semibold text-white hover:bg-brand-700"
+                className="btn-primary"
               >
                 Post your requirement
               </Link>

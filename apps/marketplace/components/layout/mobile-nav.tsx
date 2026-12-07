@@ -162,7 +162,7 @@ export function MobileNav({
       { label: "Products", href: "/products", icon: Layers },
       { label: "Suppliers", href: "/suppliers", icon: Building2 },
       { label: "Categories", href: "/categories", icon: LayoutGrid },
-      { label: "How It Works", href: "/how-it-works", icon: HelpCircle },
+      { label: "How it works", href: "/how-it-works", icon: HelpCircle },
     ];
 
     if (!isLoggedIn) {
@@ -248,7 +248,7 @@ export function MobileNav({
       >
         <div
           className={cn(
-            "absolute inset-0 bg-stone-950/50 transition-opacity duration-200",
+            "absolute inset-0 bg-brand-950/55 backdrop-blur-[2px] transition-opacity duration-300",
             open ? "opacity-100" : "opacity-0",
           )}
           onClick={() => setOpen(false)}
@@ -259,11 +259,11 @@ export function MobileNav({
           aria-modal="true"
           aria-labelledby={titleId}
           className={cn(
-            "absolute inset-y-0 left-0 flex w-[86%] max-w-sm flex-col bg-white shadow-xl transition-transform duration-200",
+            "absolute inset-y-0 left-0 flex w-[86%] max-w-sm flex-col overflow-hidden rounded-r-3xl bg-white shadow-2xl transition-transform duration-500 ease-out-soft",
             open ? "translate-x-0" : "-translate-x-full",
           )}
         >
-          <div className="flex h-14 shrink-0 items-center justify-between border-b border-stone-200 px-4">
+          <div className="flex h-16 shrink-0 items-center justify-between border-b border-stone-100 px-5">
             <Link href="/" onClick={() => setOpen(false)} id={titleId} aria-label="StonesDekho home">
               <BrandLogo markSize={30} textClassName="text-lg" />
             </Link>
@@ -271,7 +271,7 @@ export function MobileNav({
               ref={closeButtonRef}
               type="button"
               onClick={() => setOpen(false)}
-              className="flex h-10 w-10 items-center justify-center rounded-lg text-stone-600 hover:bg-stone-100"
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-stone-200 text-stone-600 transition-all hover:rotate-90 hover:text-stone-900"
               aria-label="Close menu"
             >
               <X className="h-5 w-5" aria-hidden="true" />
@@ -279,11 +279,11 @@ export function MobileNav({
           </div>
 
           <div className="flex-1 overflow-y-auto overscroll-contain">
-            <div className="border-b border-stone-200 p-4">
+            <div className="m-4 rounded-2xl bg-gradient-to-br from-sand-50 to-brand-50/70 p-4">
               {isLoggedIn ? (
                 <div className="flex items-center justify-between gap-3">
                   <div className="flex min-w-0 items-center gap-3">
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand-50 font-bold uppercase text-brand-700">
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white font-bold uppercase text-brand-700 shadow-soft">
                       {displayName ? displayName.charAt(0) : <User className="h-5 w-5" aria-hidden="true" />}
                     </span>
                     <div className="min-w-0">
@@ -296,19 +296,19 @@ export function MobileNav({
                 </div>
               ) : (
                 <div>
-                  <p className="text-sm text-stone-600">Sign in to track your requirements and quotes.</p>
+                  <p className="text-sm text-stone-700">Sign in to see your quotes and orders.</p>
                   <div className="mt-3 grid grid-cols-2 gap-2">
                     <Link
                       href="/login"
                       onClick={() => setOpen(false)}
-                      className="inline-flex h-10 items-center justify-center rounded-lg border border-stone-300 text-sm font-semibold text-stone-800"
+                      className="btn-secondary"
                     >
                       Sign in
                     </Link>
                     <Link
                       href="/register"
                       onClick={() => setOpen(false)}
-                      className="inline-flex h-10 items-center justify-center rounded-lg bg-brand-600 text-sm font-semibold text-white"
+                      className="btn-primary"
                     >
                       Register
                     </Link>
@@ -317,7 +317,7 @@ export function MobileNav({
               )}
             </div>
 
-            <nav aria-label="Main" className="py-2">
+            <nav aria-label="Main" className="space-y-0.5 px-2">
               {navItems.map((item) => {
                 const active = item.href === "/" ? pathname === "/" : pathname?.startsWith(item.href);
                 const Icon = item.icon;
@@ -330,7 +330,7 @@ export function MobileNav({
                         setOpen(false);
                         openRfqModal();
                       }}
-                      className="flex w-full items-center gap-3 px-4 py-3 text-left text-[15px] font-medium text-stone-800 hover:bg-stone-50"
+                      className="flex w-full items-center gap-3 rounded-xl px-3 py-3 text-left text-[15px] font-medium text-stone-800 transition-colors hover:bg-stone-50"
                     >
                       <Icon className="h-5 w-5 text-stone-500" />
                       Post requirement
@@ -343,7 +343,7 @@ export function MobileNav({
                     href={item.href}
                     onClick={() => setOpen(false)}
                     className={cn(
-                      "flex items-center gap-3 px-4 py-3 text-[15px] font-medium hover:bg-stone-50",
+                      "flex items-center gap-3 rounded-xl px-3 py-3 text-[15px] font-medium transition-colors hover:bg-stone-50",
                       active ? "bg-brand-50 text-brand-800" : "text-stone-800",
                     )}
                     aria-current={active ? "page" : undefined}
@@ -355,15 +355,15 @@ export function MobileNav({
               })}
             </nav>
 
-            <div className="border-t border-stone-200 px-4 py-4">
-              <p className="text-sm font-semibold text-stone-900">Browse stone</p>
+            <div className="mt-3 border-t border-stone-100 px-5 py-5">
+              <p className="type-eyebrow">Browse stone</p>
               <ul className="mt-2 flex flex-wrap gap-2">
                 {["marble", "granite", "sandstone", "limestone", "slate", "onyx"].map((slug) => (
                   <li key={slug}>
                     <Link
                       href={`/products?category=${slug}`}
                       onClick={() => setOpen(false)}
-                      className="inline-flex rounded-full border border-stone-300 px-3 py-1 text-sm capitalize text-stone-700"
+                      className="inline-flex rounded-full border border-stone-200 bg-stone-50 px-3.5 py-1.5 text-sm capitalize text-stone-700 transition-colors hover:border-brand-600 hover:text-brand-700"
                     >
                       {slug}
                     </Link>
@@ -373,7 +373,7 @@ export function MobileNav({
             </div>
           </div>
 
-          <div className="shrink-0 border-t border-stone-200 p-4 text-sm">
+          <div className="shrink-0 border-t border-stone-100 px-5 py-4 text-sm">
             <div className="flex items-center justify-between">
               <Link href="/contact" onClick={() => setOpen(false)} className="text-stone-600">
                 Help &amp; contact

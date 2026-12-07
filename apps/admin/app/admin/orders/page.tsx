@@ -124,7 +124,7 @@ export default async function AdminOrdersPage({ searchParams }: AdminOrdersPageP
                   <td className="p-3.5 text-right">
                     <Link
                       href={`/admin/orders/${ord.id}`}
-                      className="inline-flex rounded-lg bg-stone-900 px-3 py-1.5 text-xs font-semibold text-white hover:bg-stone-800"
+                      className="inline-flex rounded-lg bg-white px-3 py-1.5 text-xs font-semibold text-stone-900 hover:bg-stone-100"
                     >
                       Inspect →
                     </Link>

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Breadcrumb } from "@stone/ui";
+import { PageHero } from "@/components/layout/page-hero";
 import { ProductsCatalogSection } from "@/components/products/products-catalog-section";
 import { getCurrentUserFavouriteIds } from "@/features/buyer/queries";
 import { getProducts, getActiveCategories } from "@/lib/db";
@@ -102,22 +102,17 @@ export default async function ProductsPage({ searchParams }: ProductsPageProps) 
   return (
     <div className="min-h-screen bg-white">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(productListingJsonLd) }} />
-      <div className="border-b border-stone-200 bg-stone-50">
-        <div className="container-wide py-6 sm:py-8">
-          <Breadcrumb
-            items={[
-              { label: "Home", href: "/" },
-              { label: "Products", href: categoryName || sp.q ? "/products" : undefined },
-              ...(categoryName || sp.q ? [{ label: categoryName ?? "Search" }] : []),
-            ]}
-          />
-          <h1 className="mt-3 text-2xl font-bold tracking-tight text-stone-900 sm:text-3xl">{heading}</h1>
-          <p className="mt-1.5 max-w-3xl text-stone-600">
-            Compare slabs, tiles and blocks from Indian suppliers. Filter by thickness, finish and origin, then ask
-            suppliers for their best price.
-          </p>
-        </div>
-      </div>
+      <PageHero
+        compactOnMobile
+        breadcrumb={[
+          { label: "Home", href: "/" },
+          { label: "Products", href: categoryName || sp.q ? "/products" : undefined },
+          ...(categoryName || sp.q ? [{ label: categoryName ?? "Search" }] : []),
+        ]}
+        eyebrow="Marketplace"
+        title={heading}
+        description="Slabs, tiles and blocks from Indian suppliers. Filter, compare and ask for the best price."
+      />
       <div className="container-wide py-6 sm:py-8">
         <ProductsCatalogSection
           categories={categories}

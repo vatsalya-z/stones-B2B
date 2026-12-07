@@ -85,7 +85,16 @@ export function AdminShell({
       ),
     },
     {
-      label: "Enquiries & RFQs",
+      label: "Leads",
+      href: "/admin/leads",
+      icon: (
+        <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.75}>
+          <path strokeLinecap="round" strokeLinejoin="round" d="M8.625 9.75a.375.375 0 11-.75 0 .375.375 0 01.75 0zm4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zM2.25 12.76c0 1.6 1.123 2.994 2.707 3.227 1.087.16 2.185.283 3.293.369V21l4.184-4.183a1.14 1.14 0 01.778-.332 48.294 48.294 0 005.83-.498c1.585-.233 2.708-1.626 2.708-3.228V6.741c0-1.602-1.123-2.995-2.707-3.228A48.394 48.394 0 0012 3c-2.392 0-4.744.175-7.043.513C3.373 3.746 2.25 5.14 2.25 6.741v6.018z" />
+        </svg>
+      ),
+    },
+    {
+      label: "Enquiries and RFQs",
       href: "/admin/enquiries",
       icon: (
         <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.75}>
@@ -176,12 +185,12 @@ export function AdminShell({
             className={cn(
               "group flex items-center justify-between rounded-lg px-3 py-2 text-xs font-medium transition-colors",
               isActive
-                ? "bg-amber-500/10 text-amber-400 font-semibold border-l-2 border-amber-500"
-                : "text-stone-300 hover:bg-stone-800 hover:text-white",
+                ? "bg-brand-50 text-brand-800 font-semibold border-l-2 border-brand-600"
+                : "text-stone-700 hover:bg-stone-100 hover:text-stone-900",
             )}
           >
             <div className="flex items-center gap-3">
-              <span className={cn(isActive ? "text-amber-400" : "text-stone-400 group-hover:text-stone-200")}>
+              <span className={cn(isActive ? "text-brand-700" : "text-stone-500 group-hover:text-stone-800")}>
                 {item.icon}
               </span>
               <span>{item.label}</span>
@@ -189,12 +198,12 @@ export function AdminShell({
 
             <div className="flex items-center gap-1.5">
               {item.superAdminOnly && !isSuperAdmin && (
-                <span className="rounded bg-stone-800 px-1.5 py-0.5 text-xs text-stone-500">
+                <span className="rounded bg-stone-100 px-1.5 py-0.5 text-xs text-stone-500">
                   Super
                 </span>
               )}
               {typeof item.badge === "number" && item.badge > 0 && (
-                <span className="rounded-full bg-amber-500/20 px-1.5 py-0.5 text-xs font-bold text-amber-400">
+                <span className="rounded-full bg-amber-500/20 px-1.5 py-0.5 text-xs font-bold text-amber-700">
                   {item.badge}
                 </span>
               )}
@@ -206,21 +215,21 @@ export function AdminShell({
   );
 
   return (
-    <div className="min-h-screen bg-stone-950 text-stone-100 flex">
+    <div className="min-h-screen bg-stone-50 text-stone-900 flex">
       {/* Desktop Sidebar */}
-      <aside className="hidden lg:flex lg:w-64 lg:flex-col lg:fixed lg:inset-y-0 border-r border-stone-800 bg-stone-900/90">
+      <aside className="hidden lg:flex lg:w-64 lg:flex-col lg:fixed lg:inset-y-0 border-r border-stone-200 bg-white">
         {/* Brand Header */}
-        <div className="flex h-16 items-center justify-between px-5 border-b border-stone-800">
+        <div className="flex h-16 items-center justify-between px-5 border-b border-stone-200">
           <Link href="/admin/dashboard" className="flex items-center gap-2">
-            <BrandLogo inverted markSize={32} textClassName="text-base" subtitle="Admin console" />
+            <BrandLogo markSize={32} textClassName="text-base" subtitle="Admin console" />
           </Link>
 
           <span
             className={cn(
               "rounded-full px-2 py-0.5 text-xs font-semibold border",
               isSuperAdmin
-                ? "bg-brand-500/10 text-brand-300 border-brand-500/30"
-                : "bg-amber-500/10 text-amber-400 border-amber-500/30",
+                ? "bg-brand-500/10 text-brand-700 border-brand-500/30"
+                : "bg-amber-500/10 text-amber-700 border-amber-500/30",
             )}
           >
             {isSuperAdmin ? "Super Admin" : "Admin"}
@@ -236,17 +245,17 @@ export function AdminShell({
         </div>
 
         {/* Sidebar Footer User profile */}
-        <div className="border-t border-stone-800 p-3 bg-stone-900">
+        <div className="border-t border-stone-200 p-3 bg-white">
           <div className="flex items-center justify-between">
             <div className="min-w-0 flex-1">
-              <p className="truncate text-xs font-medium text-white">{userName || "Administrator"}</p>
-              <p className="truncate text-xs text-stone-400 font-mono">{userEmail}</p>
+              <p className="truncate text-xs font-medium text-stone-900">{userName || "Administrator"}</p>
+              <p className="truncate text-xs text-stone-500 font-mono">{userEmail}</p>
             </div>
             <form action="/api/auth/signout" method="POST">
               <button
                 type="submit"
                 title="Sign Out"
-                className="rounded-lg p-1.5 text-stone-400 hover:bg-stone-800 hover:text-white"
+                className="rounded-lg p-1.5 text-stone-500 hover:bg-stone-100 hover:text-stone-900"
               >
                 <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path
@@ -259,8 +268,8 @@ export function AdminShell({
               </button>
             </form>
           </div>
-          <div className="mt-2 pt-2 border-t border-stone-800 flex justify-between text-xs">
-            <Link href="/" className="text-stone-400 hover:text-amber-400 flex items-center gap-1">
+          <div className="mt-2 pt-2 border-t border-stone-200 flex justify-between text-xs">
+            <Link href="/" className="text-stone-500 hover:text-amber-700 flex items-center gap-1">
               <span>View Marketplace</span>
               <svg className="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
@@ -277,22 +286,22 @@ export function AdminShell({
             className="fixed inset-0 bg-black/70"
             onClick={() => setMobileOpen(false)}
           />
-          <div className="fixed inset-y-0 left-0 w-64 border-r border-stone-800 bg-stone-900 p-4 shadow-2xl flex flex-col">
-            <div className="flex items-center justify-between pb-3 border-b border-stone-800">
-              <span className="font-bold text-white text-sm">Admin Console</span>
+          <div className="fixed inset-y-0 left-0 w-64 border-r border-stone-200 bg-white p-4 shadow-2xl flex flex-col">
+            <div className="flex items-center justify-between pb-3 border-b border-stone-200">
+              <span className="font-bold text-stone-900 text-sm">Admin console</span>
               <button
                 onClick={() => setMobileOpen(false)}
-                className="rounded p-1 text-stone-400 hover:text-white"
+                className="rounded p-1 text-stone-500 hover:text-stone-900"
               >
                 ✕
               </button>
             </div>
             <div className="flex-1 overflow-y-auto py-3">{renderNavLinks()}</div>
-            <div className="pt-3 border-t border-stone-800">
+            <div className="pt-3 border-t border-stone-200">
               <form action="/api/auth/signout" method="POST">
                 <button
                   type="submit"
-                  className="w-full rounded-lg bg-stone-800 px-3 py-2 text-xs font-medium text-stone-300 hover:bg-stone-700"
+                  className="w-full rounded-lg bg-stone-100 px-3 py-2 text-xs font-medium text-stone-700 hover:bg-stone-200"
                 >
                   Sign Out
                 </button>
@@ -305,17 +314,17 @@ export function AdminShell({
       {/* Main Content Area */}
       <div className="flex-1 lg:pl-64 flex flex-col min-w-0">
         {/* Top Header */}
-        <header className="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-stone-800 bg-stone-950/80 px-4 sm:px-6">
+        <header className="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-stone-200 bg-white/90 px-4 backdrop-blur sm:px-6">
           <div className="flex items-center gap-3">
             <button
               onClick={() => setMobileOpen(true)}
-              className="rounded-lg p-2 text-stone-400 hover:bg-stone-800 hover:text-white lg:hidden"
+              className="rounded-lg p-2 text-stone-500 hover:bg-stone-100 hover:text-stone-900 lg:hidden"
             >
               <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
               </svg>
             </button>
-            <div className="text-xs text-stone-400 font-mono hidden sm:block">
+            <div className="text-xs text-stone-500 font-mono hidden sm:block">
               StonesDekho Internal Governance System
             </div>
           </div>
@@ -324,7 +333,7 @@ export function AdminShell({
             <Link
               href="/"
               target="_blank"
-              className="hidden sm:inline-flex items-center gap-1.5 rounded-lg border border-stone-700 bg-stone-900 px-3 py-1.5 text-xs font-medium text-stone-300 hover:border-amber-500/50 hover:text-white transition-colors"
+              className="hidden sm:inline-flex items-center gap-1.5 rounded-lg border border-stone-300 bg-white px-3 py-1.5 text-xs font-medium text-stone-700 hover:border-amber-500/50 hover:text-stone-900 transition-colors"
             >
               <span>Marketplace Front</span>
               <svg className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -336,8 +345,8 @@ export function AdminShell({
               className={cn(
                 "rounded-full px-2.5 py-0.5 text-xs font-semibold border",
                 isSuperAdmin
-                  ? "bg-brand-500/10 text-brand-300 border-brand-500/30"
-                  : "bg-amber-500/10 text-amber-400 border-amber-500/30",
+                  ? "bg-brand-500/10 text-brand-700 border-brand-500/30"
+                  : "bg-amber-500/10 text-amber-700 border-amber-500/30",
               )}
             >
               {isSuperAdmin ? "Super Admin Mode" : "Admin"}

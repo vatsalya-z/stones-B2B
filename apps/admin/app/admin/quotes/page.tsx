@@ -31,13 +31,13 @@ export default async function AdminQuotationsPage({ searchParams }: QuotationsPa
     <div className="space-y-6">
       <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-white">Quotes</h1>
-          <p className="mt-1 text-xs text-stone-400">
+          <h1 className="text-2xl font-bold text-stone-900">Quotes</h1>
+          <p className="mt-1 text-xs text-stone-500">
             Strictly read-only monitoring of supplier commercial offers, pricing transparency, and acceptance rates.
           </p>
         </div>
-        <div className="text-xs text-stone-400 font-mono">
-          Total Quotes: <span className="text-white font-bold">{total}</span>
+        <div className="text-xs text-stone-500 font-mono">
+          Total Quotes: <span className="text-stone-900 font-bold">{total}</span>
         </div>
       </div>
 
@@ -60,10 +60,10 @@ export default async function AdminQuotationsPage({ searchParams }: QuotationsPa
         ]}
       />
 
-      <div className="overflow-hidden rounded-xl border border-stone-800 bg-stone-900/60">
+      <div className="overflow-hidden rounded-xl border border-stone-200 bg-white">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
-            <thead className="border-b border-stone-800 bg-stone-950/60 text-xs text-stone-400">
+            <thead className="border-b border-stone-200 bg-stone-50 text-xs text-stone-500">
               <tr>
                 <th className="py-3.5 px-4 font-semibold">Quote Number</th>
                 <th className="py-3.5 px-4 font-semibold">Supplier</th>
@@ -74,7 +74,7 @@ export default async function AdminQuotationsPage({ searchParams }: QuotationsPa
                 <th className="py-3.5 px-4 font-semibold text-right">Audit</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-stone-800 text-stone-300">
+            <tbody className="divide-y divide-stone-100 text-stone-700">
               {quotations.length === 0 ? (
                 <tr>
                   <td colSpan={7} className="py-8 text-center text-xs text-stone-500">
@@ -83,8 +83,8 @@ export default async function AdminQuotationsPage({ searchParams }: QuotationsPa
                 </tr>
               ) : (
                 quotations.map((q) => (
-                  <tr key={q.id} className="hover:bg-stone-800/40 transition-colors">
-                    <td className="py-3.5 px-4 font-mono font-bold text-white">
+                  <tr key={q.id} className="hover:bg-stone-100 transition-colors">
+                    <td className="py-3.5 px-4 font-mono font-bold text-stone-900">
                       #{q.quote_number}
                     </td>
                     <td className="py-3.5 px-4">
@@ -96,19 +96,19 @@ export default async function AdminQuotationsPage({ searchParams }: QuotationsPa
                         {q.buyer?.email || "—"}
                       </div>
                     </td>
-                    <td className="py-3.5 px-4 font-mono font-medium text-emerald-400">
+                    <td className="py-3.5 px-4 font-mono font-medium text-emerald-700">
                       ₹{Number(q.total_amount).toLocaleString("en-IN")}
                     </td>
                     <td className="py-3.5 px-4">
                       <QuotationStatusBadge status={q.status} />
                     </td>
-                    <td className="py-3.5 px-4 text-stone-400 font-mono text-xs">
+                    <td className="py-3.5 px-4 text-stone-500 font-mono text-xs">
                       {q.valid_until ? new Date(q.valid_until).toLocaleDateString("en-IN") : "—"}
                     </td>
                     <td className="py-3.5 px-4 text-right">
                       <Link
                         href={`/admin/quotes/${q.id}`}
-                        className="inline-flex items-center rounded-lg border border-stone-700 bg-stone-800 px-3 py-1 text-xs font-medium text-stone-200 hover:border-amber-500/50 hover:bg-stone-700 hover:text-white transition-colors"
+                        className="inline-flex items-center rounded-lg border border-stone-300 bg-stone-100 px-3 py-1 text-xs font-medium text-stone-800 hover:border-amber-500/50 hover:bg-stone-200 hover:text-stone-900 transition-colors"
                       >
                         Inspect Terms →
                       </Link>

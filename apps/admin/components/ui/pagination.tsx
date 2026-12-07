@@ -97,7 +97,7 @@ export function Pagination({
         </Link>
       ) : (
         <span
-          className="inline-flex h-9 w-9 cursor-not-allowed items-center justify-center rounded-lg border border-stone-200 bg-stone-50 text-stone-400"
+          className="inline-flex h-9 w-9 cursor-not-allowed items-center justify-center rounded-lg border border-stone-200 bg-stone-50 text-stone-500"
           aria-disabled="true"
           aria-label="Previous page (unavailable)"
         >
@@ -123,7 +123,7 @@ export function Pagination({
           return (
             <span
               key={`ellipsis-${i}`}
-              className="inline-flex h-9 w-9 items-center justify-center text-sm text-stone-400"
+              className="inline-flex h-9 w-9 items-center justify-center text-sm text-stone-500"
               aria-hidden="true"
             >
               &hellip;
@@ -136,7 +136,7 @@ export function Pagination({
           <span
             key={p}
             aria-current="page"
-            className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-stone-900 bg-stone-900 text-sm font-medium text-white"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-stone-200 bg-white text-sm font-medium text-stone-900"
           >
             {p}
           </span>
@@ -182,7 +182,7 @@ export function Pagination({
         </Link>
       ) : (
         <span
-          className="inline-flex h-9 w-9 cursor-not-allowed items-center justify-center rounded-lg border border-stone-200 bg-stone-50 text-stone-400"
+          className="inline-flex h-9 w-9 cursor-not-allowed items-center justify-center rounded-lg border border-stone-200 bg-stone-50 text-stone-500"
           aria-disabled="true"
           aria-label="Next page (unavailable)"
         >

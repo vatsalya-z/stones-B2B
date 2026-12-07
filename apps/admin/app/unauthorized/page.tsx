@@ -10,29 +10,29 @@ export default async function UnauthorizedPage() {
   const user = await getCurrentUser();
 
   return (
-    <div className="min-h-screen bg-stone-950 flex flex-col justify-center items-center px-4 py-12 relative overflow-hidden text-stone-100">
+    <div className="min-h-screen bg-stone-50 flex flex-col justify-center items-center px-4 py-12 relative overflow-hidden text-stone-900">
       {/* Background grid */}
       <div className="absolute inset-0 bg-[radial-gradient(#475569_1px,transparent_1px)] [background-size:24px_24px] opacity-20 pointer-events-none" />
 
       <div className="w-full max-w-lg relative z-10">
-        <Card className="border border-stone-800 bg-stone-900/90 shadow-2xl shadow-black/60 overflow-hidden">
+        <Card className="border border-stone-200 bg-white shadow-2xl shadow-black/60 overflow-hidden">
           {/* Top accent line */}
 
           <CardBody className="p-8 text-center space-y-6">
             {/* 403 Badge */}
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-brand-950/80 text-brand-300 border border-brand-800 shadow-2xs">
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-brand-50 text-brand-700 border border-brand-200 shadow-2xs">
               <span>403 • Administrator Clearance Required</span>
             </div>
 
             {/* Title & Subtitle */}
             <div className="space-y-2">
-              <h1 className="text-2xl font-bold text-white sm:text-3xl">
+              <h1 className="text-2xl font-bold text-stone-900 sm:text-3xl">
                 Access Restricted
               </h1>
-              <p className="text-sm text-stone-400 leading-relaxed max-w-md mx-auto">
+              <p className="text-sm text-stone-500 leading-relaxed max-w-md mx-auto">
                 {user ? (
                   <>
-                    Signed in as <span className="font-semibold text-stone-200">{user.email}</span>. This account does not have administrative privileges to access the StonesDekho Operations Console.
+                    Signed in as <span className="font-semibold text-stone-800">{user.email}</span>. This account does not have administrative privileges to access the StonesDekho Operations Console.
                   </>
                 ) : (
                   "You must sign in with an authorized Administrator or Super Admin account to access the StonesDekho Operations Console."
@@ -56,7 +56,7 @@ export default async function UnauthorizedPage() {
                 <form action="/api/auth/signout" method="POST" className="w-full">
                   <button
                     type="submit"
-                    className="w-full inline-flex items-center justify-center gap-2 rounded-xl border border-stone-700 bg-stone-800/80 px-5 py-2.5 text-sm font-semibold text-stone-300 shadow-2xs transition-colors hover:bg-stone-800 hover:text-white"
+                    className="w-full inline-flex items-center justify-center gap-2 rounded-xl border border-stone-300 bg-stone-100 px-5 py-2.5 text-sm font-semibold text-stone-700 shadow-2xs transition-colors hover:bg-stone-100 hover:text-stone-900"
                   >
                     Sign Out & Switch Account
                   </button>
@@ -66,13 +66,13 @@ export default async function UnauthorizedPage() {
               <div className="grid grid-cols-2 gap-2 pt-1">
                 <a
                   href={sellerUrl}
-                  className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-stone-800 bg-stone-900 px-3 py-2 text-xs font-medium text-stone-400 transition-colors hover:bg-stone-800 hover:text-stone-200"
+                  className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-stone-200 bg-white px-3 py-2 text-xs font-medium text-stone-500 transition-colors hover:bg-stone-100 hover:text-stone-800"
                 >
                   Seller Portal ↗
                 </a>
                 <a
                   href={marketplaceUrl}
-                  className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-stone-800 bg-stone-900 px-3 py-2 text-xs font-medium text-stone-400 transition-colors hover:bg-stone-800 hover:text-stone-200"
+                  className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-stone-200 bg-white px-3 py-2 text-xs font-medium text-stone-500 transition-colors hover:bg-stone-100 hover:text-stone-800"
                 >
                   Marketplace ↗
                 </a>
@@ -80,7 +80,7 @@ export default async function UnauthorizedPage() {
             </div>
 
             {/* Security note */}
-            <div className="pt-4 border-t border-stone-800/80 text-xs text-stone-500">
+            <div className="pt-4 border-t border-stone-200 text-xs text-stone-500">
               StonesDekho Operations & Security Console • Internal Use Only
             </div>
           </CardBody>

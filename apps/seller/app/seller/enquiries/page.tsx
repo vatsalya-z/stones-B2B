@@ -133,14 +133,14 @@ export default async function SellerEnquiriesPage({
           name="q"
           defaultValue={sp.q ?? ""}
           placeholder="Search enquiries by title, stone requirement, or delivery city…"
-          className="input-base flex-1 !py-2"
+          className="input-base !h-9 flex-1"
         />
         <div className="flex items-center gap-2">
-          <button type="submit" className="btn-secondary !py-2 !text-xs">
+          <button type="submit" className="btn-secondary btn-sm">
             Search
           </button>
           {isFiltered && (
-            <Link href="/seller/enquiries" className="btn-ghost !py-2 !text-xs">
+            <Link href="/seller/enquiries" className="btn-ghost btn-sm">
               Reset
             </Link>
           )}
@@ -158,7 +158,7 @@ export default async function SellerEnquiriesPage({
           }
           action={
             isFiltered ? (
-              <Link href="/seller/enquiries" className="btn-secondary !py-2 !text-xs">
+              <Link href="/seller/enquiries" className="btn-secondary btn-sm">
                 Clear Filters
               </Link>
             ) : undefined
@@ -231,14 +231,14 @@ export default async function SellerEnquiriesPage({
                   <div className="flex flex-wrap items-center gap-2 sm:flex-col sm:items-end">
                     <Link
                       href={`/seller/enquiries/${enq.id}`}
-                      className="btn-primary !px-4 !py-2 !text-xs"
+                      className="btn-primary btn-sm !px-4"
                     >
                       Open &amp; Respond
                     </Link>
                     {["submitted", "viewed", "responding", "quoted"].includes(enq.status) && (
                       <Link
                         href={`/seller/quotes/new?enquiryId=${enq.id}`}
-                        className="btn-secondary !px-3.5 !py-1.5 !text-xs"
+                        className="btn-secondary btn-sm"
                       >
                         Prepare Quote
                       </Link>

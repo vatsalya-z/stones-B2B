@@ -91,12 +91,12 @@ export default async function VarietyDetailPage({ params }: VarietyPageProps) {
         />
 
         {/* Variety Hero */}
-        <div className="relative overflow-hidden rounded-lg border border-stone-200 bg-white">
+        <div className="relative overflow-hidden rounded-3xl border border-stone-200 bg-white">
           <div className="grid grid-cols-1 lg:grid-cols-12">
             <div className="p-6 sm:p-10 lg:col-span-7 flex flex-col justify-center space-y-4">
               <p className="text-sm font-medium text-brand-700">{parent.name}</p>
 
-              <h1 className="text-3xl font-bold text-stone-900 sm:text-4xl">
+              <h1 className="type-h1">
                 {child.name}
               </h1>
 
@@ -108,13 +108,13 @@ export default async function VarietyDetailPage({ params }: VarietyPageProps) {
               <div className="pt-2 flex flex-wrap gap-3">
                 <Link
                   href={`/request-quote?material=${encodeURIComponent(child.name)}`}
-                  className="inline-flex h-11 items-center rounded-lg bg-brand-600 px-5 text-sm font-semibold text-white hover:bg-brand-700"
+                  className="btn-primary"
                 >
                   Get quotes
                 </Link>
                 <Link
                   href={`/suppliers?q=${encodeURIComponent(parent.name)}`}
-                  className="inline-flex h-11 items-center rounded-lg border border-stone-300 bg-white px-5 text-sm font-semibold text-stone-800 hover:bg-stone-100"
+                  className="btn-secondary"
                 >
                   Find suppliers
                 </Link>
@@ -140,7 +140,7 @@ export default async function VarietyDetailPage({ params }: VarietyPageProps) {
         {/* Product Forms Selector */}
         <section className="space-y-4">
           <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-stone-900 mt-0.5">
+            <h2 className="type-h2-sm mt-0.5">
               {child.name} by product type
             </h2>
           </div>
@@ -150,7 +150,7 @@ export default async function VarietyDetailPage({ params }: VarietyPageProps) {
               <Link
                 key={form.slug}
                 href={`/categories/${parent.slug}/${child.slug}/${form.slug}`}
-                className="group flex flex-col justify-between rounded-lg border border-stone-200 bg-white p-5 transition-colors hover:border-brand-400"
+                className="group flex flex-col justify-between rounded-2xl border border-stone-200 bg-white p-5 transition-colors hover:border-brand-400"
               >
                 <div>
                   <h3 className="text-base font-semibold text-stone-900 group-hover:text-brand-700">
@@ -171,20 +171,20 @@ export default async function VarietyDetailPage({ params }: VarietyPageProps) {
         {/* Variety Products Grid */}
         <section className="space-y-5">
           <div>
-            <h2 className="text-xl font-bold text-stone-900">
+            <h2 className="type-h2-sm">
               {child.name} products ({total})
             </h2>
           </div>
 
           {products.length === 0 ? (
-            <div className="rounded-lg border border-stone-200 bg-stone-50 p-8">
+            <div className="rounded-2xl border border-stone-200 bg-stone-50 p-8">
               <EmptyState
                 title={`No ${child.name} listings yet`}
                 description={`Post your requirement and we will share it with suppliers who deal in ${parent.name}.`}
                 action={
                   <Link
                     href={`/request-quote?material=${encodeURIComponent(child.name)}`}
-                    className="inline-flex h-10 items-center rounded-lg bg-brand-600 px-4 text-sm font-semibold text-white hover:bg-brand-700"
+                    className="btn-primary"
                   >
                     Post a requirement
                   </Link>
@@ -228,7 +228,7 @@ export default async function VarietyDetailPage({ params }: VarietyPageProps) {
         {sisterVarieties.length > 1 && (
           <section className="space-y-4">
             <div className="flex items-center justify-between">
-              <h2 className="text-lg font-bold text-stone-900">
+              <h2 className="type-h2-sm">
                 More {parent.name} varieties
               </h2>
               <Link

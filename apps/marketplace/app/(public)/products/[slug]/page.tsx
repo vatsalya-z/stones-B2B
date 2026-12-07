@@ -202,7 +202,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
           </div>
         ) : null}
         {isShowcase && !isTest ? (
-          <div className="mt-4 rounded-lg border border-stone-200 bg-stone-50 px-4 py-3 text-sm text-stone-700">
+          <div className="mt-4 rounded-2xl border border-stone-200 bg-stone-50 px-4 py-3 text-sm text-stone-700">
             Sample listing. Requirements sent from this page go to suppliers on StonesDekho who stock similar stone.
           </div>
         ) : null}
@@ -219,7 +219,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
               {product.material_type ? (
                 <p className="text-sm font-medium text-brand-700">{product.material_type}</p>
               ) : null}
-              <h1 className="mt-1 text-2xl font-bold leading-tight tracking-tight text-stone-900 sm:text-3xl">
+              <h1 className="type-h1-sm mt-1">
                 {product.name}
               </h1>
               {product.stone_origin ? <p className="mt-1 text-stone-600">{product.stone_origin}</p> : null}
@@ -243,7 +243,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
               <div className="mt-4 grid gap-2 sm:grid-cols-[minmax(0,1fr)_auto]">
                 <a
                   href="#enquiry"
-                  className="inline-flex h-12 items-center justify-center rounded-lg bg-brand-600 px-5 font-semibold text-white hover:bg-brand-700"
+                  className="btn-primary btn-lg"
                 >
                   Get best price
                 </a>
@@ -326,7 +326,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
         <div className="mt-10 grid gap-8 border-t border-stone-200 pt-8 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] lg:gap-10">
           <div className="min-w-0 space-y-8">
             <section>
-              <h2 className="text-xl font-bold text-stone-900">About this stone</h2>
+              <h2 className="type-h2-sm">About this stone</h2>
               {product.description ? (
                 <p className="mt-3 whitespace-pre-line leading-relaxed text-stone-700">{product.description}</p>
               ) : (
@@ -335,8 +335,8 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
             </section>
 
             <section>
-              <h2 className="text-xl font-bold text-stone-900">Specifications</h2>
-              <table className="mt-3 w-full overflow-hidden rounded-lg border border-stone-200 text-left text-sm">
+              <h2 className="type-h2-sm">Specifications</h2>
+              <table className="mt-3 w-full overflow-hidden rounded-3xl border border-stone-200 text-left text-sm">
                 <tbody className="divide-y divide-stone-200">
                   {[...specRows, ...visibleSpecifications.map((s) => [s.specification_name, s.specification_value] as [string, string])].map(
                     ([label, value]) => (
@@ -355,7 +355,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
 
           <section id="enquiry" className="min-w-0 scroll-mt-28">
             <div className="rounded-lg border border-stone-200 p-5 sm:p-6 lg:sticky lg:top-32">
-              <h2 className="text-lg font-bold text-stone-900">Ask for the best price</h2>
+              <h2 className="type-h2-sm">Ask for the best price</h2>
               <p className="mt-1 text-sm text-stone-600">
                 Share your quantity and city. The supplier replies with price, photos of the lot and delivery time.
               </p>
@@ -398,7 +398,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
 
         {relatedProducts.length > 0 ? (
           <section className="mt-12 border-t border-stone-200 pt-8">
-            <h2 className="text-xl font-bold text-stone-900">Similar products</h2>
+            <h2 className="type-h2-sm">Similar products</h2>
             <ul className="mt-5 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3">
               {relatedProducts.map((p) => (
                 <li key={p.id} className="h-full">
@@ -504,7 +504,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
         </div>
         <a
           href="#enquiry"
-          className="inline-flex h-11 shrink-0 items-center rounded-lg bg-brand-600 px-5 text-sm font-semibold text-white"
+          className="btn-primary"
         >
           Get best price
         </a>

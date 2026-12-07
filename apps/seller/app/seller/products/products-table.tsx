@@ -87,11 +87,11 @@ export function SellerProductsTable({ products, isFiltered }: SellerProductsTabl
         }
         action={
           isFiltered ? (
-            <Link href="/seller/products" className="btn-secondary !py-2 !text-xs">
+            <Link href="/seller/products" className="btn-secondary btn-sm">
               Reset Filters
             </Link>
           ) : (
-            <Link href="/seller/products/new" className="btn-primary !py-2 !text-xs">
+            <Link href="/seller/products/new" className="btn-primary btn-sm">
               + Add First Product
             </Link>
           )
@@ -481,14 +481,14 @@ export function SellerProductsTable({ products, isFiltered }: SellerProductsTabl
                 {previewItem.moderationStatus === "approved" && (
                   <Link
                     href={`/products/${previewItem.slug}`}
-                    className="btn-secondary !py-2 !text-xs"
+                    className="btn-secondary btn-sm"
                   >
                     Open Public Page ↗
                   </Link>
                 )}
                 <Link
                   href={`/seller/products/${previewItem.id}/edit`}
-                  className="btn-primary !py-2 !text-xs"
+                  className="btn-primary btn-sm"
                 >
                   Edit Listing
                 </Link>

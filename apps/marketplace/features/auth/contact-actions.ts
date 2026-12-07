@@ -1,41 +1,59 @@
 "use server";
-import { z } from "zod";
+import { headers } from "next/headers";
+import { SlidingWindowRateLimiter } from "@/lib/rate-limit";
+import { saveSiteLead, siteLeadSchema } from "@/lib/site-leads";
 
-const contactSchema = z.object({
-  name: z.string().min(2, "Name must be at least 2 characters"),
-  email: z.string().email("Please enter a valid email address"),
-  message: z.string().min(10, "Message must be at least 10 characters"),
-});
+const limiter = new SlidingWindowRateLimiter({ windowMs: 10 * 60 * 1000, maxRequests: 5 });
+
+export type ContactField = "name" | "phone" | "email" | "message";
 
 export type ContactActionResult = {
   success: boolean;
   error?: string;
-  fieldErrors?: Partial<Record<"name" | "email" | "message", string>>;
+  fieldErrors?: Partial<Record<ContactField, string>>;
 };
 
 export async function submitContactEnquiry(
   _prevState: ContactActionResult,
   formData: FormData,
 ): Promise<ContactActionResult> {
-  const raw = {
-    name: (formData.get("name") as string | null)?.trim() ?? "",
-    email: (formData.get("email") as string | null)?.trim().toLowerCase() ?? "",
-    message: (formData.get("message") as string | null)?.trim() ?? "",
-  };
-
-  const parsed = contactSchema.safeParse(raw);
-  if (!parsed.success) {
-    const fieldErrors: ContactActionResult["fieldErrors"] = {};
-    for (const issue of parsed.error.issues) {
-      const field = issue.path[0] as "name" | "email" | "message";
-      if (!fieldErrors[field]) fieldErrors[field] = issue.message;
-    }
-    return { success: false, error: "Please fix the errors below.", fieldErrors };
+  const h = await headers();
+  const ip = h.get("x-real-ip") || h.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
+  if (!limiter.check(`contact:${ip}`, "ip").allowed) {
+    return { success: false, error: "Too many messages. Please wait a few minutes and try again." };
   }
 
-  const { name, email, message } = parsed.data;
-  // Log the enquiry — no CRM configured yet
-  console.log("[StonesDekho Contact Enquiry]", { name, email, message, timestamp: new Date().toISOString() });
+  const get = (k: string) => (formData.get(k) as string | null) ?? "";
+  const message = get("message").trim();
+  const input = {
+    source: "contact_form" as const,
+    intent: "other" as const,
+    name: get("name"),
+    phone: get("phone"),
+    email: get("email"),
+    message,
+    pagePath: "/contact",
+    website: get("website"),
+  };
 
+  // Show every problem at once, not one per submit.
+  const fieldErrors: NonNullable<ContactActionResult["fieldErrors"]> = {};
+  const parsed = siteLeadSchema.safeParse(input);
+  if (!parsed.success) {
+    for (const issue of parsed.error.issues) {
+      const key = issue.path[0] as ContactField;
+      if (["name", "phone", "email", "message"].includes(key) && !fieldErrors[key]) fieldErrors[key] = issue.message;
+    }
+  }
+  if (message.length < 10) fieldErrors.message = "Tell us a little more (at least 10 characters)";
+  if (Object.keys(fieldErrors).length) {
+    return { success: false, error: "Please check the highlighted fields.", fieldErrors };
+  }
+
+  const result = await saveSiteLead(input);
+
+  if (!result.ok) {
+    return { success: false, error: result.error, fieldErrors: result.fieldErrors as ContactActionResult["fieldErrors"] };
+  }
   return { success: true };
 }

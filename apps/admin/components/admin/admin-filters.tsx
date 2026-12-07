@@ -75,7 +75,7 @@ export function AdminFilters({
     filters.some((f) => searchParams.has(f.key) && searchParams.get(f.key) !== "all");
 
   return (
-    <div className="flex flex-col gap-3 rounded-xl border border-stone-800 bg-stone-900/60 p-4 md:flex-row md:items-center md:justify-between">
+    <div className="flex flex-col gap-3 rounded-xl border border-stone-200 bg-white p-4 md:flex-row md:items-center md:justify-between">
       {/* Search Bar */}
       <form onSubmit={handleSearchSubmit} className="relative flex-1 max-w-md">
         <input
@@ -83,7 +83,7 @@ export function AdminFilters({
           value={searchValue}
           onChange={(e) => setSearchValue(e.target.value)}
           placeholder={searchPlaceholder}
-          className="w-full rounded-lg border border-stone-700 bg-stone-950/80 px-3.5 py-2 pl-9 text-xs text-stone-200 placeholder-stone-500 focus:border-amber-500 focus:outline-none focus:ring-1 focus:ring-amber-500"
+          className="w-full rounded-lg border border-stone-300 bg-stone-50 px-3.5 py-2 pl-9 text-xs text-stone-800 placeholder-stone-400 focus:border-amber-500 focus:outline-none focus:ring-1 focus:ring-amber-500"
         />
         <svg
           className="absolute left-3 top-2.5 h-4 w-4 text-stone-500"
@@ -109,10 +109,10 @@ export function AdminFilters({
               key={f.key}
               value={activeVal}
               onChange={(e) => handleFilterChange(f.key, e.target.value)}
-              className="rounded-lg border border-stone-700 bg-stone-950/80 px-3 py-2 text-xs text-stone-200 focus:border-amber-500 focus:outline-none focus:ring-1 focus:ring-amber-500"
+              className="rounded-lg border border-stone-300 bg-stone-50 px-3 py-2 text-xs text-stone-800 focus:border-amber-500 focus:outline-none focus:ring-1 focus:ring-amber-500"
             >
               {f.options.map((opt) => (
-                <option key={opt.value} value={opt.value} className="bg-stone-900 text-stone-200">
+                <option key={opt.value} value={opt.value} className="bg-white text-stone-800">
                   {opt.label}
                 </option>
               ))}
@@ -124,7 +124,7 @@ export function AdminFilters({
           <button
             type="button"
             onClick={handleReset}
-            className="rounded-lg border border-stone-700 bg-stone-800/80 px-3 py-2 text-xs font-medium text-stone-300 hover:bg-stone-700 hover:text-white transition-colors"
+            className="rounded-lg border border-stone-300 bg-stone-100 px-3 py-2 text-xs font-medium text-stone-700 hover:bg-stone-200 hover:text-stone-900 transition-colors"
           >
             Clear Filters
           </button>

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Breadcrumb } from "@stone/ui";
+import { PageHero } from "@/components/layout/page-hero";
 import { DEFAULT_OG_IMAGE } from "@/lib/seo-defaults";
 
 export const metadata: Metadata = {
@@ -19,24 +19,18 @@ export const metadata: Metadata = {
 
 export default function PrivacyPage() {
   return (
-    <div className="section-pad bg-stone-50 min-h-screen">
-      <div className="container-narrow space-y-8">
-        <Breadcrumb
-          items={[
-            { label: "Home", href: "/" },
-            { label: "Privacy Policy" },
-          ]}
-        />
-        <header>
-          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-stone-900">
-            Privacy Policy
-          </h1>
-          <p className="mt-2 text-sm sm:text-base text-stone-600">
-            How we collect, protect, and process user and business data.
-          </p>
-        </header>
+    <div className="min-h-screen bg-stone-50">
+      <PageHero
+        narrow
+        breadcrumb={[{ label: "Home", href: "/" }, { label: "Privacy policy" }]}
+        eyebrow="Legal"
+        title="Privacy policy"
+        description="How we collect, protect and use your data."
+        curveClassName="text-stone-50"
+      />
+      <div className="container-narrow space-y-8 pb-16 pt-2 sm:pb-20">
 
-        <div className="rounded-2xl border border-stone-200 bg-white p-6 sm:p-8 space-y-6 text-sm text-stone-600 leading-relaxed">
+        <div className="surface-card p-6 sm:p-8 space-y-6 text-sm text-stone-600 leading-relaxed">
           <p className="text-xs text-stone-400">Last updated: October 2026</p>
 
           {/* Section 1 */}
@@ -184,7 +178,7 @@ export default function PrivacyPage() {
             </ul>
             <p>
               To exercise any of these rights, contact us at{" "}
-              <span className="text-amber-600 font-medium">support@stonesdekho.com</span>.
+              <span className="font-medium text-brand-700">support@stonesdekho.com</span>.
             </p>
           </section>
 

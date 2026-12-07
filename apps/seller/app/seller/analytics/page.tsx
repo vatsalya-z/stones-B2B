@@ -67,7 +67,7 @@ export default async function SellerAnalyticsPage() {
           title="Set up your profile to see analytics"
           description="Add your business profile and products to start seeing views, enquiries and quotes."
           action={
-            <Link href="/seller/profile" className="btn-primary !py-2 !text-xs">
+            <Link href="/seller/profile" className="btn-primary btn-sm">
               Complete Profile →
             </Link>
           }

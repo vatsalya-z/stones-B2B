@@ -237,7 +237,7 @@ export function AdminSubscriptionsTable({
                           <span className={`font-medium ${isCapped ? "text-red-600 font-bold" : "text-stone-900"}`}>
                             {sub.activeListingsCount}
                           </span>
-                          <span className="text-stone-400">/</span>
+                          <span className="text-stone-500">/</span>
                           <span className="text-stone-600">
                             {isUnlimited ? "Unlimited" : sub.maxActiveListings}
                           </span>
@@ -252,7 +252,7 @@ export function AdminSubscriptionsTable({
                       <td className="px-6 py-4">
                         <div className="flex items-center gap-1.5">
                           <span className="font-medium text-stone-900">{sub.usedMonthlyLeads}</span>
-                          <span className="text-stone-400">/</span>
+                          <span className="text-stone-500">/</span>
                           <span className="text-stone-600">
                             {sub.maxMonthlyLeads === null ? "Unlimited" : `${sub.maxMonthlyLeads}`}
                           </span>
@@ -345,7 +345,7 @@ export function AdminSubscriptionsTable({
                       onClick={() => setTargetPlan(tier)}
                       className={`rounded-lg py-2 font-medium capitalize border ${
                         targetPlan === tier
-                          ? "border-stone-900 bg-stone-900 text-white"
+                          ? "border-stone-200 bg-white text-stone-900"
                           : "border-stone-300 bg-white text-stone-700 hover:bg-stone-50"
                       }`}
                     >
@@ -434,7 +434,7 @@ export function AdminSubscriptionsTable({
                 <button
                   type="submit"
                   disabled={loading}
-                  className="rounded-lg bg-stone-900 px-5 py-2 font-medium text-white hover:bg-stone-800 disabled:opacity-50"
+                  className="rounded-lg bg-white px-5 py-2 font-medium text-stone-900 hover:bg-stone-100 disabled:opacity-50"
                 >
                   {loading ? "Applying..." : "Confirm & Apply"}
                 </button>

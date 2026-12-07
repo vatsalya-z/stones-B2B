@@ -111,13 +111,35 @@ const preset = {
         serif: sansStack,
         display: sansStack,
       },
+      // Type scale. Nothing on the site goes below 12px; body copy is 14–16px.
       fontSize: {
-        "2xs": ["0.6875rem", { lineHeight: "1rem" }],
+        "2xs": ["0.75rem", { lineHeight: "1rem" }], // 12px — badges, fine print only
+        xs: ["0.8125rem", { lineHeight: "1.25rem" }], // 13px — meta, captions
+        sm: ["0.875rem", { lineHeight: "1.375rem" }], // 14px — UI text
+        base: ["1rem", { lineHeight: "1.625rem" }], // 16px — body
+        lg: ["1.125rem", { lineHeight: "1.75rem" }],
+        xl: ["1.25rem", { lineHeight: "1.875rem" }],
+        "2xl": ["1.5rem", { lineHeight: "2rem", letterSpacing: "-0.01em" }],
+        "3xl": ["1.875rem", { lineHeight: "2.375rem", letterSpacing: "-0.015em" }],
+        "4xl": ["2.25rem", { lineHeight: "2.75rem", letterSpacing: "-0.02em" }],
+        "5xl": ["3rem", { lineHeight: "3.375rem", letterSpacing: "-0.025em" }],
+        "6xl": ["3.75rem", { lineHeight: "4rem", letterSpacing: "-0.03em" }],
       },
       spacing: { 18: "4.5rem", 88: "22rem", 112: "28rem", 128: "32rem" },
       maxWidth: { "8xl": "88rem", "9xl": "96rem" },
-      borderRadius: { "4xl": "2rem" },
+      borderRadius: { "4xl": "2rem", "5xl": "2.5rem" },
+      transitionTimingFunction: { "out-soft": "cubic-bezier(0.22, 1, 0.36, 1)" },
+      keyframes: {
+        marquee: { from: { transform: "translateX(0)" }, to: { transform: "translateX(-50%)" } },
+        "float-y": { "0%,100%": { transform: "translateY(0)" }, "50%": { transform: "translateY(-8px)" } },
+      },
+      animation: {
+        marquee: "marquee 40s linear infinite",
+        "float-y": "float-y 6s ease-in-out infinite",
+      },
       boxShadow: {
+        soft: "0 10px 30px -12px rgb(24 35 31 / 0.18)",
+        lift: "0 18px 40px -16px rgb(31 77 63 / 0.35)",
         card: "0 1px 2px 0 rgb(24 35 31 / 0.06), 0 1px 3px 0 rgb(24 35 31 / 0.04)",
         "card-hover": "0 4px 12px -2px rgb(24 35 31 / 0.10)",
         product: "0 1px 3px 0 rgb(24 35 31 / 0.08)",

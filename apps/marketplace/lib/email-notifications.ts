@@ -7,6 +7,8 @@ export interface TransactionalEmailPayload {
   bodyText: string;
   ctaLabel?: string;
   ctaPath?: string;
+  /** Absolute link, for pages on another portal (e.g. the admin console). Wins over ctaPath. */
+  ctaUrl?: string;
 }
 
 function escapeHtml(text: string): string {
@@ -39,13 +41,13 @@ export async function dispatchTransactionalEmailIfConfigured(
   }
 
   const appUrl = (process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000").replace(/\/$/, "");
-  const ctaHref = payload.ctaPath ? `${appUrl}${payload.ctaPath}` : null;
+  const ctaHref = payload.ctaUrl ?? (payload.ctaPath ? `${appUrl}${payload.ctaPath}` : null);
 
   const html = `
     <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; max-width: 560px; margin: 0 auto; padding: 24px; color: #18231F; background: #FAF8F4; border: 1px solid #E6E1D8; border-radius: 12px;">
       <p style="margin: 0 0 8px; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #1F6B55;">StonesDekho Marketplace</p>
       <h2 style="margin: 0 0 12px; font-size: 18px; color: #18231F;">${escapeHtml(payload.heading)}</h2>
-      <p style="margin: 0 0 20px; font-size: 14px; line-height: 1.6; color: #423F39;">${escapeHtml(payload.bodyText)}</p>
+      <p style="margin: 0 0 20px; font-size: 14px; line-height: 1.6; color: #423F39; white-space: pre-line;">${escapeHtml(payload.bodyText)}</p>
       ${
         ctaHref && payload.ctaLabel
           ? `<a href="${escapeHtml(ctaHref)}" style="display: inline-block; padding: 10px 18px; background: #18231F; color: #ffffff; text-decoration: none; border-radius: 8px; font-size: 13px; font-weight: 600;">${escapeHtml(payload.ctaLabel)}</a>`

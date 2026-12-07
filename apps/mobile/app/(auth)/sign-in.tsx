@@ -8,7 +8,7 @@ import {
   Text,
   View,
 } from "react-native";
-import { useRouter } from "expo-router";
+import { useRouter, type Href } from "expo-router";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -188,6 +188,11 @@ export default function SignInScreen() {
           </View>
         </Card>
 
+        <Pressable onPress={() => router.push("/help" as Href)} style={styles.helpLink} accessibilityRole="link">
+          <Ionicons name="chatbubble-ellipses-outline" size={18} color={COLORS.primary} />
+          <Text style={styles.linkText}>Need help? Talk to us</Text>
+        </Pressable>
+
         {__DEV__ ? (
           <Card tone="ivory" style={styles.quickCard}>
             <Text style={TYPOGRAPHY.overline}>DEV QUICK ACCESS · ONE-CLICK LOGIN</Text>
@@ -253,6 +258,7 @@ export default function SignInScreen() {
 }
 
 const styles = StyleSheet.create({
+  helpLink: { flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 6, paddingVertical: 14 },
   flex: { flex: 1, backgroundColor: COLORS.background },
   container: {
     flexGrow: 1,

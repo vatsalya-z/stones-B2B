@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import type { OrderStatus } from "@stone/types";
 import { Button } from "@stone/ui";
 import { transitionBuyerOrderAction } from "@/features/buyer/actions";
+import { Sheet } from "@/components/ui/sheet";
 
 interface BuyerOrderActionsProps {
   orderId: string;
@@ -69,7 +70,7 @@ export function BuyerOrderActions({
       }
 
       setShowDeliverModal(false);
-      setSuccess(`Delivery confirmed for Order ${orderNumber}!`);
+      setSuccess(`Delivery confirmed for order ${orderNumber}.`);
       router.refresh();
     });
   };
@@ -82,7 +83,7 @@ export function BuyerOrderActions({
     <div className="space-y-3">
       {error && (
         <div
-          className="rounded-xl border border-red-200 bg-red-50 p-3 text-xs text-red-700 font-semibold"
+          className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-medium text-red-700"
           role="alert"
         >
           {error}
@@ -91,7 +92,7 @@ export function BuyerOrderActions({
 
       {success && (
         <div
-          className="rounded-xl border border-green-200 bg-green-50 p-3 text-xs text-green-800 font-semibold"
+          className="rounded-xl border border-green-200 bg-green-50 px-4 py-3 text-sm font-medium text-green-800"
           role="status"
         >
           {success}
@@ -110,7 +111,7 @@ export function BuyerOrderActions({
               setShowCancelModal(true);
             }}
           >
-            Cancel Order Prior to Payment
+            Cancel order
           </Button>
         )}
 
@@ -125,106 +126,80 @@ export function BuyerOrderActions({
               setShowDeliverModal(true);
             }}
           >
-            Confirm Consignment Received &amp; Delivered
+            Confirm delivery
           </Button>
         )}
       </div>
 
-      {/* Cancel Order Modal */}
-      {showCancelModal && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4"
-          role="dialog"
-          aria-modal="true"
-        >
-          <div className="w-full max-w-md rounded-xl bg-white p-6 shadow-2xl space-y-4">
-            <h3 className="text-base font-bold text-stone-900">Cancel Order {orderNumber}?</h3>
-            <p className="text-xs text-stone-600 leading-relaxed">
-              Cancelling will close this order prior to offline settlement and notify{" "}
-              <strong>{sellerBusinessName}</strong>. This action is irreversible.
-            </p>
-
-            <form onSubmit={handleCancelSubmit} className="space-y-3">
-              <div>
-                <label className="block text-xs font-semibold text-stone-700 mb-1">
-                  Cancellation Reason (Optional)
-                </label>
-                <textarea
-                  rows={2}
-                  value={cancelNotes}
-                  onChange={(e) => setCancelNotes(e.target.value)}
-                  placeholder="e.g. Budget reallocation, project site postponed"
-                  className="w-full rounded-lg border border-stone-300 p-2.5 text-xs focus:border-amber-600 focus:outline-none"
-                />
-              </div>
-
-              <div className="flex items-center justify-end gap-2.5 pt-2">
-                <Button
-                  type="button"
-                  variant="ghost"
-                  size="sm"
-                  disabled={isPending}
-                  onClick={() => setShowCancelModal(false)}
-                >
-                  Keep Order
-                </Button>
-                <Button type="submit" variant="destructive" size="sm" loading={isPending}>
-                  Confirm Cancellation
-                </Button>
-              </div>
-            </form>
+      <Sheet
+        open={showCancelModal}
+        onClose={() => {
+          if (!isPending) setShowCancelModal(false);
+        }}
+        title={`Cancel order ${orderNumber}?`}
+        description={
+          <>
+            We will let <strong className="font-semibold text-stone-900">{sellerBusinessName}</strong> know. This cannot be undone.
+          </>
+        }
+      >
+        <form onSubmit={handleCancelSubmit} className="space-y-5">
+          <div>
+            <label htmlFor="cancel-notes" className="label-base">
+              Reason <span className="font-normal text-stone-500">(optional)</span>
+            </label>
+            <textarea
+              id="cancel-notes"
+              rows={3}
+              value={cancelNotes}
+              onChange={(e) => setCancelNotes(e.target.value)}
+              placeholder="e.g. Project postponed"
+              className="input-base h-auto py-3"
+            />
           </div>
-        </div>
-      )}
-
-      {/* Confirm Delivery Modal */}
-      {showDeliverModal && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4"
-          role="dialog"
-          aria-modal="true"
-        >
-          <div className="w-full max-w-md rounded-xl bg-white p-6 shadow-2xl space-y-4">
-            <h3 className="text-base font-bold text-stone-900">
-              Confirm Receipt of Consignment {orderNumber}
-            </h3>
-            <p className="text-xs text-stone-600 leading-relaxed">
-              Please confirm that you have physically received and inspected the stone slabs /
-              materials at your designated delivery location.
-            </p>
-
-            <form onSubmit={handleDeliverySubmit} className="space-y-3">
-              <div>
-                <label className="block text-xs font-semibold text-stone-700 mb-1">
-                  Delivery Inspection Notes (Optional)
-                </label>
-                <textarea
-                  rows={2}
-                  value={deliveryNotes}
-                  onChange={(e) => setDeliveryNotes(e.target.value)}
-                  placeholder="e.g. All 10 crates received in intact condition; quality verified against approved samples."
-                  className="w-full rounded-lg border border-stone-300 p-2.5 text-xs focus:border-amber-600 focus:outline-none"
-                />
-              </div>
-
-              <div className="flex items-center justify-end gap-2.5 pt-2">
-                <Button
-                  type="button"
-                  variant="ghost"
-                  size="sm"
-                  disabled={isPending}
-                  onClick={() => setShowDeliverModal(false)}
-                >
-                  Cancel
-                </Button>
-                <Button type="submit" variant="accent" size="sm" loading={isPending}>
-                  Confirm Delivery Received
-                </Button>
-              </div>
-            </form>
+          <div className="flex items-center justify-end gap-3">
+            <button type="button" className="btn-ghost" disabled={isPending} onClick={() => setShowCancelModal(false)}>
+              Keep order
+            </button>
+            <Button type="submit" variant="destructive" loading={isPending}>
+              Cancel order
+            </Button>
           </div>
-        </div>
-      )}
+        </form>
+      </Sheet>
+
+      <Sheet
+        open={showDeliverModal}
+        onClose={() => {
+          if (!isPending) setShowDeliverModal(false);
+        }}
+        title={`Confirm delivery of ${orderNumber}`}
+        description="Confirm only after the stone has reached your site and you have checked it."
+      >
+        <form onSubmit={handleDeliverySubmit} className="space-y-5">
+          <div>
+            <label htmlFor="delivery-notes" className="label-base">
+              Notes <span className="font-normal text-stone-500">(optional)</span>
+            </label>
+            <textarea
+              id="delivery-notes"
+              rows={3}
+              value={deliveryNotes}
+              onChange={(e) => setDeliveryNotes(e.target.value)}
+              placeholder="e.g. All crates received in good condition"
+              className="input-base h-auto py-3"
+            />
+          </div>
+          <div className="flex items-center justify-end gap-3">
+            <button type="button" className="btn-ghost" disabled={isPending} onClick={() => setShowDeliverModal(false)}>
+              Not yet
+            </button>
+            <button type="submit" className="btn-primary" disabled={isPending}>
+              {isPending ? "Saving…" : "Yes, received"}
+            </button>
+          </div>
+        </form>
+      </Sheet>
     </div>
   );
 }

@@ -41,7 +41,7 @@ export function SupplierCard({
   coverImageUrl,
   city,
   state,
-  description,
+  description: _description,
   yearsInBusiness,
   verifiedAt,
   productCount,
@@ -56,21 +56,21 @@ export function SupplierCard({
   const typeLabel = formattedType.charAt(0).toUpperCase() + formattedType.slice(1);
 
   return (
-    <article className="group flex h-full flex-col overflow-hidden rounded-lg border border-stone-200 bg-white transition-shadow hover:shadow-card-hover">
+    <article className="group surface-card hover-lift flex h-full flex-col overflow-hidden">
       <div className="relative h-24 w-full shrink-0 overflow-hidden bg-stone-200 sm:h-28">
         <Image
           src={resolvedCover}
           alt=""
           fill
           sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 300px"
-          className="object-cover"
+          className="object-cover transition-transform duration-700 ease-out-soft group-hover:scale-105"
           unoptimized={!resolvedCover.includes(".supabase.co")}
         />
       </div>
 
       <div className="flex flex-1 flex-col p-3 sm:p-4">
         <div className="-mt-9 mb-2 flex items-end justify-between sm:-mt-10">
-          <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-lg border-2 border-white bg-white shadow-sm sm:h-14 sm:w-14">
+          <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-2xl border-[3px] border-white bg-white shadow-soft sm:h-14 sm:w-14">
             {resolvedLogo ? (
               <Image
                 src={resolvedLogo}
@@ -109,13 +109,13 @@ export function SupplierCard({
             </li>
           ) : null}
           {yearsInBusiness !== null && yearsInBusiness > 0 ? (
-            <li className="flex items-center gap-1.5">
+            <li className="hidden items-center gap-1.5 sm:flex">
               <Clock className="h-3.5 w-3.5 shrink-0 text-stone-400" aria-hidden="true" />
               {yearsInBusiness} years in business
             </li>
           ) : null}
           {productCount !== undefined && productCount > 0 ? (
-            <li className="flex items-center gap-1.5">
+            <li className="hidden items-center gap-1.5 sm:flex">
               <Package className="h-3.5 w-3.5 shrink-0 text-stone-400" aria-hidden="true" />
               {productCount} {productCount === 1 ? "product" : "products"} listed
             </li>
@@ -123,23 +123,19 @@ export function SupplierCard({
         </ul>
 
         {materialCapabilities && materialCapabilities.length > 0 ? (
-          <p className="mt-2 line-clamp-1 text-xs text-stone-500">{materialCapabilities.join(" · ")}</p>
-        ) : null}
-
-        {description ? (
-          <p className="mt-2 hidden line-clamp-2 text-sm text-stone-600 sm:block">{description}</p>
+          <p className="mt-2 hidden truncate text-xs text-stone-500 sm:block">{materialCapabilities.join(" · ")}</p>
         ) : null}
 
         <div className="mt-auto grid grid-cols-2 gap-2 pt-3">
           <Link
             href={`/suppliers/${slug}`}
-            className="inline-flex h-10 items-center justify-center rounded-lg border border-stone-300 text-sm font-semibold text-stone-800 hover:bg-stone-50"
+            className="inline-flex h-10 items-center justify-center rounded-xl border border-stone-300 text-sm font-semibold text-stone-800 transition-colors hover:border-brand-600 hover:text-brand-700"
           >
             View
           </Link>
           <Link
             href={`/request-quote?supplier=${encodeURIComponent(slug)}`}
-            className="inline-flex h-10 items-center justify-center rounded-lg bg-brand-600 text-sm font-semibold text-white hover:bg-brand-700"
+            className="inline-flex h-10 items-center justify-center rounded-xl bg-brand-600 text-sm font-semibold text-white transition-colors hover:bg-brand-700"
           >
             Get quote
           </Link>

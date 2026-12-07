@@ -106,9 +106,9 @@ export function SellerActionsPanel({
   };
 
   return (
-    <div className="rounded-xl border border-stone-800 bg-stone-900/60 p-5">
-      <h3 className="text-sm font-semibold text-white">Moderation actions</h3>
-      <p className="mt-1 text-xs text-stone-400">
+    <div className="rounded-xl border border-stone-200 bg-white p-5">
+      <h3 className="text-sm font-semibold text-stone-900">Moderation actions</h3>
+      <p className="mt-1 text-xs text-stone-500">
         Review documentation, adjust verification state, or restrict platform capabilities.
       </p>
 
@@ -116,8 +116,8 @@ export function SellerActionsPanel({
         <div
           className={`mt-4 rounded-lg border p-3 text-xs ${
             actionMessage.type === "success"
-              ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-300"
-              : "border-red-500/30 bg-red-500/10 text-red-300"
+              ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-700"
+              : "border-red-500/30 bg-red-500/10 text-red-700"
           }`}
         >
           {actionMessage.text}
@@ -248,7 +248,7 @@ export function SellerActionsPanel({
           <Button
             variant="ghost"
             size="sm"
-            className="text-red-400 hover:text-red-300 hover:bg-red-500/10"
+            className="text-red-700 hover:text-red-700 hover:bg-red-500/10"
             disabled={isLoading}
             onClick={() =>
               openModal(
@@ -267,7 +267,7 @@ export function SellerActionsPanel({
           <Button
             variant="ghost"
             size="sm"
-            className="text-emerald-400 hover:text-emerald-300 hover:bg-emerald-500/10"
+            className="text-emerald-700 hover:text-emerald-700 hover:bg-emerald-500/10"
             disabled={isLoading}
             onClick={() =>
               openModal(
@@ -323,7 +323,7 @@ export function DocumentReviewButtons({ documentId }: { documentId: string }) {
         type="button"
         disabled={loading}
         onClick={() => handleReview("approved")}
-        className="rounded bg-emerald-500/20 px-2 py-0.5 text-xs font-semibold text-emerald-400 hover:bg-emerald-500/30 transition-colors"
+        className="rounded bg-emerald-500/20 px-2 py-0.5 text-xs font-semibold text-emerald-700 hover:bg-emerald-500/30 transition-colors"
       >
         Approve Doc
       </button>
@@ -331,7 +331,7 @@ export function DocumentReviewButtons({ documentId }: { documentId: string }) {
         type="button"
         disabled={loading}
         onClick={() => handleReview("rejected")}
-        className="rounded bg-red-500/20 px-2 py-0.5 text-xs font-semibold text-red-400 hover:bg-red-500/30 transition-colors"
+        className="rounded bg-red-500/20 px-2 py-0.5 text-xs font-semibold text-red-700 hover:bg-red-500/30 transition-colors"
       >
         Reject Doc
       </button>

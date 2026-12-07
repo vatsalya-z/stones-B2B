@@ -736,3 +736,70 @@ export async function transitionAdminOrderAction(
     return { success: false, error: message };
   }
 }
+
+// ---------------------------------------------------------------------------
+// Site leads
+// ---------------------------------------------------------------------------
+
+const SITE_LEAD_STATUS_VALUES = ["new", "contacted", "qualified", "converted", "closed"] as const;
+
+export async function updateSiteLeadAction(input: {
+  leadId: string;
+  status: string;
+  notes?: string | null;
+}): Promise<AdminActionResult> {
+  const auth = await authorizeAdminAction("admin");
+  if (!auth.ok) return { success: false, error: auth.error };
+
+  const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+  if (!uuid.test(input.leadId)) return { success: false, error: "Invalid lead." };
+  if (!(SITE_LEAD_STATUS_VALUES as readonly string[]).includes(input.status)) {
+    return { success: false, error: "Invalid status." };
+  }
+  if (input.notes != null && input.notes.length > 4000) {
+    return { success: false, error: "Notes are too long (max 4000 characters)." };
+  }
+
+  const { error } = await auth.ctx.supabase.rpc("admin_update_site_lead", {
+    _lead_id: input.leadId,
+    _status: input.status,
+    _admin_notes: input.notes ?? null,
+  });
+  if (error) return { success: false, error: error.message };
+
+  revalidatePath("/admin/leads");
+  revalidatePath("/admin/dashboard");
+  return { success: true };
+}
+
+export async function setSiteLeadFollowupAction(input: {
+  leadId: string;
+  assignedTo: string | null;
+  /** yyyy-mm-dd (India time) or null to clear. */
+  followUpDate: string | null;
+}): Promise<AdminActionResult> {
+  const auth = await authorizeAdminAction("admin");
+  if (!auth.ok) return { success: false, error: auth.error };
+
+  const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+  if (!uuid.test(input.leadId)) return { success: false, error: "Invalid lead." };
+  if (input.assignedTo && !uuid.test(input.assignedTo)) return { success: false, error: "Invalid owner." };
+
+  let followUpAt: string | null = null;
+  if (input.followUpDate) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(input.followUpDate)) return { success: false, error: "Invalid date." };
+    // 10:00 India time on the chosen day.
+    followUpAt = new Date(`${input.followUpDate}T10:00:00+05:30`).toISOString();
+  }
+
+  const { error } = await auth.ctx.supabase.rpc("admin_set_site_lead_followup", {
+    _lead_id: input.leadId,
+    _assigned_to: input.assignedTo,
+    _follow_up_at: followUpAt,
+  });
+  if (error) return { success: false, error: error.message };
+
+  revalidatePath("/admin/leads");
+  revalidatePath("/admin/dashboard");
+  return { success: true };
+}

@@ -85,7 +85,7 @@ export function BuyerEnquiryStatusActions({
           <div>
             <label
               htmlFor={`transition-notes-${enquiryId}`}
-              className="block text-xs font-medium text-stone-700 mb-1"
+              className="label-base"
             >
               Reason or Closing Note (Optional)
             </label>

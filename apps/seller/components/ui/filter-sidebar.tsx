@@ -322,7 +322,7 @@ export function FilterSidebar({
           <button
             type="button"
             onClick={onCloseDrawer}
-            className="btn-accent w-full py-2.5 text-sm font-semibold shadow-md"
+            className="btn-accent w-full shadow-md"
           >
             Apply Filters & View Results
           </button>

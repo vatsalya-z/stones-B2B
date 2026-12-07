@@ -42,7 +42,7 @@ export function CategoryCard({
     <Link
       href={href || `/categories/${slug}`}
       className={cn(
-        "group block h-full overflow-hidden rounded-lg border border-stone-200 bg-white transition-shadow hover:shadow-card-hover",
+        "group surface-card hover-lift block h-full overflow-hidden",
       )}
       aria-label={`Browse ${name} category`}
     >
@@ -54,7 +54,7 @@ export function CategoryCard({
             alt={imageAlt || `${name} natural stone`}
             fill
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-            className="object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+            className="object-cover transition-transform duration-700 ease-out-soft group-hover:scale-105"
             unoptimized={!resolvedImage.includes(".supabase.co")}
           />
         ) : (
@@ -64,7 +64,7 @@ export function CategoryCard({
         {/* Product count badge */}
         {productCount !== undefined && productCount > 0 && (
           <div className="absolute right-2.5 top-2.5">
-            <span className="inline-flex items-center rounded-full bg-stone-900/75 px-2.5 py-0.5 text-xs font-medium text-white">
+            <span className="inline-flex items-center rounded-full bg-white/95 px-2.5 py-1 text-2xs font-bold text-brand-800 shadow-sm">
               {productCount.toLocaleString("en-IN")}
             </span>
           </div>

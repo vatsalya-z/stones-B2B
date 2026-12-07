@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
+import { ArrowRight } from "lucide-react";
+import { PageHero } from "@/components/layout/page-hero";
+import { FacetLines } from "@/components/brand/decor";
 import { Suspense } from "react";
 import Link from "next/link";
-import { Breadcrumb } from "@stone/ui";
 import { getPortalUrl } from "@stone/utils";
 import { SupplierCard } from "@/components/ui/supplier-card";
 import { Pagination } from "@/components/ui/pagination";
@@ -84,31 +86,22 @@ export default async function SuppliersPage({ searchParams }: SuppliersPageProps
     <div className="bg-white">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(suppliersJsonLd) }} />
 
-      <div className="border-b border-stone-200 bg-stone-50">
-        <div className="container-wide py-6 sm:py-8">
-          <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Suppliers" }]} />
-          <div className="mt-3 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-            <div className="max-w-2xl">
-              <h1 className="text-2xl font-bold text-stone-900 sm:text-3xl">{heading}</h1>
-              <p className="mt-2 text-sm text-stone-600 sm:text-base">
-                Quarry owners, processors, manufacturers and exporters. Open a profile to see their products and
-                contact them directly.
-              </p>
-            </div>
-            <Link
-              href="/request-quote"
-              className="inline-flex h-11 shrink-0 items-center justify-center rounded-lg border border-stone-300 bg-white px-4 text-sm font-semibold text-stone-800 hover:bg-stone-100"
-            >
-              Post a requirement
-            </Link>
-          </div>
-          <div className="mt-5">
-            <Suspense>
-              <SupplierFilterBar />
-            </Suspense>
-          </div>
-        </div>
-      </div>
+      <PageHero
+        compactOnMobile
+        breadcrumb={[{ label: "Home", href: "/" }, { label: "Suppliers" }]}
+        eyebrow="Supplier directory"
+        title={heading}
+        description="Quarries, processors and exporters you can contact directly."
+        actions={
+          <Link href="/request-quote" className="btn-secondary">
+            Post a requirement
+          </Link>
+        }
+      >
+        <Suspense>
+          <SupplierFilterBar />
+        </Suspense>
+      </PageHero>
 
       <div className="container-wide py-6 sm:py-8">
         {sellers.length > 0 ? (
@@ -147,7 +140,7 @@ export default async function SuppliersPage({ searchParams }: SuppliersPageProps
             ) : null}
           </>
         ) : (
-          <div className="mx-auto max-w-lg rounded-lg border border-stone-200 bg-stone-50 px-6 py-12 text-center">
+          <div className="surface-card mx-auto max-w-lg px-6 py-12 text-center">
             <h2 className="text-lg font-semibold text-stone-900">
               {hasActiveFilters ? "No suppliers match these filters" : "Supplier profiles are coming soon"}
             </h2>
@@ -160,14 +153,14 @@ export default async function SuppliersPage({ searchParams }: SuppliersPageProps
               {hasActiveFilters ? (
                 <Link
                   href="/suppliers"
-                  className="inline-flex h-10 items-center rounded-lg border border-stone-300 bg-white px-4 text-sm font-semibold text-stone-800 hover:bg-stone-100"
+                  className="btn-secondary"
                 >
                   Clear filters
                 </Link>
               ) : null}
               <Link
                 href="/request-quote"
-                className="inline-flex h-10 items-center rounded-lg bg-brand-600 px-4 text-sm font-semibold text-white hover:bg-brand-700"
+                className="btn-primary"
               >
                 Post a requirement
               </Link>
@@ -176,20 +169,19 @@ export default async function SuppliersPage({ searchParams }: SuppliersPageProps
         )}
       </div>
 
-      <section className="bg-brand-800 text-white">
-        <div className="container-wide flex flex-col gap-5 py-10 sm:flex-row sm:items-center sm:justify-between">
-          <div className="max-w-2xl">
-            <h2 className="text-xl font-bold sm:text-2xl">Do you sell natural stone?</h2>
-            <p className="mt-2 text-sm text-brand-100 sm:text-base">
-              Create a supplier profile, list your products and get enquiries from buyers across India.
-            </p>
+      <section className="px-4 pb-16 sm:px-6 lg:px-8">
+        <div className="relative mx-auto max-w-8xl overflow-hidden rounded-4xl bg-brand-800 px-6 py-10 text-white sm:px-12 sm:py-12">
+          <FacetLines className="text-white/[0.07]" />
+          <div className="relative flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
+            <div className="max-w-xl">
+              <h2 className="type-h2 text-white">Do you sell natural stone?</h2>
+              <p className="mt-2 text-brand-100">List your products and get enquiries from buyers across India.</p>
+            </div>
+            <a href={sellerRegisterUrl} className="btn-accent btn-lg group shrink-0">
+              Register as a supplier
+              <ArrowRight className="btn-arrow" aria-hidden="true" />
+            </a>
           </div>
-          <a
-            href={sellerRegisterUrl}
-            className="inline-flex h-11 shrink-0 items-center justify-center rounded-lg bg-white px-5 text-sm font-semibold text-brand-800 hover:bg-sand-50"
-          >
-            Register as a supplier
-          </a>
         </div>
       </section>
     </div>

@@ -93,7 +93,7 @@ export function ProductCard({
   ].filter(Boolean) as string[];
 
   return (
-    <article className="group flex h-full flex-col overflow-hidden rounded-lg border border-stone-200 bg-white transition-shadow hover:shadow-card-hover">
+    <article className="group surface-card hover-lift flex h-full flex-col overflow-hidden">
       <div className="relative aspect-[4/3] w-full overflow-hidden bg-stone-100">
         <Link href={`/products/${slug}`} className="block h-full w-full" tabIndex={-1} aria-hidden="true">
           {resolvedImage ? (
@@ -102,20 +102,20 @@ export function ProductCard({
               alt=""
               fill
               sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
-              className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+              className="object-cover transition-transform duration-700 ease-out-soft group-hover:scale-105"
               unoptimized={!resolvedImage.includes(".supabase.co")}
             />
           ) : null}
         </Link>
-        <div className="pointer-events-none absolute left-2 top-2 flex flex-wrap gap-1">
+        <div className="pointer-events-none absolute left-3 top-3 flex flex-wrap gap-1">
           {isTest ? (
-            <span className="rounded bg-warn-500 px-1.5 py-0.5 text-xs font-semibold text-stone-950">Test listing</span>
+            <span className="rounded-full bg-warn-500 px-2.5 py-1 text-2xs font-bold text-stone-950">Test listing</span>
           ) : null}
           {materialType ? (
-            <span className="rounded bg-white/95 px-1.5 py-0.5 text-xs font-semibold text-stone-800">{materialType}</span>
+            <span className="rounded-full bg-white/95 px-2.5 py-1 text-2xs font-bold uppercase tracking-wide text-brand-800 shadow-sm backdrop-blur">{materialType}</span>
           ) : null}
         </div>
-        <div className="absolute right-2 top-2 z-10">
+        <div className="absolute right-3 top-3 z-10">
           {onToggleFavourite ? (
             <button
               type="button"
@@ -156,7 +156,7 @@ export function ProductCard({
         </p>
 
         {specs.length > 0 ? (
-          <p className="mt-1.5 line-clamp-1 text-xs text-stone-600 sm:text-sm">{specs.join(" · ")}</p>
+          <p className="mt-1.5 hidden truncate text-xs text-stone-600 sm:block sm:text-sm">{specs.join(" · ")}</p>
         ) : null}
 
         <dl className="mt-1 flex flex-wrap gap-x-3 text-xs text-stone-500">
@@ -170,7 +170,7 @@ export function ProductCard({
           ) : null}
           {stockStatus === "in_stock" ? <div className="font-medium text-emerald-700">In stock</div> : null}
           {stockStatus === "made_to_order" ? <div>Made to order</div> : null}
-          {leadTime && leadTime > 0 ? <div>Ships in {leadTime} days</div> : null}
+          {leadTime && leadTime > 0 ? <div className="hidden sm:block">Ships in {leadTime} days</div> : null}
         </dl>
 
         <div className="mb-3 mt-3 border-t border-stone-100 pt-3 text-xs sm:text-sm">
@@ -179,16 +179,19 @@ export function ProductCard({
             className="flex min-w-0 items-center gap-1.5 font-medium text-stone-800 hover:text-brand-700"
           >
             <span className="truncate">{sellerName}</span>
-            {isVerifiedSeller ? <VerifiedBadge label="Verified" className="shrink-0 px-1.5 text-[11px]" /> : null}
+            {isVerifiedSeller ? <VerifiedBadge label="Verified" className="shrink-0 px-1.5 text-2xs" /> : null}
           </Link>
-          {stoneOrigin ? <p className="mt-0.5 truncate text-stone-500">{stoneOrigin}</p> : null}
+          {stoneOrigin ? <p className="mt-0.5 hidden truncate text-stone-500 sm:block">{stoneOrigin}</p> : null}
         </div>
 
         <Link
           href={`/request-quote?product=${slug}&supplier=${sellerSlug}`}
-          className="mt-auto inline-flex h-10 items-center justify-center rounded-lg bg-brand-600 text-sm font-semibold text-white transition-colors hover:bg-brand-700"
+          className="group/btn mt-auto inline-flex h-10 items-center justify-center gap-1.5 rounded-xl bg-brand-50 text-sm font-semibold text-brand-800 transition-colors hover:bg-brand-600 hover:text-white"
         >
           Get best price
+          <svg viewBox="0 0 16 16" className="h-3.5 w-3.5 transition-transform duration-200 group-hover/btn:translate-x-0.5" aria-hidden="true">
+            <path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
         </Link>
       </div>
     </article>
