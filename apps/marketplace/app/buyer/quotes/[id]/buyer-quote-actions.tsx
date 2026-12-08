@@ -1,5 +1,7 @@
 "use client";
 
+import { Sheet } from "@/components/ui/sheet";
+
 import { useEffect, useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import type { QuotationStatus } from "@stone/types";
@@ -204,7 +206,7 @@ export function BuyerQuoteActions({
         <div className="flex flex-wrap items-center gap-2">
           <a
             href={`/api/buyer/quotes/${quotationId}/pdf`}
-            className="inline-flex min-h-[36px] items-center justify-center gap-1.5 rounded-xl border border-stone-300 bg-white px-3.5 py-2 text-xs font-semibold text-stone-800 shadow-xs hover:bg-stone-50"
+            className="btn-secondary btn-sm"
           >
             <svg
               className="h-4 w-4 text-stone-600"
@@ -225,7 +227,7 @@ export function BuyerQuoteActions({
           <button
             type="button"
             onClick={() => window.print()}
-            className="inline-flex min-h-[36px] items-center justify-center gap-1.5 rounded-xl border border-stone-300 bg-white px-3.5 py-2 text-xs font-semibold text-stone-800 shadow-xs hover:bg-stone-50"
+            className="btn-secondary btn-sm"
           >
             <svg
               className="h-4 w-4 text-stone-600"
@@ -240,20 +242,20 @@ export function BuyerQuoteActions({
                 d="M6.72 13.829c-.24.03-.48.062-.72.096m.72-.096a42.415 42.415 0 0110.56 0m-10.56 0L6.34 18m10.94-4.171c.24.03.48.062.72.096m-.72-.096L17.66 18m0 0l.229 2.523a1.125 1.125 0 01-1.12 1.227H7.231c-.662 0-1.18-.568-1.12-1.227L6.34 18m11.318 0h1.091A2.25 2.25 0 0021 15.75V9.456c0-1.081-.768-2.015-1.837-2.175a48.055 48.055 0 00-1.913-.247M6.34 18H5.25A2.25 2.25 0 013 15.75V9.456c0-1.081.768-2.015 1.837-2.175a48.041 48.041 0 011.913-.247m10.5 0a48.536 48.536 0 00-10.5 0m10.5 0V3.375c0-.621-.504-1.125-1.125-1.125h-8.25c-.621 0-1.125.504-1.125 1.125v3.659M18 10.5h.008v.008H18V10.5zm-3 0h.008v.008H15V10.5z"
               />
             </svg>
-            Print Quotation
+            Print quote
           </button>
         </div>
       </div>
 
       {eligibility.ineligibleReason && (
-        <p className="rounded-xl border border-stone-200 bg-stone-50 px-3.5 py-2.5 text-xs text-stone-600">
+        <p className="rounded-xl border border-stone-200 bg-stone-50 px-3.5 py-2.5 text-sm text-stone-600">
           {eligibility.ineligibleReason}
         </p>
       )}
 
       {error && (
         <div
-          className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-xs font-semibold text-red-700"
+          className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-medium text-red-700"
           role="alert"
         >
           {error}
@@ -262,7 +264,7 @@ export function BuyerQuoteActions({
 
       {success && (
         <div
-          className="rounded-xl border border-green-200 bg-green-50 px-4 py-3 text-xs font-semibold text-green-800"
+          className="rounded-xl border border-green-200 bg-green-50 px-4 py-3 text-sm font-medium text-green-800"
           role="status"
         >
           {success}
@@ -277,11 +279,10 @@ export function BuyerQuoteActions({
           className="rounded-xl border border-red-200 bg-red-50/70 p-4 space-y-3"
         >
           <h4 className="text-sm font-bold text-stone-900">
-            Decline Quotation {quoteNumber} &amp; Request Revision?
+            Decline quote {quoteNumber}?
           </h4>
-          <p className="text-xs text-stone-700 leading-relaxed">
-            Declining marks quotation {quoteNumber} as declined while keeping your enquiry open in
-            &quot;In Discussion&quot; status so {sellerName} can submit a revised commercial offer.
+          <p className="text-sm leading-relaxed text-stone-700">
+            Your enquiry stays open, so {sellerName} can send you a revised quote.
           </p>
           <div className="flex items-center gap-2.5">
             <Button
@@ -291,7 +292,7 @@ export function BuyerQuoteActions({
               loading={isPending}
               onClick={handleDeclineSubmit}
             >
-              Confirm Decline
+              Decline quote
             </Button>
             <Button
               type="button"
@@ -306,48 +307,23 @@ export function BuyerQuoteActions({
         </div>
       )}
 
-      {/* Modal Dialog: Quotation Acceptance & Order Initiation */}
-      {showAcceptModal && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 overflow-y-auto"
-          role="dialog"
-          aria-modal="true"
-        >
-          <div className="relative w-full max-w-2xl rounded-xl bg-white p-6 shadow-2xl space-y-5 my-8">
-            <div className="flex items-start justify-between border-b border-stone-200 pb-4">
-              <div>
-                <span className="inline-block rounded-md bg-amber-100 px-2 py-0.5 text-xs font-bold text-amber-900">
-                  Phase 2 Order Initiation
-                </span>
-                <h3 className="mt-1 text-lg font-bold text-stone-900">
-                  Accept Quotation {quoteNumber}
-                </h3>
-                <p className="text-xs text-stone-500">
-                  Supplier: <strong>{sellerName}</strong> • Grand Total:{" "}
-                  <strong className="text-amber-700">{totalFormatted}</strong>
-                </p>
-              </div>
-              <button
-                type="button"
-                onClick={() => setShowAcceptModal(false)}
-                className="text-stone-400 hover:text-stone-600 rounded-lg p-1.5"
-                disabled={isPending}
-              >
-                <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M6 18L18 6M6 6l12 12"
-                  />
-                </svg>
-              </button>
-            </div>
-
-            {/* Model B Architectural Settlement Banner */}
-            <div className="rounded-xl border border-amber-200 bg-amber-50/80 p-3.5 text-xs text-amber-950 space-y-1">
-              <p className="font-bold flex items-center gap-1.5 text-amber-900">
-                <svg className="h-4 w-4 shrink-0 text-amber-700" fill="currentColor" viewBox="0 0 20 20">
+      <Sheet
+        open={showAcceptModal}
+        onClose={() => {
+          if (!isPending) setShowAcceptModal(false);
+        }}
+        size="lg"
+        title={`Accept quote ${quoteNumber}`}
+        description={
+          <>
+            {sellerName} · Total <strong className="text-stone-900">{totalFormatted}</strong>
+          </>
+        }
+      >
+          <div className="space-y-5">
+            <div className="space-y-1 rounded-2xl border border-sand-200 bg-sand-50 p-4 text-sm">
+              <p className="flex items-center gap-1.5 font-bold text-stone-900">
+                <svg className="h-4 w-4 shrink-0 text-sand-600" fill="currentColor" viewBox="0 0 20 20">
                   <path
                     fillRule="evenodd"
                     d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z"
@@ -356,60 +332,60 @@ export function BuyerQuoteActions({
                 </svg>
                 About payment
               </p>
-              <p className="text-stone-700 leading-relaxed text-xs">
+              <p className="leading-relaxed text-stone-700">
                 When you accept, an order is created with this supplier. Online payment on StonesDekho is not live yet. Agree payment terms directly with the supplier, and pay only to a bank account the supplier has confirmed with you directly.
               </p>
             </div>
 
-            <form onSubmit={handleAcceptSubmit} className="space-y-4 text-xs">
+            <form onSubmit={handleAcceptSubmit} className="space-y-5 text-sm">
               {/* Billing Address Details */}
               <div className="space-y-3">
-                <h4 className="font-bold text-stone-900 text-sm">1. Billing Address (Tax Invoice)</h4>
+                <h4 className="type-h3">Billing address</h4>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
-                    <label className="block text-xs font-semibold text-stone-700 mb-1">
-                      Contact Name *
+                    <label className="label-base">
+                      Name *
                     </label>
                     <input
                       type="text"
                       required
                       value={billingName}
                       onChange={(e) => setBillingName(e.target.value)}
-                      placeholder="e.g. Rajesh Sharma"
-                      className="w-full rounded-lg border border-stone-300 px-3 py-2 text-xs focus:border-amber-600 focus:outline-none"
+                      placeholder="Your name"
+                      className="input-base"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-semibold text-stone-700 mb-1">
-                      Phone Number * (10-15 digits)
+                    <label className="label-base">
+                      Phone *
                     </label>
                     <input
                       type="tel"
                       required
                       value={billingPhone}
                       onChange={(e) => setBillingPhone(e.target.value)}
-                      placeholder="e.g. +91 98765 43210"
-                      className="w-full rounded-lg border border-stone-300 px-3 py-2 text-xs focus:border-amber-600 focus:outline-none"
+                      placeholder="+91"
+                      className="input-base"
                     />
                   </div>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
-                    <label className="block text-xs font-semibold text-stone-700 mb-1">
-                      Company Name (Optional)
+                    <label className="label-base">
+                      Company (optional)
                     </label>
                     <input
                       type="text"
                       value={billingCompany}
                       onChange={(e) => setBillingCompany(e.target.value)}
-                      placeholder="e.g. Sharma Stone Works"
-                      className="w-full rounded-lg border border-stone-300 px-3 py-2 text-xs focus:border-amber-600 focus:outline-none"
+                      placeholder="Company name"
+                      className="input-base"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-semibold text-stone-700 mb-1">
-                      GSTIN (Optional, for Input Credit)
+                    <label className="label-base">
+                      GSTIN (optional)
                     </label>
                     <input
                       type="text"
@@ -417,14 +393,14 @@ export function BuyerQuoteActions({
                       onChange={(e) => setBillingGstin(e.target.value.toUpperCase())}
                       placeholder="e.g. 08ABCDE1234F1Z5"
                       maxLength={15}
-                      className="w-full rounded-lg border border-stone-300 px-3 py-2 text-xs uppercase focus:border-amber-600 focus:outline-none"
+                      className="input-base uppercase"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-stone-700 mb-1">
-                    Address Line 1 *
+                  <label className="label-base">
+                    Address *
                   </label>
                   <input
                     type="text"
@@ -432,49 +408,49 @@ export function BuyerQuoteActions({
                     value={billingLine1}
                     onChange={(e) => setBillingLine1(e.target.value)}
                     placeholder="Plot / Street / Building number"
-                    className="w-full rounded-lg border border-stone-300 px-3 py-2 text-xs focus:border-amber-600 focus:outline-none"
+                    className="input-base"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-stone-700 mb-1">
-                    Address Line 2 (Optional)
+                  <label className="label-base">
+                    Address line 2 (optional)
                   </label>
                   <input
                     type="text"
                     value={billingLine2}
                     onChange={(e) => setBillingLine2(e.target.value)}
                     placeholder="Suite, building, floor, or landmark"
-                    className="w-full rounded-lg border border-stone-300 px-3 py-2 text-xs focus:border-amber-600 focus:outline-none"
+                    className="input-base"
                   />
                 </div>
 
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                   <div>
-                    <label className="block text-xs font-semibold text-stone-700 mb-1">City *</label>
+                    <label className="label-base">City *</label>
                     <input
                       type="text"
                       required
                       value={billingCity}
                       onChange={(e) => setBillingCity(e.target.value)}
                       placeholder="City"
-                      className="w-full rounded-lg border border-stone-300 px-3 py-2 text-xs focus:border-amber-600 focus:outline-none"
+                      className="input-base"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-semibold text-stone-700 mb-1">State *</label>
+                    <label className="label-base">State *</label>
                     <input
                       type="text"
                       required
                       value={billingState}
                       onChange={(e) => setBillingState(e.target.value)}
                       placeholder="State"
-                      className="w-full rounded-lg border border-stone-300 px-3 py-2 text-xs focus:border-amber-600 focus:outline-none"
+                      className="input-base"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-semibold text-stone-700 mb-1">
-                      PIN Code *
+                    <label className="label-base">
+                      PIN code *
                     </label>
                     <input
                       type="text"
@@ -483,33 +459,33 @@ export function BuyerQuoteActions({
                       onChange={(e) => setBillingPincode(e.target.value)}
                       placeholder="6-digit PIN"
                       maxLength={10}
-                      className="w-full rounded-lg border border-stone-300 px-3 py-2 text-xs focus:border-amber-600 focus:outline-none"
+                      className="input-base"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-semibold text-stone-700 mb-1">Country</label>
+                    <label className="label-base">Country</label>
                     <input
                       type="text"
                       value={billingCountry}
                       onChange={(e) => setBillingCountry(e.target.value.toUpperCase())}
                       placeholder="IN"
                       maxLength={2}
-                      className="w-full rounded-lg border border-stone-300 px-3 py-2 text-xs uppercase focus:border-amber-600 focus:outline-none"
+                      className="input-base uppercase"
                     />
                   </div>
                 </div>
               </div>
 
               {/* Shipping Address Details */}
-              <div className="space-y-3 border-t border-stone-200 pt-4">
+              <div className="space-y-3 border-t border-stone-100 pt-5">
                 <div className="flex items-center justify-between">
-                  <h4 className="font-bold text-stone-900 text-sm">2. Delivery / Shipping Address</h4>
-                  <label className="inline-flex items-center gap-2 cursor-pointer text-xs font-semibold text-amber-800">
+                  <h4 className="type-h3">Delivery address</h4>
+                  <label className="inline-flex items-center gap-2 cursor-pointer text-sm font-semibold text-brand-800">
                     <input
                       type="checkbox"
                       checked={sameAsBilling}
                       onChange={(e) => setSameAsBilling(e.target.checked)}
-                      className="rounded border-stone-300 text-amber-600 focus:ring-amber-500"
+                      className="rounded border-stone-300 text-brand-600 focus:ring-brand-600"
                     />
                     Same as billing address
                   </label>
@@ -519,21 +495,21 @@ export function BuyerQuoteActions({
                   <div className="space-y-3 rounded-xl border border-stone-200 bg-stone-50/50 p-3.5">
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                       <div>
-                        <label className="block text-xs font-semibold text-stone-700 mb-1">
-                          Site Contact Name *
+                        <label className="label-base">
+                          Site contact name *
                         </label>
                         <input
                           type="text"
                           required={!sameAsBilling}
                           value={shippingName}
                           onChange={(e) => setShippingName(e.target.value)}
-                          placeholder="e.g. Suresh Patel"
-                          className="w-full rounded-lg border border-stone-300 px-3 py-2 text-xs focus:border-amber-600 focus:outline-none bg-white"
+                          placeholder="Name"
+                          className="input-base"
                         />
                       </div>
                       <div>
-                        <label className="block text-xs font-semibold text-stone-700 mb-1">
-                          Site Contact Phone *
+                        <label className="label-base">
+                          Site contact phone *
                         </label>
                         <input
                           type="tel"
@@ -541,25 +517,25 @@ export function BuyerQuoteActions({
                           value={shippingPhone}
                           onChange={(e) => setShippingPhone(e.target.value)}
                           placeholder="Site receiver phone"
-                          className="w-full rounded-lg border border-stone-300 px-3 py-2 text-xs focus:border-amber-600 focus:outline-none bg-white"
+                          className="input-base"
                         />
                       </div>
                     </div>
                     <div>
-                      <label className="block text-xs font-semibold text-stone-700 mb-1">
-                        Delivery Site Company / Project Name (Optional)
+                      <label className="label-base">
+                        Project name (optional)
                       </label>
                       <input
                         type="text"
                         value={shippingCompany}
                         onChange={(e) => setShippingCompany(e.target.value)}
-                        placeholder="e.g. Project Warehouse / Job Site"
-                        className="w-full rounded-lg border border-stone-300 px-3 py-2 text-xs focus:border-amber-600 focus:outline-none bg-white"
+                        placeholder="Project or site name"
+                        className="input-base"
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-semibold text-stone-700 mb-1">
-                        Delivery Site Address Line 1 *
+                      <label className="label-base">
+                        Address *
                       </label>
                       <input
                         type="text"
@@ -567,24 +543,24 @@ export function BuyerQuoteActions({
                         value={shippingLine1}
                         onChange={(e) => setShippingLine1(e.target.value)}
                         placeholder="Site / Warehouse delivery address"
-                        className="w-full rounded-lg border border-stone-300 px-3 py-2 text-xs focus:border-amber-600 focus:outline-none bg-white"
+                        className="input-base"
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-semibold text-stone-700 mb-1">
-                        Delivery Site Address Line 2 (Optional)
+                      <label className="label-base">
+                        Address line 2 (optional)
                       </label>
                       <input
                         type="text"
                         value={shippingLine2}
                         onChange={(e) => setShippingLine2(e.target.value)}
                         placeholder="Gate, bay, or landmark"
-                        className="w-full rounded-lg border border-stone-300 px-3 py-2 text-xs focus:border-amber-600 focus:outline-none bg-white"
+                        className="input-base"
                       />
                     </div>
                     <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                       <div>
-                        <label className="block text-xs font-semibold text-stone-700 mb-1">
+                        <label className="label-base">
                           City *
                         </label>
                         <input
@@ -593,11 +569,11 @@ export function BuyerQuoteActions({
                           value={shippingCity}
                           onChange={(e) => setShippingCity(e.target.value)}
                           placeholder="Delivery City"
-                          className="w-full rounded-lg border border-stone-300 px-3 py-2 text-xs focus:border-amber-600 focus:outline-none bg-white"
+                          className="input-base"
                         />
                       </div>
                       <div>
-                        <label className="block text-xs font-semibold text-stone-700 mb-1">
+                        <label className="label-base">
                           State *
                         </label>
                         <input
@@ -606,12 +582,12 @@ export function BuyerQuoteActions({
                           value={shippingState}
                           onChange={(e) => setShippingState(e.target.value)}
                           placeholder="State"
-                          className="w-full rounded-lg border border-stone-300 px-3 py-2 text-xs focus:border-amber-600 focus:outline-none bg-white"
+                          className="input-base"
                         />
                       </div>
                       <div>
-                        <label className="block text-xs font-semibold text-stone-700 mb-1">
-                          PIN Code *
+                        <label className="label-base">
+                          PIN code *
                         </label>
                         <input
                           type="text"
@@ -620,11 +596,11 @@ export function BuyerQuoteActions({
                           onChange={(e) => setShippingPincode(e.target.value)}
                           placeholder="PIN Code"
                           maxLength={10}
-                          className="w-full rounded-lg border border-stone-300 px-3 py-2 text-xs focus:border-amber-600 focus:outline-none bg-white"
+                          className="input-base"
                         />
                       </div>
                       <div>
-                        <label className="block text-xs font-semibold text-stone-700 mb-1">
+                        <label className="label-base">
                           Country
                         </label>
                         <input
@@ -633,7 +609,7 @@ export function BuyerQuoteActions({
                           onChange={(e) => setShippingCountry(e.target.value.toUpperCase())}
                           placeholder="IN"
                           maxLength={2}
-                          className="w-full rounded-lg border border-stone-300 px-3 py-2 text-xs uppercase focus:border-amber-600 focus:outline-none bg-white"
+                          className="input-base uppercase"
                         />
                       </div>
                     </div>
@@ -642,16 +618,16 @@ export function BuyerQuoteActions({
               </div>
 
               {/* Delivery Instructions */}
-              <div className="space-y-1.5 border-t border-stone-200 pt-4">
-                <label className="block text-xs font-semibold text-stone-700">
-                  Project Delivery Instructions (Optional)
+              <div className="space-y-1.5 border-t border-stone-100 pt-5">
+                <label className="label-base">
+                  Delivery notes (optional)
                 </label>
                 <textarea
                   rows={2}
                   value={deliveryNotes}
                   onChange={(e) => setDeliveryNotes(e.target.value)}
-                  placeholder="e.g. Unloading forklift available between 9am - 5pm; trailer access permitted."
-                  className="w-full rounded-lg border border-stone-300 px-3 py-2 text-xs focus:border-amber-600 focus:outline-none"
+                  placeholder="Unloading time, site access…"
+                  className="input-base"
                 />
               </div>
 
@@ -662,15 +638,15 @@ export function BuyerQuoteActions({
                   id="saveAddresses"
                   checked={saveAddresses}
                   onChange={(e) => setSaveAddresses(e.target.checked)}
-                  className="rounded border-stone-300 text-amber-600 focus:ring-amber-500"
+                  className="rounded border-stone-300 text-brand-600 focus:ring-brand-600"
                 />
-                <label htmlFor="saveAddresses" className="text-xs text-stone-700 cursor-pointer">
-                  Save these addresses to my buyer profile for future orders
+                <label htmlFor="saveAddresses" className="cursor-pointer text-sm text-stone-700">
+                  Save these addresses for next time
                 </label>
               </div>
 
               {/* Action Buttons */}
-              <div className="flex items-center justify-end gap-3 pt-4 border-t border-stone-200">
+              <div className="flex items-center justify-end gap-3 border-t border-stone-100 pt-5">
                 <Button
                   type="button"
                   variant="ghost"
@@ -681,13 +657,12 @@ export function BuyerQuoteActions({
                   Cancel
                 </Button>
                 <Button type="submit" variant="accent" size="sm" loading={isPending}>
-                  Confirm Acceptance &amp; Initiate Order ({totalFormatted})
+                  Accept and create order
                 </Button>
               </div>
             </form>
           </div>
-        </div>
-      )}
+      </Sheet>
     </div>
   );
 }

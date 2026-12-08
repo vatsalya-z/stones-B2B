@@ -40,13 +40,13 @@ export default async function AdminProductsPage({ searchParams }: ProductsPagePr
       {/* Header */}
       <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-white">Products</h1>
-          <p className="mt-1 text-xs text-stone-400">
+          <h1 className="text-2xl font-bold text-stone-900">Products</h1>
+          <p className="mt-1 text-xs text-stone-500">
             Enforce natural stone quality guidelines, technical specification accuracy, and bulk approvals.
           </p>
         </div>
-        <div className="text-xs text-stone-400 font-mono">
-          Total Products: <span className="text-white font-bold">{productsData.total}</span>
+        <div className="text-xs text-stone-500 font-mono">
+          Total Products: <span className="text-stone-900 font-bold">{productsData.total}</span>
         </div>
       </div>
 

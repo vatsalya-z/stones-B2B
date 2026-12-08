@@ -792,7 +792,7 @@ export function ConversationThread({ initialData }: ConversationThreadProps) {
                     : "Write a message... (Enter to send, Shift+Enter for new line)"
                 }
                 aria-label="Message body"
-                className="block w-full resize-none rounded-xl border border-stone-300 bg-white px-3.5 py-2.5 text-sm text-stone-900 placeholder:text-stone-400 focus:border-amber-600 focus:outline-none focus:ring-2 focus:ring-amber-600/15"
+                className="block w-full resize-none rounded-xl border border-stone-300 bg-white px-3.5 py-2.5 text-sm text-stone-900 placeholder:text-stone-400 focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-600/15"
               />
             </div>
 

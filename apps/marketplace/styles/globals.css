@@ -20,7 +20,28 @@
   }
 
   *:focus-visible {
-    @apply outline-2 outline-offset-2 outline-amber-500;
+    @apply outline-2 outline-offset-2 outline-brand-600;
+  }
+
+  ::selection {
+    @apply bg-sand-200 text-stone-900;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
   }
 
   img {
@@ -41,28 +62,104 @@
     @apply py-12 sm:py-16 lg:py-20;
   }
 
+  /* ---- Buttons (one style set for the whole site) ---- */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl font-semibold transition-all duration-200 ease-out-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-60;
+  }
+  .btn-md {
+    @apply h-11 px-5 text-sm;
+  }
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-stone-900 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-stone-800 disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-stone-900;
+    @apply btn btn-md bg-brand-600 text-white shadow-sm hover:-translate-y-0.5 hover:bg-brand-700 hover:shadow-lift active:translate-y-0 focus-visible:outline-brand-600;
   }
-
-  .btn-secondary {
-    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-stone-300 bg-white px-5 py-2.5 text-sm font-medium text-stone-700 transition-colors hover:bg-stone-50 hover:border-stone-400 disabled:cursor-not-allowed disabled:opacity-60;
-  }
-
   .btn-accent {
-    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-amber-600 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-amber-700 disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-600;
+    @apply btn btn-md bg-sand-300 text-stone-950 hover:-translate-y-0.5 hover:bg-sand-200 hover:shadow-soft active:translate-y-0 focus-visible:outline-sand-500;
   }
-
+  .btn-secondary {
+    @apply btn btn-md border border-stone-300 bg-white text-stone-800 hover:border-brand-600 hover:text-brand-700;
+  }
   .btn-ghost {
-    @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-medium text-stone-700 transition-colors hover:bg-stone-100 hover:text-stone-900 disabled:cursor-not-allowed disabled:opacity-60;
+    @apply btn h-10 px-4 text-sm text-stone-700 hover:bg-stone-100 hover:text-stone-900;
+  }
+  .btn-on-dark {
+    @apply btn btn-md border border-white/25 bg-white/5 text-white backdrop-blur hover:bg-white/15;
+  }
+  /* Size modifiers come after the variants so they win. */
+  .btn-lg {
+    @apply h-12 px-6 text-base;
+  }
+  .btn-sm {
+    @apply h-9 px-3.5 text-sm;
+  }
+  /* Arrow that slides on hover: put .btn-arrow on an icon inside a .group element */
+  .btn-arrow {
+    @apply h-4 w-4 transition-transform duration-200 ease-out-soft group-hover:translate-x-1;
   }
 
+  /* Header links: underline grows from the left on hover */
+  .nav-link {
+    @apply relative py-1 font-medium text-stone-700 transition-colors hover:text-brand-800;
+  }
+  .nav-link::after {
+    content: "";
+    @apply absolute inset-x-0 -bottom-0.5 h-0.5 origin-left scale-x-0 rounded-full bg-sand-500 transition-transform duration-300 ease-out-soft;
+  }
+  .nav-link:hover::after {
+    @apply scale-x-100;
+  }
+
+  /* ---- Forms ---- */
   .input-base {
-    @apply block w-full rounded-lg border border-stone-300 bg-white px-3.5 py-2.5 text-sm text-stone-900 placeholder-stone-400 transition-colors focus:border-stone-500 focus:outline-none focus:ring-1 focus:ring-stone-500 disabled:cursor-not-allowed disabled:bg-stone-50;
+    @apply block h-11 w-full rounded-xl border border-stone-300 bg-white px-3.5 text-sm text-stone-900 placeholder-stone-400 transition-[border-color,box-shadow] duration-150 hover:border-stone-400 focus:border-brand-600 focus:outline-none focus:ring-4 focus:ring-brand-600/10 disabled:cursor-not-allowed disabled:bg-stone-100;
+  }
+  textarea.input-base {
+    @apply h-auto py-3 leading-relaxed;
+  }
+  .label-base {
+    @apply mb-1.5 block text-sm font-semibold text-stone-800;
+  }
+  .hint-base {
+    @apply mt-1.5 text-xs text-stone-500;
   }
 
-  .label-base {
-    @apply block text-sm font-medium text-stone-700;
+  /* ---- Type scale ---- */
+  .type-eyebrow {
+    @apply text-xs font-bold uppercase tracking-[0.14em] text-sand-600;
+  }
+  .type-display {
+    @apply text-4xl font-extrabold tracking-tight sm:text-5xl lg:text-6xl;
+    text-wrap: balance;
+  }
+  .type-h1 {
+    @apply text-3xl font-extrabold tracking-tight text-stone-900 sm:text-4xl;
+    text-wrap: balance;
+  }
+  .type-h2 {
+    @apply text-2xl font-bold tracking-tight text-stone-900 sm:text-3xl;
+    text-wrap: balance;
+  }
+  /* Page title for product / supplier detail, where names run long */
+  .type-h1-sm {
+    @apply text-2xl font-extrabold tracking-tight text-stone-900 sm:text-3xl;
+    text-wrap: balance;
+  }
+  /* Section heading inside a detail page */
+  .type-h2-sm {
+    @apply text-xl font-bold tracking-tight text-stone-900 sm:text-2xl;
+  }
+  .type-h3 {
+    @apply text-base font-semibold text-stone-900 sm:text-lg;
+  }
+  .type-lead {
+    @apply text-base text-stone-600 sm:text-lg;
+  }
+
+  /* ---- Surfaces ---- */
+  .surface-card {
+    @apply rounded-2xl border border-stone-200/80 bg-white;
+  }
+  .hover-lift {
+    @apply transition-all duration-300 ease-out-soft hover:-translate-y-1 hover:border-brand-200 hover:shadow-lift;
   }
 
   .badge-verified {
@@ -74,15 +171,15 @@
   }
 
   .card-base {
-    @apply rounded-xl border border-stone-200 bg-white shadow-card transition-shadow hover:shadow-card-hover;
+    @apply rounded-2xl border border-stone-200 bg-white shadow-card transition-shadow hover:shadow-card-hover;
   }
 
   .section-title {
-    @apply text-2xl font-semibold tracking-tight text-stone-900 sm:text-3xl;
+    @apply type-h2;
   }
 
   .section-subtitle {
-    @apply mt-3 text-base text-stone-600 sm:text-lg;
+    @apply mt-2 type-lead;
   }
 
   .skeleton {
@@ -91,6 +188,61 @@
 }
 
 @layer utilities {
+  /* Above-the-fold entrance animations. Pure CSS so content shows even before JS loads. */
+  @keyframes sd-rise {
+    from {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes sd-slide-in {
+    from {
+      opacity: 0;
+      transform: translateX(40px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  .rise {
+    animation: sd-rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .slide-in {
+    animation: sd-slide-in 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  @keyframes sd-drawer-left {
+    from {
+      transform: translateX(-100%);
+    }
+    to {
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes sd-fade {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  /* Side menus that open from the left. */
+  .drawer-left {
+    animation: sd-drawer-left 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .fade-in {
+    animation: sd-fade 0.25s ease-out both;
+  }
+
   .text-balance {
     text-wrap: balance;
   }

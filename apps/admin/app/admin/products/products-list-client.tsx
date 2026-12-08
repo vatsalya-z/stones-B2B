@@ -154,10 +154,10 @@ export function ProductsListClient({ products }: { products: AdminProductRow[] }
       {selectedIds.size > 0 && (
         <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-amber-500/30 bg-amber-500/10 p-3.5 text-xs">
           <div className="flex items-center gap-2">
-            <span className="font-semibold text-amber-300">{selectedIds.size} products selected</span>
+            <span className="font-semibold text-amber-700">{selectedIds.size} products selected</span>
             <button
               onClick={() => setSelectedIds(new Set())}
-              className="text-stone-400 hover:text-white underline"
+              className="text-stone-500 hover:text-stone-900 underline"
             >
               Deselect All
             </button>
@@ -185,23 +185,23 @@ export function ProductsListClient({ products }: { products: AdminProductRow[] }
       )}
 
       {bulkFeedback && (
-        <div className="rounded-lg border border-emerald-500/30 bg-emerald-500/10 p-3 text-xs text-emerald-300">
+        <div className="rounded-lg border border-emerald-500/30 bg-emerald-500/10 p-3 text-xs text-emerald-700">
           {bulkFeedback}
         </div>
       )}
 
       {/* Table */}
-      <div className="overflow-hidden rounded-xl border border-stone-800 bg-stone-900/60">
+      <div className="overflow-hidden rounded-xl border border-stone-200 bg-white">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
-            <thead className="border-b border-stone-800 bg-stone-950/60 text-xs text-stone-400">
+            <thead className="border-b border-stone-200 bg-stone-50 text-xs text-stone-500">
               <tr>
                 <th className="py-3.5 px-4 w-10">
                   <input
                     type="checkbox"
                     checked={products.length > 0 && selectedIds.size === products.length}
                     onChange={toggleSelectAll}
-                    className="rounded border-stone-700 bg-stone-950 text-amber-500 focus:ring-amber-500"
+                    className="rounded border-stone-300 bg-stone-50 text-amber-500 focus:ring-amber-500"
                   />
                 </th>
                 <th className="py-3.5 px-4 font-semibold">Product Name</th>
@@ -212,7 +212,7 @@ export function ProductsListClient({ products }: { products: AdminProductRow[] }
                 <th className="py-3.5 px-4 font-semibold text-right">Action</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-stone-800 text-stone-300">
+            <tbody className="divide-y divide-stone-100 text-stone-700">
               {products.length === 0 ? (
                 <tr>
                   <td colSpan={7} className="py-8 text-center text-xs text-stone-500">
@@ -227,19 +227,19 @@ export function ProductsListClient({ products }: { products: AdminProductRow[] }
                   return (
                     <tr
                       key={p.id}
-                      className={`hover:bg-stone-800/40 transition-colors ${isSelected ? "bg-amber-500/5" : ""}`}
+                      className={`hover:bg-stone-100 transition-colors ${isSelected ? "bg-amber-500/5" : ""}`}
                     >
                       <td className="py-3.5 px-4">
                         <input
                           type="checkbox"
                           checked={isSelected}
                           onChange={() => toggleSelectOne(p.id)}
-                          className="rounded border-stone-700 bg-stone-950 text-amber-500 focus:ring-amber-500"
+                          className="rounded border-stone-300 bg-stone-50 text-amber-500 focus:ring-amber-500"
                         />
                       </td>
                       <td className="py-3.5 px-4">
                         <div className="flex items-center gap-3">
-                          <div className="relative h-10 w-10 flex-shrink-0 overflow-hidden rounded-lg border border-stone-800 bg-stone-950">
+                          <div className="relative h-10 w-10 flex-shrink-0 overflow-hidden rounded-lg border border-stone-200 bg-stone-50">
                             <AdminProductThumbnail
                               src={primaryImg?.storage_path}
                               alt={p.name}
@@ -250,7 +250,7 @@ export function ProductsListClient({ products }: { products: AdminProductRow[] }
                           <div>
                             <Link
                               href={`/admin/products/${p.id}`}
-                              className="font-medium text-white hover:text-amber-400 transition-colors"
+                              className="font-medium text-stone-900 hover:text-amber-700 transition-colors"
                             >
                               {p.name}
                             </Link>
@@ -266,7 +266,7 @@ export function ProductsListClient({ products }: { products: AdminProductRow[] }
                         {p.seller ? (
                           <Link
                             href={`/admin/sellers/${p.seller.id}`}
-                            className="text-stone-300 hover:text-amber-400 underline decoration-stone-700"
+                            className="text-stone-700 hover:text-amber-700 underline decoration-stone-700"
                           >
                             {p.seller.business_name}
                           </Link>
@@ -285,7 +285,7 @@ export function ProductsListClient({ products }: { products: AdminProductRow[] }
                       <td className="py-3.5 px-4 text-right">
                         <Link
                           href={`/admin/products/${p.id}`}
-                          className="inline-flex items-center rounded-lg border border-stone-700 bg-stone-800 px-3 py-1 text-xs font-medium text-stone-200 hover:border-amber-500/50 hover:bg-stone-700 hover:text-white transition-colors"
+                          className="inline-flex items-center rounded-lg border border-stone-300 bg-stone-100 px-3 py-1 text-xs font-medium text-stone-800 hover:border-amber-500/50 hover:bg-stone-200 hover:text-stone-900 transition-colors"
                         >
                           Moderate →
                         </Link>

@@ -1,122 +1,52 @@
-import React from "react";
-import Link from "next/link";
 import Image from "next/image";
-import {
-  ArrowRight,
-  Bed,
-  Building2,
-  ShoppingBag,
-  Home,
-} from "lucide-react";
+import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
+import { Eyebrow } from "@/components/brand/decor";
+import { Reveal, Stagger, StaggerItem } from "@/components/motion/reveal";
 
-interface ProjectApplicationItem {
-  id: string;
-  title: string;
-  description: string;
-  imageSrc: string;
-  href: string;
-  icon: React.ComponentType<{ className?: string }>;
-}
-
-const APPLICATIONS: ProjectApplicationItem[] = [
-  {
-    id: "hotels-resorts",
-    title: "Hotels & Resorts",
-    description: "Premium stone for luxury spaces",
-    imageSrc: "/images/applications/hospitality-hotels.jpg",
-    href: "/products?usage=hospitality",
-    icon: Bed,
-  },
-  {
-    id: "office-buildings",
-    title: "Office Buildings",
-    description: "Durable & elegant stone solutions",
-    imageSrc: "/images/applications/commercial-buildings.jpg",
-    href: "/products?usage=commercial",
-    icon: Building2,
-  },
-  {
-    id: "shopping-malls",
-    title: "Shopping Malls",
-    description: "High-traffic, long-lasting stone",
-    imageSrc: "/images/applications/public-spaces-infra.jpg",
-    href: "/products?usage=public-spaces",
-    icon: ShoppingBag,
-  },
-  {
-    id: "villas-residential",
-    title: "Villas & Residential",
-    description: "Natural stone for timeless homes",
-    imageSrc: "/images/applications/residential-projects.jpg",
-    href: "/products?usage=residential",
-    icon: Home,
-  },
+const APPLICATIONS = [
+  { title: "Hotels & resorts", imageSrc: "/images/applications/hospitality-hotels.jpg", href: "/products?usage=hospitality" },
+  { title: "Offices", imageSrc: "/images/applications/commercial-buildings.jpg", href: "/products?usage=commercial" },
+  { title: "Malls & public spaces", imageSrc: "/images/applications/public-spaces-infra.jpg", href: "/products?usage=public-spaces" },
+  { title: "Homes & villas", imageSrc: "/images/applications/residential-projects.jpg", href: "/products?usage=residential" },
 ];
 
 export function ProjectApplicationGrid() {
   return (
-    <section className="border-t border-stone-200 bg-stone-50 py-12 sm:py-16">
+    <section className="py-16 sm:py-20">
       <div className="container-wide">
-        {/* Header */}
-        <div className="flex items-center justify-between gap-4 pb-5 sm:pb-6">
-          <h2 className="text-2xl font-bold tracking-tight text-stone-900 sm:text-[28px]">
-            Popular Project Applications
-          </h2>
-          <Link
-            href="/products"
-            className="inline-flex items-center gap-1 text-xs sm:text-sm font-semibold text-brand-600 hover:text-brand-700 transition-colors group shrink-0"
-          >
-            <span>View All Projects</span>
-            <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-          </Link>
-        </div>
+        <Reveal className="mb-8 sm:mb-10">
+          <Eyebrow>By project</Eyebrow>
+          <h2 className="type-h2 mt-2">Stone for every kind of space</h2>
+        </Reveal>
 
-        {/* 4 Cards Grid (2 cols mobile, 4 cols desktop) */}
-        <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
-          {APPLICATIONS.map((item) => {
-            const Icon = item.icon;
-            return (
+        <Stagger className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
+          {APPLICATIONS.map((item, i) => (
+            <StaggerItem key={item.href}>
               <Link
-                key={item.id}
                 href={item.href}
-                className="group flex flex-col rounded-lg border border-stone-200 bg-white overflow-hidden hover:shadow-card-hover transition-shadow"
+                className={`group relative block overflow-hidden rounded-3xl bg-stone-900 ${
+                  i % 2 === 0 ? "aspect-[4/5]" : "aspect-[4/5] lg:mt-10"
+                }`}
               >
-                {/* Image Frame */}
-                <div className="relative aspect-[16/10] w-full overflow-hidden bg-stone-900">
-                  <Image
-                    src={item.imageSrc}
-                    alt={item.title}
-                    fill
-                    sizes="(max-width: 640px) 50vw, (max-width: 1024px) 50vw, 25vw"
-                    className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-                  />
-                </div>
-
-                {/* Bottom Information Panel */}
-                <div className="p-2.5 sm:p-4 flex items-center justify-between gap-2 sm:gap-3 bg-white">
-                  <div className="flex items-center gap-2 sm:gap-3 min-w-0">
-                    <div className="flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-xl bg-stone-50 text-brand-600 shrink-0 border border-stone-200/80 transition-colors group-hover:bg-brand-50">
-                      <Icon className="h-4 w-4 sm:h-4.5 sm:w-4.5 stroke-[2]" />
-                    </div>
-                    <div className="min-w-0 space-y-0.5">
-                      <h3 className="text-sm font-semibold text-stone-900 sm:text-base group-hover:text-brand-600 transition-colors truncate">
-                        {item.title}
-                      </h3>
-                      <p className="text-xs text-stone-500 truncate hidden min-[360px]:block">
-                        {item.description}
-                      </p>
-                    </div>
-                  </div>
-
-                  {/* Circular Arrow Button (Desktop/Tablet) */}
-                  <div className="hidden sm:flex h-7 w-7 items-center justify-center rounded-full border border-stone-200 text-stone-400 group-hover:border-brand-600 group-hover:bg-brand-600 group-hover:text-white transition-all duration-300 shrink-0">
-                    <ArrowRight className="h-3.5 w-3.5" />
-                  </div>
-                </div>
+                <Image
+                  src={item.imageSrc}
+                  alt=""
+                  fill
+                  sizes="(min-width: 1024px) 25vw, 50vw"
+                  className="object-cover opacity-90 transition-transform duration-700 ease-out-soft group-hover:scale-110"
+                />
+                <span className="absolute inset-0 bg-gradient-to-t from-brand-950/90 via-brand-950/10 to-transparent" />
+                <span className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-2 p-4 sm:p-5">
+                  <span className="text-base font-bold text-white sm:text-lg">{item.title}</span>
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/30 text-white transition-all duration-300 group-hover:rotate-45 group-hover:border-sand-300 group-hover:bg-sand-300 group-hover:text-brand-900">
+                    <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                  </span>
+                </span>
               </Link>
-            );
-          })}
-        </div>
+            </StaggerItem>
+          ))}
+        </Stagger>
       </div>
     </section>
   );

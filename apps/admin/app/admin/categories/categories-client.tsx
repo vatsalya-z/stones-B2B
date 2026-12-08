@@ -129,9 +129,9 @@ export function CategoriesClient({
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search category or variety..."
-            className="rounded-lg border border-stone-700 bg-stone-950 px-3 py-1.5 text-xs text-stone-200 placeholder:text-stone-500 focus:border-amber-500 focus:outline-none"
+            className="rounded-lg border border-stone-300 bg-stone-50 px-3 py-1.5 text-xs text-stone-800 placeholder:text-stone-500 focus:border-amber-500 focus:outline-none"
           />
-          <div className="inline-flex rounded-lg border border-stone-800 bg-stone-950 p-0.5 text-xs">
+          <div className="inline-flex rounded-lg border border-stone-200 bg-stone-50 p-0.5 text-xs">
             {(
               [
                 { id: "all", label: `All (${categories.length})` },
@@ -152,7 +152,7 @@ export function CategoriesClient({
                 className={`px-2.5 py-1 rounded-md font-medium transition-colors ${
                   filterScope === tab.id
                     ? "bg-amber-600 text-black font-semibold"
-                    : "text-stone-400 hover:text-white"
+                    : "text-stone-500 hover:text-stone-900"
                 }`}
               >
                 {tab.label}
@@ -170,15 +170,15 @@ export function CategoriesClient({
       </div>
 
       {feedback && (
-        <div className="rounded-lg border border-amber-500/30 bg-amber-500/10 p-3 text-xs text-amber-300">
+        <div className="rounded-lg border border-amber-500/30 bg-amber-500/10 p-3 text-xs text-amber-700">
           {feedback}
         </div>
       )}
 
-      <div className="overflow-hidden rounded-xl border border-stone-800 bg-stone-900/60">
+      <div className="overflow-hidden rounded-xl border border-stone-200 bg-white">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
-            <thead className="border-b border-stone-800 bg-stone-950/60 text-xs text-stone-400">
+            <thead className="border-b border-stone-200 bg-stone-50 text-xs text-stone-500">
               <tr>
                 <th className="py-3.5 px-4 font-semibold">Category / Variety</th>
                 <th className="py-3.5 px-4 font-semibold">Parent</th>
@@ -189,7 +189,7 @@ export function CategoriesClient({
                 <th className="py-3.5 px-4 font-semibold text-right">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-stone-800 text-stone-300">
+            <tbody className="divide-y divide-stone-100 text-stone-700">
               {filteredCategories.length === 0 ? (
                 <tr>
                   <td colSpan={7} className="py-8 text-center text-xs text-stone-500">
@@ -205,10 +205,10 @@ export function CategoriesClient({
                   const forms = cat.enabled_form_slugs ?? ["slabs", "tiles", "blocks"];
 
                   return (
-                    <tr key={cat.id} className="hover:bg-stone-800/40 transition-colors">
+                    <tr key={cat.id} className="hover:bg-stone-100 transition-colors">
                       <td className="py-3.5 px-4">
                         <div className="flex items-center gap-3">
-                          <div className="relative h-9 w-9 flex-shrink-0 overflow-hidden rounded-lg border border-stone-800 bg-stone-950">
+                          <div className="relative h-9 w-9 flex-shrink-0 overflow-hidden rounded-lg border border-stone-200 bg-stone-50">
                             {cat.image_url ? (
                               <Image
                                 src={cat.image_url}
@@ -225,9 +225,9 @@ export function CategoriesClient({
                           </div>
                           <div>
                             <div className="flex items-center gap-1.5">
-                              <p className="font-semibold text-white">{cat.name}</p>
+                              <p className="font-semibold text-stone-900">{cat.name}</p>
                               {cat.is_featured && (
-                                <span className="rounded bg-amber-500/15 border border-amber-500/30 px-1.5 py-0.5 text-xs font-semibold text-amber-300">
+                                <span className="rounded bg-amber-500/15 border border-amber-500/30 px-1.5 py-0.5 text-xs font-semibold text-amber-700">
                                   Featured
                                 </span>
                               )}
@@ -236,7 +236,7 @@ export function CategoriesClient({
                           </div>
                         </div>
                       </td>
-                      <td className="py-3.5 px-4 text-stone-400">
+                      <td className="py-3.5 px-4 text-stone-500">
                         {parent ? parent.name : "— (Main Category)"}
                       </td>
                       <td className="py-3.5 px-4">
@@ -246,8 +246,8 @@ export function CategoriesClient({
                               key={f}
                               className={`rounded px-1.5 py-0.5 text-xs font-medium capitalize ${
                                 f === "articles"
-                                  ? "bg-amber-500/15 text-amber-300 border border-amber-500/30"
-                                  : "bg-stone-800 text-stone-300"
+                                  ? "bg-amber-500/15 text-amber-700 border border-amber-500/30"
+                                  : "bg-stone-100 text-stone-700"
                               }`}
                             >
                               {f}
@@ -260,15 +260,15 @@ export function CategoriesClient({
                         <span
                           className={`inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold border ${
                             cat.is_active
-                              ? "bg-emerald-500/10 text-emerald-400 border-emerald-500/30"
-                              : "bg-stone-500/10 text-stone-400 border-stone-500/30"
+                              ? "bg-emerald-500/10 text-emerald-700 border-emerald-500/30"
+                              : "bg-stone-500/10 text-stone-500 border-stone-500/30"
                           }`}
                         >
                           {cat.is_active ? "Active" : "Inactive"}
                         </span>
                       </td>
                       <td className="py-3.5 px-4 font-mono">
-                        <span className="font-semibold text-white">{cat.total_products}</span>
+                        <span className="font-semibold text-stone-900">{cat.total_products}</span>
                         <span className="text-stone-500 text-xs">
                           {" "}
                           ({cat.approved_products} live)
@@ -280,13 +280,13 @@ export function CategoriesClient({
                             href={previewHref}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="rounded-lg border border-stone-700 bg-stone-900 px-2 py-1 text-xs font-medium text-stone-300 hover:text-white"
+                            className="rounded-lg border border-stone-300 bg-white px-2 py-1 text-xs font-medium text-stone-700 hover:text-stone-900"
                           >
                             Preview ↗
                           </a>
                           <Link
                             href={`/admin/categories/${cat.id}/edit`}
-                            className="rounded-lg border border-stone-700 bg-stone-800 px-2.5 py-1 text-xs font-medium text-stone-200 hover:text-white"
+                            className="rounded-lg border border-stone-300 bg-stone-100 px-2.5 py-1 text-xs font-medium text-stone-800 hover:text-stone-900"
                           >
                             Edit
                           </Link>
@@ -302,7 +302,7 @@ export function CategoriesClient({
                                   toId: "",
                                 })
                               }
-                              className="rounded-lg border border-amber-500/30 bg-amber-500/10 px-2 py-1 text-xs font-medium text-amber-300 hover:bg-amber-500/20"
+                              className="rounded-lg border border-amber-500/30 bg-amber-500/10 px-2 py-1 text-xs font-medium text-amber-700 hover:bg-amber-500/20"
                             >
                               Move Products
                             </button>
@@ -318,7 +318,7 @@ export function CategoriesClient({
                                   categoryName: cat.name,
                                 })
                               }
-                              className="rounded-lg border border-red-500/30 bg-red-500/10 px-2.5 py-1 text-xs font-medium text-red-400 hover:bg-red-500/20"
+                              className="rounded-lg border border-red-500/30 bg-red-500/10 px-2.5 py-1 text-xs font-medium text-red-700 hover:bg-red-500/20"
                             >
                               Delete
                             </button>
@@ -336,11 +336,11 @@ export function CategoriesClient({
 
       {reassignModal.isOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4">
-          <div className="w-full max-w-md rounded-xl border border-stone-800 bg-stone-900 p-6 space-y-4">
-            <h3 className="text-sm font-bold text-white">
+          <div className="w-full max-w-md rounded-xl border border-stone-200 bg-white p-6 space-y-4">
+            <h3 className="text-sm font-bold text-stone-900">
               Reassign Products from &ldquo;{reassignModal.fromName}&rdquo;
             </h3>
-            <p className="text-xs text-stone-400">
+            <p className="text-xs text-stone-500">
               Select a target category or variety before deleting or retiring this entry.
             </p>
             <select
@@ -348,7 +348,7 @@ export function CategoriesClient({
               onChange={(e) =>
                 setReassignModal((prev) => ({ ...prev, toId: e.target.value }))
               }
-              className="w-full rounded-lg border border-stone-700 bg-stone-950 p-2.5 text-xs text-stone-200"
+              className="w-full rounded-lg border border-stone-300 bg-stone-50 p-2.5 text-xs text-stone-800"
             >
               <option value="">— Select Target Category / Variety —</option>
               {categories
@@ -365,7 +365,7 @@ export function CategoriesClient({
                 onClick={() =>
                   setReassignModal({ isOpen: false, fromId: null, fromName: "", toId: "" })
                 }
-                className="rounded-lg border border-stone-700 bg-stone-800 px-3 py-1.5 text-xs text-stone-300"
+                className="rounded-lg border border-stone-300 bg-stone-100 px-3 py-1.5 text-xs text-stone-700"
               >
                 Cancel
               </button>

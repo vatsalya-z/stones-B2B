@@ -613,7 +613,7 @@ export function ProductForm({
                     value={varietyFilter}
                     onChange={(e) => setVarietyFilter(e.target.value)}
                     placeholder={`Search ${selectedParent.name} subcategory...`}
-                    className="input-base sm:w-64 !py-1.5 !text-xs bg-white"
+                    className="input-base !h-9 sm:w-64 bg-white"
                   />
                 )}
               </div>
@@ -1019,7 +1019,7 @@ export function ProductForm({
                       type="checkbox"
                       checked={customizationAvailable}
                       onChange={(e) => setCustomizationAvailable(e.target.checked)}
-                      className="h-4 w-4 rounded border-stone-300 text-amber-600 focus:ring-amber-600"
+                      className="h-4 w-4 rounded border-stone-300 text-amber-600 focus:ring-brand-600"
                     />
                     Custom CAD / Bespoke Carving Available
                   </label>
@@ -1178,7 +1178,7 @@ export function ProductForm({
               <button
                 type="button"
                 onClick={addCustomSpec}
-                className="btn-secondary !px-3 !py-1 !text-xs"
+                className="btn-secondary btn-sm !py-1"
               >
                 + Add Spec
               </button>

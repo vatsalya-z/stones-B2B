@@ -72,6 +72,7 @@ export default function SellerRootLayout() {
       <Stack.Screen name="chat/[conversationId]" />
       <Stack.Screen name="notifications" />
       <Stack.Screen name="settings" />
+      <Stack.Screen name="support" />
     </Stack>
   );
 }

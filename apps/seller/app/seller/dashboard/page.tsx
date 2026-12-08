@@ -313,7 +313,7 @@ export default async function SellerDashboardPage() {
             <div className="pt-1">
               <Link
                 href={seller ? "/seller/verification" : "/seller/profile"}
-                className="btn-secondary w-full !py-2 !text-xs"
+                className="btn-secondary btn-sm w-full"
               >
                 {seller?.verification_status === "verified"
                   ? "View Verification Record"
@@ -349,7 +349,7 @@ export default async function SellerDashboardPage() {
                 description="Create your first slab, tile, or block listing to build your catalogue."
                 className="py-10"
                 action={
-                  <Link href="/seller/products/new" className="btn-primary !py-2 !text-xs">
+                  <Link href="/seller/products/new" className="btn-primary btn-sm">
                     + Add First Product
                   </Link>
                 }

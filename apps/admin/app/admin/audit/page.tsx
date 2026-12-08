@@ -32,13 +32,13 @@ export default async function AdminAuditPage({ searchParams }: AuditPageProps) {
     <div className="space-y-6">
       <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-white">Audit log</h1>
-          <p className="mt-1 text-xs text-stone-400">
+          <h1 className="text-2xl font-bold text-stone-900">Audit log</h1>
+          <p className="mt-1 text-xs text-stone-500">
             Immutable, append-only security logs of all administrative reviews, moderation, role grants, and settings.
           </p>
         </div>
-        <div className="text-xs text-stone-400 font-mono">
-          Total Audit Events: <span className="text-white font-bold">{total}</span>
+        <div className="text-xs text-stone-500 font-mono">
+          Total Audit Events: <span className="text-stone-900 font-bold">{total}</span>
         </div>
       </div>
 

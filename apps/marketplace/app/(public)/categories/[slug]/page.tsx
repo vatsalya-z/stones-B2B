@@ -200,12 +200,12 @@ export default async function CategoryDetailPage({ params }: CategoryPageProps) 
     <div className="bg-white">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionPageJsonLd) }} />
 
-      <div className="border-b border-stone-200 bg-stone-50">
+      <div className="relative overflow-hidden bg-gradient-to-br from-sand-50 via-stone-50 to-brand-50/60">
         <div className="container-wide py-6 sm:py-8">
           <Breadcrumb items={breadcrumbItems} />
           <div className="mt-4 grid items-center gap-6 lg:grid-cols-[minmax(0,1fr)_420px]">
             <div className="max-w-2xl">
-              <h1 className="text-2xl font-bold text-stone-900 sm:text-4xl">{category.name}</h1>
+              <h1 className="type-h1">{category.name}</h1>
               <p className="mt-3 text-sm leading-relaxed text-stone-600 sm:text-base">
                 {category.description ||
                   `Slabs, tiles and blocks of ${category.name} from Indian quarries, processors and traders.`}
@@ -213,19 +213,19 @@ export default async function CategoryDetailPage({ params }: CategoryPageProps) 
               <div className="mt-5 flex flex-wrap gap-3">
                 <Link
                   href={`/products?category=${encodeURIComponent(slug)}`}
-                  className="inline-flex h-11 items-center rounded-lg bg-brand-600 px-5 text-sm font-semibold text-white hover:bg-brand-700"
+                  className="btn-primary"
                 >
                   See {category.name} products
                 </Link>
                 <Link
                   href={quoteHref}
-                  className="inline-flex h-11 items-center rounded-lg border border-stone-300 bg-white px-5 text-sm font-semibold text-stone-800 hover:bg-stone-100"
+                  className="btn-secondary"
                 >
                   Get quotes
                 </Link>
               </div>
             </div>
-            <div className="relative hidden aspect-[4/3] overflow-hidden rounded-lg bg-stone-200 lg:block">
+            <div className="relative hidden aspect-[4/3] overflow-hidden rounded-3xl bg-stone-200 lg:block">
               <Image
                 src={image}
                 alt={`${category.name} stone`}
@@ -244,7 +244,7 @@ export default async function CategoryDetailPage({ params }: CategoryPageProps) 
         {subCategories.length > 0 ? (
           <section>
             <div className="flex items-baseline justify-between gap-3">
-              <h2 className="text-xl font-semibold text-stone-900">{category.name} varieties</h2>
+              <h2 className="type-h2-sm">{category.name} varieties</h2>
               <span className="text-sm text-stone-500">{subCategories.length}</span>
             </div>
             <ul className="mt-5 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
@@ -265,7 +265,7 @@ export default async function CategoryDetailPage({ params }: CategoryPageProps) 
 
         <section>
           <div className="flex items-baseline justify-between gap-3 border-b border-stone-200 pb-3">
-            <h2 className="text-xl font-semibold text-stone-900">{category.name} products</h2>
+            <h2 className="type-h2-sm">{category.name} products</h2>
             {total > products.length ? (
               <Link
                 href={`/products?category=${encodeURIComponent(slug)}`}
@@ -281,7 +281,7 @@ export default async function CategoryDetailPage({ params }: CategoryPageProps) 
           </div>
 
           {products.length === 0 ? (
-            <div className="mt-5 rounded-lg border border-stone-200 bg-stone-50 px-6 py-10 text-center">
+            <div className="mt-5 rounded-2xl border border-stone-200 bg-stone-50 px-6 py-10 text-center">
               <p className="font-semibold text-stone-900">No {category.name} listings yet</p>
               <p className="mt-1 text-sm text-stone-600">
                 Post your requirement and we will share it with suppliers who deal in {category.name}.
@@ -328,7 +328,7 @@ export default async function CategoryDetailPage({ params }: CategoryPageProps) 
 
         {guide ? (
           <section className="rounded-lg border border-stone-200 p-5 sm:p-6">
-            <h2 className="text-xl font-semibold text-stone-900">About {parent ? parent.name : category.name}</h2>
+            <h2 className="type-h2-sm">About {parent ? parent.name : category.name}</h2>
             <p className="mt-1 text-sm text-stone-500">
               General trade information. Check the actual specification with the supplier before ordering.
             </p>
@@ -356,7 +356,7 @@ export default async function CategoryDetailPage({ params }: CategoryPageProps) 
         {parent && otherSiblings.length > 0 ? (
           <section>
             <div className="flex items-baseline justify-between gap-3">
-              <h2 className="text-xl font-semibold text-stone-900">Other {parent.name} varieties</h2>
+              <h2 className="type-h2-sm">Other {parent.name} varieties</h2>
               <Link href={`/categories/${parent.slug}`} className="text-sm font-semibold text-brand-700 hover:underline">
                 All {parent.name}
               </Link>

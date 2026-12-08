@@ -17,10 +17,10 @@ export default async function AdminSubscriptionsPage() {
     <div className="space-y-6">
       <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-white">
+          <h1 className="text-2xl font-bold text-stone-900">
             Seller Subscriptions & Monetization
           </h1>
-          <p className="mt-1 text-xs text-stone-400">
+          <p className="mt-1 text-xs text-stone-500">
             Audit supplier subscription tiers, active product quotas, promotional grants, and administrative overrides.
           </p>
         </div>

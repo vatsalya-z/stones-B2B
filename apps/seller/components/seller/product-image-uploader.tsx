@@ -387,7 +387,7 @@ export const ProductImageUploader = forwardRef<
             type="button"
             disabled={disabled || isUploadingAny}
             onClick={() => fileInputRef.current?.click()}
-            className="btn-secondary !py-2 !text-xs"
+            className="btn-secondary btn-sm"
           >
             Select Photographs
           </button>
@@ -397,7 +397,7 @@ export const ProductImageUploader = forwardRef<
               type="button"
               disabled={isUploadingAny}
               onClick={handleUploadAllStaged}
-              className="btn-accent !py-2 !text-xs"
+              className="btn-accent btn-sm"
             >
               {isUploadingAny
                 ? "Uploading…"

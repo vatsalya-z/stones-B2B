@@ -1,5 +1,7 @@
 "use server";
 import { redirect } from "next/navigation";
+import { headers } from "next/headers";
+import { SlidingWindowRateLimiter } from "@/lib/rate-limit";
 import { getSupabaseServerClient } from "@/lib/supabase";
 import { getTrustedRequestOrigin } from "@/lib/request-origin";
 import {
@@ -162,4 +164,37 @@ export async function resetPassword(formData: FormData) {
     return { error: error.message };
   }
   redirect("/dashboard");
+}
+
+// ---------------------------------------------------------------------------
+// resendVerificationEmail — sends the sign-up confirmation link again.
+// Always answers the same way so it cannot be used to check which emails exist.
+// ---------------------------------------------------------------------------
+const resendLimiter = new SlidingWindowRateLimiter({ windowMs: 15 * 60 * 1000, maxRequests: 3 });
+
+export async function resendVerificationEmail(
+  _prev: { ok?: boolean; error?: string },
+  formData: FormData,
+): Promise<{ ok?: boolean; error?: string }> {
+  const email = (formData.get("email") as string | null)?.trim().toLowerCase() ?? "";
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return { error: "Enter the email you signed up with." };
+
+  const h = await headers();
+  const ip = h.get("x-real-ip") || h.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
+  if (!resendLimiter.check(`resend:${ip}:${email}`, "combined").allowed) {
+    return { error: "Too many requests. Please wait 15 minutes and try again." };
+  }
+
+  const supabase = await getSupabaseServerClient();
+  const origin = await getTrustedRequestOrigin();
+  const { error } = await supabase.auth.resend({
+    type: "signup",
+    email,
+    options: { emailRedirectTo: `${origin}/auth/callback?next=${encodeURIComponent("/dashboard")}` },
+  });
+  if (error && (error.name === "AuthRetryableFetchError" || /fetch failed/i.test(error.message))) {
+    return { error: "Could not reach the server. Please try again in a moment." };
+  }
+  if (error) console.error("[ResendVerification]", error.name, error.message);
+  return { ok: true };
 }

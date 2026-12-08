@@ -312,7 +312,7 @@ export function VerificationManager({
 
             {!readiness.checks.slice(0, 4).every((c) => c.complete) && (
               <div className="pt-2">
-                <Link href="/seller/profile" className="btn-secondary w-full !py-2 !text-xs">
+                <Link href="/seller/profile" className="btn-secondary btn-sm w-full">
                   Complete Missing Profile Fields →
                 </Link>
               </div>
@@ -388,7 +388,7 @@ export function VerificationManager({
                     uploadStatus === "uploading" || verificationStatus === "suspended"
                   }
                   onClick={() => fileInputRef.current?.click()}
-                  className="btn-secondary !py-2 !text-xs"
+                  className="btn-secondary btn-sm"
                 >
                   {uploadStatus === "uploading"
                     ? `Uploading ${uploadProgress}%…`
@@ -399,7 +399,7 @@ export function VerificationManager({
                   <button
                     type="button"
                     onClick={() => handleUploadDocument(failedFile)}
-                    className="btn-accent !py-2 !text-xs"
+                    className="btn-accent btn-sm"
                   >
                     Retry Upload
                   </button>
@@ -478,7 +478,7 @@ export function VerificationManager({
                         type="button"
                         disabled={isPending}
                         onClick={() => handlePreviewDocument(doc)}
-                        className="btn-secondary !px-3 !py-1.5 !text-xs"
+                        className="btn-secondary btn-sm"
                       >
                         Preview (Signed URL)
                       </button>
@@ -522,7 +522,7 @@ export function VerificationManager({
                   href={previewModal.signedUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn-secondary !px-3 !py-1.5 !text-xs"
+                  className="btn-secondary btn-sm"
                 >
                   Open in New Tab ↗
                 </a>

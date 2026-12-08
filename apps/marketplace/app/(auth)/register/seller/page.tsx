@@ -1,4 +1,6 @@
 "use client";
+
+import { PasswordInput } from "@stone/ui";
 import { useState, useTransition } from "react";
 import Link from "next/link";
 import { signUp } from "@/features/auth/actions";
@@ -30,11 +32,11 @@ export default function RegisterSellerPage() {
   return (
     <div className="bg-white rounded-2xl sm:rounded-3xl shadow-xl shadow-stone-900/5 border border-stone-200/90 p-6 sm:p-8">
       <div className="mb-6 space-y-1.5">
-        <div className="inline-flex items-center gap-1.5 rounded-full bg-amber-50 px-2.5 py-0.5 text-xs font-bold text-amber-800 border border-amber-200/80 mb-1">
-          <Building2 className="h-3.5 w-3.5 text-amber-700" />
-          <span>Quarry &amp; Processor Enrollment</span>
+        <div className="inline-flex items-center gap-1.5 rounded-full bg-brand-50 px-2.5 py-0.5 text-xs font-bold text-brand-800 border border-brand-200/80 mb-1">
+          <Building2 className="h-3.5 w-3.5 text-brand-700" />
+          <span>For suppliers</span>
         </div>
-        <h1 className="text-2xl font-black text-stone-900 tracking-tight">Create a Seller account</h1>
+        <h1 className="text-2xl font-extrabold tracking-tight text-stone-900">Create a supplier account</h1>
         <p className="text-xs sm:text-sm text-stone-600">
           List your stone products and connect directly with verified architects and builders nationwide.
         </p>
@@ -48,8 +50,8 @@ export default function RegisterSellerPage() {
 
       <form onSubmit={handleSubmit} className="space-y-4">
         <div>
-          <label htmlFor="fullName" className="block text-xs font-bold text-stone-800 mb-1">
-            Owner / Contact Person Name <span className="text-amber-600">*</span>
+          <label htmlFor="fullName" className="label-base">
+            Owner / Contact Person Name <span className="text-brand-600">*</span>
           </label>
           <div className="relative">
             <User className="h-4 w-4 text-stone-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
@@ -59,15 +61,15 @@ export default function RegisterSellerPage() {
               type="text"
               autoComplete="name"
               required
-              className="w-full h-11 rounded-xl sm:rounded-2xl border border-stone-200 bg-stone-50/70 focus:bg-white pl-9 pr-3 text-xs sm:text-sm font-medium text-stone-900 placeholder:text-stone-400 focus:border-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-500/20 transition-all"
-              placeholder="e.g. Shakti Singh"
+              className="input-base pl-9"
+              placeholder="Your name"
             />
           </div>
         </div>
 
         <div>
-          <label htmlFor="email" className="block text-xs font-bold text-stone-800 mb-1">
-            Business Email <span className="text-amber-600">*</span>
+          <label htmlFor="email" className="label-base">
+            Business Email <span className="text-brand-600">*</span>
           </label>
           <div className="relative">
             <Mail className="h-4 w-4 text-stone-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
@@ -77,29 +79,28 @@ export default function RegisterSellerPage() {
               type="email"
               autoComplete="email"
               required
-              className="w-full h-11 rounded-xl sm:rounded-2xl border border-stone-200 bg-stone-50/70 focus:bg-white pl-9 pr-3 text-xs sm:text-sm font-medium text-stone-900 placeholder:text-stone-400 focus:border-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-500/20 transition-all"
+              className="input-base pl-9"
               placeholder="sales@yourcompany.com"
             />
           </div>
         </div>
 
         <div>
-          <label htmlFor="password" className="block text-xs font-bold text-stone-800 mb-1">
-            Password <span className="text-amber-600">*</span>
+          <label htmlFor="password" className="label-base">
+            Password <span className="text-brand-600">*</span>
           </label>
           <div className="relative">
             <Lock className="h-4 w-4 text-stone-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-            <input
+            <PasswordInput
               id="password"
               name="password"
-              type="password"
               autoComplete="new-password"
               required
-              className="w-full h-11 rounded-xl sm:rounded-2xl border border-stone-200 bg-stone-50/70 focus:bg-white pl-9 pr-3 text-xs sm:text-sm font-medium text-stone-900 placeholder:text-stone-400 focus:border-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-500/20 transition-all"
-              placeholder="Min 10 chars, uppercase, lowercase & number"
+              className="input-base pl-9"
+              placeholder="At least 10 characters"
             />
           </div>
-          <p className="mt-1.5 text-[11px] text-stone-500 font-medium">
+          <p className="mt-1.5 text-2xs text-stone-500 font-medium">
             At least 10 characters with uppercase, lowercase, and a number.
           </p>
         </div>
@@ -107,34 +108,34 @@ export default function RegisterSellerPage() {
         <button
           type="submit"
           disabled={isPending}
-          className="w-full h-12 rounded-xl sm:rounded-2xl bg-amber-600 hover:bg-amber-700 active:scale-[0.99] text-xs sm:text-sm font-extrabold text-white shadow-lg shadow-amber-700/20 hover:shadow-xl transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
+          className="btn-primary btn-lg w-full"
         >
           {isPending ? (
             <>
               <div className="h-4 w-4 animate-spin rounded-full border-2 border-white border-t-transparent" />
-              <span>Creating Seller Account…</span>
+              <span>Creating account…</span>
             </>
           ) : (
             <>
-              <span>Create Seller Account</span>
+              <span>Create account</span>
               <ArrowRight className="h-4 w-4" />
             </>
           )}
         </button>
       </form>
 
-      <div className="mt-4 rounded-xl sm:rounded-2xl bg-amber-50/80 border border-amber-200/80 p-3 sm:p-3.5 text-xs text-amber-900 leading-relaxed flex items-start gap-2.5">
-        <ShieldCheck className="h-4 w-4 text-amber-700 shrink-0 mt-0.5" />
+      <div className="mt-4 rounded-xl sm:rounded-2xl bg-brand-50/80 border border-brand-200/80 p-3 sm:p-3.5 text-xs text-brand-900 leading-relaxed flex items-start gap-2.5">
+        <ShieldCheck className="h-4 w-4 text-brand-700 shrink-0 mt-0.5" />
         <div>
-          <strong className="block font-bold">Fast-Track Quarry Verification</strong>
-          After creating your account you will be able to complete your quarry profile and submit GST/IEC verification documents.
+          <strong className="block font-bold">Next: get verified</strong>
+          Complete your company profile and upload your GST documents from the seller portal.
         </div>
       </div>
 
       <div className="mt-6 pt-4 border-t border-stone-100 space-y-2 text-center text-xs text-stone-500">
         <p>
-          Looking to source stones instead?{" "}
-          <Link href="/register/buyer" className="font-bold text-amber-800 hover:underline">
+          Buying stone instead?{" "}
+          <Link href="/register/buyer" className="font-bold text-brand-800 hover:underline">
             Create a Buyer Account
           </Link>
         </p>

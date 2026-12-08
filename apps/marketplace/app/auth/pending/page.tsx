@@ -9,8 +9,8 @@ export default function SellerPendingPage() {
   const sellerUrl = `${sellerBase}/seller/dashboard`;
 
   return (
-    <div className="min-h-screen bg-stone-50 flex items-center justify-center px-4 py-8 sm:py-12">
-      <div className="w-full max-w-md bg-white rounded-2xl sm:rounded-3xl shadow-xl shadow-stone-900/5 border border-stone-200/90 p-6 sm:p-8 text-center space-y-5">
+    <div>
+      <div className="surface-card w-full space-y-5 p-6 text-center shadow-soft sm:p-8">
         <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-warn-50 border border-warn-200/80 text-warn-600 shadow-xs">
           <Clock className="h-7 w-7 text-warn-700 animate-pulse" />
         </div>
@@ -20,7 +20,7 @@ export default function SellerPendingPage() {
             <ShieldCheck className="h-3.5 w-3.5 text-emerald-600" />
             <span>Account Successfully Registered</span>
           </div>
-          <h1 className="text-2xl font-black text-stone-900 tracking-tight">
+          <h1 className="text-2xl font-extrabold tracking-tight text-stone-900">
             Seller Profile Verification
           </h1>
           <p className="text-xs sm:text-sm text-stone-600 leading-relaxed">
@@ -40,14 +40,14 @@ export default function SellerPendingPage() {
         <div className="flex flex-col gap-2.5 pt-2">
           <a
             href={sellerUrl}
-            className="w-full h-11 rounded-xl bg-amber-600 hover:bg-amber-700 active:scale-[0.99] text-xs sm:text-sm font-extrabold text-white shadow-md shadow-amber-700/20 flex items-center justify-center gap-2 transition-all cursor-pointer"
+            className="btn-primary w-full"
           >
             <span>Open Seller Portal</span>
             <ArrowRight className="h-4 w-4" />
           </a>
           <Link
             href="/"
-            className="w-full h-10 rounded-xl border border-stone-200 hover:bg-stone-50 text-xs sm:text-sm font-semibold text-stone-700 flex items-center justify-center gap-2 transition-colors"
+            className="btn-secondary w-full"
           >
             <Home className="h-4 w-4 text-stone-400" />
             <span>Return to Marketplace</span>

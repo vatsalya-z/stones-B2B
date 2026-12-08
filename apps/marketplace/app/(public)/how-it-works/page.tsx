@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Breadcrumb } from "@stone/ui";
+import { PageHero } from "@/components/layout/page-hero";
+import { Reveal, Stagger, StaggerItem } from "@/components/motion/reveal";
 import { getPortalUrl } from "@stone/utils";
 import { DEFAULT_OG_IMAGE } from "@/lib/seo-defaults";
 
@@ -83,17 +84,17 @@ const FAQS = [
 
 function StepList({ steps }: { steps: { title: string; text: string }[] }) {
   return (
-    <ol className="mt-5 grid gap-4 sm:grid-cols-2">
+    <Stagger as="ol" className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
       {steps.map((s, i) => (
-        <li key={s.title} className="rounded-lg border border-stone-200 bg-white p-5">
-          <span className="flex h-8 w-8 items-center justify-center rounded-full bg-brand-50 text-sm font-semibold text-brand-700">
+        <StaggerItem key={s.title} className="surface-card hover-lift p-6">
+          <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-brand-800 text-base font-bold text-sand-300">
             {i + 1}
           </span>
-          <h3 className="mt-3 text-base font-semibold text-stone-900">{s.title}</h3>
-          <p className="mt-1 text-sm text-stone-600">{s.text}</p>
-        </li>
+          <h3 className="type-h3 mt-4">{s.title}</h3>
+          <p className="mt-1.5 text-sm text-stone-600">{s.text}</p>
+        </StaggerItem>
       ))}
-    </ol>
+    </Stagger>
   );
 }
 
@@ -109,58 +110,64 @@ export default function HowItWorksPage() {
   };
 
   return (
-    <div className="bg-stone-50">
+    <div className="bg-white">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
-      <div className="container-wide max-w-5xl py-8 sm:py-10">
-        <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "How it works" }]} />
-        <h1 className="mt-3 text-2xl font-bold text-stone-900 sm:text-3xl">How StonesDekho works</h1>
-        <p className="mt-2 max-w-2xl text-sm text-stone-600 sm:text-base">
-          StonesDekho connects people who buy natural stone with Indian quarries, processors and traders. Buyers
-          deal with suppliers directly.
-        </p>
-
+      <PageHero
+        breadcrumb={[{ label: "Home", href: "/" }, { label: "How it works" }]}
+        eyebrow="How it works"
+        title="Find stone, get quotes, deal directly"
+        description="StonesDekho connects stone buyers with Indian quarries, processors and traders."
+      />
+      <div className="container-wide max-w-6xl pb-16 pt-6 sm:pb-20">
         <section className="mt-10">
-          <h2 className="text-xl font-semibold text-stone-900">For buyers</h2>
+          <Reveal><h2 className="type-h2">For buyers</h2></Reveal>
           <StepList steps={BUYER_STEPS} />
           <div className="mt-5 flex flex-wrap gap-3">
             <Link
               href="/products"
-              className="inline-flex h-11 items-center rounded-lg bg-brand-600 px-5 text-sm font-semibold text-white hover:bg-brand-700"
+              className="btn-primary"
             >
               Browse products
             </Link>
             <Link
               href="/request-quote"
-              className="inline-flex h-11 items-center rounded-lg border border-stone-300 bg-white px-5 text-sm font-semibold text-stone-800 hover:bg-stone-100"
+              className="btn-secondary"
             >
               Post a requirement
             </Link>
           </div>
         </section>
 
-        <section className="mt-12">
-          <h2 className="text-xl font-semibold text-stone-900">For suppliers</h2>
+        <section className="mt-16">
+          <Reveal><h2 className="type-h2">For suppliers</h2></Reveal>
           <StepList steps={SELLER_STEPS} />
           <div className="mt-5">
             <a
               href={getPortalUrl("seller", "/register")}
-              className="inline-flex h-11 items-center rounded-lg border border-stone-300 bg-white px-5 text-sm font-semibold text-stone-800 hover:bg-stone-100"
+              className="btn-secondary"
             >
               Register as a supplier
             </a>
           </div>
         </section>
 
-        <section className="mt-12">
-          <h2 className="text-xl font-semibold text-stone-900">Common questions</h2>
-          <dl className="mt-5 divide-y divide-stone-200 rounded-lg border border-stone-200 bg-white">
+        <section className="mt-16">
+          <Reveal><h2 className="type-h2">Common questions</h2></Reveal>
+          <div className="mt-6 space-y-3">
             {FAQS.map((faq) => (
-              <div key={faq.q} className="p-5">
-                <dt className="font-semibold text-stone-900">{faq.q}</dt>
-                <dd className="mt-1.5 text-sm leading-relaxed text-stone-600">{faq.a}</dd>
-              </div>
+              <details key={faq.q} className="surface-card group px-5 open:border-brand-200 open:shadow-soft">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-4 font-semibold text-stone-900 [&::-webkit-details-marker]:hidden">
+                  {faq.q}
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-stone-100 text-stone-600 transition-transform duration-300 group-open:rotate-45 group-open:bg-brand-600 group-open:text-white">
+                    <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" aria-hidden="true">
+                      <path d="M8 3v10M3 8h10" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+                    </svg>
+                  </span>
+                </summary>
+                <p className="pb-5 pr-12 text-sm leading-relaxed text-stone-600">{faq.a}</p>
+              </details>
             ))}
-          </dl>
+          </div>
         </section>
       </div>
     </div>

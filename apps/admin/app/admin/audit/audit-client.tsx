@@ -20,10 +20,10 @@ export function AuditClient({ logs }: { logs: AuditLogRow[] }) {
 
   return (
     <div className="space-y-4">
-      <div className="overflow-hidden rounded-xl border border-stone-800 bg-stone-900/60">
+      <div className="overflow-hidden rounded-xl border border-stone-200 bg-white">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
-            <thead className="border-b border-stone-800 bg-stone-950/60 text-xs text-stone-400">
+            <thead className="border-b border-stone-200 bg-stone-50 text-xs text-stone-500">
               <tr>
                 <th className="py-3.5 px-4 font-semibold">Action</th>
                 <th className="py-3.5 px-4 font-semibold">Entity</th>
@@ -32,7 +32,7 @@ export function AuditClient({ logs }: { logs: AuditLogRow[] }) {
                 <th className="py-3.5 px-4 font-semibold text-right">Details</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-stone-800 text-stone-300">
+            <tbody className="divide-y divide-stone-100 text-stone-700">
               {logs.length === 0 ? (
                 <tr>
                   <td colSpan={5} className="py-8 text-center text-xs text-stone-500">
@@ -41,12 +41,12 @@ export function AuditClient({ logs }: { logs: AuditLogRow[] }) {
                 </tr>
               ) : (
                 logs.map((log) => (
-                  <tr key={log.id} className="hover:bg-stone-800/40 transition-colors">
-                    <td className="py-3.5 px-4 font-mono font-semibold text-amber-400">
+                  <tr key={log.id} className="hover:bg-stone-100 transition-colors">
+                    <td className="py-3.5 px-4 font-mono font-semibold text-amber-700">
                       {log.action}
                     </td>
                     <td className="py-3.5 px-4">
-                      <span className="rounded bg-stone-800 px-1.5 py-0.5 text-xs font-mono text-stone-300">
+                      <span className="rounded bg-stone-100 px-1.5 py-0.5 text-xs font-mono text-stone-700">
                         {log.entity_type}
                       </span>
                       {log.entity_id && (
@@ -56,21 +56,21 @@ export function AuditClient({ logs }: { logs: AuditLogRow[] }) {
                       )}
                     </td>
                     <td className="py-3.5 px-4">
-                      <div className="font-medium text-white">
+                      <div className="font-medium text-stone-900">
                         {log.actor?.full_name || log.actor?.email || "System / Trigger"}
                       </div>
                       {log.actor?.email && log.actor.full_name && (
                         <div className="text-xs text-stone-500 font-mono">{log.actor.email}</div>
                       )}
                     </td>
-                    <td className="py-3.5 px-4 text-stone-400 font-mono text-xs">
+                    <td className="py-3.5 px-4 text-stone-500 font-mono text-xs">
                       {new Date(log.created_at).toLocaleString("en-IN")}
                     </td>
                     <td className="py-3.5 px-4 text-right">
                       <button
                         type="button"
                         onClick={() => setSelectedLog(log)}
-                        className="rounded-lg border border-stone-700 bg-stone-800 px-2.5 py-1 text-xs font-medium text-stone-200 hover:text-white transition-colors"
+                        className="rounded-lg border border-stone-300 bg-stone-100 px-2.5 py-1 text-xs font-medium text-stone-800 hover:text-stone-900 transition-colors"
                       >
                         Inspect Payload
                       </button>
@@ -90,19 +90,19 @@ export function AuditClient({ logs }: { logs: AuditLogRow[] }) {
             className="fixed inset-0 bg-black/75"
             onClick={() => setSelectedLog(null)}
           />
-          <div className="relative w-full max-w-2xl rounded-xl border border-stone-800 bg-stone-900 p-6 shadow-2xl">
-            <div className="flex items-center justify-between pb-3 border-b border-stone-800">
+          <div className="relative w-full max-w-2xl rounded-xl border border-stone-200 bg-white p-6 shadow-2xl">
+            <div className="flex items-center justify-between pb-3 border-b border-stone-200">
               <div>
-                <span className="font-mono text-sm font-bold text-amber-400">
+                <span className="font-mono text-sm font-bold text-amber-700">
                   {selectedLog.action}
                 </span>
-                <span className="ml-2 text-xs text-stone-400">
+                <span className="ml-2 text-xs text-stone-500">
                   on {selectedLog.entity_type} ({selectedLog.entity_id || "global"})
                 </span>
               </div>
               <button
                 onClick={() => setSelectedLog(null)}
-                className="rounded p-1 text-stone-400 hover:text-white"
+                className="rounded p-1 text-stone-500 hover:text-stone-900"
               >
                 ✕
               </button>
@@ -112,13 +112,13 @@ export function AuditClient({ logs }: { logs: AuditLogRow[] }) {
               <div className="grid grid-cols-2 gap-4">
                 <div>
                   <span className="text-stone-500">Performed by:</span>
-                  <p className="mt-0.5 font-medium text-white">
+                  <p className="mt-0.5 font-medium text-stone-900">
                     {selectedLog.actor?.email || "System / Database Function"}
                   </p>
                 </div>
                 <div>
                   <span className="text-stone-500">Timestamp:</span>
-                  <p className="mt-0.5 font-mono text-stone-300">
+                  <p className="mt-0.5 font-mono text-stone-700">
                     {new Date(selectedLog.created_at).toISOString()}
                   </p>
                 </div>
@@ -126,13 +126,13 @@ export function AuditClient({ logs }: { logs: AuditLogRow[] }) {
 
               <div>
                 <span className="text-stone-500">Audit Metadata & Diff:</span>
-                <pre className="mt-1.5 max-h-80 overflow-y-auto rounded-lg border border-stone-800 bg-stone-950 p-4 font-mono text-xs leading-relaxed text-amber-300/90">
+                <pre className="mt-1.5 max-h-80 overflow-y-auto rounded-lg border border-stone-200 bg-stone-50 p-4 font-mono text-xs leading-relaxed text-amber-300/90">
                   {JSON.stringify(selectedLog.metadata, null, 2)}
                 </pre>
               </div>
 
               {(selectedLog.ip_address || selectedLog.user_agent) && (
-                <div className="border-t border-stone-800 pt-3 text-xs text-stone-500 font-mono">
+                <div className="border-t border-stone-200 pt-3 text-xs text-stone-500 font-mono">
                   <div>IP: {selectedLog.ip_address || "Unknown"}</div>
                   <div className="truncate">UA: {selectedLog.user_agent || "Unknown"}</div>
                 </div>
@@ -143,7 +143,7 @@ export function AuditClient({ logs }: { logs: AuditLogRow[] }) {
               <button
                 type="button"
                 onClick={() => setSelectedLog(null)}
-                className="rounded-lg bg-stone-800 px-4 py-2 text-xs font-medium text-stone-200 hover:bg-stone-700"
+                className="rounded-lg bg-stone-100 px-4 py-2 text-xs font-medium text-stone-800 hover:bg-stone-200"
               >
                 Close
               </button>

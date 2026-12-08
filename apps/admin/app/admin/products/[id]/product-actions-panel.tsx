@@ -87,9 +87,9 @@ export function ProductActionsPanel({
   };
 
   return (
-    <div className="rounded-xl border border-stone-800 bg-stone-900/60 p-5">
-      <h3 className="text-sm font-semibold text-white">Catalogue Moderation Controls</h3>
-      <p className="mt-1 text-xs text-stone-400">
+    <div className="rounded-xl border border-stone-200 bg-white p-5">
+      <h3 className="text-sm font-semibold text-stone-900">Catalogue Moderation Controls</h3>
+      <p className="mt-1 text-xs text-stone-500">
         Review natural stone characteristics, imagery, and decide listing eligibility on the public marketplace.
       </p>
 
@@ -97,8 +97,8 @@ export function ProductActionsPanel({
         <div
           className={`mt-4 rounded-lg border p-3 text-xs ${
             actionMessage.type === "success"
-              ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-300"
-              : "border-red-500/30 bg-red-500/10 text-red-300"
+              ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-700"
+              : "border-red-500/30 bg-red-500/10 text-red-700"
           }`}
         >
           {actionMessage.text}
@@ -170,7 +170,7 @@ export function ProductActionsPanel({
           <Button
             variant="ghost"
             size="sm"
-            className="text-stone-400 hover:text-white hover:bg-stone-800"
+            className="text-stone-500 hover:text-stone-900 hover:bg-stone-100"
             disabled={isLoading}
             onClick={() =>
               openModal(

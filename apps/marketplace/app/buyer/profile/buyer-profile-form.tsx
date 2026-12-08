@@ -154,7 +154,7 @@ export function BuyerProfileForm({ initialData }: BuyerProfileFormProps) {
         <CardBody className="space-y-4">
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
-              <label htmlFor="buyer-fullName" className="block text-xs font-semibold text-stone-700 mb-1">
+              <label htmlFor="buyer-fullName" className="label-base">
                 Full Name *
               </label>
               <input
@@ -171,7 +171,7 @@ export function BuyerProfileForm({ initialData }: BuyerProfileFormProps) {
             </div>
 
             <div>
-              <label htmlFor="buyer-companyName" className="block text-xs font-semibold text-stone-700 mb-1">
+              <label htmlFor="buyer-companyName" className="label-base">
                 Company / Studio Name
               </label>
               <input
@@ -188,7 +188,7 @@ export function BuyerProfileForm({ initialData }: BuyerProfileFormProps) {
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
             <div>
-              <label htmlFor="buyer-type" className="block text-xs font-semibold text-stone-700 mb-1">
+              <label htmlFor="buyer-type" className="label-base">
                 Buyer Business Type
               </label>
               <select
@@ -207,7 +207,7 @@ export function BuyerProfileForm({ initialData }: BuyerProfileFormProps) {
             </div>
 
             <div>
-              <label htmlFor="buyer-phone" className="block text-xs font-semibold text-stone-700 mb-1">
+              <label htmlFor="buyer-phone" className="label-base">
                 Phone Number
               </label>
               <input
@@ -222,7 +222,7 @@ export function BuyerProfileForm({ initialData }: BuyerProfileFormProps) {
             </div>
 
             <div>
-              <label htmlFor="buyer-whatsapp" className="block text-xs font-semibold text-stone-700 mb-1">
+              <label htmlFor="buyer-whatsapp" className="label-base">
                 WhatsApp Number
               </label>
               <input
@@ -252,7 +252,7 @@ export function BuyerProfileForm({ initialData }: BuyerProfileFormProps) {
         <CardBody className="space-y-4">
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
             <div>
-              <label htmlFor="buyer-country" className="block text-xs font-semibold text-stone-700 mb-1">
+              <label htmlFor="buyer-country" className="label-base">
                 Country (ISO) *
               </label>
               <select
@@ -270,7 +270,7 @@ export function BuyerProfileForm({ initialData }: BuyerProfileFormProps) {
             </div>
 
             <div>
-              <label htmlFor="buyer-state" className="block text-xs font-semibold text-stone-700 mb-1">
+              <label htmlFor="buyer-state" className="label-base">
                 State / Province
               </label>
               <input
@@ -285,7 +285,7 @@ export function BuyerProfileForm({ initialData }: BuyerProfileFormProps) {
             </div>
 
             <div>
-              <label htmlFor="buyer-city" className="block text-xs font-semibold text-stone-700 mb-1">
+              <label htmlFor="buyer-city" className="label-base">
                 City
               </label>
               <input
@@ -300,7 +300,7 @@ export function BuyerProfileForm({ initialData }: BuyerProfileFormProps) {
             </div>
 
             <div>
-              <label htmlFor="buyer-pincode" className="block text-xs font-semibold text-stone-700 mb-1">
+              <label htmlFor="buyer-pincode" className="label-base">
                 PIN / Postal Code
               </label>
               <input
@@ -316,7 +316,7 @@ export function BuyerProfileForm({ initialData }: BuyerProfileFormProps) {
           </div>
 
           <div>
-            <label htmlFor="buyer-address" className="block text-xs font-semibold text-stone-700 mb-1">
+            <label htmlFor="buyer-address" className="label-base">
               Street Address / Site Office
             </label>
             <textarea

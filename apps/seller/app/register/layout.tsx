@@ -2,19 +2,16 @@ import type { ReactNode } from "react";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Register Stone Quarry & Supplier Account — StonesDekho",
-  description:
-    "Register your stone quarry or processing business on StonesDekho Supplier Portal to list natural stones, manage inventory, and receive direct buyer RFQs.",
+  title: "Create a seller account",
+  description: "List your natural stone on StonesDekho and get enquiries from buyers.",
 };
 
 export default function SellerRegisterLayout({ children }: { children: ReactNode }) {
   return (
-    <div className="min-h-screen bg-stone-100 flex flex-col justify-center py-12 sm:px-6 lg:px-8 relative overflow-hidden">
-      {/* Warm quarry gradient background */}
-      <div className="absolute inset-0 bg-[radial-gradient(#fde68a_1px,transparent_1px)] [background-size:24px_24px] opacity-35 pointer-events-none" />
-      <div className="relative sm:mx-auto sm:w-full sm:max-w-md">
-        {children}
-      </div>
+    <div className="relative flex min-h-screen flex-col justify-center overflow-hidden bg-gradient-to-br from-sand-50 via-stone-50 to-brand-50/70 px-4 py-12">
+      <div className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-sand-200/50 blur-3xl" aria-hidden="true" />
+      <div className="pointer-events-none absolute -bottom-32 -left-24 h-96 w-96 rounded-full bg-brand-100/60 blur-3xl" aria-hidden="true" />
+      <div className="rise relative mx-auto w-full max-w-md">{children}</div>
     </div>
   );
 }

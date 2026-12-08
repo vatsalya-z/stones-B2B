@@ -461,3 +461,4 @@ export function VerifiedBadge({
 export * from "./status-badges";
 export * from "./brand";
 
+export * from "./password-input";

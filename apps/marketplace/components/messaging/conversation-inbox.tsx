@@ -141,7 +141,7 @@ export function ConversationInbox({
                     : "Search by buyer name, company, stone product, enquiry subject, or message..."
                 }
                 aria-label="Search conversations"
-                className="w-full rounded-xl border border-stone-300 bg-white py-2.5 pl-10 pr-4 text-sm text-stone-900 placeholder:text-stone-400 focus:border-amber-600 focus:outline-none focus:ring-2 focus:ring-amber-600/15"
+                className="w-full rounded-xl border border-stone-300 bg-white py-2.5 pl-10 pr-4 text-sm text-stone-900 placeholder:text-stone-400 focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-600/15"
               />
             </div>
 
@@ -330,7 +330,7 @@ export function ConversationInbox({
                     {/* Right Controls: Unread Pill + Archive */}
                     <div className="flex flex-col items-end gap-2">
                       {hasUnread && (
-                        <span className="inline-flex min-w-[1.45rem] items-center justify-center rounded-full bg-amber-600 px-2 py-0.5 text-[11px] font-bold text-white">
+                        <span className="inline-flex min-w-[1.45rem] items-center justify-center rounded-full bg-amber-600 px-2 py-0.5 text-2xs font-bold text-white">
                           {item.unreadCount}
                         </span>
                       )}
@@ -339,7 +339,7 @@ export function ConversationInbox({
                         type="button"
                         disabled={isPending && pendingArchiveId === item.id}
                         onClick={() => handleArchiveToggle(item)}
-                        className="rounded-lg border border-stone-200 bg-white px-2.5 py-1 text-[11px] font-medium text-stone-600 transition-colors hover:bg-stone-100 hover:text-stone-900 disabled:opacity-50"
+                        className="rounded-lg border border-stone-200 bg-white px-2.5 py-1 text-2xs font-medium text-stone-600 transition-colors hover:bg-stone-100 hover:text-stone-900 disabled:opacity-50"
                         title={item.isArchived ? "Move back to active inbox" : "Archive conversation"}
                       >
                         {pendingArchiveId === item.id

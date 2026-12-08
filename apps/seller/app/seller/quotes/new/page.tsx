@@ -156,7 +156,7 @@ export default async function NewSellerQuotePage({
           title="No enquiries to quote on yet"
           description="You can send a quote once a buyer sends you an enquiry."
           action={
-            <Link href="/seller/enquiries" className="btn-secondary !py-2 !text-xs">
+            <Link href="/seller/enquiries" className="btn-secondary btn-sm">
               Go to Enquiries Inbox →
             </Link>
           }

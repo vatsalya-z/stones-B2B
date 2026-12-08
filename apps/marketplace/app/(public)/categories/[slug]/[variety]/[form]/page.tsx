@@ -96,11 +96,11 @@ export default async function VarietyFormDetailPage({ params }: VarietyFormPageP
           ]}
         />
 
-        <div className="space-y-4 rounded-lg border border-stone-200 bg-stone-50 p-6 sm:p-8">
+        <div className="space-y-4 rounded-2xl border border-stone-200 bg-stone-50 p-6 sm:p-8">
           <p className="text-sm font-medium text-brand-700">
             {parent.name} · {child.name}
           </p>
-          <h1 className="text-2xl sm:text-4xl font-bold text-stone-900">
+          <h1 className="type-h1">
             {child.name} {matchedForm.name}
           </h1>
           <p className="text-sm sm:text-base text-stone-600 max-w-3xl leading-relaxed">
@@ -125,14 +125,14 @@ export default async function VarietyFormDetailPage({ params }: VarietyFormPageP
         </div>
 
         {products.length === 0 ? (
-          <div className="rounded-lg border border-stone-200 bg-stone-50 p-8">
+          <div className="rounded-2xl border border-stone-200 bg-stone-50 p-8">
             <EmptyState
               title={`No ${child.name} ${matchedForm.name.toLowerCase()} listed yet`}
               description={`Post your requirement with size and quantity, and we will share it with suppliers who deal in ${parent.name}.`}
               action={
                 <Link
                   href={`/request-quote?material=${encodeURIComponent(`${child.name} ${matchedForm.name}`)}`}
-                  className="inline-flex h-10 items-center rounded-lg bg-brand-600 px-4 text-sm font-semibold text-white hover:bg-brand-700"
+                  className="btn-primary"
                 >
                   Post a requirement
                 </Link>
@@ -141,7 +141,7 @@ export default async function VarietyFormDetailPage({ params }: VarietyFormPageP
           </div>
         ) : (
           <div className="space-y-4">
-            <h2 className="text-xl font-semibold text-stone-900">
+            <h2 className="type-h2-sm">
               {child.name} {matchedForm.name} ({total})
             </h2>
             <div className="grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-3 xl:grid-cols-4">

@@ -2,8 +2,9 @@
 
 import { useEffect, useState, type FormEvent } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { SlidersHorizontal, X } from "lucide-react";
+import { BadgeCheck, SlidersHorizontal, X } from "lucide-react";
 import { cn } from "@stone/ui";
+import { Sheet } from "@/components/ui/sheet";
 
 export interface FilterOption {
   value: string;
@@ -245,24 +246,135 @@ export function ProductFilterSidebar({ groups }: { groups: ProductFilterGroups }
   );
 }
 
+const PARAM_GROUP: Record<(typeof MULTI_PARAMS)[number], keyof ProductFilterGroups> = {
+  material: "materials",
+  colour: "colours",
+  finish: "finishes",
+  origin: "origins",
+  thickness: "thicknesses",
+  stockStatus: "stockStatuses",
+};
+
+/** Applied filters as removable chips, plus quick category chips on phones. */
+function FilterChips({ groups }: { groups: ProductFilterGroups }) {
+  const { searchParams, push, pathname } = useFilterUrl();
+  const router = useRouter();
+  const category = searchParams.get("category") ?? "";
+  const verified = searchParams.get("verified") === "true";
+
+  const applied: Array<{ key: string; label: string; remove: (p: URLSearchParams) => void }> = [];
+  if (category) {
+    applied.push({
+      key: "category",
+      label: groups.categories.find((c) => c.value === category)?.label ?? category,
+      remove: (p) => p.delete("category"),
+    });
+  }
+  for (const param of MULTI_PARAMS) {
+    for (const value of searchParams.getAll(param)) {
+      const label = groups[PARAM_GROUP[param]].find((o) => o.value === value)?.label ?? value;
+      applied.push({
+        key: `${param}:${value}`,
+        label,
+        remove: (p) => {
+          const rest = p.getAll(param).filter((v) => v !== value);
+          p.delete(param);
+          rest.forEach((v) => p.append(param, v));
+        },
+      });
+    }
+  }
+  const min = searchParams.get("minPrice");
+  const max = searchParams.get("maxPrice");
+  if (min || max) {
+    applied.push({
+      key: "price",
+      label: `₹${min || "0"} – ${max ? `₹${max}` : "any"}`,
+      remove: (p) => {
+        p.delete("minPrice");
+        p.delete("maxPrice");
+      },
+    });
+  }
+
+  const chip =
+    "inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full border px-3.5 text-sm font-medium transition-colors";
+
+  return (
+    <div className="space-y-3 pt-3">
+      {/* Quick picks: phones and tablets */}
+      <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 scrollbar-hide lg:hidden" role="group" aria-label="Quick filters">
+        <button
+          type="button"
+          aria-pressed={verified}
+          onClick={() =>
+            push((p) => {
+              if (verified) p.delete("verified");
+              else p.set("verified", "true");
+            })
+          }
+          className={cn(chip, verified ? "border-brand-600 bg-brand-600 text-white" : "border-stone-300 bg-white text-stone-700")}
+        >
+          <BadgeCheck className="h-4 w-4" aria-hidden="true" />
+          Verified
+        </button>
+        {groups.categories.slice(0, 10).map((c) => {
+          const on = category === c.value;
+          return (
+            <button
+              key={c.value}
+              type="button"
+              aria-pressed={on}
+              onClick={() =>
+                push((p) => {
+                  if (on) p.delete("category");
+                  else p.set("category", c.value);
+                })
+              }
+              className={cn(chip, on ? "border-brand-600 bg-brand-50 text-brand-800" : "border-stone-300 bg-white text-stone-700")}
+            >
+              {c.label}
+            </button>
+          );
+        })}
+      </div>
+
+      {applied.length > 0 ? (
+        <div className="flex flex-wrap items-center gap-2" aria-label="Applied filters">
+          {applied.map((a) => (
+            <button
+              key={a.key}
+              type="button"
+              onClick={() => push(a.remove)}
+              className="inline-flex h-8 items-center gap-1 rounded-full bg-stone-100 pl-3 pr-2 text-sm text-stone-800 transition-colors hover:bg-stone-200"
+              aria-label={`Remove filter ${a.label}`}
+            >
+              {a.label}
+              <X className="h-3.5 w-3.5" aria-hidden="true" />
+            </button>
+          ))}
+          <button
+            type="button"
+            onClick={() => {
+              const q = searchParams.get("q");
+              router.push(q ? `${pathname}?q=${encodeURIComponent(q)}` : pathname, { scroll: false });
+            }}
+            className="px-1 text-sm font-semibold text-brand-700 hover:underline"
+          >
+            Clear all
+          </button>
+        </div>
+      ) : null}
+    </div>
+  );
+}
+
 /** Results bar: count, mobile filter button, sort. */
 export function ProductResultsBar({ total, groups }: { total: number; groups: ProductFilterGroups }) {
   const { searchParams, push } = useFilterUrl();
   const [drawerOpen, setDrawerOpen] = useState(false);
   const active = countActive(searchParams);
   const sort = searchParams.get("sort") ?? "";
-
-  useEffect(() => {
-    if (!drawerOpen) return;
-    const prev = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setDrawerOpen(false);
-    window.addEventListener("keydown", onKey);
-    return () => {
-      document.body.style.overflow = prev;
-      window.removeEventListener("keydown", onKey);
-    };
-  }, [drawerOpen]);
 
   return (
     <>
@@ -275,7 +387,7 @@ export function ProductResultsBar({ total, groups }: { total: number; groups: Pr
           <button
             type="button"
             onClick={() => setDrawerOpen(true)}
-            className="inline-flex h-10 items-center gap-2 rounded-lg border border-stone-300 bg-white px-3 text-sm font-semibold text-stone-800 lg:hidden"
+            className="inline-flex h-10 items-center gap-2 rounded-xl border border-stone-300 bg-white px-3.5 text-sm font-semibold text-stone-800 transition-colors hover:border-brand-600 hover:text-brand-700 lg:hidden"
           >
             <SlidersHorizontal className="h-4 w-4" aria-hidden="true" />
             Filters
@@ -293,7 +405,7 @@ export function ProductResultsBar({ total, groups }: { total: number; groups: Pr
                   else params.delete("sort");
                 })
               }
-              className="h-10 rounded-lg border border-stone-300 bg-white px-3 text-sm font-medium text-stone-800 focus:border-brand-600 focus:outline-none"
+              className="h-10 rounded-xl border border-stone-300 bg-white px-3 text-sm font-medium text-stone-800 focus:border-brand-600 focus:outline-none"
             >
               {SORT_OPTIONS.map((o) => (
                 <option key={o.value} value={o.value}>
@@ -304,37 +416,21 @@ export function ProductResultsBar({ total, groups }: { total: number; groups: Pr
           </label>
         </div>
       </div>
+      <FilterChips groups={groups} />
 
-      {drawerOpen ? (
-        <div className="fixed inset-0 z-50 lg:hidden" role="dialog" aria-modal="true" aria-label="Filters">
-          <div className="absolute inset-0 bg-stone-950/50" onClick={() => setDrawerOpen(false)} />
-          <div className="absolute inset-x-0 bottom-0 flex max-h-[85vh] flex-col rounded-t-xl bg-white">
-            <div className="flex items-center justify-between border-b border-stone-200 px-4 py-3">
-              <h2 className="text-base font-semibold text-stone-900">Filters</h2>
-              <button
-                type="button"
-                onClick={() => setDrawerOpen(false)}
-                className="flex h-10 w-10 items-center justify-center rounded-lg text-stone-600 hover:bg-stone-100"
-                aria-label="Close filters"
-              >
-                <X className="h-5 w-5" aria-hidden="true" />
-              </button>
-            </div>
-            <div className="flex-1 overflow-y-auto px-4 py-3">
-              <FilterPanel groups={groups} />
-            </div>
-            <div className="border-t border-stone-200 p-4">
-              <button
-                type="button"
-                onClick={() => setDrawerOpen(false)}
-                className="h-11 w-full rounded-lg bg-brand-600 text-sm font-semibold text-white hover:bg-brand-700"
-              >
-                Show {total.toLocaleString("en-IN")} {total === 1 ? "product" : "products"}
-              </button>
-            </div>
-          </div>
-        </div>
-      ) : null}
+      <Sheet
+        open={drawerOpen}
+        onClose={() => setDrawerOpen(false)}
+        title="Filters"
+        description={active > 0 ? `${active} applied` : undefined}
+        footer={
+          <button type="button" onClick={() => setDrawerOpen(false)} className="btn-primary btn-lg w-full">
+            Show {total.toLocaleString("en-IN")} {total === 1 ? "product" : "products"}
+          </button>
+        }
+      >
+        <FilterPanel groups={groups} />
+      </Sheet>
     </>
   );
 }

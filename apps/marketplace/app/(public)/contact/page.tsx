@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Breadcrumb } from "@stone/ui";
+import { PageHero } from "@/components/layout/page-hero";
 import { ContactForm } from "./contact-form";
 import { DEFAULT_OG_IMAGE } from "@/lib/seo-defaults";
 
@@ -40,29 +40,23 @@ export default function ContactPage() {
   };
 
   return (
-    <div className="section-pad bg-stone-50 min-h-screen">
+    <div className="min-h-screen bg-stone-50">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessSchema) }}
       />
-      <div className="container-narrow space-y-8">
-        <Breadcrumb
-          items={[
-            { label: "Home", href: "/" },
-            { label: "Contact Us" },
-          ]}
-        />
-        <header>
-          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-stone-900">
-            Contact us
-          </h1>
-          <p className="mt-2 text-sm sm:text-base text-stone-600">
-            Assisting architects, builders, and stone exporters with enterprise sourcing.
-          </p>
-        </header>
+      <PageHero
+        narrow
+        breadcrumb={[{ label: "Home", href: "/" }, { label: "Contact us" }]}
+        eyebrow="Contact"
+        title="Contact us"
+        description="Help with buying, your account or listing as a supplier."
+        curveClassName="text-stone-50"
+      />
+      <div className="container-narrow space-y-8 pb-16 pt-2 sm:pb-20">
 
         <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
-          <div className="rounded-2xl border border-stone-200 bg-white p-6 sm:p-8 space-y-6">
+          <div className="surface-card p-6 sm:p-8 space-y-6">
             <h2 className="text-lg font-bold text-stone-900">Headquarters</h2>
             <div className="space-y-3 text-sm text-stone-600">
               <p className="font-semibold text-stone-900">StonesDekho Platform Operations</p>
@@ -70,11 +64,11 @@ export default function ContactPage() {
               <p>Jaipur, Rajasthan — 302022, India</p>
               <p className="pt-2">
                 Email:{" "}
-                <span className="text-amber-600 font-medium">trade@stonesdekho.com</span>
+                <span className="font-medium text-brand-700">trade@stonesdekho.com</span>
               </p>
               <p>
                 Support:{" "}
-                <span className="text-amber-600 font-medium">support@stonesdekho.com</span>
+                <span className="font-medium text-brand-700">support@stonesdekho.com</span>
               </p>
             </div>
           </div>

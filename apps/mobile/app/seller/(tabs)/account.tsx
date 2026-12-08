@@ -25,19 +25,20 @@ type MenuRow = {
 };
 
 const COMMERCIAL_MENU: MenuRow[] = [
-  { label: "Storefront & Business Profile", subtitle: "Company, quarry capabilities & logo", icon: "storefront-outline", route: "/seller/storefront" },
-  { label: "Quotations History", subtitle: "Draft & sent buyer commercial quotes", icon: "pricetags-outline", route: "/seller/quotations" },
-  { label: "Buyer Messages", subtitle: "Active trade & RFQ conversations", icon: "chatbubbles-outline", route: "/seller/messages" },
+  { label: "Storefront", subtitle: "Company details and logo", icon: "storefront-outline", route: "/seller/storefront" },
+  { label: "Quotations", subtitle: "Drafts and sent quotes", icon: "pricetags-outline", route: "/seller/quotations" },
+  { label: "Messages", subtitle: "Chats with buyers", icon: "chatbubbles-outline", route: "/seller/messages" },
 ];
 
 const COMPLIANCE_MENU: MenuRow[] = [
   { label: "Verification", subtitle: "GST and business documents", icon: "shield-checkmark-outline", route: "/seller/verification" },
-  { label: "Subscription & Lead Credits", subtitle: "Plan tier, listings & monthly lead quotas", icon: "ribbon-outline", route: "/seller/subscription" },
+  { label: "Plan and lead credits", subtitle: "Your plan and monthly leads", icon: "ribbon-outline", route: "/seller/subscription" },
 ];
 
 const SETTINGS_MENU: MenuRow[] = [
-  { label: "Notifications", subtitle: "Lead alerts & order milestones", icon: "notifications-outline", route: "/seller/notifications" },
-  { label: "Business & Account Settings", subtitle: "Password, security & alerts", icon: "settings-outline", route: "/seller/settings" },
+  { label: "Notifications", subtitle: "Leads and order updates", icon: "notifications-outline", route: "/seller/notifications" },
+  { label: "Settings", subtitle: "Password and alerts", icon: "settings-outline", route: "/seller/settings" },
+  { label: "Help", subtitle: "WhatsApp, call back and FAQs", icon: "help-circle-outline", route: "/seller/support" },
 ];
 
 export default function SellerAccountScreen() {

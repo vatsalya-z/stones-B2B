@@ -169,13 +169,13 @@ export function SupplierCard({
       <div className="pt-3 border-t border-stone-100 grid grid-cols-2 gap-2 mt-auto">
         <Link
           href={`/suppliers/${slug}`}
-          className="btn-secondary text-xs py-2 px-2.5 justify-center text-center font-semibold"
+          className="btn-secondary btn-sm justify-center text-center"
         >
           Storefront
         </Link>
         <Link
           href={`/request-quote?supplier=${encodeURIComponent(slug)}`}
-          className="btn-accent text-xs py-2 px-2.5 justify-center text-center font-semibold shadow-2xs hover:shadow-xs"
+          className="btn-accent btn-sm justify-center text-center shadow-2xs hover:shadow-xs"
         >
           Request Quote
         </Link>

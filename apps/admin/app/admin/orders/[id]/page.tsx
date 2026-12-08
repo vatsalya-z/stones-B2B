@@ -73,18 +73,18 @@ export default async function AdminOrderDetailPage({ params }: AdminOrderDetailP
       </div>
 
       <Card className="overflow-hidden">
-        <div className="bg-stone-900 px-6 py-6 text-white sm:px-8">
+        <div className="bg-white px-6 py-6 text-stone-900 sm:px-8">
           <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
             <div className="space-y-1">
-              <span className="text-xs font-bold text-amber-400">
+              <span className="text-xs font-bold text-amber-700">
                 Administrative Order Inspection
               </span>
               <h1 className="text-2xl sm:text-3xl font-bold font-mono">
                 {order.orderNumber}
               </h1>
-              <p className="text-xs text-stone-300">
-                Buyer: <strong className="text-white">{order.buyerFullName}</strong> • Supplier:{" "}
-                <strong className="text-white">{order.sellerBusinessName}</strong>
+              <p className="text-xs text-stone-700">
+                Buyer: <strong className="text-stone-900">{order.buyerFullName}</strong> • Supplier:{" "}
+                <strong className="text-stone-900">{order.sellerBusinessName}</strong>
               </p>
             </div>
 
@@ -93,7 +93,7 @@ export default async function AdminOrderDetailPage({ params }: AdminOrderDetailP
                 <OrderStatusBadge status={order.status} />
                 <PaymentStatusBadge status={order.paymentStatus} />
               </div>
-              <p className="text-xs text-stone-400 font-mono">
+              <p className="text-xs text-stone-500 font-mono">
                 Created: {formatDateTime(order.createdAt)}
               </p>
             </div>
@@ -189,7 +189,7 @@ export default async function AdminOrderDetailPage({ params }: AdminOrderDetailP
                 <tbody className="divide-y divide-stone-200">
                   {order.items.map((item, idx) => (
                     <tr key={item.id} className="hover:bg-stone-50/50">
-                      <td className="p-3 text-stone-400 font-mono">{idx + 1}</td>
+                      <td className="p-3 text-stone-500 font-mono">{idx + 1}</td>
                       <td className="p-3 font-semibold text-stone-900">{item.description}</td>
                       <td className="p-3 text-right text-stone-800">
                         {item.quantity} {formatUnitLabel(item.unit)}
@@ -280,13 +280,13 @@ export default async function AdminOrderDetailPage({ params }: AdminOrderDetailP
                     key={hist.id}
                     className="flex items-start gap-3 rounded-lg border border-stone-200 bg-stone-50/50 p-3 text-xs"
                   >
-                    <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-stone-900 text-xs font-bold text-white">
+                    <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-white text-xs font-bold text-stone-900">
                       {idx + 1}
                     </div>
                     <div className="space-y-0.5 flex-1">
                       <div className="flex items-center gap-2">
                         <OrderStatusBadge status={hist.newStatus} />
-                        <span className="text-xs text-stone-400">
+                        <span className="text-xs text-stone-500">
                           {formatDateTime(hist.createdAt)}
                         </span>
                         {hist.changedBy && (

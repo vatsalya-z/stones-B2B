@@ -7,7 +7,6 @@ import { useRouter } from "next/navigation";
 import { Search, X } from "lucide-react";
 import { MobileNav } from "./mobile-nav";
 import { BuyerSignInModal } from "@/components/auth/buyer-signin-modal";
-import { SearchLeadModal } from "@/components/search-lead-modal";
 
 interface ISpeechRecognitionEvent {
   results?: {
@@ -94,8 +93,6 @@ export function MobileIndiaMartHeader({
   const [query, setQuery] = useState("");
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
   const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
-  const [isLeadModalOpen, setIsLeadModalOpen] = useState(false);
-  const [modalQuery, setModalQuery] = useState("");
   const [isListening, setIsListening] = useState(false);
   const searchInputRef = useRef<HTMLInputElement>(null);
 
@@ -120,13 +117,7 @@ export function MobileIndiaMartHeader({
       router.push("/products");
       return;
     }
-    if (isLoggedIn) {
-      router.push(`/products?q=${encodeURIComponent(clean)}`);
-    } else {
-      // Guest: capture lead inquiry modal
-      setModalQuery(clean);
-      setIsLeadModalOpen(true);
-    }
+    router.push(`/products?q=${encodeURIComponent(clean)}`);
   }
 
 
@@ -166,12 +157,7 @@ export function MobileIndiaMartHeader({
         const spoken = event.results?.[0]?.[0]?.transcript;
         if (spoken) {
           setQuery(spoken);
-          if (isLoggedIn) {
-            router.push(`/products?q=${encodeURIComponent(spoken)}`);
-          } else {
-            setModalQuery(spoken);
-            setIsLeadModalOpen(true);
-          }
+          router.push(`/products?q=${encodeURIComponent(spoken)}`);
         }
       };
 
@@ -234,7 +220,7 @@ export function MobileIndiaMartHeader({
         <div className="border-b border-stone-200 bg-white px-3 py-2.5">
           <form
             onSubmit={handleSearchSubmit}
-            className="relative flex h-11 w-full items-center rounded-lg border border-stone-300 bg-white px-3 focus-within:border-brand-600 focus-within:ring-2 focus-within:ring-brand-600/15"
+            className="relative flex h-11 w-full items-center rounded-xl border border-stone-300 bg-white px-3 focus-within:border-brand-600 focus-within:ring-4 focus-within:ring-brand-600/15"
             role="search"
           >
 
@@ -301,16 +287,6 @@ export function MobileIndiaMartHeader({
         }}
       />
 
-      {/* ── Search Lead Capture Modal ──────────────────────────────── */}
-      <SearchLeadModal
-        isOpen={isLeadModalOpen}
-        initialQuery={modalQuery}
-        onClose={() => setIsLeadModalOpen(false)}
-        onSuccess={(searched) => {
-          setIsLeadModalOpen(false);
-          router.push(`/products?q=${encodeURIComponent(searched)}`);
-        }}
-      />
     </>
   );
 }

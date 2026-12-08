@@ -18,20 +18,20 @@ interface MenuRow {
 }
 
 const SOURCING_MENU: MenuRow[] = [
-  { label: "My Enquiries & RFQs", subtitle: "Track direct & broadcast requests", icon: "document-text-outline", route: "/buyer/enquiries" },
-  { label: "Quotations", subtitle: "Review & decide supplier quotes", icon: "pricetags-outline", route: "/buyer/quotations" },
+  { label: "My requirements", subtitle: "Enquiries you have sent", icon: "document-text-outline", route: "/buyer/enquiries" },
+  { label: "Quotations", subtitle: "Quotes from suppliers", icon: "pricetags-outline", route: "/buyer/quotations" },
   { label: "Compare quotes", subtitle: "Price and terms side by side", icon: "git-compare-outline", route: "/buyer/quotations/compare" },
   { label: "Orders", subtitle: "Orders from accepted quotes", icon: "cube-outline", route: "/buyer/orders" },
-  { label: "Saved Products", subtitle: "Favourites & architectural shortlist", icon: "heart-outline", route: "/buyer/favourites" },
-  { label: "My Projects", subtitle: "Group RFQs by project site", icon: "business-outline", route: "/buyer/projects" },
+  { label: "Saved", subtitle: "Products you saved", icon: "heart-outline", route: "/buyer/favourites" },
+  { label: "Projects", subtitle: "Requirements grouped by site", icon: "business-outline", route: "/buyer/projects" },
 ];
 
 const ACCOUNT_MENU: MenuRow[] = [
   { label: "Notifications", icon: "notifications-outline", route: "/buyer/notifications" },
-  { label: "Saved Addresses", subtitle: "Billing & site delivery locations", icon: "location-outline", route: "/buyer/addresses" },
-  { label: "Buyer Profile", subtitle: "Company & contact details", icon: "person-circle-outline", route: "/buyer/profile" },
-  { label: "Account Settings", subtitle: "Security & password", icon: "settings-outline", route: "/buyer/settings" },
-  { label: "Help & Support", icon: "help-circle-outline", route: "/buyer/support" },
+  { label: "Addresses", subtitle: "Billing and delivery", icon: "location-outline", route: "/buyer/addresses" },
+  { label: "Profile", subtitle: "Company and contact details", icon: "person-circle-outline", route: "/buyer/profile" },
+  { label: "Settings", subtitle: "Password and security", icon: "settings-outline", route: "/buyer/settings" },
+  { label: "Help", subtitle: "WhatsApp, call back and FAQs", icon: "help-circle-outline", route: "/buyer/support" },
 ];
 
 export default function BuyerAccountScreen() {

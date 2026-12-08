@@ -31,8 +31,8 @@ export function ProductModerationGallery({
 
   if (images.length === 0) {
     return (
-      <div className="mt-4 flex flex-col items-center justify-center rounded-xl border border-dashed border-stone-800 bg-stone-950/60 py-10 px-4 text-center">
-        <div className="relative aspect-video w-48 overflow-hidden rounded-lg border border-stone-800 bg-stone-900 mb-3 shadow-inner">
+      <div className="mt-4 flex flex-col items-center justify-center rounded-xl border border-dashed border-stone-200 bg-stone-50 py-10 px-4 text-center">
+        <div className="relative aspect-video w-48 overflow-hidden rounded-lg border border-stone-200 bg-white mb-3 shadow-inner">
           <Image
             src={fallback}
             alt={productName}
@@ -41,7 +41,7 @@ export function ProductModerationGallery({
             unoptimized
           />
         </div>
-        <p className="text-xs font-medium text-stone-400">No Supplier Uploads Provided</p>
+        <p className="text-xs font-medium text-stone-500">No Supplier Uploads Provided</p>
         <p className="mt-1 text-xs text-stone-600">
           Archetype reference image rendered above for moderation context.
         </p>
@@ -58,7 +58,7 @@ export function ProductModerationGallery({
         return (
           <div
             key={img.id}
-            className="group relative aspect-square overflow-hidden rounded-xl border border-stone-800 bg-stone-950 shadow-inner"
+            className="group relative aspect-square overflow-hidden rounded-xl border border-stone-200 bg-stone-50 shadow-inner"
           >
             <Image
               src={imageSrc}
@@ -77,14 +77,14 @@ export function ProductModerationGallery({
                 </span>
               )}
               {isFailed && (
-                <span className="rounded bg-red-950/90 border border-red-500/50 px-1.5 py-0.5 text-xs font-medium text-red-300 shadow-xs">
+                <span className="rounded bg-red-50 border border-red-500/50 px-1.5 py-0.5 text-xs font-medium text-red-700 shadow-xs">
                   Fallback Archetype
                 </span>
               )}
             </div>
 
             {/* Bottom info banner on hover */}
-            <div className="absolute inset-x-0 bottom-0 bg-stone-950/80 px-2.5 py-1.5 text-xs text-stone-400 opacity-0 group-hover:opacity-100 transition-opacity truncate">
+            <div className="absolute inset-x-0 bottom-0 bg-white/90 px-2.5 py-1.5 text-xs text-stone-500 opacity-0 group-hover:opacity-100 transition-opacity truncate">
               {img.alt_text || productName}
             </div>
           </div>

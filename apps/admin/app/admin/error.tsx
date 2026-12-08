@@ -16,7 +16,7 @@ export default function AdminError({
 
   return (
     <div className="flex min-h-[50vh] flex-col items-center justify-center text-center p-6">
-      <div className="flex h-12 w-12 items-center justify-center rounded-full bg-red-500/10 text-red-400 border border-red-500/30">
+      <div className="flex h-12 w-12 items-center justify-center rounded-full bg-red-500/10 text-red-700 border border-red-500/30">
         <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
           <path
             strokeLinecap="round"
@@ -26,8 +26,8 @@ export default function AdminError({
           />
         </svg>
       </div>
-      <h2 className="mt-4 text-base font-bold text-white">Something went wrong</h2>
-      <p className="mt-2 max-w-md text-xs text-stone-400">
+      <h2 className="mt-4 text-base font-bold text-stone-900">Something went wrong</h2>
+      <p className="mt-2 max-w-md text-xs text-stone-500">
         {error.message || "An unexpected error occurred while processing administrative data."}
       </p>
       <div className="mt-6 flex gap-3">

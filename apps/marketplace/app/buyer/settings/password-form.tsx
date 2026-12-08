@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useTransition } from "react";
-import { Button } from "@stone/ui";
+import { Button, PasswordInput } from "@stone/ui";
 import { changeBuyerPasswordAction } from "@/features/buyer/actions";
 
 export function BuyerPasswordChangeForm() {
@@ -54,12 +54,11 @@ export function BuyerPasswordChangeForm() {
       )}
 
       <div>
-        <label htmlFor="settings-new-password" className="block text-xs font-semibold text-stone-700 mb-1">
+        <label htmlFor="settings-new-password" className="label-base">
           New Password *
         </label>
-        <input
+        <PasswordInput
           id="settings-new-password"
-          type="password"
           autoComplete="new-password"
           required
           minLength={10}
@@ -72,12 +71,11 @@ export function BuyerPasswordChangeForm() {
       </div>
 
       <div>
-        <label htmlFor="settings-confirm-password" className="block text-xs font-semibold text-stone-700 mb-1">
+        <label htmlFor="settings-confirm-password" className="label-base">
           Confirm New Password *
         </label>
-        <input
+        <PasswordInput
           id="settings-confirm-password"
-          type="password"
           autoComplete="new-password"
           required
           minLength={10}

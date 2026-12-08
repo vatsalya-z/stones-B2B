@@ -75,7 +75,7 @@ export function ProfileEditor({ initialProfile }: ProfileEditorProps) {
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         {/* Full Name */}
         <div>
-          <label className="block text-xs font-semibold text-stone-700 mb-1.5">
+          <label className="label-base">
             Full Name / Business Name
           </label>
           <div className="relative">
@@ -84,7 +84,7 @@ export function ProfileEditor({ initialProfile }: ProfileEditorProps) {
               value={fullName}
               onChange={(e) => setFullName(e.target.value)}
               placeholder="e.g. Ramesh Sharma"
-              className="w-full pl-9 pr-3.5 py-2.5 text-sm border border-stone-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-500/20 focus:border-amber-600 text-stone-900 bg-white"
+              className="w-full pl-9 pr-3.5 py-2.5 text-sm border border-stone-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-600 text-stone-900 bg-white"
             />
             <User className="w-4 h-4 text-stone-400 absolute left-3 top-3" />
           </div>
@@ -92,7 +92,7 @@ export function ProfileEditor({ initialProfile }: ProfileEditorProps) {
 
         {/* Email (Read only) */}
         <div>
-          <label className="block text-xs font-semibold text-stone-700 mb-1.5">
+          <label className="label-base">
             Registered Email <span className="text-stone-400 font-normal">(Primary ID)</span>
           </label>
           <div className="relative">
@@ -108,7 +108,7 @@ export function ProfileEditor({ initialProfile }: ProfileEditorProps) {
 
         {/* Mobile Number */}
         <div>
-          <label className="block text-xs font-semibold text-stone-700 mb-1.5">
+          <label className="label-base">
             Mobile Number (For WhatsApp Quotes)
           </label>
           <div className="relative">
@@ -117,7 +117,7 @@ export function ProfileEditor({ initialProfile }: ProfileEditorProps) {
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
               placeholder="e.g. +91 9876543210"
-              className="w-full pl-9 pr-3.5 py-2.5 text-sm border border-stone-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-500/20 focus:border-amber-600 text-stone-900 bg-white"
+              className="w-full pl-9 pr-3.5 py-2.5 text-sm border border-stone-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-600 text-stone-900 bg-white"
             />
             <Phone className="w-4 h-4 text-stone-400 absolute left-3 top-3" />
           </div>
@@ -126,7 +126,7 @@ export function ProfileEditor({ initialProfile }: ProfileEditorProps) {
         {/* City / State */}
         <div className="grid grid-cols-2 gap-2">
           <div>
-            <label className="block text-xs font-semibold text-stone-700 mb-1.5">
+            <label className="label-base">
               City
             </label>
             <div className="relative">
@@ -135,13 +135,13 @@ export function ProfileEditor({ initialProfile }: ProfileEditorProps) {
                 value={city}
                 onChange={(e) => setCity(e.target.value)}
                 placeholder="e.g. Jaipur"
-                className="w-full pl-8 pr-3 py-2.5 text-sm border border-stone-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-500/20 focus:border-amber-600 text-stone-900 bg-white"
+                className="w-full pl-8 pr-3 py-2.5 text-sm border border-stone-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-600 text-stone-900 bg-white"
               />
               <MapPin className="w-3.5 h-3.5 text-stone-400 absolute left-2.5 top-3.5" />
             </div>
           </div>
           <div>
-            <label className="block text-xs font-semibold text-stone-700 mb-1.5">
+            <label className="label-base">
               State
             </label>
             <input
@@ -149,7 +149,7 @@ export function ProfileEditor({ initialProfile }: ProfileEditorProps) {
               value={state}
               onChange={(e) => setState(e.target.value)}
               placeholder="e.g. Rajasthan"
-              className="w-full px-3 py-2.5 text-sm border border-stone-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-500/20 focus:border-amber-600 text-stone-900 bg-white"
+              className="w-full px-3 py-2.5 text-sm border border-stone-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-600 text-stone-900 bg-white"
             />
           </div>
         </div>

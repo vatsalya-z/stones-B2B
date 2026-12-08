@@ -1,4 +1,6 @@
 "use client";
+
+import { PasswordInput } from "@stone/ui";
 import { Suspense, useState, useTransition } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
@@ -37,21 +39,21 @@ function RegisterBuyerForm() {
   }
 
   return (
-    <div className="bg-white rounded-2xl shadow-sm border border-stone-200 p-8">
+    <div className="surface-card p-6 shadow-soft sm:p-8">
       <div className="mb-6">
-        <h1 className="text-xl font-semibold text-stone-900">Create a Buyer account</h1>
-        <p className="text-sm text-stone-500 mt-1">Source premium natural stone products from verified suppliers.</p>
+        <h1 className="text-2xl font-extrabold tracking-tight text-stone-900">Create a buyer account</h1>
+        <p className="text-sm text-stone-500 mt-1">Find stone and get quotes from suppliers.</p>
       </div>
 
       {error && (
-        <div className="mb-4 rounded-lg bg-red-50 border border-red-200 px-4 py-3 text-sm text-red-700">
+        <div className="mb-5 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
           {error}
         </div>
       )}
 
       <form onSubmit={handleSubmit} className="space-y-4">
         <div>
-          <label htmlFor="fullName" className="block text-sm font-medium text-stone-700 mb-1">
+          <label htmlFor="fullName" className="label-base">
             Full name
           </label>
           <input
@@ -60,13 +62,13 @@ function RegisterBuyerForm() {
             type="text"
             autoComplete="name"
             required
-            className="w-full rounded-lg border border-stone-300 px-3 py-2 text-sm text-stone-900 placeholder-stone-400 focus:border-stone-500 focus:outline-none focus:ring-1 focus:ring-stone-500"
-            placeholder="Riya Sharma"
+            className="input-base"
+            placeholder="Your name"
           />
         </div>
 
         <div>
-          <label htmlFor="email" className="block text-sm font-medium text-stone-700 mb-1">
+          <label htmlFor="email" className="label-base">
             Work email
           </label>
           <input
@@ -75,23 +77,22 @@ function RegisterBuyerForm() {
             type="email"
             autoComplete="email"
             required
-            className="w-full rounded-lg border border-stone-300 px-3 py-2 text-sm text-stone-900 placeholder-stone-400 focus:border-stone-500 focus:outline-none focus:ring-1 focus:ring-stone-500"
-            placeholder="riya@company.com"
+            className="input-base"
+            placeholder="you@company.com"
           />
         </div>
 
         <div>
-          <label htmlFor="password" className="block text-sm font-medium text-stone-700 mb-1">
+          <label htmlFor="password" className="label-base">
             Password
           </label>
-          <input
+          <PasswordInput
             id="password"
             name="password"
-            type="password"
             autoComplete="new-password"
             required
-            className="w-full rounded-lg border border-stone-300 px-3 py-2 text-sm text-stone-900 placeholder-stone-400 focus:border-stone-500 focus:outline-none focus:ring-1 focus:ring-stone-500"
-            placeholder="Min 10 chars, upper + lower + number"
+            className="input-base"
+            placeholder="At least 10 characters"
           />
           <p className="mt-1 text-xs text-stone-400">At least 10 characters with uppercase, lowercase, and a number.</p>
         </div>
@@ -99,21 +100,21 @@ function RegisterBuyerForm() {
         <button
           type="submit"
           disabled={isPending}
-          className="w-full rounded-lg bg-stone-900 px-4 py-2.5 text-sm font-medium text-white hover:bg-stone-800 disabled:opacity-60 disabled:cursor-not-allowed transition-colors"
+          className="btn-primary btn-lg w-full"
         >
-          {isPending ? "Creating account…" : "Create Buyer account"}
+          {isPending ? "Creating account…" : "Create account"}
         </button>
       </form>
 
-      <p className="mt-6 text-center text-sm text-stone-500">
+      <p className="mt-6 text-center text-sm text-stone-600">
         Want to sell instead?{" "}
-        <Link href={`/register/seller${nextQuery}`} className="font-medium text-stone-900 hover:underline">
-          Create a Seller account
+        <Link href={`/register/seller${nextQuery}`} className="font-semibold text-brand-700 hover:underline">
+          Create a supplier account
         </Link>
       </p>
       <p className="mt-2 text-center text-sm text-stone-500">
         Already have an account?{" "}
-        <Link href={`/login${nextQuery}`} className="font-medium text-stone-900 hover:underline">
+        <Link href={`/login${nextQuery}`} className="font-semibold text-brand-700 hover:underline">
           Sign in
         </Link>
       </p>
@@ -125,7 +126,7 @@ export default function RegisterBuyerPage() {
   return (
     <Suspense
       fallback={
-        <div className="bg-white rounded-2xl shadow-sm border border-stone-200 p-8 animate-pulse">
+        <div className="surface-card animate-pulse p-6 sm:p-8">
           <div className="h-6 w-48 rounded bg-stone-200 mb-6" />
           <div className="space-y-4">
             <div className="h-10 rounded bg-stone-100" />

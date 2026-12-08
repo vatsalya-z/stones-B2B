@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Breadcrumb } from "@stone/ui";
+import { PageHero } from "@/components/layout/page-hero";
 import { PublicRfqForm } from "@/features/rfq/public-rfq-form";
 import { getSellerBySlug } from "@/lib/db";
 import { getCurrentUser } from "@/lib/auth";
@@ -55,20 +55,19 @@ export default async function RequestQuotePage({ searchParams }: RequestQuotePag
 
   return (
     <div className="bg-stone-50">
-      <div className="container-wide max-w-6xl py-6 sm:py-8">
-        <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Post a requirement" }]} />
-        <div className="mt-3 max-w-2xl">
-          <h1 className="text-2xl font-bold text-stone-900 sm:text-3xl">
-            {targetSupplier ? `Get a quote from ${targetSupplier.name}` : "Post your stone requirement"}
-          </h1>
-          <p className="mt-2 text-sm text-stone-600 sm:text-base">
-            {targetSupplier
-              ? "Your requirement goes to this supplier. Their quote will come to your buyer dashboard."
-              : "Tell us the stone, size and quantity. Matching suppliers send their quotes to your buyer dashboard. Posting is free."}
-          </p>
-        </div>
-
-        <div className="mt-6 grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_340px]">
+      <PageHero
+        breadcrumb={[{ label: "Home", href: "/" }, { label: "Post a requirement" }]}
+        eyebrow="Free for buyers"
+        title={targetSupplier ? `Get a quote from ${targetSupplier.name}` : "Post your stone requirement"}
+        description={
+          targetSupplier
+            ? "Your requirement goes to this supplier. Their quote comes to your dashboard."
+            : "Tell us the stone, size and quantity. Matching suppliers send you quotes."
+        }
+        curveClassName="text-stone-50"
+      />
+      <div className="container-wide max-w-6xl pb-16 pt-2 sm:pb-20">
+        <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_340px]">
           <div className="min-w-0">
             <PublicRfqForm
               supplier={targetSupplier}
@@ -80,12 +79,12 @@ export default async function RequestQuotePage({ searchParams }: RequestQuotePag
           </div>
 
           <aside className="space-y-4 lg:sticky lg:top-24">
-            <div className="rounded-lg border border-stone-200 bg-white p-5">
+            <div className="surface-card p-6">
               <h2 className="text-base font-semibold text-stone-900">How it works</h2>
               <ol className="mt-4 space-y-4">
                 {STEPS.map((step, i) => (
                   <li key={step.title} className="flex gap-3">
-                    <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-brand-50 text-sm font-semibold text-brand-700">
+                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-brand-800 text-sm font-bold text-sand-300">
                       {i + 1}
                     </span>
                     <div>
@@ -97,7 +96,7 @@ export default async function RequestQuotePage({ searchParams }: RequestQuotePag
               </ol>
             </div>
 
-            <div className="rounded-lg border border-stone-200 bg-white p-5 text-sm text-stone-600">
+            <div className="surface-card p-6 text-sm text-stone-600">
               <h2 className="text-base font-semibold text-stone-900">Tips for better quotes</h2>
               <ul className="mt-3 list-disc space-y-1.5 pl-5">
                 <li>Give the exact size and thickness, e.g. 600 × 600 × 18 mm.</li>
@@ -107,7 +106,7 @@ export default async function RequestQuotePage({ searchParams }: RequestQuotePag
               </ul>
             </div>
 
-            <div className="rounded-lg border border-stone-200 bg-white p-5 text-sm text-stone-600">
+            <div className="surface-card p-6 text-sm text-stone-600">
               <h2 className="text-base font-semibold text-stone-900">Large project or tender?</h2>
               <p className="mt-2">
                 Write to us with your BOQ at{" "}

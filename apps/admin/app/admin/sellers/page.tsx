@@ -32,13 +32,13 @@ export default async function AdminSellersPage({ searchParams }: SellersPageProp
       {/* Page Header */}
       <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-white">Sellers</h1>
-          <p className="mt-1 text-xs text-stone-400">
+          <h1 className="text-2xl font-bold text-stone-900">Sellers</h1>
+          <p className="mt-1 text-xs text-stone-500">
             Verify B2B supplier onboarding, GST/PAN documentation, and platform access status.
           </p>
         </div>
-        <div className="text-xs text-stone-400 font-mono">
-          Total Suppliers: <span className="text-white font-bold">{total}</span>
+        <div className="text-xs text-stone-500 font-mono">
+          Total Suppliers: <span className="text-stone-900 font-bold">{total}</span>
         </div>
       </div>
 
@@ -64,10 +64,10 @@ export default async function AdminSellersPage({ searchParams }: SellersPageProp
       />
 
       {/* Sellers Table */}
-      <div className="overflow-hidden rounded-xl border border-stone-800 bg-stone-900/60">
+      <div className="overflow-hidden rounded-xl border border-stone-200 bg-white">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
-            <thead className="border-b border-stone-800 bg-stone-950/60 text-xs text-stone-400">
+            <thead className="border-b border-stone-200 bg-stone-50 text-xs text-stone-500">
               <tr>
                 <th className="py-3.5 px-4 font-semibold">Business / Legal Name</th>
                 <th className="py-3.5 px-4 font-semibold">Location</th>
@@ -77,7 +77,7 @@ export default async function AdminSellersPage({ searchParams }: SellersPageProp
                 <th className="py-3.5 px-4 font-semibold text-right">Action</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-stone-800 text-stone-300">
+            <tbody className="divide-y divide-stone-100 text-stone-700">
               {sellers.length === 0 ? (
                 <tr>
                   <td colSpan={6} className="py-8 text-center text-xs text-stone-500">
@@ -86,11 +86,11 @@ export default async function AdminSellersPage({ searchParams }: SellersPageProp
                 </tr>
               ) : (
                 sellers.map((s) => (
-                  <tr key={s.id} className="hover:bg-stone-800/40 transition-colors">
+                  <tr key={s.id} className="hover:bg-stone-100 transition-colors">
                     <td className="py-3.5 px-4">
-                      <div className="font-medium text-white">{s.business_name}</div>
+                      <div className="font-medium text-stone-900">{s.business_name}</div>
                       {s.owner_name && (
-                        <div className="text-xs text-stone-400">Owner: {s.owner_name}</div>
+                        <div className="text-xs text-stone-500">Owner: {s.owner_name}</div>
                       )}
                     </td>
                     <td className="py-3.5 px-4">
@@ -102,13 +102,13 @@ export default async function AdminSellersPage({ searchParams }: SellersPageProp
                     <td className="py-3.5 px-4">
                       <SellerStatusBadge status={s.verification_status} />
                     </td>
-                    <td className="py-3.5 px-4 text-stone-400">
+                    <td className="py-3.5 px-4 text-stone-500">
                       {new Date(s.created_at).toLocaleDateString("en-IN")}
                     </td>
                     <td className="py-3.5 px-4 text-right">
                       <Link
                         href={`/admin/sellers/${s.id}`}
-                        className="inline-flex items-center rounded-lg border border-stone-700 bg-stone-800 px-3 py-1 text-xs font-medium text-stone-200 hover:border-amber-500/50 hover:bg-stone-700 hover:text-white transition-colors"
+                        className="inline-flex items-center rounded-lg border border-stone-300 bg-stone-100 px-3 py-1 text-xs font-medium text-stone-800 hover:border-amber-500/50 hover:bg-stone-200 hover:text-stone-900 transition-colors"
                       >
                         Inspect & Review →
                       </Link>

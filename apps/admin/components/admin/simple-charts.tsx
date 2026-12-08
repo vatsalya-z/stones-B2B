@@ -34,8 +34,8 @@ export function SvgLineAreaChart({
 
   if (!data || data.length === 0) {
     return (
-      <div className="rounded-xl border border-stone-800 bg-stone-900/60 p-5">
-        {title && <h3 className="text-sm font-semibold text-stone-200">{title}</h3>}
+      <div className="rounded-xl border border-stone-200 bg-white p-5">
+        {title && <h3 className="text-sm font-semibold text-stone-800">{title}</h3>}
         <div className="flex h-40 items-center justify-center text-xs text-stone-500">
           No data available
         </div>
@@ -92,18 +92,18 @@ export function SvgLineAreaChart({
   const hoveredPoint = hoveredIdx !== null ? points[hoveredIdx] : null;
 
   return (
-    <div className="rounded-xl border border-stone-800 bg-stone-900/60 p-5">
+    <div className="rounded-xl border border-stone-200 bg-white p-5">
       <div className="flex items-start justify-between">
         <div>
-          {title && <h3 className="text-sm font-semibold text-stone-200">{title}</h3>}
-          {subtitle && <p className="mt-0.5 text-xs text-stone-400">{subtitle}</p>}
+          {title && <h3 className="text-sm font-semibold text-stone-800">{title}</h3>}
+          {subtitle && <p className="mt-0.5 text-xs text-stone-500">{subtitle}</p>}
         </div>
         {hoveredPoint ? (
           <div className="text-right">
-            <span className="text-xs font-semibold text-white">
+            <span className="text-xs font-semibold text-stone-900">
               {valueFormatter(hoveredPoint.value)}
             </span>
-            <span className="ml-1 text-xs text-stone-400">({hoveredPoint.label})</span>
+            <span className="ml-1 text-xs text-stone-500">({hoveredPoint.label})</span>
           </div>
         ) : (
           <div className="text-right text-xs text-stone-500">
@@ -218,8 +218,8 @@ export function SvgBarChart({
 
   if (!data || data.length === 0) {
     return (
-      <div className="rounded-xl border border-stone-800 bg-stone-900/60 p-5">
-        {title && <h3 className="text-sm font-semibold text-stone-200">{title}</h3>}
+      <div className="rounded-xl border border-stone-200 bg-white p-5">
+        {title && <h3 className="text-sm font-semibold text-stone-800">{title}</h3>}
         <div className="flex h-36 items-center justify-center text-xs text-stone-500">
           No data
         </div>
@@ -235,15 +235,15 @@ export function SvgBarChart({
   const innerHeight = height - paddingY * 2;
 
   return (
-    <div className="rounded-xl border border-stone-800 bg-stone-900/60 p-5">
+    <div className="rounded-xl border border-stone-200 bg-white p-5">
       <div className="flex items-start justify-between">
         <div>
-          {title && <h3 className="text-sm font-semibold text-stone-200">{title}</h3>}
-          {subtitle && <p className="mt-0.5 text-xs text-stone-400">{subtitle}</p>}
+          {title && <h3 className="text-sm font-semibold text-stone-800">{title}</h3>}
+          {subtitle && <p className="mt-0.5 text-xs text-stone-500">{subtitle}</p>}
         </div>
         {hoveredIdx !== null && (
-          <div className="text-xs text-stone-300">
-            <span className="font-semibold text-white">
+          <div className="text-xs text-stone-700">
+            <span className="font-semibold text-stone-900">
               {valueFormatter(data[hoveredIdx]?.value ?? 0)}
             </span>{" "}
             ({data[hoveredIdx]?.label})
@@ -353,10 +353,10 @@ export function SvgDonutChart({
   });
 
   return (
-    <div className="rounded-xl border border-stone-800 bg-stone-900/60 p-5">
+    <div className="rounded-xl border border-stone-200 bg-white p-5">
       <div>
-        <h3 className="text-sm font-semibold text-stone-200">{title}</h3>
-        {subtitle && <p className="mt-0.5 text-xs text-stone-400">{subtitle}</p>}
+        <h3 className="text-sm font-semibold text-stone-800">{title}</h3>
+        {subtitle && <p className="mt-0.5 text-xs text-stone-500">{subtitle}</p>}
       </div>
 
       <div className="mt-4 flex flex-col items-center sm:flex-row sm:items-center sm:justify-between gap-4">
@@ -392,8 +392,8 @@ export function SvgDonutChart({
 
           {/* Centered Total */}
           <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
-            <span className="text-xl font-bold text-white">{sum.toLocaleString("en-IN")}</span>
-            <span className="text-xs text-stone-400">{totalLabel}</span>
+            <span className="text-xl font-bold text-stone-900">{sum.toLocaleString("en-IN")}</span>
+            <span className="text-xs text-stone-500">{totalLabel}</span>
           </div>
         </div>
 
@@ -406,10 +406,10 @@ export function SvgDonutChart({
                   className="h-2.5 w-2.5 rounded-full"
                   style={{ backgroundColor: seg.color }}
                 />
-                <span className="text-stone-300 capitalize">{seg.label.replace(/_/g, " ")}</span>
+                <span className="text-stone-700 capitalize">{seg.label.replace(/_/g, " ")}</span>
               </div>
               <div className="flex items-center gap-2 font-mono">
-                <span className="font-medium text-stone-100">{seg.total.toLocaleString("en-IN")}</span>
+                <span className="font-medium text-stone-900">{seg.total.toLocaleString("en-IN")}</span>
                 <span className="text-xs text-stone-500">
                   ({sum > 0 ? ((seg.total / sum) * 100).toFixed(0) : 0}%)
                 </span>

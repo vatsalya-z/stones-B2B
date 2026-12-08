@@ -33,13 +33,13 @@ export default async function AdminEnquiriesPage({ searchParams }: EnquiriesPage
     <div className="space-y-6">
       <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-white">Enquiries and requirements</h1>
-          <p className="mt-1 text-xs text-stone-400">
+          <h1 className="text-2xl font-bold text-stone-900">Enquiries and requirements</h1>
+          <p className="mt-1 text-xs text-stone-500">
             Read-only platform oversight for architectural RFQs and direct stone enquiries.
           </p>
         </div>
-        <div className="text-xs text-stone-400 font-mono">
-          Total Enquiries: <span className="text-white font-bold">{total}</span>
+        <div className="text-xs text-stone-500 font-mono">
+          Total Enquiries: <span className="text-stone-900 font-bold">{total}</span>
         </div>
       </div>
 
@@ -71,10 +71,10 @@ export default async function AdminEnquiriesPage({ searchParams }: EnquiriesPage
         ]}
       />
 
-      <div className="overflow-hidden rounded-xl border border-stone-800 bg-stone-900/60">
+      <div className="overflow-hidden rounded-xl border border-stone-200 bg-white">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
-            <thead className="border-b border-stone-800 bg-stone-950/60 text-xs text-stone-400">
+            <thead className="border-b border-stone-200 bg-stone-50 text-xs text-stone-500">
               <tr>
                 <th className="py-3.5 px-4 font-semibold">Type & Requirement</th>
                 <th className="py-3.5 px-4 font-semibold">Buyer</th>
@@ -85,7 +85,7 @@ export default async function AdminEnquiriesPage({ searchParams }: EnquiriesPage
                 <th className="py-3.5 px-4 font-semibold text-right">Audit</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-stone-800 text-stone-300">
+            <tbody className="divide-y divide-stone-100 text-stone-700">
               {enquiries.length === 0 ? (
                 <tr>
                   <td colSpan={7} className="py-8 text-center text-xs text-stone-500">
@@ -113,28 +113,28 @@ export default async function AdminEnquiriesPage({ searchParams }: EnquiriesPage
                     null;
 
                   return (
-                    <tr key={enq.id} className="hover:bg-stone-800/40 transition-colors">
+                    <tr key={enq.id} className="hover:bg-stone-100 transition-colors">
                       <td className="py-3.5 px-4">
                         <div className="flex items-center gap-2">
-                          <span className="font-semibold text-white">
+                          <span className="font-semibold text-stone-900">
                             {productName}
                           </span>
                           <span
                             className={`rounded px-1.5 py-0.2 text-xs font-bold uppercase font-mono ${
                               isRfq
-                                ? "bg-amber-500/15 text-amber-400 border border-amber-500/30"
-                                : "bg-stone-800 text-stone-400"
+                                ? "bg-amber-500/15 text-amber-700 border border-amber-500/30"
+                                : "bg-stone-100 text-stone-500"
                             }`}
                           >
                             {isRfq ? "RFQ" : "Product"}
                           </span>
                         </div>
-                        <p className="mt-0.5 line-clamp-1 max-w-xs text-xs text-stone-400 font-mono">
+                        <p className="mt-0.5 line-clamp-1 max-w-xs text-xs text-stone-500 font-mono">
                           {specs.product_name ? `Requirement: ${specs.product_name}` : enq.description}
                         </p>
                       </td>
                       <td className="py-3.5 px-4">
-                        <div className="font-medium text-stone-200">
+                        <div className="font-medium text-stone-800">
                           {buyerName}
                         </div>
                         <div className="text-xs text-stone-500">
@@ -142,7 +142,7 @@ export default async function AdminEnquiriesPage({ searchParams }: EnquiriesPage
                           {buyerPhone && <span className="ml-1 text-amber-400/90 font-mono">({buyerPhone})</span>}
                         </div>
                       </td>
-                      <td className="py-3.5 px-4 text-stone-300">
+                      <td className="py-3.5 px-4 text-stone-700">
                         {enq.seller_name}
                       </td>
                       <td className="py-3.5 px-4 font-mono">
@@ -156,13 +156,13 @@ export default async function AdminEnquiriesPage({ searchParams }: EnquiriesPage
                           </div>
                         )}
                       </td>
-                      <td className="py-3.5 px-4 text-stone-400 font-mono text-xs">
+                      <td className="py-3.5 px-4 text-stone-500 font-mono text-xs">
                         {new Date(enq.created_at).toLocaleDateString("en-IN")}
                       </td>
                       <td className="py-3.5 px-4 text-right">
                         <Link
                           href={`/admin/enquiries/${enq.id}`}
-                          className="inline-flex items-center rounded-lg border border-stone-700 bg-stone-800 px-3 py-1 text-xs font-medium text-stone-200 hover:border-amber-500/50 hover:bg-stone-700 hover:text-white transition-colors"
+                          className="inline-flex items-center rounded-lg border border-stone-300 bg-stone-100 px-3 py-1 text-xs font-medium text-stone-800 hover:border-amber-500/50 hover:bg-stone-200 hover:text-stone-900 transition-colors"
                         >
                           Inspect →
                         </Link>

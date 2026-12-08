@@ -56,8 +56,8 @@ export function HeaderSearch({ className, size = "md", autoFocus }: HeaderSearch
       role="search"
       onSubmit={onSubmit}
       className={cn(
-        "flex w-full items-stretch overflow-hidden rounded-lg border border-stone-300 bg-white focus-within:border-brand-600 focus-within:ring-2 focus-within:ring-brand-600/15",
-        lg ? "h-14" : "h-11",
+        "flex w-full items-stretch overflow-hidden border border-stone-300 bg-white transition-shadow focus-within:border-brand-600 focus-within:ring-4 focus-within:ring-brand-600/10",
+        lg ? "h-16 rounded-2xl p-1.5 shadow-soft" : "h-11 rounded-xl",
         className,
       )}
     >
@@ -106,7 +106,7 @@ export function HeaderSearch({ className, size = "md", autoFocus }: HeaderSearch
         type="submit"
         className={cn(
           "inline-flex shrink-0 items-center gap-2 bg-brand-600 font-semibold text-white transition-colors hover:bg-brand-700",
-          lg ? "px-6 text-base" : "px-4 text-sm",
+          lg ? "rounded-xl px-7 text-base" : "px-4 text-sm",
         )}
       >
         <Search className="h-4 w-4" aria-hidden="true" />

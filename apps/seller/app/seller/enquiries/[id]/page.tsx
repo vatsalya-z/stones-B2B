@@ -225,7 +225,7 @@ export default async function SellerEnquiryDetailPage({
                         </span>
                         <Link
                           href={`/seller/quotes/${q.id}`}
-                          className="btn-secondary !px-3 !py-1.5 !text-xs"
+                          className="btn-secondary btn-sm"
                         >
                           {q.status === "draft" ? "Edit Draft" : "View"}
                         </Link>

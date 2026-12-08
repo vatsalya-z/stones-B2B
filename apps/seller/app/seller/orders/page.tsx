@@ -81,14 +81,14 @@ export default async function SellerOrdersPage({ searchParams }: SellerOrdersPag
                 name="search"
                 defaultValue={sp.search ?? ""}
                 placeholder="Search by order number (ORD-...) or location..."
-                className="w-full rounded-xl border border-stone-300 px-3.5 py-2 text-xs focus:border-amber-600 focus:outline-none"
+                className="input-base"
               />
             </div>
             <div className="min-w-[180px]">
               <select
                 name="status"
                 defaultValue={sp.status ?? "all"}
-                className="w-full rounded-xl border border-stone-300 px-3 py-2 text-xs focus:border-amber-600 focus:outline-none"
+                className="input-base"
               >
                 <option value="all">All Statuses</option>
                 {ORDER_STATUSES.map((st) => (

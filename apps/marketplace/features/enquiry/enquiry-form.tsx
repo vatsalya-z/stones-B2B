@@ -125,7 +125,7 @@ export function EnquiryForm({
 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div>
-            <label htmlFor="quantity" className="block text-xs font-medium text-stone-700 mb-1">
+            <label htmlFor="quantity" className="label-base">
               Quantity Required *
             </label>
             <input
@@ -141,7 +141,7 @@ export function EnquiryForm({
           </div>
 
           <div>
-            <label htmlFor="unit" className="block text-xs font-medium text-stone-700 mb-1">
+            <label htmlFor="unit" className="label-base">
               Unit
             </label>
             <select id="unit" name="unit" defaultValue={unit || "sq_ft"} className="input-base">
@@ -158,7 +158,7 @@ export function EnquiryForm({
         </div>
 
         <div>
-          <label htmlFor="delivery_location" className="block text-xs font-medium text-stone-700 mb-1">
+          <label htmlFor="delivery_location" className="label-base">
             Delivery Location / Port
           </label>
           <input
@@ -171,7 +171,7 @@ export function EnquiryForm({
         </div>
 
         <div>
-          <label htmlFor="message" className="block text-xs font-medium text-stone-700 mb-1">
+          <label htmlFor="message" className="label-base">
             Requirements &amp; Specifications *
           </label>
           <textarea

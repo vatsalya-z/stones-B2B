@@ -155,7 +155,7 @@ export default async function SellerProductsPage({
                 name="q"
                 defaultValue={sp.q ?? ""}
                 placeholder="Search by product name, SKU, or stone material…"
-                className="input-base !py-2"
+                className="input-base !h-9"
               />
             </div>
 
@@ -164,7 +164,7 @@ export default async function SellerProductsPage({
                 name="sort"
                 defaultValue={activeSort}
                 aria-label="Sort products"
-                className="input-base !w-auto !py-2"
+                className="input-base !h-9 !w-auto"
               >
                 <option value="updated_desc">Recently Updated</option>
                 <option value="created_desc">Newest Created</option>
@@ -173,12 +173,12 @@ export default async function SellerProductsPage({
                 <option value="price_desc">Price (High to Low)</option>
               </select>
 
-              <button type="submit" className="btn-secondary !py-2 !text-xs">
+              <button type="submit" className="btn-secondary btn-sm">
                 Apply
               </button>
 
               {isFiltered && (
-                <Link href="/seller/products" className="btn-ghost !py-2 !text-xs">
+                <Link href="/seller/products" className="btn-ghost btn-sm">
                   Clear
                 </Link>
               )}

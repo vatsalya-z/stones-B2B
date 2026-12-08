@@ -156,7 +156,7 @@ export function BrandMediaUploader({
               type="button"
               disabled={disabled || status === "uploading"}
               onClick={() => inputRef.current?.click()}
-              className="btn-secondary !px-3.5 !py-1.5 !text-xs"
+              className="btn-secondary btn-sm"
             >
               {status === "uploading"
                 ? `Uploading ${progress}%…`

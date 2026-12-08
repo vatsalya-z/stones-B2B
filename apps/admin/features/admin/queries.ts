@@ -1578,3 +1578,167 @@ export async function getAdminOrderDetail(
     history,
   };
 }
+
+// ---------------------------------------------------------------------------
+// Site leads (chat assistant, contact form) and search interest
+// ---------------------------------------------------------------------------
+
+export type SiteLeadStatus = "new" | "contacted" | "qualified" | "converted" | "closed";
+export const SITE_LEAD_STATUSES: SiteLeadStatus[] = ["new", "contacted", "qualified", "converted", "closed"];
+
+export interface GetAdminSiteLeadsParams {
+  page?: number;
+  limit?: number;
+  status?: string;
+  source?: string;
+  search?: string;
+  /** "due": open leads whose follow-up is today or overdue. */
+  view?: string;
+  /** Only leads assigned to this admin. */
+  ownerId?: string;
+}
+
+const OPEN_LEAD_STATUSES: SiteLeadStatus[] = ["new", "contacted", "qualified"];
+
+function endOfTodayIST(): string {
+  // Leads are worked in India; "today" ends at 23:59:59 IST.
+  const now = new Date();
+  const ist = new Date(now.getTime() + 5.5 * 3600 * 1000);
+  ist.setUTCHours(23, 59, 59, 999);
+  return new Date(ist.getTime() - 5.5 * 3600 * 1000).toISOString();
+}
+
+export async function getAdminSiteLeads(params: GetAdminSiteLeadsParams = {}, ctx?: AdminContext) {
+  const { supabase } = ctx ?? (await getAdminContext());
+  const page = Math.max(1, params.page ?? 1);
+  const limit = Math.min(500, Math.max(1, params.limit ?? 20));
+  const from = (page - 1) * limit;
+
+  let query = supabase.from("site_leads").select("*", { count: "exact" });
+  if (params.status && SITE_LEAD_STATUSES.includes(params.status as SiteLeadStatus)) {
+    query = query.eq("status", params.status as SiteLeadStatus);
+  }
+  if (params.view === "due") {
+    query = query.in("status", OPEN_LEAD_STATUSES).lte("follow_up_at", endOfTodayIST());
+  }
+  if (params.ownerId && /^[0-9a-f-]{36}$/i.test(params.ownerId)) {
+    query = query.eq("assigned_to", params.ownerId);
+  }
+  if (params.source === "chatbot" || params.source === "contact_form" || params.source === "mobile_app" || params.source === "whatsapp") {
+    query = query.eq("source", params.source);
+  }
+  const term = sanitizeAdminSearchTerm(params.search);
+  if (term) {
+    query = query.or(
+      ["name", "phone", "email", "stone", "city", "message"].map((c) => `${c}.ilike.%${term}%`).join(","),
+    );
+  }
+
+  const ordered =
+    params.view === "due"
+      ? query.order("follow_up_at", { ascending: true })
+      : query.order("created_at", { ascending: false });
+  const { data, count, error } = await ordered.range(from, from + limit - 1);
+  if (error) {
+    // Table missing until the site_leads migration is applied.
+    if (error.code === "42P01" || /site_leads/.test(error.message)) {
+      return { leads: [], total: 0, totalPages: 0, missingTable: true as const };
+    }
+    throw new Error(`Failed to load leads: ${error.message}`);
+  }
+  const total = count ?? 0;
+  return { leads: data ?? [], total, totalPages: Math.ceil(total / limit), missingTable: false as const };
+}
+
+export async function getSiteLeadCounts(
+  ctx?: AdminContext,
+): Promise<Record<SiteLeadStatus, number> & { total: number; due: number }> {
+  const { supabase } = ctx ?? (await getAdminContext());
+  const [results, dueRes] = await Promise.all([
+    Promise.all(
+      SITE_LEAD_STATUSES.map((s) =>
+        supabase.from("site_leads").select("id", { count: "exact", head: true }).eq("status", s),
+      ),
+    ),
+    supabase
+      .from("site_leads")
+      .select("id", { count: "exact", head: true })
+      .in("status", OPEN_LEAD_STATUSES)
+      .lte("follow_up_at", endOfTodayIST()),
+  ]);
+  const counts = { new: 0, contacted: 0, qualified: 0, converted: 0, closed: 0, total: 0, due: 0 };
+  results.forEach((r, i) => {
+    const n = r.error ? 0 : (r.count ?? 0);
+    counts[SITE_LEAD_STATUSES[i]!] = n;
+    counts.total += n;
+  });
+  counts.due = dueRes.error ? 0 : (dueRes.count ?? 0);
+  return counts;
+}
+
+export interface LeadOwner {
+  id: string;
+  name: string;
+}
+
+/** Admins who can own a lead, for the owner picker. */
+export async function getLeadOwners(ctx?: AdminContext): Promise<LeadOwner[]> {
+  const { supabase } = ctx ?? (await getAdminContext());
+  const { data: roles } = await supabase.from("user_roles").select("user_id").in("role", ["admin", "super_admin"]);
+  const ids = Array.from(new Set((roles ?? []).map((r) => r.user_id)));
+  if (ids.length === 0) return [];
+  const { data: profiles } = await supabase.from("profiles").select("id, full_name, email").in("id", ids);
+  return (profiles ?? [])
+    .map((p) => ({ id: p.id, name: p.full_name || p.email || "Admin" }))
+    .sort((a, b) => a.name.localeCompare(b.name));
+}
+
+export async function getAdminSearchLeads(params: { page?: number; limit?: number; search?: string } = {}, ctx?: AdminContext) {
+  const { supabase } = ctx ?? (await getAdminContext());
+  const page = Math.max(1, params.page ?? 1);
+  const limit = Math.min(100, Math.max(1, params.limit ?? 20));
+  const from = (page - 1) * limit;
+  let query = supabase.from("search_leads").select("*", { count: "exact" });
+  const term = sanitizeAdminSearchTerm(params.search);
+  if (term) query = query.ilike("query", `%${term}%`);
+  const { data, count, error } = await query.order("created_at", { ascending: false }).range(from, from + limit - 1);
+  if (error) return { leads: [], total: 0, totalPages: 0 };
+  const total = count ?? 0;
+  return { leads: data ?? [], total, totalPages: Math.ceil(total / limit) };
+}
+
+// ---------------------------------------------------------------------------
+// Funnel: from first contact to delivered order, for a time window
+// ---------------------------------------------------------------------------
+
+export interface FunnelStep {
+  key: string;
+  label: string;
+  value: number;
+}
+
+export async function getAdminFunnel(days: number = 30, ctx?: AdminContext): Promise<FunnelStep[]> {
+  const { supabase } = ctx ?? (await getAdminContext());
+  const safeDays = Math.min(Math.max(days, 7), 365);
+  const since = new Date(Date.now() - safeDays * 86400 * 1000).toISOString();
+  const head = { count: "exact" as const, head: true };
+
+  const [leads, enquiries, quotesSent, accepted, orders, delivered] = await Promise.all([
+    supabase.from("site_leads").select("id", head).gte("created_at", since),
+    supabase.from("enquiries").select("id", head).gte("created_at", since),
+    supabase.from("quotations").select("id", head).gte("created_at", since).neq("status", "draft"),
+    supabase.from("quotations").select("id", head).gte("created_at", since).eq("status", "accepted"),
+    supabase.from("orders").select("id", head).gte("created_at", since).neq("status", "cancelled"),
+    supabase.from("orders").select("id", head).gte("created_at", since).in("status", ["delivered", "completed"]),
+  ]);
+  const n = (r: { count: number | null; error: unknown }) => (r.error ? 0 : (r.count ?? 0));
+
+  return [
+    { key: "leads", label: "Chat and contact leads", value: n(leads) },
+    { key: "enquiries", label: "Requirements and enquiries", value: n(enquiries) },
+    { key: "quotes", label: "Quotes sent by suppliers", value: n(quotesSent) },
+    { key: "accepted", label: "Quotes accepted", value: n(accepted) },
+    { key: "orders", label: "Orders placed", value: n(orders) },
+    { key: "delivered", label: "Orders delivered", value: n(delivered) },
+  ];
+}

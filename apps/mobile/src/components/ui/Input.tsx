@@ -1,5 +1,7 @@
 import React, { useState } from "react";
+import { Ionicons } from "@expo/vector-icons";
 import {
+  Pressable,
   StyleSheet,
   Text,
   TextInput,
@@ -31,9 +33,26 @@ export function Input({
   containerStyle,
   multiline,
   style,
+  onFocus,
+  onBlur,
+  secureTextEntry,
   ...rest
 }: InputProps) {
   const [focused, setFocused] = useState(false);
+  const [revealed, setRevealed] = useState(false);
+  // Password fields get a show / hide button unless the screen supplies its own.
+  const passwordToggle =
+    secureTextEntry && !rightAdornment ? (
+      <Pressable
+        onPress={() => setRevealed((v) => !v)}
+        hitSlop={10}
+        accessibilityRole="button"
+        accessibilityLabel={revealed ? "Hide password" : "Show password"}
+      >
+        <Ionicons name={revealed ? "eye-off-outline" : "eye-outline"} size={20} color={COLORS.textSecondary} />
+      </Pressable>
+    ) : null;
+  const right = rightAdornment ?? passwordToggle;
 
   return (
     <View style={[styles.wrapper, containerStyle]}>
@@ -57,22 +76,23 @@ export function Input({
           placeholderTextColor={COLORS.textSecondary}
           multiline={multiline}
           textAlignVertical={multiline ? "top" : "center"}
+          {...rest}
+          secureTextEntry={secureTextEntry && !revealed}
           onFocus={(e) => {
             setFocused(true);
-            rest.onFocus?.(e);
+            onFocus?.(e);
           }}
           onBlur={(e) => {
             setFocused(false);
-            rest.onBlur?.(e);
+            onBlur?.(e);
           }}
           style={[
             styles.input,
             multiline && styles.multilineInput,
             style,
           ]}
-          {...rest}
         />
-        {rightAdornment ? <View style={styles.adornment}>{rightAdornment}</View> : null}
+        {right ? <View style={styles.adornment}>{right}</View> : null}
       </View>
 
       {error ? (

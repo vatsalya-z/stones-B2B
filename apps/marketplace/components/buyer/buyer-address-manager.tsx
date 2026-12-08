@@ -10,6 +10,7 @@ import {
   setDefaultBuyerAddressAction,
   updateBuyerAddressAction,
 } from "@/features/buyer/actions";
+import { Sheet } from "@/components/ui/sheet";
 
 export interface BuyerSavedAddressRecord {
   id: string;
@@ -229,7 +230,7 @@ export function BuyerAddressManager({ initialAddresses }: BuyerAddressManagerPro
       {/* Top Banner & Action */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <p className="text-xs text-stone-500 font-medium">
+          <p className="text-sm text-stone-500">
             Saved delivery sites, head office billing records, and construction warehouse addresses.
           </p>
         </div>
@@ -293,7 +294,7 @@ export function BuyerAddressManager({ initialAddresses }: BuyerAddressManagerPro
                         {ADDRESS_TYPE_LABELS[addr.address_type] ?? "Address"}
                       </span>
                       {isDefault && (
-                        <span className="rounded-md bg-amber-600 px-2 py-0.5 text-xs font-bold text-white">
+                        <span className="rounded-md bg-brand-600 px-2 py-0.5 text-xs font-bold text-white">
                           Default
                         </span>
                       )}
@@ -309,7 +310,7 @@ export function BuyerAddressManager({ initialAddresses }: BuyerAddressManagerPro
                   )}
                 </CardHeader>
 
-                <CardBody className="py-2 text-xs text-stone-600 space-y-1">
+                <CardBody className="space-y-1 py-2 text-sm text-stone-600">
                   <p className="font-semibold text-stone-900">{addr.contact_name}</p>
                   <p className="text-stone-700">Phone: {addr.phone}</p>
                   <p className="pt-1.5 leading-relaxed text-stone-800">
@@ -370,31 +371,17 @@ export function BuyerAddressManager({ initialAddresses }: BuyerAddressManagerPro
         </div>
       )}
 
-      {/* Modal Form: Add / Edit Address */}
-      {modalOpen && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-stone-950/60 overflow-y-auto"
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="address-modal-title"
-        >
-          <div className="relative w-full max-w-2xl rounded-xl bg-white p-6 shadow-2xl my-8">
-            <div className="flex items-center justify-between border-b border-stone-100 pb-4 mb-4">
-              <h2 id="address-modal-title" className="text-lg font-bold text-stone-900">
-                {isEditing ? "Edit Delivery Address" : "Add New Delivery Address"}
-              </h2>
-              <button
-                type="button"
-                onClick={closeModal}
-                className="text-stone-400 hover:text-stone-600 rounded-lg p-1 text-sm font-bold"
-                aria-label="Close dialog"
-              >
-                ✕
-              </button>
-            </div>
-
+      <Sheet
+        open={modalOpen}
+        onClose={() => {
+          if (!isPending) closeModal();
+        }}
+        size="lg"
+        title={isEditing ? "Edit address" : "Add an address"}
+        description="Used for delivery and billing on your orders."
+      >
             {formError && (
-              <div className="mb-4 rounded-xl border border-red-200 bg-red-50 p-3 text-xs font-semibold text-red-800">
+              <div className="mb-5 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-medium text-red-700">
                 {formError}
               </div>
             )}
@@ -402,7 +389,7 @@ export function BuyerAddressManager({ initialAddresses }: BuyerAddressManagerPro
             <form onSubmit={handleSave} className="space-y-4">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label htmlFor="address-type-input" className="block text-xs font-semibold text-stone-700 mb-1">
+                  <label htmlFor="address-type-input" className="label-base">
                     Address Purpose *
                   </label>
                   <select
@@ -411,7 +398,7 @@ export function BuyerAddressManager({ initialAddresses }: BuyerAddressManagerPro
                     onChange={(e) =>
                       setFormData({ ...formData, addressType: e.target.value as AddressType })
                     }
-                    className="w-full rounded-xl border border-stone-300 bg-white px-3.5 py-2 text-xs font-medium text-stone-900 focus:border-amber-500 focus:ring-1 focus:ring-amber-500"
+                    className="input-base"
                   >
                     <option value="both">Both (Billing &amp; Delivery Site)</option>
                     <option value="shipping">Delivery / Shipping Only</option>
@@ -421,7 +408,7 @@ export function BuyerAddressManager({ initialAddresses }: BuyerAddressManagerPro
                 </div>
 
                 <div>
-                  <label htmlFor="contact-name-input" className="block text-xs font-semibold text-stone-700 mb-1">
+                  <label htmlFor="contact-name-input" className="label-base">
                     Contact Person Name *
                   </label>
                   <input
@@ -432,14 +419,14 @@ export function BuyerAddressManager({ initialAddresses }: BuyerAddressManagerPro
                     value={formData.contactName}
                     onChange={(e) => setFormData({ ...formData, contactName: e.target.value })}
                     placeholder="e.g. Ramesh Patel"
-                    className="w-full rounded-xl border border-stone-300 bg-white px-3.5 py-2 text-xs font-medium text-stone-900 focus:border-amber-500 focus:ring-1 focus:ring-amber-500"
+                    className="input-base"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label htmlFor="phone-input" className="block text-xs font-semibold text-stone-700 mb-1">
+                  <label htmlFor="phone-input" className="label-base">
                     Phone / Mobile *
                   </label>
                   <input
@@ -450,12 +437,12 @@ export function BuyerAddressManager({ initialAddresses }: BuyerAddressManagerPro
                     value={formData.phone}
                     onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                     placeholder="+91 98765 43210"
-                    className="w-full rounded-xl border border-stone-300 bg-white px-3.5 py-2 text-xs font-medium text-stone-900 focus:border-amber-500 focus:ring-1 focus:ring-amber-500"
+                    className="input-base"
                   />
                 </div>
 
                 <div>
-                  <label htmlFor="company-name-input" className="block text-xs font-semibold text-stone-700 mb-1">
+                  <label htmlFor="company-name-input" className="label-base">
                     Company / Firm Name (Optional)
                   </label>
                   <input
@@ -465,13 +452,13 @@ export function BuyerAddressManager({ initialAddresses }: BuyerAddressManagerPro
                     value={formData.companyName}
                     onChange={(e) => setFormData({ ...formData, companyName: e.target.value })}
                     placeholder="e.g. Patel Granites &amp; Builders"
-                    className="w-full rounded-xl border border-stone-300 bg-white px-3.5 py-2 text-xs font-medium text-stone-900 focus:border-amber-500 focus:ring-1 focus:ring-amber-500"
+                    className="input-base"
                   />
                 </div>
               </div>
 
               <div>
-                <label htmlFor="gstin-input" className="block text-xs font-semibold text-stone-700 mb-1">
+                <label htmlFor="gstin-input" className="label-base">
                   GSTIN (Optional, for B2B Input Tax Credit)
                 </label>
                 <input
@@ -481,12 +468,12 @@ export function BuyerAddressManager({ initialAddresses }: BuyerAddressManagerPro
                   value={formData.gstin}
                   onChange={(e) => setFormData({ ...formData, gstin: e.target.value.toUpperCase() })}
                   placeholder="e.g. 08AAAAA0000A1Z5"
-                  className="w-full rounded-xl border border-stone-300 bg-white px-3.5 py-2 text-xs font-mono font-medium text-stone-900 uppercase focus:border-amber-500 focus:ring-1 focus:ring-amber-500"
+                  className="input-base font-mono uppercase"
                 />
               </div>
 
               <div>
-                <label htmlFor="address-line1-input" className="block text-xs font-semibold text-stone-700 mb-1">
+                <label htmlFor="address-line1-input" className="label-base">
                   Address Line 1 (Plot, Building, Street) *
                 </label>
                 <input
@@ -497,12 +484,12 @@ export function BuyerAddressManager({ initialAddresses }: BuyerAddressManagerPro
                   value={formData.addressLine1}
                   onChange={(e) => setFormData({ ...formData, addressLine1: e.target.value })}
                   placeholder="Plot No. 42, RIICO Industrial Area"
-                  className="w-full rounded-xl border border-stone-300 bg-white px-3.5 py-2 text-xs font-medium text-stone-900 focus:border-amber-500 focus:ring-1 focus:ring-amber-500"
+                  className="input-base"
                 />
               </div>
 
               <div>
-                <label htmlFor="address-line2-input" className="block text-xs font-semibold text-stone-700 mb-1">
+                <label htmlFor="address-line2-input" className="label-base">
                   Address Line 2 (Area, Landmark) (Optional)
                 </label>
                 <input
@@ -512,13 +499,13 @@ export function BuyerAddressManager({ initialAddresses }: BuyerAddressManagerPro
                   value={formData.addressLine2}
                   onChange={(e) => setFormData({ ...formData, addressLine2: e.target.value })}
                   placeholder="Near Marble Mandi, Phase II"
-                  className="w-full rounded-xl border border-stone-300 bg-white px-3.5 py-2 text-xs font-medium text-stone-900 focus:border-amber-500 focus:ring-1 focus:ring-amber-500"
+                  className="input-base"
                 />
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div>
-                  <label htmlFor="city-input" className="block text-xs font-semibold text-stone-700 mb-1">
+                  <label htmlFor="city-input" className="label-base">
                     City *
                   </label>
                   <input
@@ -529,12 +516,12 @@ export function BuyerAddressManager({ initialAddresses }: BuyerAddressManagerPro
                     value={formData.city}
                     onChange={(e) => setFormData({ ...formData, city: e.target.value })}
                     placeholder="e.g. Kishangarh"
-                    className="w-full rounded-xl border border-stone-300 bg-white px-3.5 py-2 text-xs font-medium text-stone-900 focus:border-amber-500 focus:ring-1 focus:ring-amber-500"
+                    className="input-base"
                   />
                 </div>
 
                 <div>
-                  <label htmlFor="state-input" className="block text-xs font-semibold text-stone-700 mb-1">
+                  <label htmlFor="state-input" className="label-base">
                     State *
                   </label>
                   <input
@@ -545,12 +532,12 @@ export function BuyerAddressManager({ initialAddresses }: BuyerAddressManagerPro
                     value={formData.state}
                     onChange={(e) => setFormData({ ...formData, state: e.target.value })}
                     placeholder="e.g. Rajasthan"
-                    className="w-full rounded-xl border border-stone-300 bg-white px-3.5 py-2 text-xs font-medium text-stone-900 focus:border-amber-500 focus:ring-1 focus:ring-amber-500"
+                    className="input-base"
                   />
                 </div>
 
                 <div>
-                  <label htmlFor="pincode-input" className="block text-xs font-semibold text-stone-700 mb-1">
+                  <label htmlFor="pincode-input" className="label-base">
                     PIN Code (6 digits) *
                   </label>
                   <input
@@ -561,7 +548,7 @@ export function BuyerAddressManager({ initialAddresses }: BuyerAddressManagerPro
                     value={formData.pincode}
                     onChange={(e) => setFormData({ ...formData, pincode: e.target.value.trim() })}
                     placeholder="e.g. 305801"
-                    className="w-full rounded-xl border border-stone-300 bg-white px-3.5 py-2 text-xs font-medium text-stone-900 focus:border-amber-500 focus:ring-1 focus:ring-amber-500"
+                    className="input-base"
                   />
                 </div>
               </div>
@@ -572,10 +559,10 @@ export function BuyerAddressManager({ initialAddresses }: BuyerAddressManagerPro
                   id="is-default-checkbox"
                   checked={formData.isDefault}
                   onChange={(e) => setFormData({ ...formData, isDefault: e.target.checked })}
-                  className="h-4 w-4 rounded border-stone-300 text-amber-600 focus:ring-amber-500"
+                  className="h-4 w-4 rounded border-stone-300 text-brand-600 focus:ring-brand-500"
                 />
-                <label htmlFor="is-default-checkbox" className="text-xs font-medium text-stone-700">
-                  Set as default procurement delivery and billing address
+                <label htmlFor="is-default-checkbox" className="text-sm text-stone-700">
+                  Make this my default address
                 </label>
               </div>
 
@@ -584,13 +571,11 @@ export function BuyerAddressManager({ initialAddresses }: BuyerAddressManagerPro
                   Cancel
                 </Button>
                 <Button type="submit" variant="primary" disabled={isPending}>
-                  {isPending ? "Saving..." : isEditing ? "Update Address" : "Save Address"}
+                  {isPending ? "Saving…" : isEditing ? "Save changes" : "Save address"}
                 </Button>
               </div>
             </form>
-          </div>
-        </div>
-      )}
+      </Sheet>
     </div>
   );
 }

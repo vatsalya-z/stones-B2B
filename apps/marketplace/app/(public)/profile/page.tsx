@@ -73,7 +73,7 @@ export default async function ProfilePage() {
                   <h1 className="text-xl sm:text-2xl font-bold text-stone-900 tracking-tight">
                     {displayName}
                   </h1>
-                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-2xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
                     <ShieldCheck className="w-3.5 h-3.5" />
                     Verified Buyer
                   </span>
@@ -161,7 +161,7 @@ export default async function ProfilePage() {
                         <p className="text-sm font-bold text-stone-900">
                           {lead.query}
                         </p>
-                        <div className="flex items-center gap-2 text-[11px] text-stone-400 mt-0.5">
+                        <div className="flex items-center gap-2 text-2xs text-stone-400 mt-0.5">
                           <Calendar className="w-3 h-3" />
                           <span>
                             {new Date(lead.created_at).toLocaleDateString("en-IN", {

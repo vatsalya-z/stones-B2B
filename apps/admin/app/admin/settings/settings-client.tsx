@@ -123,7 +123,7 @@ export function SettingsClient({
   return (
     <div className="space-y-6">
       {/* Tab Switcher */}
-      <div className="flex border-b border-stone-800">
+      <div className="flex border-b border-stone-200">
         {tabs.map((tab) => (
           <button
             key={tab.id}
@@ -134,8 +134,8 @@ export function SettingsClient({
             }}
             className={`px-4 py-2.5 text-xs font-semibold transition-colors border-b-2 -mb-px ${
               activeTab === tab.id
-                ? "border-amber-500 text-amber-400"
-                : "border-transparent text-stone-400 hover:text-stone-200"
+                ? "border-amber-500 text-amber-700"
+                : "border-transparent text-stone-500 hover:text-stone-800"
             }`}
           >
             {tab.label}
@@ -147,8 +147,8 @@ export function SettingsClient({
         <div
           className={`rounded-lg border p-3 text-xs ${
             feedback.type === "success"
-              ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-300"
-              : "border-red-500/30 bg-red-500/10 text-red-300"
+              ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-700"
+              : "border-red-500/30 bg-red-500/10 text-red-700"
           }`}
         >
           {feedback.text}
@@ -157,42 +157,42 @@ export function SettingsClient({
 
       {/* Tab 1: Marketplace */}
       {activeTab === "marketplace" && (
-        <div className="rounded-xl border border-stone-800 bg-stone-900/60 p-6 space-y-4 max-w-2xl">
-          <h2 className="text-sm font-semibold text-white">General</h2>
+        <div className="rounded-xl border border-stone-200 bg-white p-6 space-y-4 max-w-2xl">
+          <h2 className="text-sm font-semibold text-stone-900">General</h2>
           <div>
-            <label className="block text-xs font-medium text-stone-300">Platform Brand Name</label>
+            <label className="block text-xs font-medium text-stone-700">Platform Brand Name</label>
             <input
               type="text"
               value={marketplace.name}
               onChange={(e) => setMarketplace({ ...marketplace, name: e.target.value })}
-              className="mt-1.5 w-full rounded-lg border border-stone-700 bg-stone-950 p-2.5 text-xs text-stone-200 focus:border-amber-500 focus:outline-none"
+              className="mt-1.5 w-full rounded-lg border border-stone-300 bg-stone-50 p-2.5 text-xs text-stone-800 focus:border-amber-500 focus:outline-none"
             />
           </div>
           <div>
-            <label className="block text-xs font-medium text-stone-300">Brand Tagline</label>
+            <label className="block text-xs font-medium text-stone-700">Brand Tagline</label>
             <input
               type="text"
               value={marketplace.tagline}
               onChange={(e) => setMarketplace({ ...marketplace, tagline: e.target.value })}
-              className="mt-1.5 w-full rounded-lg border border-stone-700 bg-stone-950 p-2.5 text-xs text-stone-200 focus:border-amber-500 focus:outline-none"
+              className="mt-1.5 w-full rounded-lg border border-stone-300 bg-stone-50 p-2.5 text-xs text-stone-800 focus:border-amber-500 focus:outline-none"
             />
           </div>
           <div>
-            <label className="block text-xs font-medium text-stone-300">Default Currency</label>
+            <label className="block text-xs font-medium text-stone-700">Default Currency</label>
             <input
               type="text"
               value={marketplace.default_currency}
               onChange={(e) => setMarketplace({ ...marketplace, default_currency: e.target.value })}
-              className="mt-1.5 w-full rounded-lg border border-stone-700 bg-stone-950 p-2.5 text-xs font-mono text-stone-200 focus:border-amber-500 focus:outline-none"
+              className="mt-1.5 w-full rounded-lg border border-stone-300 bg-stone-50 p-2.5 text-xs font-mono text-stone-800 focus:border-amber-500 focus:outline-none"
             />
           </div>
           <div>
-            <label className="block text-xs font-medium text-stone-300">Support Hours</label>
+            <label className="block text-xs font-medium text-stone-700">Support Hours</label>
             <input
               type="text"
               value={marketplace.support_hours}
               onChange={(e) => setMarketplace({ ...marketplace, support_hours: e.target.value })}
-              className="mt-1.5 w-full rounded-lg border border-stone-700 bg-stone-950 p-2.5 text-xs text-stone-200 focus:border-amber-500 focus:outline-none"
+              className="mt-1.5 w-full rounded-lg border border-stone-300 bg-stone-50 p-2.5 text-xs text-stone-800 focus:border-amber-500 focus:outline-none"
             />
           </div>
           <div className="pt-2 flex justify-end">
@@ -210,42 +210,42 @@ export function SettingsClient({
 
       {/* Tab 2: Contact */}
       {activeTab === "contact" && (
-        <div className="rounded-xl border border-stone-800 bg-stone-900/60 p-6 space-y-4 max-w-2xl">
-          <h2 className="text-sm font-semibold text-white">Contact details</h2>
+        <div className="rounded-xl border border-stone-200 bg-white p-6 space-y-4 max-w-2xl">
+          <h2 className="text-sm font-semibold text-stone-900">Contact details</h2>
           <div>
-            <label className="block text-xs font-medium text-stone-300">Support Email</label>
+            <label className="block text-xs font-medium text-stone-700">Support Email</label>
             <input
               type="email"
               value={contact.email}
               onChange={(e) => setContact({ ...contact, email: e.target.value })}
-              className="mt-1.5 w-full rounded-lg border border-stone-700 bg-stone-950 p-2.5 text-xs font-mono text-stone-200 focus:border-amber-500 focus:outline-none"
+              className="mt-1.5 w-full rounded-lg border border-stone-300 bg-stone-50 p-2.5 text-xs font-mono text-stone-800 focus:border-amber-500 focus:outline-none"
             />
           </div>
           <div>
-            <label className="block text-xs font-medium text-stone-300">Telephone / Support Line</label>
+            <label className="block text-xs font-medium text-stone-700">Telephone / Support Line</label>
             <input
               type="text"
               value={contact.phone}
               onChange={(e) => setContact({ ...contact, phone: e.target.value })}
-              className="mt-1.5 w-full rounded-lg border border-stone-700 bg-stone-950 p-2.5 text-xs font-mono text-stone-200 focus:border-amber-500 focus:outline-none"
+              className="mt-1.5 w-full rounded-lg border border-stone-300 bg-stone-50 p-2.5 text-xs font-mono text-stone-800 focus:border-amber-500 focus:outline-none"
             />
           </div>
           <div>
-            <label className="block text-xs font-medium text-stone-300">WhatsApp Business Number</label>
+            <label className="block text-xs font-medium text-stone-700">WhatsApp Business Number</label>
             <input
               type="text"
               value={contact.whatsapp}
               onChange={(e) => setContact({ ...contact, whatsapp: e.target.value })}
-              className="mt-1.5 w-full rounded-lg border border-stone-700 bg-stone-950 p-2.5 text-xs font-mono text-stone-200 focus:border-amber-500 focus:outline-none"
+              className="mt-1.5 w-full rounded-lg border border-stone-300 bg-stone-50 p-2.5 text-xs font-mono text-stone-800 focus:border-amber-500 focus:outline-none"
             />
           </div>
           <div>
-            <label className="block text-xs font-medium text-stone-300">Registered address</label>
+            <label className="block text-xs font-medium text-stone-700">Registered address</label>
             <textarea
               rows={2}
               value={contact.address}
               onChange={(e) => setContact({ ...contact, address: e.target.value })}
-              className="mt-1.5 w-full rounded-lg border border-stone-700 bg-stone-950 p-2.5 text-xs text-stone-200 focus:border-amber-500 focus:outline-none"
+              className="mt-1.5 w-full rounded-lg border border-stone-300 bg-stone-50 p-2.5 text-xs text-stone-800 focus:border-amber-500 focus:outline-none"
             />
           </div>
           <div className="pt-2 flex justify-end">
@@ -263,61 +263,61 @@ export function SettingsClient({
 
       {/* Tab 3: Homepage & Banner */}
       {activeTab === "homepage" && (
-        <div className="rounded-xl border border-stone-800 bg-stone-900/60 p-6 space-y-4 max-w-2xl">
-          <h2 className="text-sm font-semibold text-white">Site notice banner</h2>
+        <div className="rounded-xl border border-stone-200 bg-white p-6 space-y-4 max-w-2xl">
+          <h2 className="text-sm font-semibold text-stone-900">Site notice banner</h2>
           <div>
-            <label className="block text-xs font-medium text-stone-300">Hero Section Main Headline</label>
+            <label className="block text-xs font-medium text-stone-700">Hero Section Main Headline</label>
             <input
               type="text"
               value={homepage.hero_headline}
               onChange={(e) => setHomepage({ ...homepage, hero_headline: e.target.value })}
               placeholder="e.g. Premium Natural Stone Direct From Certified Quarries"
-              className="mt-1.5 w-full rounded-lg border border-stone-700 bg-stone-950 p-2.5 text-xs text-stone-200 focus:border-amber-500 focus:outline-none"
+              className="mt-1.5 w-full rounded-lg border border-stone-300 bg-stone-50 p-2.5 text-xs text-stone-800 focus:border-amber-500 focus:outline-none"
             />
           </div>
           <div>
-            <label className="block text-xs font-medium text-stone-300">Hero Subheadline</label>
+            <label className="block text-xs font-medium text-stone-700">Hero Subheadline</label>
             <input
               type="text"
               value={homepage.hero_subheadline}
               onChange={(e) => setHomepage({ ...homepage, hero_subheadline: e.target.value })}
               placeholder="e.g. Connecting architects and contractors directly with stone manufacturers"
-              className="mt-1.5 w-full rounded-lg border border-stone-700 bg-stone-950 p-2.5 text-xs text-stone-200 focus:border-amber-500 focus:outline-none"
+              className="mt-1.5 w-full rounded-lg border border-stone-300 bg-stone-50 p-2.5 text-xs text-stone-800 focus:border-amber-500 focus:outline-none"
             />
           </div>
 
-          <div className="pt-2 border-t border-stone-800">
+          <div className="pt-2 border-t border-stone-200">
             <label className="flex items-center gap-2 cursor-pointer">
               <input
                 type="checkbox"
                 checked={homepage.banner_enabled}
                 onChange={(e) => setHomepage({ ...homepage, banner_enabled: e.target.checked })}
-                className="h-4 w-4 rounded border-stone-700 bg-stone-950 text-amber-500 focus:ring-amber-500"
+                className="h-4 w-4 rounded border-stone-300 bg-stone-50 text-amber-500 focus:ring-amber-500"
               />
-              <span className="text-xs font-medium text-stone-200">
+              <span className="text-xs font-medium text-stone-800">
                 Enable Announcement Banner across Marketplace
               </span>
             </label>
           </div>
 
           <div>
-            <label className="block text-xs font-medium text-stone-300">Banner Notice Text</label>
+            <label className="block text-xs font-medium text-stone-700">Banner Notice Text</label>
             <input
               type="text"
               value={homepage.banner_text}
               onChange={(e) => setHomepage({ ...homepage, banner_text: e.target.value })}
               placeholder="e.g. Annual Marble & Granite Expo 2026 Registration Now Open"
-              className="mt-1.5 w-full rounded-lg border border-stone-700 bg-stone-950 p-2.5 text-xs text-stone-200 focus:border-amber-500 focus:outline-none"
+              className="mt-1.5 w-full rounded-lg border border-stone-300 bg-stone-50 p-2.5 text-xs text-stone-800 focus:border-amber-500 focus:outline-none"
             />
           </div>
           <div>
-            <label className="block text-xs font-medium text-stone-300">Banner Action Link</label>
+            <label className="block text-xs font-medium text-stone-700">Banner Action Link</label>
             <input
               type="text"
               value={homepage.banner_link}
               onChange={(e) => setHomepage({ ...homepage, banner_link: e.target.value })}
               placeholder="/categories or https://..."
-              className="mt-1.5 w-full rounded-lg border border-stone-700 bg-stone-950 p-2.5 text-xs font-mono text-stone-200 focus:border-amber-500 focus:outline-none"
+              className="mt-1.5 w-full rounded-lg border border-stone-300 bg-stone-50 p-2.5 text-xs font-mono text-stone-800 focus:border-amber-500 focus:outline-none"
             />
           </div>
           <div className="pt-2 flex justify-end">
@@ -335,36 +335,36 @@ export function SettingsClient({
 
       {/* Tab 4: SEO */}
       {activeTab === "seo" && (
-        <div className="rounded-xl border border-stone-800 bg-stone-900/60 p-6 space-y-4 max-w-2xl">
-          <h2 className="text-sm font-semibold text-white">Default SEO and sharing tags</h2>
+        <div className="rounded-xl border border-stone-200 bg-white p-6 space-y-4 max-w-2xl">
+          <h2 className="text-sm font-semibold text-stone-900">Default SEO and sharing tags</h2>
           <div>
-            <label className="block text-xs font-medium text-stone-300">Default Meta Title</label>
+            <label className="block text-xs font-medium text-stone-700">Default Meta Title</label>
             <input
               type="text"
               value={seo.default_title}
               onChange={(e) => setSeo({ ...seo, default_title: e.target.value })}
               placeholder="StonesDekho — India's Natural Stone Marketplace"
-              className="mt-1.5 w-full rounded-lg border border-stone-700 bg-stone-950 p-2.5 text-xs text-stone-200 focus:border-amber-500 focus:outline-none"
+              className="mt-1.5 w-full rounded-lg border border-stone-300 bg-stone-50 p-2.5 text-xs text-stone-800 focus:border-amber-500 focus:outline-none"
             />
           </div>
           <div>
-            <label className="block text-xs font-medium text-stone-300">Default Meta Description</label>
+            <label className="block text-xs font-medium text-stone-700">Default Meta Description</label>
             <textarea
               rows={3}
               value={seo.default_description}
               onChange={(e) => setSeo({ ...seo, default_description: e.target.value })}
               placeholder="B2B platform connecting architects, builders, and quarry owners for Makrana marble, granites, and sandstones."
-              className="mt-1.5 w-full rounded-lg border border-stone-700 bg-stone-950 p-2.5 text-xs text-stone-200 focus:border-amber-500 focus:outline-none"
+              className="mt-1.5 w-full rounded-lg border border-stone-300 bg-stone-50 p-2.5 text-xs text-stone-800 focus:border-amber-500 focus:outline-none"
             />
           </div>
           <div>
-            <label className="block text-xs font-medium text-stone-300">Default Open Graph Image URL</label>
+            <label className="block text-xs font-medium text-stone-700">Default Open Graph Image URL</label>
             <input
               type="url"
               value={seo.default_og_image}
               onChange={(e) => setSeo({ ...seo, default_og_image: e.target.value })}
               placeholder="https://.../og-banner.jpg"
-              className="mt-1.5 w-full rounded-lg border border-stone-700 bg-stone-950 p-2.5 text-xs font-mono text-stone-200 focus:border-amber-500 focus:outline-none"
+              className="mt-1.5 w-full rounded-lg border border-stone-300 bg-stone-50 p-2.5 text-xs font-mono text-stone-800 focus:border-amber-500 focus:outline-none"
             />
           </div>
           <div className="pt-2 flex justify-end">

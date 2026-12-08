@@ -31,13 +31,13 @@ export default async function AdminBuyersPage({ searchParams }: BuyersPageProps)
     <div className="space-y-6">
       <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-white">Buyers</h1>
-          <p className="mt-1 text-xs text-stone-400">
+          <h1 className="text-2xl font-bold text-stone-900">Buyers</h1>
+          <p className="mt-1 text-xs text-stone-500">
             Monitor registered buyers, architectural contractors, company details & account states.
           </p>
         </div>
-        <div className="text-xs text-stone-400 font-mono">
-          Total Buyers: <span className="text-white font-bold">{total}</span>
+        <div className="text-xs text-stone-500 font-mono">
+          Total Buyers: <span className="text-stone-900 font-bold">{total}</span>
         </div>
       </div>
 
@@ -57,10 +57,10 @@ export default async function AdminBuyersPage({ searchParams }: BuyersPageProps)
         ]}
       />
 
-      <div className="overflow-hidden rounded-xl border border-stone-800 bg-stone-900/60">
+      <div className="overflow-hidden rounded-xl border border-stone-200 bg-white">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
-            <thead className="border-b border-stone-800 bg-stone-950/60 text-xs text-stone-400">
+            <thead className="border-b border-stone-200 bg-stone-50 text-xs text-stone-500">
               <tr>
                 <th className="py-3.5 px-4 font-semibold">Buyer Name</th>
                 <th className="py-3.5 px-4 font-semibold">Company / Firm</th>
@@ -70,7 +70,7 @@ export default async function AdminBuyersPage({ searchParams }: BuyersPageProps)
                 <th className="py-3.5 px-4 font-semibold text-right">Action</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-stone-800 text-stone-300">
+            <tbody className="divide-y divide-stone-100 text-stone-700">
               {buyers.length === 0 ? (
                 <tr>
                   <td colSpan={6} className="py-8 text-center text-xs text-stone-500">
@@ -79,9 +79,9 @@ export default async function AdminBuyersPage({ searchParams }: BuyersPageProps)
                 </tr>
               ) : (
                 buyers.map((b) => (
-                  <tr key={b.id} className="hover:bg-stone-800/40 transition-colors">
-                    <td className="py-3.5 px-4 font-medium text-white">{b.full_name || "Anonymous Buyer"}</td>
-                    <td className="py-3.5 px-4 text-stone-300">
+                  <tr key={b.id} className="hover:bg-stone-100 transition-colors">
+                    <td className="py-3.5 px-4 font-medium text-stone-900">{b.full_name || "Anonymous Buyer"}</td>
+                    <td className="py-3.5 px-4 text-stone-700">
                       {b.city ? `${b.city}, ${b.state || "India"}` : "Individual"}
                     </td>
                     <td className="py-3.5 px-4 font-mono text-xs">
@@ -91,13 +91,13 @@ export default async function AdminBuyersPage({ searchParams }: BuyersPageProps)
                     <td className="py-3.5 px-4">
                       <AccountStatusBadge status={b.account_status} />
                     </td>
-                    <td className="py-3.5 px-4 text-stone-400 font-mono text-xs">
+                    <td className="py-3.5 px-4 text-stone-500 font-mono text-xs">
                       {new Date(b.created_at).toLocaleDateString("en-IN")}
                     </td>
                     <td className="py-3.5 px-4 text-right">
                       <Link
                         href={`/admin/buyers/${b.id}`}
-                        className="inline-flex items-center rounded-lg border border-stone-700 bg-stone-800 px-3 py-1 text-xs font-medium text-stone-200 hover:border-amber-500/50 hover:bg-stone-700 hover:text-white transition-colors"
+                        className="inline-flex items-center rounded-lg border border-stone-300 bg-stone-100 px-3 py-1 text-xs font-medium text-stone-800 hover:border-amber-500/50 hover:bg-stone-200 hover:text-stone-900 transition-colors"
                       >
                         Inspect Buyer →
                       </Link>

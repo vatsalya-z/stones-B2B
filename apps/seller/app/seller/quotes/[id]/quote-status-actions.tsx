@@ -58,7 +58,7 @@ export function QuoteStatusActions({
           type="button"
           disabled={isPending}
           onClick={handleRevise}
-          className="btn-primary !px-3.5 !py-2 !text-xs"
+          className="btn-primary btn-sm"
         >
           {isPending ? "Preparing…" : "Issue Revised Quotation"}
         </button>
