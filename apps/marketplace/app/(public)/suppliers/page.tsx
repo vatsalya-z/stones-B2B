@@ -63,20 +63,20 @@ export default async function SuppliersPage({ searchParams }: SuppliersPageProps
       {
         "@type": "ItemList",
         name: "Natural stone suppliers in India",
-        url: "https://stonesdekho.com/suppliers",
+        url: "https://www.stonesdekho.com/suppliers",
         numberOfItems: sellers.length,
         itemListElement: sellers.map((s, idx) => ({
           "@type": "ListItem",
           position: idx + 1,
           name: s.businessName,
-          url: `https://stonesdekho.com/suppliers/${s.slug}`,
+          url: `https://www.stonesdekho.com/suppliers/${s.slug}`,
         })),
       },
       {
         "@type": "BreadcrumbList",
         itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Home", item: "https://stonesdekho.com" },
-          { "@type": "ListItem", position: 2, name: "Suppliers", item: "https://stonesdekho.com/suppliers" },
+          { "@type": "ListItem", position: 1, name: "Home", item: "https://www.stonesdekho.com" },
+          { "@type": "ListItem", position: 2, name: "Suppliers", item: "https://www.stonesdekho.com/suppliers" },
         ],
       },
     ],

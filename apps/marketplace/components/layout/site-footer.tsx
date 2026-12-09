@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { BrandLogo } from "@stone/ui";
-import { getPortalUrl } from "@stone/utils";
+import { getPortalUrl, BRAND_COPY } from "@stone/utils";
 import { MAIN_STONE_CATEGORIES, STONE_HUBS_INDIA } from "@/lib/stone-catalogue";
 import { FacetLines } from "@/components/brand/decor";
 
@@ -101,11 +101,10 @@ export function SiteFooter() {
       <div className="container-wide grid gap-8 py-10 sm:py-14 lg:grid-cols-[minmax(0,1.4fr)_repeat(4,minmax(0,1fr))] lg:gap-10 lg:py-16">
         <div className="max-w-sm">
           <Link href="/" aria-label="StonesDekho home" className="inline-flex">
-            <BrandLogo inverted markSize={38} />
+            <BrandLogo inverted markSize={38} subtitle={BRAND_COPY.tagline} />
           </Link>
-          <p className="mt-5 text-sm leading-relaxed text-brand-100/70">
-            Natural stone from Indian quarries, processors and exporters — in one place.
-          </p>
+          <p className="mt-5 text-sm leading-relaxed text-brand-100/70">{BRAND_COPY.description}</p>
+          <p className="mt-3 text-xs font-semibold uppercase tracking-[0.18em] text-sand-300">{BRAND_COPY.motto}</p>
           <a
             href="mailto:trade@stonesdekho.com"
             className="mt-5 inline-flex items-center rounded-full border border-white/15 px-4 py-2 text-sm font-medium text-sand-300 transition-colors hover:border-sand-300 hover:text-sand-200"

@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Badge, Card, CardBody, CardHeader, VerifiedBadge } from "@stone/ui";
-import { slugify } from "@stone/utils";
+import { slugify, getPortalUrl } from "@stone/utils";
 import type { BusinessType } from "@stone/types";
 import { BrandMediaUploader } from "@/components/seller/brand-media-uploader";
 import { saveStoreSettingsAction } from "@/features/seller/actions";
@@ -162,7 +162,7 @@ export function StoreSettingsForm({ seller, categoryNames }: StoreSettingsFormPr
 
             {isVerified ? (
               <Link
-                href={`/suppliers/${slug}`}
+                href={getPortalUrl("marketplace", `/suppliers/${slug}`)}
                 className="btn-secondary btn-sm self-start sm:self-auto"
               >
                 Open Public Storefront ↗

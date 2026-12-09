@@ -14,6 +14,7 @@ import {
   getSellerProducts,
 } from "@/features/seller/queries";
 import { StoreSettingsForm } from "./store-settings-form";
+import { getPortalUrl } from "@stone/utils";
 
 export const metadata: Metadata = {
   title: "Store Settings",
@@ -86,7 +87,9 @@ export default async function SellerStorePage() {
                 <p>
                   ✓ Your storefront is <strong>Live</strong> in the Supplier Directory at{" "}
                   <Link
-                    href={`/suppliers/${seller.slug}`}
+                    href={getPortalUrl("marketplace", `/suppliers/${seller.slug}`)}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="font-semibold text-amber-700 hover:underline"
                   >
                     /suppliers/{seller.slug}

@@ -24,9 +24,9 @@ export default function ContactPage() {
   const localBusinessSchema = {
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
-    "@id": "https://stonesdekho.com/#localbusiness",
+    "@id": "https://www.stonesdekho.com/#localbusiness",
     name: "StonesDekho",
-    url: "https://stonesdekho.com/contact",
+    url: "https://www.stonesdekho.com/contact",
     email: "trade@stonesdekho.com",
     address: {
       "@type": "PostalAddress",
@@ -36,7 +36,7 @@ export default function ContactPage() {
       postalCode: "302022",
       addressCountry: "IN",
     },
-    parentOrganization: { "@id": "https://stonesdekho.com/#organization" },
+    parentOrganization: { "@id": "https://www.stonesdekho.com/#organization" },
   };
 
   return (

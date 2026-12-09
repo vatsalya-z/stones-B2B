@@ -5,6 +5,7 @@ import { getAdminProductDetail } from "@/features/admin/queries";
 import { ProductModerationBadge } from "@/components/admin/status-badges";
 import { ProductActionsPanel } from "./product-actions-panel";
 import { ProductModerationGallery } from "./product-moderation-gallery";
+import { getPortalUrl } from "@stone/utils";
 
 export const dynamic = "force-dynamic";
 
@@ -50,7 +51,8 @@ export default async function AdminProductDetailPage({ params }: ProductDetailPa
 
           {product.moderation_status === "approved" && (
             <Link
-              href={`/products/${product.slug}`}
+              href={getPortalUrl("marketplace", `/products/${product.slug}`)}
+              rel="noopener noreferrer"
               target="_blank"
               className="inline-flex items-center gap-1.5 rounded-lg border border-stone-300 bg-white px-3 py-1.5 text-xs font-medium text-stone-800 hover:text-amber-700"
             >

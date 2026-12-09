@@ -265,10 +265,10 @@ export default async function VarietyDetailPage({ params }: VarietyPageProps) {
             "@context": "https://schema.org",
             "@type": "BreadcrumbList",
             itemListElement: [
-              { "@type": "ListItem", position: 1, name: "Home", item: "https://stonesdekho.com" },
-              { "@type": "ListItem", position: 2, name: "Categories", item: "https://stonesdekho.com/categories" },
-              { "@type": "ListItem", position: 3, name: parent.name, item: `https://stonesdekho.com/categories/${parent.slug}` },
-              { "@type": "ListItem", position: 4, name: child.name, item: `https://stonesdekho.com/categories/${parent.slug}/${child.slug}` },
+              { "@type": "ListItem", position: 1, name: "Home", item: "https://www.stonesdekho.com" },
+              { "@type": "ListItem", position: 2, name: "Categories", item: "https://www.stonesdekho.com/categories" },
+              { "@type": "ListItem", position: 3, name: parent.name, item: `https://www.stonesdekho.com/categories/${parent.slug}` },
+              { "@type": "ListItem", position: 4, name: child.name, item: `https://www.stonesdekho.com/categories/${parent.slug}/${child.slug}` },
             ],
           }),
         }}

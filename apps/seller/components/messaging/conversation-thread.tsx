@@ -6,7 +6,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Badge, Card, VerifiedBadge, cn } from "@stone/ui";
 import { MAX_CHAT_ATTACHMENT_BYTES, type ChatAttachmentMime } from "@stone/types";
-import { formatMoney } from "@stone/utils";
+import { formatMoney, getPortalUrl } from "@stone/utils";
 import {
   loadOlderMessagesAction,
   markConversationReadAction,
@@ -422,7 +422,7 @@ export function ConversationThread({ initialData }: ConversationThreadProps) {
                 <div className="flex flex-wrap items-center gap-2">
                   {conversation.counterparty.slug ? (
                     <Link
-                      href={`/suppliers/${conversation.counterparty.slug}`}
+                      href={getPortalUrl("marketplace", `/suppliers/${conversation.counterparty.slug}`)}
                       className="truncate text-sm font-bold text-stone-950 hover:text-amber-700 hover:underline"
                     >
                       {conversation.counterparty.displayName}
@@ -494,7 +494,7 @@ export function ConversationThread({ initialData }: ConversationThreadProps) {
             <div className="flex flex-wrap items-center gap-3">
               {conversation.product && (
                 <Link
-                  href={`/products/${conversation.product.slug}`}
+                  href={getPortalUrl("marketplace", `/products/${conversation.product.slug}`)}
                   className="inline-flex items-center gap-2 rounded-lg border border-stone-200 bg-white px-2.5 py-1.5 font-medium text-stone-800 hover:border-amber-400"
                 >
                   <span className="relative h-6 w-6 overflow-hidden rounded bg-stone-100">

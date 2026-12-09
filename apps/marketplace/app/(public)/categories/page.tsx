@@ -47,8 +47,8 @@ export default async function CategoriesPage({ searchParams }: CategoriesPagePro
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Home", item: "https://stonesdekho.com" },
-      { "@type": "ListItem", position: 2, name: "Categories", item: "https://stonesdekho.com/categories" },
+      { "@type": "ListItem", position: 1, name: "Home", item: "https://www.stonesdekho.com" },
+      { "@type": "ListItem", position: 2, name: "Categories", item: "https://www.stonesdekho.com/categories" },
     ],
   };
 

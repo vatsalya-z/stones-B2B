@@ -18,17 +18,62 @@
     "EXPO_PUBLIC_SUPABASE_URL",
     "EXPO_PUBLIC_SUPABASE_ANON_KEY",
     "EXPO_PUBLIC_SITE_URL",
-    "EXPO_PUBLIC_WHATSAPP_NUMBER"
+    "EXPO_PUBLIC_WHATSAPP_NUMBER",
+    "CRON_SECRET",
+    "INDEXNOW_API_KEY",
+    "INDEXNOW_ADMIN_SECRET"
   ],
   "tasks": {
     "build": {
-      "dependsOn": ["^build"],
-      "inputs": ["$TURBO_DEFAULT$", ".env*"],
-      "outputs": [".next/**", "!.next/cache/**", "dist/**"]
+      "dependsOn": [
+        "^build"
+      ],
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        ".env*"
+      ],
+      "outputs": [
+        ".next/**",
+        "!.next/cache/**",
+        "dist/**"
+      ]
     },
-    "lint": { "dependsOn": ["^lint"] },
-    "typecheck": { "dependsOn": ["^typecheck"] },
-    "test": { "dependsOn": ["^build"], "outputs": ["coverage/**"] },
-    "dev": { "cache": false, "persistent": true }
+    "lint": {
+      "dependsOn": [
+        "^lint"
+      ]
+    },
+    "typecheck": {
+      "dependsOn": [
+        "^typecheck"
+      ]
+    },
+    "test": {
+      "dependsOn": [
+        "^build"
+      ],
+      "outputs": [
+        "coverage/**"
+      ]
+    },
+    "dev": {
+      "cache": false,
+      "persistent": true
+    },
+    "@stone/utils#test": {
+      "dependsOn": [
+        "^build"
+      ],
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "$TURBO_ROOT$/packages/ui/tailwind-preset.mjs",
+        "$TURBO_ROOT$/packages/ui/src/brand.tsx",
+        "$TURBO_ROOT$/apps/*/styles/globals.css",
+        "$TURBO_ROOT$/apps/*/tailwind.config.*",
+        "$TURBO_ROOT$/apps/marketplace/app/layout.tsx",
+        "$TURBO_ROOT$/apps/marketplace/components/ui/sheet.tsx"
+      ],
+      "outputs": []
+    }
   }
 }

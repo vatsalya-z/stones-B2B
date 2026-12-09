@@ -1,44 +1,62 @@
 import { NextResponse } from "next/server";
+import { BRAND_COPY, getPortalUrl } from "@stone/utils";
 import { getActiveCategories, ALL_PRODUCT_FORMS } from "@/lib/db";
+import { STONE_HUBS_INDIA } from "@/lib/stone-catalogue";
 import { BUSINESS_INFO, getSiteUrl } from "@/lib/seo/constants";
 
 export const revalidate = 3600;
 
+/**
+ * llms.txt (https://llmstxt.org): a short, factual guide to the site for AI
+ * assistants and AI search. Keep every line true for the live product;
+ * wording comes from BRAND_COPY in @stone/utils.
+ */
 export async function GET() {
   const base = getSiteUrl();
-  const categories = await getActiveCategories(null).catch(() => []);
+  const categories = (await getActiveCategories(null).catch(() => [])).filter((c) => !c.parent_id);
 
   const lines: string[] = [
-    `# ${BUSINESS_INFO.name}`,
+    `# ${BRAND_COPY.name}`,
     "",
-    `> India's B2B natural stone procurement marketplace connecting global architects, contractors, builders, and importers directly with verified Indian quarries, gangsaw processors, and stone exporters.`,
+    `> ${BRAND_COPY.tagline}. ${BRAND_COPY.description}`,
     "",
-    `StonesDekho operates on a direct-quarry RFQ model without public retail price lists. Buyers submit project specifications and Bills of Quantities (BOQ) to receive custom factory quotations.`,
+    BRAND_COPY.longDescription,
     "",
-    `## Core Marketplace URLs`,
-    `- [Home & Live Catalogue](${base}): Search and filter verified natural stone slabs, tiles, blocks, and carved articles.`,
-    `- [Stone Categories Directory](${base}/categories): Browse all 10 geological stone families and their regional Indian and imported varieties.`,
-    `- [All Products Directory](${base}/products): Filter architectural stone inventory by material, colour, finish, origin, thickness, and stock status.`,
-    `- [Verified Suppliers Directory](${base}/suppliers): GST-verified Indian quarry owners, factories, and export houses.`,
-    `- [How Procurement Works](${base}/how-it-works): 4-step B2B procurement workflow, sampling, BOQ quotations, and container loading.`,
-    `- [Request a Bulk Quote](${base}/request-quote): Submit direct B2B RFQs to verified quarries.`,
-    `- [About StonesDekho](${base}/about): Platform mission, verification standards, and trade operations.`,
-    `- [Contact](${base}/contact): ${BUSINESS_INFO.streetAddress}, ${BUSINESS_INFO.city}, ${BUSINESS_INFO.region} ${BUSINESS_INFO.postalCode}, India (${BUSINESS_INFO.email}).`,
+    "## Key facts",
+    `- Website: ${base}`,
+    `- What it is: an online B2B marketplace for natural stone from India (marble, granite, sandstone, limestone, slate, quartzite, onyx and more).`,
+    "- How buying works: search listings, post one requirement, receive quotes from suppliers, then agree price, samples and delivery directly with the supplier.",
+    "- Payments: StonesDekho does not collect payment; buyer and supplier settle directly.",
+    "- Suppliers: Indian stone suppliers list products and reply to buyer enquiries from a seller account. A Verified badge means StonesDekho has reviewed the supplier's business documents.",
+    `- Contact: ${BUSINESS_INFO.supportEmail} or ${base}/contact`,
     "",
-    `## Main Stone Categories`,
+    "## Main pages",
+    `- [Home](${base}): search stone and post a requirement.`,
+    `- [Stone categories](${base}/categories): all stone types and varieties.`,
+    `- [Products](${base}/products): listings with filters for stone, colour, finish and origin.`,
+    `- [Suppliers](${base}/suppliers): supplier profiles.`,
+    `- [Post a requirement](${base}/request-quote): one form, quotes from suppliers.`,
+    `- [How it works](${base}/how-it-works): the buying steps in detail.`,
+    `- [About](${base}/about): what StonesDekho is.`,
+    `- [Sell on StonesDekho](${getPortalUrl("seller", "/register")}): supplier registration.`,
+    "",
+    "## Stone categories",
     ...categories.map(
-      (c) => `- [${c.name}](${base}/categories/${c.slug}): ${c.description || `${c.name} slabs, tiles, and blocks from verified suppliers.`}`,
+      (c) => `- [${c.name}](${base}/categories/${c.slug}): ${c.description || `${c.name} from Indian suppliers.`}`,
     ),
     "",
-    `## Supported Product Forms`,
-    ...ALL_PRODUCT_FORMS.map((f) => `- **${f.name}**: ${f.description}`),
+    "## Product forms",
+    ...ALL_PRODUCT_FORMS.map((f) => `- ${f.name}: ${f.description}`),
     "",
-    `## Additional Resources`,
-    `- [Full Structured Catalogue for LLMs](${base}/llms-full.txt): Extended reference covering all stone varieties, forms, and technical procurement specifications.`,
-    `- [XML Sitemap](${base}/sitemap.xml): Canonical indexable URLs across categories, varieties, forms, products, and suppliers.`,
+    "## Indian stone hubs covered",
+    ...STONE_HUBS_INDIA.map((h) => `- ${h.name}, ${h.state}: ${h.knownFor}`),
+    "",
+    "## Optional",
+    `- [Full reference](${base}/llms-full.txt): every category, variety and form page.`,
+    `- [Sitemap](${base}/sitemap.xml)`,
   ];
 
-  return new NextResponse(lines.join("\n"), {
+  return new NextResponse(lines.join("\n") + "\n", {
     status: 200,
     headers: {
       "Content-Type": "text/plain; charset=utf-8",

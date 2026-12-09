@@ -4,6 +4,7 @@ import {
   ARTICLES_ENABLED_VARIETY_SLUGS,
   getActiveCategories,
 } from "@/lib/db";
+import { BRAND_COPY } from "@stone/utils";
 import { BUSINESS_INFO, getSiteUrl } from "@/lib/seo/constants";
 
 export const revalidate = 3600;
@@ -22,19 +23,20 @@ export async function GET() {
   }
 
   const sections: string[] = [
-    `# ${BUSINESS_INFO.name} — Complete B2B Natural Stone Reference`,
+    `# ${BRAND_COPY.name} — full reference`,
     "",
-    `> Authoritative taxonomy, procurement workflow, and entity reference for ${BUSINESS_INFO.name} (${base}).`,
+    `> ${BRAND_COPY.tagline}. ${BRAND_COPY.description}`,
     "",
-    `## Organization & Trade Operations`,
-    `- **Brand:** ${BUSINESS_INFO.name}`,
-    `- **Headquarters:** ${BUSINESS_INFO.streetAddress}, ${BUSINESS_INFO.city}, ${BUSINESS_INFO.region} — ${BUSINESS_INFO.postalCode}, India`,
-    `- **Email:** ${BUSINESS_INFO.email}`,
-    `- **Support Email:** ${BUSINESS_INFO.supportEmail}`,
-    `- **Commercial Model:** Direct B2B quotation & RFQ marketplace (no public retail price lists; custom thickness, finish, and container-load pricing quoted per project).`,
-    `- **Markets Served:** India (${BUSINESS_INFO.areaServed.join(", ")})`,
+    BRAND_COPY.longDescription,
     "",
-    `## Stone Taxonomy (Categories, Varieties & Eligible Product Forms)`,
+    "## About",
+    `- Name: ${BRAND_COPY.name}`,
+    `- Website: ${base}`,
+    `- Email: ${BUSINESS_INFO.supportEmail}`,
+    "- Model: B2B listings plus requirements (RFQs). Suppliers quote per requirement; there is no public retail price list for most stone.",
+    "- Payments: not handled by StonesDekho; buyer and supplier deal directly.",
+    "",
+    "## Stone categories, varieties and product forms",
   ];
 
   for (const parent of parents) {
@@ -59,8 +61,8 @@ export async function GET() {
 
   sections.push(
     `## How buying works`,
-    `1. **Discovery & Specification Filtering:** Filter by geological stone type, quarry origin (Makrana, Kishangarh, Dholpur, Jodhpur, Kota, Ongole, Kund), thickness (10mm–50mm), finish (Mirror Polished, Honed, Natural Cleft, Flamed, Leathered, Sandblasted), and form.`,
-    `2. **Supplier Verification:** Suppliers with the Verified badge have had their GST registration and business documents checked by StonesDekho.`,
+    `1. **Search:** filter listings by stone type, origin, colour, finish and form.`,
+    `2. **Check the supplier:** a Verified badge means StonesDekho has reviewed the supplier's business documents.`,
     `3. **Requirement & Quotes:** Buyers post a requirement or send an enquiry; suppliers reply with quotes in the buyer dashboard.`,
     `4. **Deal:** Buyer and supplier agree price, payment and delivery directly. StonesDekho does not take payments at present.`,
   );

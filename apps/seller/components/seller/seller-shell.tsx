@@ -9,6 +9,7 @@ import { cn } from "@stone/ui";
 import type { VerificationStatus } from "@stone/types";
 import { useRealtimePortalBadges } from "@/features/messaging/use-realtime-messaging";
 import { VerificationStatusBadge } from "./status-badges";
+import { getPortalUrl } from "@stone/utils";
 
 export interface SellerShellProps {
   children: ReactNode;
@@ -263,7 +264,9 @@ export function SellerShell({
             <VerificationStatusBadge status={verificationStatus ?? "draft"} />
             {businessSlug && verificationStatus === "verified" && (
               <Link
-                href={`/suppliers/${businessSlug}`}
+                href={getPortalUrl("marketplace", `/suppliers/${businessSlug}`)}
+                target="_blank"
+                rel="noopener noreferrer"
                 onClick={onNavigate}
                 className="text-xs font-medium text-amber-700 hover:text-amber-800 hover:underline"
               >
@@ -276,7 +279,7 @@ export function SellerShell({
             <div className="mt-2.5 flex items-center justify-between border-t border-stone-200/80 pt-2.5">
               <span className="text-xs font-medium text-stone-500">Dual Account</span>
               <Link
-                href="/buyer/dashboard"
+                href={getPortalUrl("buyer", "/buyer/dashboard")}
                 onClick={onNavigate}
                 className="text-xs font-semibold text-amber-700 hover:text-amber-800 hover:underline"
               >

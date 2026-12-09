@@ -6,6 +6,8 @@ import { CookieSanitizer } from "@/components/common/CookieSanitizer";
 import { GoogleAnalytics } from "@/components/analytics/google-analytics";
 import "../styles/globals.css";
 import { DEFAULT_OG_IMAGE } from "@/lib/seo-defaults";
+import { getSiteUrl } from "@/lib/seo/constants";
+import { BRAND_COPY } from "@stone/utils";
 import { MotionProvider } from "@/components/motion/reveal";
 
 const brandSans = Plus_Jakarta_Sans({
@@ -15,7 +17,7 @@ const brandSans = Plus_Jakarta_Sans({
   display: "swap",
 });
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://stonesdekho.com";
+const siteUrl = getSiteUrl();
 const googleSiteVerification =
   process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION?.trim() ||
   "DPwMdlqsLm12PFlduroyD3b6a7AROI8slDZLqCibbpI";
@@ -27,20 +29,37 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "StonesDekho — Buy Natural Stone Direct from Indian Suppliers",
+    default: BRAND_COPY.title,
     template: "%s | StonesDekho",
   },
-  description:
-    "B2B marketplace for natural stone, marble, granite, sandstone and architectural stone products. Connect with verified Indian stone suppliers and exporters on StonesDekho.",
+  description: BRAND_COPY.description,
+  applicationName: BRAND_COPY.name,
+  keywords: [
+    "natural stone marketplace",
+    "stone B2B marketplace India",
+    "marble suppliers India",
+    "granite suppliers India",
+    "sandstone suppliers",
+    "Kota stone",
+    "Makrana marble",
+    "stone quotes",
+  ],
   openGraph: {
     images: [DEFAULT_OG_IMAGE],
-    siteName: "StonesDekho",
+    siteName: BRAND_COPY.name,
+    title: BRAND_COPY.title,
+    description: BRAND_COPY.description,
     type: "website",
-    locale: "en_IN",
+    locale: BRAND_COPY.locale,
     url: siteUrl,
   },
   twitter: {
     card: "summary_large_image",
+    title: BRAND_COPY.title,
+    description: BRAND_COPY.description,
+  },
+  alternates: {
+    types: { "text/plain": [{ url: "/llms.txt", title: "llms.txt" }] },
   },
   icons: {
     icon: "/icon.svg",
