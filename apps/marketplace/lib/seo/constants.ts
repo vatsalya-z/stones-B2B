@@ -1,8 +1,22 @@
-export const SITE_NAME = "StonesDekho";
+import { BRAND_COPY } from "@stone/utils";
 
+export const SITE_NAME = BRAND_COPY.name;
+
+/**
+ * Canonical public URL for SEO (metadata, sitemap, robots, JSON-LD, llms.txt).
+ * The apex domain redirects to www, so an apex value in NEXT_PUBLIC_SITE_URL is
+ * upgraded to www here; search engines should only ever see one host.
+ */
 export function getSiteUrl(): string {
-  const raw = process.env.NEXT_PUBLIC_SITE_URL || "https://stonesdekho.com";
-  return raw.replace(/\/+$/, "");
+  const raw = (process.env.NEXT_PUBLIC_SITE_URL || BRAND_COPY.siteUrl).replace(/\/+$/, "");
+  try {
+    const url = new URL(raw);
+    if (url.hostname === "stonesdekho.com") url.hostname = "www.stonesdekho.com";
+    if (url.hostname === "www.stonesdekho.com") url.protocol = "https:";
+    return url.origin;
+  } catch {
+    return BRAND_COPY.siteUrl;
+  }
 }
 
 export function absoluteUrl(path: string): string {
@@ -11,9 +25,9 @@ export function absoluteUrl(path: string): string {
   return normalized === "/" ? base : `${base}${normalized}`;
 }
 
-export const ORGANIZATION_ID = "https://stonesdekho.com/#organization";
-export const WEBSITE_ID = "https://stonesdekho.com/#website";
-export const LOCAL_BUSINESS_ID = "https://stonesdekho.com/#localbusiness";
+export const ORGANIZATION_ID = "https://www.stonesdekho.com/#organization";
+export const WEBSITE_ID = "https://www.stonesdekho.com/#website";
+export const LOCAL_BUSINESS_ID = "https://www.stonesdekho.com/#localbusiness";
 
 export const BUSINESS_INFO = {
   name: "StonesDekho",

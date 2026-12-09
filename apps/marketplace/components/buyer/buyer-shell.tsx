@@ -6,6 +6,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "@stone/ui";
 import { useRealtimePortalBadges } from "@/features/messaging/use-realtime-messaging";
+import { getPortalUrl } from "@stone/utils";
 
 export interface BuyerShellProps {
   children: ReactNode;
@@ -249,7 +250,7 @@ export function BuyerShell({
             <div className="mt-3 border-t border-stone-200/80 pt-2.5 flex items-center justify-between">
               <span className="text-xs font-medium text-stone-500">Dual Account</span>
               <Link
-                href="/seller/dashboard"
+                href={getPortalUrl("seller", "/seller/dashboard")}
                 onClick={onNavigate}
                 className="text-xs font-semibold text-amber-700 hover:text-amber-800 hover:underline"
               >

@@ -19,6 +19,7 @@ import {
 } from "@/features/seller/actions";
 import { UNIT_LABELS } from "@/features/seller/seller-meta";
 import type { SellerProductListItem } from "@/features/seller/queries";
+import { getPortalUrl } from "@stone/utils";
 
 export interface SellerProductsTableProps {
   products: SellerProductListItem[];
@@ -480,7 +481,7 @@ export function SellerProductsTable({ products, isFiltered }: SellerProductsTabl
               <div className="flex flex-wrap items-center justify-end gap-2.5 pt-2">
                 {previewItem.moderationStatus === "approved" && (
                   <Link
-                    href={`/products/${previewItem.slug}`}
+                    href={getPortalUrl("marketplace", `/products/${previewItem.slug}`)}
                     className="btn-secondary btn-sm"
                   >
                     Open Public Page ↗

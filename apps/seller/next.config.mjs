@@ -50,6 +50,9 @@ const nextConfig = {
     "@stone/validation",
   ],
   images: {
+    // Vercel's image optimisation quota returns 402 once used up, which blanks images.
+    // Images in public/ are pre-compressed; serve every image as-is.
+    unoptimized: true,
     remotePatterns: [
       { protocol: "https", hostname: "*.supabase.co", pathname: "/storage/v1/object/public/**" },
       { protocol: "https", hostname: "rgmasamasslqintssyrh.supabase.co", pathname: "/**" },

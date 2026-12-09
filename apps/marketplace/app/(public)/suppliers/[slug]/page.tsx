@@ -106,7 +106,7 @@ export default async function SupplierStorefrontPage({ params }: SupplierStorefr
     "@context": "https://schema.org",
     "@type": "Organization",
     name: seller.businessName,
-    url: `https://stonesdekho.com/suppliers/${seller.slug}`,
+    url: `https://www.stonesdekho.com/suppliers/${seller.slug}`,
     ...(cleanDescription ? { description: cleanDescription } : {}),
     ...(seller.logoUrl ? { logo: seller.logoUrl } : {}),
     ...(seller.city

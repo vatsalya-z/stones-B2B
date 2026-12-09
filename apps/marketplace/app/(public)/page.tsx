@@ -14,19 +14,18 @@ import { ProjectApplicationGrid } from "@/components/home/project-application-gr
 import { CurveEdge, DotGrid, Eyebrow, FacetLines, VeinLines } from "@/components/brand/decor";
 import { Reveal, Stagger, StaggerItem } from "@/components/motion/reveal";
 import { DEFAULT_OG_IMAGE } from "@/lib/seo-defaults";
+import { BRAND_COPY } from "@stone/utils";
 
 export const metadata: Metadata = {
   title: {
-    absolute: "StonesDekho — Buy Natural Stone Direct from Indian Suppliers",
+    absolute: BRAND_COPY.title,
   },
-  description:
-    "Find marble, granite, sandstone, limestone and slate from Indian quarries, processors and exporters. Compare listings, post your requirement and get quotes directly from suppliers.",
+  description: BRAND_COPY.description,
   alternates: { canonical: "/" },
   openGraph: {
     images: [DEFAULT_OG_IMAGE],
-    title: "StonesDekho — Natural Stone Marketplace of India",
-    description:
-      "Find marble, granite, sandstone and more from Indian stone suppliers. Post one requirement and get quotes directly.",
+    title: BRAND_COPY.title,
+    description: BRAND_COPY.description,
     url: "/",
     type: "website",
   },
@@ -86,14 +85,14 @@ export default async function HomePage() {
   const websiteSchema = {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    "@id": "https://stonesdekho.com/#website",
+    "@id": "https://www.stonesdekho.com/#website",
     name: "StonesDekho",
-    url: "https://stonesdekho.com",
-    description: "Natural stone marketplace connecting buyers with Indian quarries, processors and exporters.",
-    publisher: { "@id": "https://stonesdekho.com/#organization" },
+    url: "https://www.stonesdekho.com",
+    description: BRAND_COPY.description,
+    publisher: { "@id": "https://www.stonesdekho.com/#organization" },
     potentialAction: {
       "@type": "SearchAction",
-      target: "https://stonesdekho.com/products?q={search_term_string}",
+      target: "https://www.stonesdekho.com/products?q={search_term_string}",
       "query-input": "required name=search_term_string",
     },
   };
@@ -101,10 +100,12 @@ export default async function HomePage() {
   const organizationSchema = {
     "@context": "https://schema.org",
     "@type": "Organization",
-    "@id": "https://stonesdekho.com/#organization",
-    name: "StonesDekho",
-    url: "https://stonesdekho.com",
-    logo: "https://stonesdekho.com/brand/stonesdekho-logo-512.png",
+    "@id": "https://www.stonesdekho.com/#organization",
+    name: BRAND_COPY.name,
+    slogan: BRAND_COPY.tagline,
+    description: BRAND_COPY.longDescription,
+    url: "https://www.stonesdekho.com",
+    logo: "https://www.stonesdekho.com/brand/stonesdekho-logo-512.png",
     contactPoint: {
       "@type": "ContactPoint",
       contactType: "customer support",
@@ -132,7 +133,7 @@ export default async function HomePage() {
         <div className="container-wide grid items-center gap-12 pb-16 pt-12 sm:pb-20 sm:pt-16 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:pb-24 lg:pt-20">
           <div>
             <div className="rise">
-              <Eyebrow className="text-sand-300">Natural stone marketplace · India</Eyebrow>
+              <Eyebrow className="text-sand-300">{BRAND_COPY.tagline}</Eyebrow>
             </div>
             <div className="rise" style={{ animationDelay: "50ms" }}>
               <h1 className="type-display mt-4 text-white">

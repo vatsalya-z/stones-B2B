@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { createClient } from "@stone/database/server";
+import { getSiteUrl } from "@/lib/seo/constants";
 
 function getSitemapSupabaseClient() {
   try {
@@ -44,7 +45,7 @@ const FALLBACK_SELLERS = [
 ];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const base = process.env.NEXT_PUBLIC_SITE_URL || "https://stonesdekho.com";
+  const base = getSiteUrl();
 
   let categories: { id?: string; parent_id?: string | null; slug: string; updated_at?: string }[] = [];
   let products: { slug: string; updated_at?: string }[] = [];

@@ -7,7 +7,7 @@ import { ProductGallery } from "@/components/ui/product-gallery";
 import { ProductCard } from "@/components/ui/product-card";
 import { FavouriteButton } from "@/components/buyer/favourite-button";
 import { StartConversationButton } from "@/components/messaging/start-conversation-button";
-import { ProductEnquiryForm } from "@/features/rfq/product-enquiry-form";
+import { ProductEnquirySheet, ProductMobileBar } from "@/features/rfq/product-enquiry-sheet";
 import { ProductViewTracker } from "@/components/analytics/product-view-tracker";
 import { getCurrentUserFavouriteIds } from "@/features/buyer/queries";
 import { getCurrentUser } from "@/lib/auth";
@@ -241,11 +241,8 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
                 Final price depends on quantity, size and delivery city. Ask the supplier for a quote.
               </p>
               <div className="mt-4 grid gap-2 sm:grid-cols-[minmax(0,1fr)_auto]">
-                <a
-                  href="#enquiry"
-                  className="btn-primary btn-lg"
-                >
-                  Get best price
+                <a href="#enquiry" className="btn-primary btn-lg">
+                  {isShowcase ? "Get quotes" : "Get best price"}
                 </a>
                 <FavouriteButton
                   productId={product.id}
@@ -353,39 +350,24 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
             </section>
           </div>
 
-          <section id="enquiry" className="min-w-0 scroll-mt-28">
-            <div className="rounded-lg border border-stone-200 p-5 sm:p-6 lg:sticky lg:top-32">
-              <h2 className="type-h2-sm">Ask for the best price</h2>
-              <p className="mt-1 text-sm text-stone-600">
-                Share your quantity and city. The supplier replies with price, photos of the lot and delivery time.
-              </p>
-              <div className="mt-4">
-                <ProductEnquiryForm
-                  productId={product.id}
-                  productSlug={product.slug}
-                  productName={product.name}
-                  materialType={product.material_type}
-                  finish={product.finish}
-                  thickness={product.thickness}
-                  length={product.length}
-                  width={product.width}
-                  unit={product.unit}
-                  moq={product.minimum_order_quantity}
-                  supplierId={product.seller.id}
-                  supplierSlug={product.seller.slug}
-                  supplierName={product.seller.business_name}
-                  isShowcase={isShowcase}
-                  currentUser={
-                    currentUser
-                      ? {
-                          id: currentUser.id,
-                          email: currentUser.email || "",
-                          name: currentUser.email ? currentUser.email.split("@")[0] : null,
-                        }
-                      : null
-                  }
-                />
-              </div>
+          <aside className="min-w-0">
+            <div className="rounded-2xl border border-stone-200 bg-stone-50/60 p-5 lg:sticky lg:top-32">
+              <h2 className="text-lg font-semibold text-stone-900">Ask for the best price</h2>
+              <ul className="mt-3 space-y-2 text-sm text-stone-700">
+                {[
+                  "Free, no obligation to buy",
+                  isShowcase ? "Goes to suppliers who deal in this stone" : `Goes straight to ${product.seller.business_name}`,
+                  "Reply with price, lot photos and delivery time",
+                ].map((point) => (
+                  <li key={point} className="flex gap-2">
+                    <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-600" aria-hidden="true" />
+                    {point}
+                  </li>
+                ))}
+              </ul>
+              <a href="#enquiry" className="btn-primary mt-4 w-full">
+                {isShowcase ? "Get quotes" : "Get best price"}
+              </a>
               <p className="mt-3 text-center text-sm text-stone-500">
                 Need several stones?{" "}
                 <Link href={quoteHref} className="font-semibold text-brand-700 hover:underline">
@@ -393,7 +375,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
                 </Link>
               </p>
             </div>
-          </section>
+          </aside>
         </div>
 
         {relatedProducts.length > 0 ? (
@@ -433,6 +415,34 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
         ) : null}
       </div>
 
+      <ProductEnquirySheet
+        priceLabel={priceText ? `${priceText} / ${unitLabel}` : "Price on request"}
+        imageSrc={galleryImages[0]?.src ?? null}
+        productId={product.id}
+        productSlug={product.slug}
+        productName={product.name}
+        materialType={product.material_type}
+        finish={product.finish}
+        thickness={product.thickness}
+        length={product.length}
+        width={product.width}
+        unit={product.unit}
+        moq={product.minimum_order_quantity}
+        supplierId={product.seller.id}
+        supplierSlug={product.seller.slug}
+        supplierName={product.seller.business_name}
+        isShowcase={isShowcase}
+        currentUser={
+          currentUser
+            ? {
+                id: currentUser.id,
+                email: currentUser.email || "",
+                name: currentUser.email ? currentUser.email.split("@")[0] : null,
+              }
+            : null
+        }
+      />
+      <ProductMobileBar priceLabel={priceText ? `${priceText} / ${unitLabel}` : "Price on request"} isShowcase={isShowcase} />
       <ProductViewTracker id={product.id} name={product.name} category={product.material_type} />
       {/* JSON-LD Schema.org Structured Data */}
       <script
@@ -443,8 +453,8 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
             "@graph": [
               {
                 "@type": "Product",
-                "@id": `https://stonesdekho.com/products/${product.slug}#product`,
-                url: `https://stonesdekho.com/products/${product.slug}`,
+                "@id": `https://www.stonesdekho.com/products/${product.slug}#product`,
+                url: `https://www.stonesdekho.com/products/${product.slug}`,
                 name: product.name,
                 description: product.description,
                 image: product.images.map((i) => i.src),
@@ -458,13 +468,13 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
                     "@type": "ListItem",
                     position: 1,
                     name: "Home",
-                    item: "https://stonesdekho.com",
+                    item: "https://www.stonesdekho.com",
                   },
                   {
                     "@type": "ListItem",
                     position: 2,
                     name: "Products",
-                    item: "https://stonesdekho.com/products",
+                    item: "https://www.stonesdekho.com/products",
                   },
                   ...(product.category
                     ? [
@@ -472,13 +482,13 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
                           "@type": "ListItem",
                           position: 3,
                           name: product.category.name,
-                          item: `https://stonesdekho.com/categories/${product.category.slug}`,
+                          item: `https://www.stonesdekho.com/categories/${product.category.slug}`,
                         },
                         {
                           "@type": "ListItem",
                           position: 4,
                           name: product.name,
-                          item: `https://stonesdekho.com/products/${product.slug}`,
+                          item: `https://www.stonesdekho.com/products/${product.slug}`,
                         },
                       ]
                     : [
@@ -486,7 +496,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
                           "@type": "ListItem",
                           position: 3,
                           name: product.name,
-                          item: `https://stonesdekho.com/products/${product.slug}`,
+                          item: `https://www.stonesdekho.com/products/${product.slug}`,
                         },
                       ]),
                 ],

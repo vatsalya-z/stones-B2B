@@ -7,94 +7,12 @@ import { CategoryCard } from "@/components/ui/category-card";
 import { ProductCard } from "@/components/ui/product-card";
 import { getCategoryBySlug, getActiveCategories, getProducts, type CategoryItem } from "@/lib/db";
 import { getCategoryFallbackImage } from "@/lib/images";
+import { STONE_GUIDES } from "@/lib/stone-guides";
+import { PopularVarietyCard } from "@/components/categories/popular-variety-card";
 
 interface CategoryPageProps {
   params: Promise<{ slug: string }>;
 }
-
-/** General trade information per stone. Typical values only, not a spec for any listing. */
-interface StoneGuide {
-  origin: string;
-  finishes: string[];
-  thicknesses: string[];
-  uses: string[];
-}
-
-const STONE_GUIDES: Record<string, StoneGuide> = {
-  marble: {
-    origin: "Makrana, Rajsamand, Udaipur, Kishangarh (Rajasthan); Ambaji (Gujarat)",
-    finishes: ["Polished", "Honed", "Leather", "Brushed"],
-    thicknesses: ["16 mm", "18 mm", "20 mm", "30 mm"],
-    uses: ["Indoor flooring", "Wall cladding", "Bathrooms and vanities", "Temples and monuments"],
-  },
-  granite: {
-    origin: "Chimakurthy and Ongole (Andhra Pradesh), Khammam (Telangana), Jalore (Rajasthan), Karnataka",
-    finishes: ["Polished", "Flamed", "Leather", "Lappato", "Shot blasted"],
-    thicknesses: ["18 mm", "20 mm", "30 mm"],
-    uses: ["Kitchen counters", "High-traffic flooring", "Steps and risers", "Exterior cladding"],
-  },
-  sandstone: {
-    origin: "Dholpur, Jodhpur, Bundi, Bijolia, Karauli (Rajasthan); Gwalior (Madhya Pradesh)",
-    finishes: ["Natural", "Honed", "Sandblasted", "Tumbled", "Bush hammered"],
-    thicknesses: ["18 mm", "20 mm", "25 mm", "30 mm", "50 mm"],
-    uses: ["Exterior cladding", "Paving", "Jaali and carving", "Pool coping"],
-  },
-  limestone: {
-    origin: "Kota and Jaisalmer (Rajasthan), Tandur (Telangana), Cuddapah (Andhra Pradesh)",
-    finishes: ["Polished", "Honed", "Natural", "Tumbled"],
-    thicknesses: ["20 mm", "22 mm", "25 mm", "30 mm"],
-    uses: ["Commercial flooring", "Corridors", "Pathways", "Courtyards"],
-  },
-  slate: {
-    origin: "Himachal Pradesh, Kund and Rewari (Haryana), Rajasthan, Andhra Pradesh",
-    finishes: ["Natural split", "Honed", "Brushed"],
-    thicknesses: ["10 mm", "12 mm", "15 mm", "20 mm"],
-    uses: ["Roofing", "Accent walls", "Pool decks", "Rustic flooring"],
-  },
-  quartzite: {
-    origin: "Himachal Pradesh, Rajasthan, Andhra Pradesh",
-    finishes: ["Natural", "Honed", "Polished", "Flamed"],
-    thicknesses: ["15 mm", "20 mm", "30 mm"],
-    uses: ["Exterior paving", "Driveways", "Wall cladding", "Fireplace surrounds"],
-  },
-  onyx: {
-    origin: "Mostly imported; some Indian varieties",
-    finishes: ["Polished", "Backlit panels"],
-    thicknesses: ["16 mm", "18 mm", "20 mm"],
-    uses: ["Backlit bar counters", "Feature walls", "Reception desks", "Vanity tops"],
-  },
-  travertine: {
-    origin: "Mostly imported (beige, walnut, silver)",
-    finishes: ["Filled and polished", "Unfilled and honed", "Brushed", "Tumbled"],
-    thicknesses: ["18 mm", "20 mm", "30 mm"],
-    uses: ["Pool and spa decks", "Wall cladding", "Flooring"],
-  },
-  "natural-stone-slabs": {
-    origin: "Makrana, Kishangarh, Ongole, Jalore, Dholpur",
-    finishes: ["Polished", "Honed", "Flamed", "Leather"],
-    thicknesses: ["16 mm", "18 mm", "20 mm", "30 mm"],
-    uses: ["Large-format flooring", "Book-matched walls", "Counters"],
-  },
-  "stone-tiles": {
-    origin: "Kota, Tandur, Makrana, Kund, Ongole",
-    finishes: ["Polished", "Honed", "Natural", "Flamed"],
-    thicknesses: ["10 mm", "12 mm", "15 mm", "20 mm"],
-    uses: ["Flooring", "Bathroom walls", "Walkways", "Pool decks"],
-  },
-  "stone-blocks": {
-    origin: "Quarries in Andhra Pradesh, Rajasthan and Karnataka",
-    finishes: ["Wire-saw dressed", "Rough dressed"],
-    thicknesses: ["Block sizes vary by quarry"],
-    uses: ["Gangsaw slab cutting", "Sculpture", "Monuments"],
-  },
-};
-STONE_GUIDES["semi-precious-stone"] = {
-  origin: "Workshops in Rajasthan and Gujarat",
-  finishes: ["Polished", "Backlit panels"],
-  thicknesses: ["18 mm", "20 mm"],
-  uses: ["Feature walls", "Bar counters", "Furniture tops", "Inlay work"],
-};
-STONE_GUIDES["semi-precious-stones"] = STONE_GUIDES["semi-precious-stone"];
 
 // Seed data uses short parent ids; map them to the root category slug.
 const SEED_PARENT_SLUGS: Record<string, string[]> = {
@@ -184,21 +102,38 @@ export default async function CategoryDetailPage({ params }: CategoryPageProps) 
     "@type": "CollectionPage",
     name: category.name,
     description: category.description || `${category.name} from Indian suppliers.`,
-    url: `https://stonesdekho.com/categories/${slug}`,
+    url: `https://www.stonesdekho.com/categories/${slug}`,
     breadcrumb: {
       "@type": "BreadcrumbList",
       itemListElement: breadcrumbItems.map((item, i) => ({
         "@type": "ListItem",
         position: i + 1,
         name: item.label,
-        item: item.href ? `https://stonesdekho.com${item.href === "/" ? "" : item.href}` : `https://stonesdekho.com/categories/${slug}`,
+        item: item.href ? `https://www.stonesdekho.com${item.href === "/" ? "" : item.href}` : `https://www.stonesdekho.com/categories/${slug}`,
       })),
     },
   };
 
+  const guideName = parent ? parent.name : category.name;
+  const faqJsonLd =
+    guide && guide.faqs.length > 0
+      ? {
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: guide.faqs.map((f) => ({
+            "@type": "Question",
+            name: f.q,
+            acceptedAnswer: { "@type": "Answer", text: f.a },
+          })),
+        }
+      : null;
+
   return (
     <div className="bg-white">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionPageJsonLd) }} />
+      {faqJsonLd ? (
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
+      ) : null}
 
       <div className="relative overflow-hidden bg-gradient-to-br from-sand-50 via-stone-50 to-brand-50/60">
         <div className="container-wide py-6 sm:py-8">
@@ -260,6 +195,20 @@ export default async function CategoryDetailPage({ params }: CategoryPageProps) 
                 </li>
               ))}
             </ul>
+          </section>
+        ) : null}
+
+        {guide && !parent ? (
+          <section>
+            <h2 className="type-h2-sm">Popular {category.name.toLowerCase()}</h2>
+            <div className="mt-5">
+              <PopularVarietyCard
+                variety={guide.popular}
+                category={category.name}
+                quoteHref={`/request-quote?material=${encodeURIComponent(guide.popular.name)}`}
+                listingsHref={`/products?category=${encodeURIComponent(slug)}`}
+              />
+            </div>
           </section>
         ) : null}
 
@@ -328,8 +277,9 @@ export default async function CategoryDetailPage({ params }: CategoryPageProps) 
 
         {guide ? (
           <section className="rounded-lg border border-stone-200 p-5 sm:p-6">
-            <h2 className="type-h2-sm">About {parent ? parent.name : category.name}</h2>
-            <p className="mt-1 text-sm text-stone-500">
+            <h2 className="type-h2-sm">About {guideName}</h2>
+            <p className="mt-3 max-w-3xl leading-relaxed text-stone-700">{guide.overview}</p>
+            <p className="mt-2 text-sm text-stone-500">
               General trade information. Check the actual specification with the supplier before ordering.
             </p>
             <dl className="mt-5 grid gap-5 sm:grid-cols-2">
@@ -350,6 +300,25 @@ export default async function CategoryDetailPage({ params }: CategoryPageProps) 
                 <dd className="mt-1 text-sm text-stone-700">{guide.thicknesses.join(", ")}</dd>
               </div>
             </dl>
+          </section>
+        ) : null}
+
+        {guide && guide.faqs.length > 0 ? (
+          <section>
+            <h2 className="type-h2-sm">{guideName}: common questions</h2>
+            <div className="mt-4 divide-y divide-stone-200 rounded-2xl border border-stone-200">
+              {guide.faqs.map((f) => (
+                <details key={f.q} className="group px-5 py-4">
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-stone-900 [&::-webkit-details-marker]:hidden">
+                    {f.q}
+                    <span className="text-xl leading-none text-brand-600 transition-transform group-open:rotate-45" aria-hidden="true">
+                      +
+                    </span>
+                  </summary>
+                  <p className="mt-2 text-sm leading-relaxed text-stone-700">{f.a}</p>
+                </details>
+              ))}
+            </div>
           </section>
         ) : null}
 

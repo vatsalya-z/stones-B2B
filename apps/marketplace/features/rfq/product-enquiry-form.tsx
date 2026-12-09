@@ -1,7 +1,8 @@
 "use client";
 
-import React, { useActionState, useId, useState } from "react";
+import React, { useActionState, useId, useState, type FormEvent } from "react";
 import Link from "next/link";
+import { CheckCircle2, ChevronDown, Loader2 } from "lucide-react";
 import { submitPublicRfq, type RfqActionResult } from "./public-rfq-actions";
 
 export interface ProductEnquiryFormProps {
@@ -29,50 +30,33 @@ export interface ProductEnquiryFormProps {
   className?: string;
 }
 
-const initialState: RfqActionResult = {
-  success: false,
-};
+const initialState: RfqActionResult = { success: false };
 
-const COMMON_UNITS = [
-  { value: "sq_ft", label: "Square Feet (sq.ft)" },
-  { value: "sq_m", label: "Square Metres (sq.m)" },
-  { value: "slab", label: "Gangsaw Slabs" },
-  { value: "metric_ton", label: "Metric Tons (MT)" },
+const UNITS = [
+  { value: "sq_ft", label: "sq ft" },
+  { value: "sq_m", label: "sq m" },
+  { value: "slab", label: "Slabs" },
+  { value: "piece", label: "Pieces" },
   { value: "ton", label: "Tons" },
-  { value: "piece", label: "Cut Pieces / Tiles" },
-  { value: "box", label: "Crated Boxes" },
-  { value: "custom", label: "Custom Specification" },
+  { value: "box", label: "Boxes" },
 ];
 
-const THICKNESS_OPTIONS = [
-  "16mm",
-  "18mm",
-  "20mm",
-  "25mm",
-  "30mm",
-  "40mm",
-  "50mm",
-  "Custom Specification",
-];
+const FINISHES = ["Polished", "Honed", "Flamed", "Leather", "Natural", "Sandblasted"];
 
-const FINISH_OPTIONS = [
-  "Mirror Polished",
-  "Honed / Matte",
-  "Flamed / Thermal",
-  "Bush-Hammered",
-  "Leather / Antique",
-  "Natural Cleft",
-  "Shot-Blasted",
-  "Sandblasted",
-  "Custom Finish",
-];
+function FieldError({ message }: { message?: string }) {
+  return message ? <p className="mt-1 text-xs text-red-600">{message}</p> : null;
+}
 
+/**
+ * Short "get best price" form. Only city and mobile number are required;
+ * size, finish and a note sit under "Add details" so the form stays small.
+ */
 export function ProductEnquiryForm({
   productId,
   productSlug,
   productName,
   materialType = "Marble",
-  finish = "Polished",
+  finish,
   thickness,
   length,
   width,
@@ -87,73 +71,48 @@ export function ProductEnquiryForm({
 }: ProductEnquiryFormProps) {
   const clientRequestId = useId();
   const [state, formAction, isPending] = useActionState(submitPublicRfq, initialState);
-  const [activeTab, setActiveTab] = useState<"standard" | "custom">("standard");
+  const unitValue = UNITS.some((u) => u.value === unit) ? unit : "sq_ft";
+  const [clientErrors, setClientErrors] = useState<{ deliveryLocation?: string; phone?: string }>({});
+  const errors: Partial<Record<string, string>> = { ...(state.fieldErrors ?? {}), ...clientErrors };
 
-  const initialThickness = thickness ? `${thickness}mm` : "18mm";
-  const initialDimensions = length && width ? `${length} × ${width} mm` : "";
+  // Check the two required fields here so a mistake does not clear what was typed.
+  function validate(e: FormEvent<HTMLFormElement>) {
+    const data = new FormData(e.currentTarget);
+    const city = String(data.get("delivery_location") ?? "").trim();
+    const digits = String(data.get("phone") ?? "").replace(/\D/g, "");
+    const next: typeof clientErrors = {};
+    if (city.length < 2) next.deliveryLocation = "Enter your delivery city";
+    if (digits.length < 10 || digits.length > 13) next.phone = "Enter a 10-digit mobile number";
+    setClientErrors(next);
+    if (Object.keys(next).length) e.preventDefault();
+  }
 
   if (state.success) {
     return (
-      <div className="rounded-lg border border-emerald-200 bg-emerald-50/70 p-6 sm:p-8 text-center space-y-4">
-        <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-emerald-100 text-emerald-600">
-          <svg className="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
-            <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5" />
-          </svg>
-        </div>
-
-        <div className="space-y-1.5">
-          <span className="inline-block rounded-full bg-emerald-200/70 px-3 py-0.5 text-xs font-bold text-emerald-800 font-mono">
-            {state.referenceNumber || "Posted"}
-          </span>
-          <h3 className="text-xl font-semibold text-stone-900">
-            Requirement posted
-          </h3>
-          <p className="text-xs sm:text-sm text-stone-600 max-w-md mx-auto leading-relaxed">
-            Your requirement for{" "}
-            <span className="font-semibold text-stone-900">{productName}</span> has been sent.
+      <div className={`py-6 text-center ${className}`}>
+        <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-brand-50 text-brand-600 ring-8 ring-brand-50/60">
+          <CheckCircle2 className="h-7 w-7" aria-hidden="true" />
+        </span>
+        <h3 className="mt-4 text-lg font-semibold text-stone-900">Request sent</h3>
+        <p className="mx-auto mt-1 max-w-sm text-sm text-stone-600">
+          {isShowcase
+            ? "We are sharing your request with suppliers who deal in this stone. They will contact you on your mobile."
+            : `${supplierName} will reply with their price. You will also see the reply in your account.`}
+        </p>
+        {state.referenceNumber ? (
+          <p className="mt-3 text-xs text-stone-500">
+            Reference <span className="font-mono font-semibold text-stone-800">{state.referenceNumber}</span>
           </p>
-        </div>
-
-        {/* Broadcast vs Direct Supplier Explanation */}
-        <div className="rounded-lg border border-stone-200/80 bg-white p-4 text-left text-xs text-stone-600 space-y-2">
-          {isShowcase ? (
-            <p className="leading-relaxed">
-              This is a sample listing, so we are sharing your requirement with suppliers who deal in this stone.
-            </p>
-          ) : (
-            <p className="leading-relaxed">
-              Your enquiry has been sent to{" "}
-              <strong className="text-stone-900">{supplierName}</strong>. Their reply will come to your buyer dashboard.
-            </p>
-          )}
-          <p className="text-xs text-stone-500">
-            Reference: <span className="font-mono font-bold text-stone-800">{state.referenceNumber}</span>
-          </p>
-        </div>
-
-        {/* Actions for Guest vs Registered Buyer */}
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
-          {state.isGuest ? (
-            <Link
-              href={`/register?next=/buyer/rfqs&email=${encodeURIComponent(currentUser?.email || "")}`}
-              className="inline-flex w-full sm:w-auto items-center justify-center rounded-lg bg-brand-600 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-brand-700"
-            >
-              Create a buyer account to track replies
-            </Link>
-          ) : (
-            <Link
-              href="/buyer/rfqs"
-              className="inline-flex w-full sm:w-auto items-center justify-center rounded-lg bg-brand-600 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-brand-700"
-            >
-              View in my dashboard
-            </Link>
-          )}
-
+        ) : null}
+        <div className="mt-5 flex flex-col gap-2 sm:flex-row sm:justify-center">
+          <Link href={state.isGuest ? "/register?next=/buyer/rfqs" : "/buyer/rfqs"} className="btn-primary">
+            {state.isGuest ? "Create account to track replies" : "View my requests"}
+          </Link>
           <Link
             href={`/request-quote?product=${encodeURIComponent(productSlug)}&supplier=${encodeURIComponent(supplierSlug || "")}`}
-            className="inline-flex w-full sm:w-auto items-center justify-center rounded-xl border border-stone-300 bg-white px-4 py-2.5 text-xs font-semibold text-stone-700 hover:bg-stone-50"
+            className="btn-secondary"
           >
-            Post a detailed requirement
+            Post a bigger requirement
           </Link>
         </div>
       </div>
@@ -161,162 +120,160 @@ export function ProductEnquiryForm({
   }
 
   return (
-    <div className={className}>
-      {/* Mode Selector Tabs */}
-      <div className="flex items-center gap-2 border-b border-stone-200 pb-3 mb-5">
-        <button
-          type="button"
-          onClick={() => setActiveTab("standard")}
-          className={`text-xs font-bold px-3 py-1.5 rounded-lg transition-all ${
-            activeTab === "standard"
-              ? "bg-brand-100/80 text-brand-900 "
-              : "text-stone-600 hover:text-stone-900 hover:bg-stone-100"
-          }`}
-        >
-          Quick enquiry
-        </button>
-        <button
-          type="button"
-          onClick={() => setActiveTab("custom")}
-          className={`text-xs font-bold px-3 py-1.5 rounded-lg transition-all ${
-            activeTab === "custom"
-              ? "bg-brand-100/80 text-brand-900 "
-              : "text-stone-600 hover:text-stone-900 hover:bg-stone-100"
-          }`}
-        >
-          Custom sizes
-        </button>
-      </div>
+    <form action={formAction} onSubmit={validate} className={`space-y-4 ${className}`} noValidate>
+      <input type="hidden" name="client_request_id" value={clientRequestId} />
+      <input type="hidden" name="hp_project_url" value="" />
+      <input type="hidden" name="product_id" value={productId} />
+      <input type="hidden" name="supplier_slug" value={supplierSlug || ""} />
+      <input type="hidden" name="supplier_id" value={supplierId || ""} />
+      <input type="hidden" name="material_type" value={materialType || "Natural stone"} />
+      <input type="hidden" name="stone_variety" value={productName} />
 
-      {/* Trust & Transparency Banner */}
-      <div
-        className={`mb-5 rounded-lg border p-3.5 text-xs leading-relaxed ${
-          isShowcase
-            ? "border-brand-200/90 bg-brand-50/70 text-brand-900"
-            : "border-emerald-200/90 bg-emerald-50/60 text-emerald-950"
-        }`}
-      >
-        <div className="flex items-start gap-2">
-          <svg className="h-4 w-4 mt-0.5 flex-shrink-0 text-brand-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-          </svg>
-          <div>
-            {isShowcase ? (
-              <span>
-                Your requirement will be shared with suppliers who deal in this stone.
-              </span>
-            ) : (
-              <span>
-                Your enquiry goes directly to <strong className="font-semibold">{supplierName}</strong>.
-              </span>
-            )}
-          </div>
+      {state.error ? (
+        <p role="alert" className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+          {state.error}
+        </p>
+      ) : null}
+
+      <div className="grid grid-cols-[minmax(0,1fr)_7.5rem] gap-3">
+        <div>
+          <label htmlFor="rfq_quantity" className="label-base">
+            Quantity
+          </label>
+          <input
+            id="rfq_quantity"
+            name="quantity"
+            type="number"
+            inputMode="decimal"
+            min="1"
+            step="any"
+            defaultValue={moq || undefined}
+            placeholder="e.g. 1000"
+            className="input-base"
+          />
+          <FieldError message={errors.quantity} />
+        </div>
+        <div>
+          <label htmlFor="rfq_unit" className="label-base">
+            Unit
+          </label>
+          <select id="rfq_unit" name="unit" defaultValue={unitValue} className="input-base">
+            {UNITS.map((u) => (
+              <option key={u.value} value={u.value}>
+                {u.label}
+              </option>
+            ))}
+          </select>
         </div>
       </div>
 
-      {/* Main Form */}
-      <form action={formAction} className="space-y-4">
-        {/* Hidden Context Fields */}
-        <input type="hidden" name="client_request_id" value={clientRequestId} />
-        <input type="hidden" name="hp_project_url" value="" />
-        <input type="hidden" name="product_id" value={productId} />
-        <input type="hidden" name="supplier_slug" value={supplierSlug || ""} />
-        <input type="hidden" name="supplier_id" value={supplierId || ""} />
-        <input type="hidden" name="material_type" value={materialType || "Marble"} />
-        <input type="hidden" name="stone_variety" value={productName} />
+      <div>
+        <label htmlFor="rfq_delivery" className="label-base">
+          Delivery city
+        </label>
+        <input
+          id="rfq_delivery"
+          name="delivery_location"
+          type="text"
+          autoComplete="address-level2"
+          required
+          placeholder="e.g. Jaipur"
+          className="input-base"
+        />
+        <FieldError message={errors.deliveryLocation} />
+      </div>
 
-        {/* Global Error Banner */}
-        {state.error && (
-          <div className="rounded-lg border border-red-200 bg-red-50 p-3.5 text-xs text-red-700 flex items-start gap-2">
-            <svg className="h-4 w-4 mt-0.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-            </svg>
+      <div className="grid gap-3 sm:grid-cols-2">
+        <div>
+          <label htmlFor="rfq_phone" className="label-base">
+            Mobile number
+          </label>
+          <input
+            id="rfq_phone"
+            name="phone"
+            type="tel"
+            inputMode="tel"
+            autoComplete="tel"
+            required
+            defaultValue={currentUser?.phone || ""}
+            placeholder="98765 43210"
+            className="input-base"
+          />
+          <FieldError message={errors.phone} />
+        </div>
+        <div>
+          <label htmlFor="rfq_name" className="label-base">
+            Your name
+          </label>
+          <input
+            id="rfq_name"
+            name="name"
+            type="text"
+            autoComplete="name"
+            defaultValue={currentUser?.name || ""}
+            placeholder="Full name"
+            className="input-base"
+          />
+          <FieldError message={errors.name} />
+        </div>
+      </div>
+
+      <div>
+        <label htmlFor="rfq_email" className="label-base">
+          Email <span className="font-normal text-stone-500">(optional)</span>
+        </label>
+        <input
+          id="rfq_email"
+          name="email"
+          type="email"
+          autoComplete="email"
+          defaultValue={currentUser?.email || ""}
+          placeholder="you@company.com"
+          className="input-base"
+        />
+        <FieldError message={errors.email} />
+      </div>
+
+      <details className="group rounded-xl border border-stone-200 bg-stone-50/60">
+        <summary className="flex cursor-pointer list-none items-center justify-between px-4 py-3 text-sm font-semibold text-stone-800 [&::-webkit-details-marker]:hidden">
+          Add size, finish or a note
+          <ChevronDown className="h-4 w-4 text-stone-500 transition-transform group-open:rotate-180" aria-hidden="true" />
+        </summary>
+        <div className="space-y-3 border-t border-stone-200 px-4 pb-4 pt-3">
+          <div className="grid grid-cols-2 gap-3">
             <div>
-              <p className="font-semibold">Submission Incomplete</p>
-              <p>{state.error}</p>
+              <label htmlFor="rfq_thickness" className="label-base">
+                Thickness
+              </label>
+              <input
+                id="rfq_thickness"
+                name="thickness"
+                type="text"
+                defaultValue={thickness ? `${thickness} mm` : ""}
+                placeholder="e.g. 18 mm"
+                className="input-base"
+              />
+            </div>
+            <div>
+              <label htmlFor="rfq_finish" className="label-base">
+                Finish
+              </label>
+              <input
+                id="rfq_finish"
+                name="finish"
+                type="text"
+                list="rfq_finish_options"
+                defaultValue={finish || ""}
+                placeholder="e.g. Polished"
+                className="input-base"
+              />
+              <datalist id="rfq_finish_options">
+                {FINISHES.map((f) => (
+                  <option key={f} value={f} />
+                ))}
+              </datalist>
             </div>
           </div>
-        )}
-
-        {/* Row 1: Quantity & Unit */}
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-          <div>
-            <label htmlFor="rfq_quantity" className="label-base">
-              Quantity *
-            </label>
-            <input
-              id="rfq_quantity"
-              name="quantity"
-              type="number"
-              min="1"
-              step="any"
-              required
-              defaultValue={moq || 500}
-              placeholder="e.g. 1000"
-              className="input-base"
-            />
-            {state.fieldErrors?.quantity && (
-              <p className="mt-1 text-xs text-red-600">{state.fieldErrors.quantity}</p>
-            )}
-          </div>
-
-          <div>
-            <label htmlFor="rfq_unit" className="label-base">
-              Unit
-            </label>
-            <select
-              id="rfq_unit"
-              name="unit"
-              defaultValue={unit || "sq_ft"}
-              className="input-base"
-            >
-              {COMMON_UNITS.map((u) => (
-                <option key={u.value} value={u.value}>
-                  {u.label}
-                </option>
-              ))}
-            </select>
-          </div>
-        </div>
-
-        {/* Custom Specifications Fields (Always visible or highlighted in Custom tab) */}
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-          <div>
-            <label htmlFor="rfq_thickness" className="label-base">
-              Thickness
-            </label>
-            <select
-              id="rfq_thickness"
-              name="thickness"
-              defaultValue={initialThickness}
-              className="input-base"
-            >
-              {THICKNESS_OPTIONS.map((th) => (
-                <option key={th} value={th}>
-                  {th}
-                </option>
-              ))}
-            </select>
-          </div>
-
-          <div>
-            <label htmlFor="rfq_finish" className="label-base">
-              Finish
-            </label>
-            <select
-              id="rfq_finish"
-              name="finish"
-              defaultValue={finish || "Mirror Polished"}
-              className="input-base"
-            >
-              {FINISH_OPTIONS.map((f) => (
-                <option key={f} value={f}>
-                  {f}
-                </option>
-              ))}
-            </select>
-          </div>
-
           <div>
             <label htmlFor="rfq_dimensions" className="label-base">
               Size
@@ -325,180 +282,44 @@ export function ProductEnquiryForm({
               id="rfq_dimensions"
               name="dimensions"
               type="text"
-              defaultValue={initialDimensions}
-              placeholder="e.g. 2800 × 1600 mm or Gangsaw"
+              defaultValue={length && width ? `${length} × ${width} mm` : ""}
+              placeholder="e.g. 600 × 600 mm"
+              className="input-base"
+            />
+          </div>
+          <div>
+            <label htmlFor="rfq_notes" className="label-base">
+              Note for the supplier
+            </label>
+            <textarea
+              id="rfq_notes"
+              name="project_notes"
+              rows={3}
+              placeholder={`Anything else about ${productName}: edge, packing, timeline…`}
               className="input-base"
             />
           </div>
         </div>
+      </details>
 
-        {/* Row 3: Delivery Location & Timeline */}
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-          <div>
-            <label htmlFor="rfq_delivery" className="label-base">
-              Delivery city *
-            </label>
-            <input
-              id="rfq_delivery"
-              name="delivery_location"
-              type="text"
-              required
-              placeholder="e.g. Mumbai, Mundra Port, or Dubai"
-              className="input-base"
-            />
-            {state.fieldErrors?.deliveryLocation && (
-              <p className="mt-1 text-xs text-red-600">{state.fieldErrors.deliveryLocation}</p>
-            )}
-          </div>
-
-          <div>
-            <label htmlFor="rfq_date" className="label-base">
-              Needed by (optional)
-            </label>
-            <input
-              id="rfq_date"
-              name="required_delivery_date"
-              type="date"
-              className="input-base"
-            />
-          </div>
-        </div>
-
-        {/* Project Notes & Technical Specifications */}
-        <div>
-          <label htmlFor="rfq_notes" className="label-base">
-            Message *
-          </label>
-          <textarea
-            id="rfq_notes"
-            name="project_notes"
-            rows={3}
-            required
-            defaultValue={`Please share your best price for ${productName}.`}
-            placeholder="Sizes, finish, edge profile, packing or anything else the supplier should know"
-            className="input-base"
-          />
-          {state.fieldErrors?.projectNotes && (
-            <p className="mt-1 text-xs text-red-600">{state.fieldErrors.projectNotes}</p>
+      <div className="pt-1">
+        <button type="submit" disabled={isPending} className="btn-primary btn-lg w-full">
+          {isPending ? (
+            <>
+              <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+              Sending…
+            </>
+          ) : isShowcase ? (
+            "Get quotes"
+          ) : (
+            "Get best price"
           )}
-        </div>
-
-        {/* Contact Information (Guest or Authenticated) */}
-        <div className="rounded-lg border border-stone-200 bg-stone-50/70 p-4 space-y-3">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-bold text-stone-700">
-              Procurement Contact
-            </span>
-            {currentUser ? (
-              <span className="text-xs font-semibold text-emerald-700 bg-emerald-100/70 px-2 py-0.5 rounded-full">
-                Signed in as Buyer
-              </span>
-            ) : (
-              <span className="text-xs text-stone-500">
-                Direct Guest Submission (No Login Required)
-              </span>
-            )}
-          </div>
-
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-            <div>
-              <label htmlFor="rfq_name" className="label-base">
-                Your name *
-              </label>
-              <input
-                id="rfq_name"
-                name="name"
-                type="text"
-                required
-                defaultValue={currentUser?.name || ""}
-                placeholder="e.g. Rajesh Sharma"
-                className="input-base"
-              />
-              {state.fieldErrors?.name && (
-                <p className="mt-1 text-xs text-red-600">{state.fieldErrors.name}</p>
-              )}
-            </div>
-
-            <div>
-              <label htmlFor="rfq_company" className="label-base">
-                Company (optional)
-              </label>
-              <input
-                id="rfq_company"
-                name="company_name"
-                type="text"
-                defaultValue={currentUser?.companyName || ""}
-                placeholder="e.g. Studio Vista Architecture"
-                className="input-base"
-              />
-            </div>
-
-            <div>
-              <label htmlFor="rfq_email" className="label-base">
-                Email *
-              </label>
-              <input
-                id="rfq_email"
-                name="email"
-                type="email"
-                required
-                defaultValue={currentUser?.email || ""}
-                placeholder="procurement@company.com"
-                className="input-base"
-              />
-              {state.fieldErrors?.email && (
-                <p className="mt-1 text-xs text-red-600">{state.fieldErrors.email}</p>
-              )}
-            </div>
-
-            <div>
-              <label htmlFor="rfq_phone" className="label-base">
-                Mobile number *
-              </label>
-              <input
-                id="rfq_phone"
-                name="phone"
-                type="tel"
-                required
-                defaultValue={currentUser?.phone || ""}
-                placeholder="+91 98765 43210"
-                className="input-base"
-              />
-              {state.fieldErrors?.phone && (
-                <p className="mt-1 text-xs text-red-600">{state.fieldErrors.phone}</p>
-              )}
-            </div>
-          </div>
-        </div>
-
-        {/* Submit Button */}
-        <div className="pt-2">
-          <button
-            type="submit"
-            disabled={isPending}
-            className="w-full inline-flex items-center justify-center rounded-lg bg-brand-600 px-6 py-3 text-base font-semibold text-white transition-colors hover:bg-brand-700 disabled:opacity-50 disabled:cursor-not-allowed"
-          >
-            {isPending ? (
-              <span className="flex items-center gap-2">
-                <svg className="h-4 w-4 animate-spin text-white" fill="none" viewBox="0 0 24 24">
-                  <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
-                  <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" />
-                </svg>
-                <span>Sending…</span>
-              </span>
-            ) : (
-              <span>
-                {isShowcase
-                  ? "Get quotes"
-                  : "Get best price"}
-              </span>
-            )}
-          </button>
-          <p className="mt-2 text-center text-xs text-stone-500">
-            Free. No obligation to buy.
-          </p>
-        </div>
-      </form>
-    </div>
+        </button>
+        <p className="mt-2 text-center text-xs text-stone-500">
+          Free, no obligation.{" "}
+          {isShowcase ? "Sent to suppliers who deal in this stone." : `Sent only to ${supplierName}.`}
+        </p>
+      </div>
+    </form>
   );
 }

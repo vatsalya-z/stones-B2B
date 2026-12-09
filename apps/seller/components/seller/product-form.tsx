@@ -4,7 +4,7 @@ import { useMemo, useRef, useState, useTransition } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Card, CardBody, CardHeader } from "@stone/ui";
-import { slugify } from "@stone/utils";
+import { slugify, getPortalUrl } from "@stone/utils";
 import type { VerificationStatus } from "@stone/types";
 import type {
   CatalogUnit,
@@ -460,7 +460,7 @@ export function ProductForm({
             <ModerationStatusBadge status={moderationStatus} />
             {moderationStatus === "approved" && initialProduct?.slug && (
               <Link
-                href={`/products/${initialProduct.slug}`}
+                href={getPortalUrl("marketplace", `/products/${initialProduct.slug}`)}
                 className="text-xs font-semibold text-amber-700 hover:underline"
               >
                 View Live Listing ↗

@@ -72,7 +72,7 @@ export default async function ProductsPage({ searchParams }: ProductsPageProps) 
     "@type": "CollectionPage",
     name: "Natural Stone Products & Factory Lots Directory | StonesDekho",
     description: "Search and filter Indian natural stone products, gangsaw slabs, and architectural tiles from verified quarries.",
-    url: "https://stonesdekho.com/products",
+    url: "https://www.stonesdekho.com/products",
     mainEntity: {
       "@type": "ItemList",
       numberOfItems: total,
@@ -82,8 +82,8 @@ export default async function ProductsPage({ searchParams }: ProductsPageProps) 
         item: {
           "@type": "Product",
           name: p.name,
-          url: `https://stonesdekho.com/products/${p.slug}`,
-          image: p.primaryImage || "https://stonesdekho.com/images/products/makrana-white-marble.jpg",
+          url: `https://www.stonesdekho.com/products/${p.slug}`,
+          image: p.primaryImage || "https://www.stonesdekho.com/images/products/makrana-white-marble.jpg",
           material: p.materialType,
         },
       })),

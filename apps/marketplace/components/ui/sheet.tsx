@@ -87,7 +87,7 @@ export function Sheet({ open, onClose, title, description, badge, children, foot
   return createPortal(
     <AnimatePresence>
       {open ? (
-        <div className="fixed inset-0 z-50" role="presentation">
+        <div className="fixed inset-0 z-[70]" role="presentation">
           <motion.div
             className="absolute inset-0 bg-brand-950/55 backdrop-blur-[2px]"
             initial={{ opacity: 0 }}
@@ -111,9 +111,9 @@ export function Sheet({ open, onClose, title, description, badge, children, foot
                 : "inset-x-0 bottom-0 max-h-[92dvh] rounded-t-4xl",
             )}
           >
-            {!desktop ? <span className="mx-auto mt-3 h-1.5 w-12 rounded-full bg-stone-300" aria-hidden="true" /> : null}
+            {!desktop ? <span className="mx-auto mt-3 h-1.5 w-12 shrink-0 rounded-full bg-stone-300" aria-hidden="true" /> : null}
 
-            <div className="relative overflow-hidden border-b border-stone-100 px-6 pb-5 pt-5 sm:px-7 sm:pt-7">
+            <div className="relative shrink-0 overflow-hidden border-b border-stone-100 px-6 pb-5 pt-5 sm:px-7 sm:pt-7">
               <div
                 className="pointer-events-none absolute -right-10 -top-16 h-40 w-40 rounded-full bg-sand-100 blur-2xl"
                 aria-hidden="true"
