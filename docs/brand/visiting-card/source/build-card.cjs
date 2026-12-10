@@ -217,8 +217,8 @@ function back() {
   </div>
   <div style="position:absolute;left:55.6mm;top:${SAFE + 0.4}mm;width:.25mm;height:7.4mm;background:${C.sand500};opacity:.8"></div>
   <div class="band-tags" style="position:absolute;left:57.8mm;top:${SAFE + 0.1}mm">
-    <div>Marble <i>|</i> Granite</div>
-    <div>Sandstone <i>|</i> Kota stone</div>
+    <div>All natural stone</div>
+    <div>All building stone</div>
     <span style="display:block;width:6mm;height:.55mm;border-radius:.3mm;background:${C.sand300};margin-top:1mm"></span>
   </div>
 
@@ -226,7 +226,7 @@ function back() {
     ${item("layers", "BROWSE STONE", "Marble · Granite", "Sandstone · Slate")}
     ${item("quote", "GET QUOTES", "Post one requirement,", "compare supplier quotes")}
     ${item("store", "SELL WITH US", "List your products,", "get buyer enquiries")}
-    ${item("pin", "STONE HUBS", "Makrana · Kishangarh", "Udaipur · Kota")}
+    ${item("pin", "STONE HUBS", "Rajasthan · MP", "Andhra Pradesh · Telangana")}
   </div>
 
   <div style="position:absolute;left:66.3mm;top:21.6mm;width:21.6mm;display:flex;flex-direction:column;align-items:center">
