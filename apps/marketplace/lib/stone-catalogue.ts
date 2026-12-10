@@ -7,23 +7,74 @@
 export interface StoneCategoryLink {
   name: string;
   slug: string;
-  image: string;
+  /** null when we have no true photo of this stone. */
+  image: string | null;
   examples: string;
 }
 
 export const MAIN_STONE_CATEGORIES: StoneCategoryLink[] = [
-  { name: "Marble", slug: "marble", image: "/images/categories/marble-macro.jpg", examples: "Makrana white, Ambaji, Udaipur green" },
-  { name: "Granite", slug: "granite", image: "/images/categories/granite-macro.jpg", examples: "Black galaxy, Steel grey, Tan brown" },
-  { name: "Sandstone", slug: "sandstone", image: "/images/categories/sandstone-macro.jpg", examples: "Dholpur beige, Agra red, Mint" },
-  { name: "Limestone", slug: "limestone", image: "/images/categories/limestone-macro.jpg", examples: "Kota blue, Kota brown, Jaisalmer" },
-  { name: "Slate", slug: "slate", image: "/images/categories/slate-macro.jpg", examples: "Kund black, Peacock, Rustic" },
-  { name: "Quartzite", slug: "quartzite", image: "/images/categories/quartzite-macro.jpg", examples: "Silver shine, Golden, Galaxy" },
-  { name: "Onyx", slug: "onyx", image: "/images/categories/onyx.webp", examples: "Honey, White, Green onyx" },
-  { name: "Slabs", slug: "natural-stone-slabs", image: "/images/categories/natural-stone-slabs.webp", examples: "Gangsaw and cutter slabs" },
-  { name: "Semi-precious", slug: "semi-precious-stone", image: "/images/categories/semi-precious-stones.webp", examples: "Agate, Amethyst, Lapis" },
-  { name: "Stone tiles", slug: "stone-tiles", image: "/images/categories/stone-tiles.webp", examples: "Flooring, cladding, paving" },
-  { name: "Blocks", slug: "stone-blocks", image: "/images/categories/stone-blocks.webp", examples: "Raw and dressed quarry blocks" },
-  { name: "Custom work", slug: "custom-stone-products", image: "/images/categories/custom-stone-products.webp", examples: "Carving, inlay, jaali, CNC" },
+  {
+    name: "Marble",
+    slug: "marble",
+    image: "/images/categories/marble-macro.jpg",
+    examples: "Makrana white, Ambaji, Udaipur green",
+  },
+  {
+    name: "Granite",
+    slug: "granite",
+    image: "/images/categories/granite-macro.jpg",
+    examples: "Black galaxy, Steel grey, Tan brown",
+  },
+  {
+    name: "Sandstone",
+    slug: "sandstone",
+    image: "/images/categories/sandstone-macro.jpg",
+    examples: "Dholpur beige, Agra red, Mint",
+  },
+  {
+    name: "Limestone",
+    slug: "limestone",
+    image: "/images/categories/limestone-macro.jpg",
+    examples: "Kota blue, Kota brown, Jaisalmer",
+  },
+  {
+    name: "Slate",
+    slug: "slate",
+    image: "/images/categories/slate-macro.jpg",
+    examples: "Kund black, Peacock, Rustic",
+  },
+  {
+    name: "Quartzite",
+    slug: "quartzite",
+    image: "/images/categories/quartzite-macro.jpg",
+    examples: "Silver shine, Golden, Galaxy",
+  },
+  { name: "Onyx", slug: "onyx", image: null, examples: "Honey, White, Green onyx" },
+  {
+    name: "Slabs",
+    slug: "natural-stone-slabs",
+    image: "/images/categories/natural-stone-slabs.webp",
+    examples: "Gangsaw and cutter slabs",
+  },
+  {
+    name: "Semi-precious",
+    slug: "semi-precious-stone",
+    image: null,
+    examples: "Agate, Amethyst, Lapis",
+  },
+  { name: "Stone tiles", slug: "stone-tiles", image: null, examples: "Flooring, cladding, paving" },
+  {
+    name: "Blocks",
+    slug: "stone-blocks",
+    image: "/images/categories/stone-blocks.webp",
+    examples: "Raw and dressed quarry blocks",
+  },
+  {
+    name: "Custom work",
+    slug: "custom-stone-products",
+    image: "/images/categories/custom-stone-products.webp",
+    examples: "Carving, inlay, jaali, CNC",
+  },
 ];
 
 export interface StoneHub {

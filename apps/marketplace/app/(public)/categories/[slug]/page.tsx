@@ -6,7 +6,8 @@ import { Breadcrumb } from "@stone/ui";
 import { CategoryCard } from "@/components/ui/category-card";
 import { ProductCard } from "@/components/ui/product-card";
 import { getCategoryBySlug, getActiveCategories, getProducts, type CategoryItem } from "@/lib/db";
-import { getCategoryFallbackImage } from "@/lib/images";
+import { getCategoryImage } from "@/lib/images";
+import { StonePlaceholder } from "@/components/ui/stone-placeholder";
 import { STONE_GUIDES } from "@/lib/stone-guides";
 import { PopularVarietyCard } from "@/components/categories/popular-variety-card";
 
@@ -31,7 +32,9 @@ function findParent(category: CategoryItem, roots: CategoryItem[]): CategoryItem
   if (!category.parent_id) return null;
   return (
     roots.find(
-      (c) => c.id === category.parent_id || (SEED_PARENT_SLUGS[category.parent_id!] ?? []).includes(c.slug),
+      (c) =>
+        c.id === category.parent_id ||
+        (SEED_PARENT_SLUGS[category.parent_id!] ?? []).includes(c.slug),
     ) ?? null
   );
 }
@@ -59,7 +62,10 @@ export async function generateMetadata({ params }: CategoryPageProps): Promise<M
       description,
       url: `/categories/${slug}`,
       type: "website",
-      images: [{ url: category.image_url || getCategoryFallbackImage(slug), alt: category.name }],
+      images: (() => {
+        const og = getCategoryImage(slug, category.image_url);
+        return og ? [{ url: og, alt: category.name }] : undefined;
+      })(),
     },
   };
 }
@@ -78,15 +84,18 @@ export default async function CategoryDetailPage({ params }: CategoryPageProps) 
   const [subCategories, siblings, { products, total }] = await Promise.all([
     getActiveCategories(category.id),
     parent
-      ? Promise.all([getActiveCategories(parent.id), getActiveCategories(category.parent_id)]).then(([a, b]) =>
-          [...a, ...b].filter((v, i, arr) => arr.findIndex((t) => t.slug === v.slug) === i),
+      ? Promise.all([getActiveCategories(parent.id), getActiveCategories(category.parent_id)]).then(
+          ([a, b]) =>
+            [...a, ...b].filter((v, i, arr) => arr.findIndex((t) => t.slug === v.slug) === i),
         )
       : Promise.resolve([] as CategoryItem[]),
     getProducts({ category: slug, pageSize: 12 }),
   ]);
 
-  const guide = STONE_GUIDES[slug.toLowerCase()] ?? (parent ? STONE_GUIDES[parent.slug.toLowerCase()] : undefined);
-  const image = category.image_url || getCategoryFallbackImage(slug);
+  const guide =
+    STONE_GUIDES[slug.toLowerCase()] ??
+    (parent ? STONE_GUIDES[parent.slug.toLowerCase()] : undefined);
+  const image = getCategoryImage(slug, category.image_url);
   const quoteHref = `/request-quote?material=${encodeURIComponent(category.name)}`;
   const otherSiblings = siblings.filter((s) => s.id !== category.id).slice(0, 8);
 
@@ -109,7 +118,9 @@ export default async function CategoryDetailPage({ params }: CategoryPageProps) 
         "@type": "ListItem",
         position: i + 1,
         name: item.label,
-        item: item.href ? `https://www.stonesdekho.com${item.href === "/" ? "" : item.href}` : `https://www.stonesdekho.com/categories/${slug}`,
+        item: item.href
+          ? `https://www.stonesdekho.com${item.href === "/" ? "" : item.href}`
+          : `https://www.stonesdekho.com/categories/${slug}`,
       })),
     },
   };
@@ -130,9 +141,15 @@ export default async function CategoryDetailPage({ params }: CategoryPageProps) 
 
   return (
     <div className="bg-white">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionPageJsonLd) }} />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionPageJsonLd) }}
+      />
       {faqJsonLd ? (
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+        />
       ) : null}
 
       <div className="relative overflow-hidden bg-gradient-to-br from-sand-50 via-stone-50 to-brand-50/60">
@@ -152,24 +169,25 @@ export default async function CategoryDetailPage({ params }: CategoryPageProps) 
                 >
                   See {category.name} products
                 </Link>
-                <Link
-                  href={quoteHref}
-                  className="btn-secondary"
-                >
+                <Link href={quoteHref} className="btn-secondary">
                   Get quotes
                 </Link>
               </div>
             </div>
             <div className="relative hidden aspect-[4/3] overflow-hidden rounded-3xl bg-stone-200 lg:block">
-              <Image
-                src={image}
-                alt={`${category.name} stone`}
-                fill
-                priority
-                sizes="420px"
-                className="object-cover"
-                unoptimized={!image.includes(".supabase.co")}
-              />
+              {image ? (
+                <Image
+                  src={image}
+                  alt={`${category.name} stone`}
+                  fill
+                  priority
+                  sizes="420px"
+                  className="object-cover"
+                  unoptimized={!image.includes(".supabase.co")}
+                />
+              ) : (
+                <StonePlaceholder label={category.name} markSize={96} />
+              )}
             </div>
           </div>
         </div>
@@ -233,7 +251,8 @@ export default async function CategoryDetailPage({ params }: CategoryPageProps) 
             <div className="mt-5 rounded-2xl border border-stone-200 bg-stone-50 px-6 py-10 text-center">
               <p className="font-semibold text-stone-900">No {category.name} listings yet</p>
               <p className="mt-1 text-sm text-stone-600">
-                Post your requirement and we will share it with suppliers who deal in {category.name}.
+                Post your requirement and we will share it with suppliers who deal in{" "}
+                {category.name}.
               </p>
               <Link
                 href={quoteHref}
@@ -280,7 +299,8 @@ export default async function CategoryDetailPage({ params }: CategoryPageProps) 
             <h2 className="type-h2-sm">About {guideName}</h2>
             <p className="mt-3 max-w-3xl leading-relaxed text-stone-700">{guide.overview}</p>
             <p className="mt-2 text-sm text-stone-500">
-              General trade information. Check the actual specification with the supplier before ordering.
+              General trade information. Check the actual specification with the supplier before
+              ordering.
             </p>
             <dl className="mt-5 grid gap-5 sm:grid-cols-2">
               <div>
@@ -311,7 +331,10 @@ export default async function CategoryDetailPage({ params }: CategoryPageProps) 
                 <details key={f.q} className="group px-5 py-4">
                   <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-stone-900 [&::-webkit-details-marker]:hidden">
                     {f.q}
-                    <span className="text-xl leading-none text-brand-600 transition-transform group-open:rotate-45" aria-hidden="true">
+                    <span
+                      className="text-xl leading-none text-brand-600 transition-transform group-open:rotate-45"
+                      aria-hidden="true"
+                    >
                       +
                     </span>
                   </summary>
@@ -326,7 +349,10 @@ export default async function CategoryDetailPage({ params }: CategoryPageProps) 
           <section>
             <div className="flex items-baseline justify-between gap-3">
               <h2 className="type-h2-sm">Other {parent.name} varieties</h2>
-              <Link href={`/categories/${parent.slug}`} className="text-sm font-semibold text-brand-700 hover:underline">
+              <Link
+                href={`/categories/${parent.slug}`}
+                className="text-sm font-semibold text-brand-700 hover:underline"
+              >
                 All {parent.name}
               </Link>
             </div>

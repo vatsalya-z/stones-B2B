@@ -1,7 +1,8 @@
 import Link from "next/link";
 import Image from "next/image";
 import { cn } from "@stone/ui";
-import { getCategoryFallbackImage } from "@/lib/images";
+import { getCategoryImage } from "@/lib/images";
+import { StonePlaceholder } from "@/components/ui/stone-placeholder";
 
 export interface CategoryCardProps {
   name: string;
@@ -13,20 +14,6 @@ export interface CategoryCardProps {
   productCount?: number;
 }
 
-function CategoryFallback({ name }: { name: string }) {
-  const initials = name
-    .split(" ")
-    .slice(0, 2)
-    .map((w) => w.charAt(0).toUpperCase())
-    .join("");
-
-  return (
-    <div className="flex h-full w-full items-center justify-center bg-stone-200">
-      <span className="text-2xl font-bold text-stone-400">{initials}</span>
-    </div>
-  );
-}
-
 export function CategoryCard({
   name,
   slug,
@@ -36,14 +23,12 @@ export function CategoryCard({
   imageAlt,
   productCount,
 }: CategoryCardProps) {
-  const resolvedImage = imageUrl || getCategoryFallbackImage(slug);
+  const resolvedImage = getCategoryImage(slug, imageUrl);
 
   return (
     <Link
       href={href || `/categories/${slug}`}
-      className={cn(
-        "group surface-card hover-lift block h-full overflow-hidden",
-      )}
+      className={cn("group surface-card hover-lift block h-full overflow-hidden")}
       aria-label={`Browse ${name} category`}
     >
       {/* Image */}
@@ -58,7 +43,7 @@ export function CategoryCard({
             unoptimized={!resolvedImage.includes(".supabase.co")}
           />
         ) : (
-          <CategoryFallback name={name} />
+          <StonePlaceholder label={name} />
         )}
 
         {/* Product count badge */}
@@ -79,11 +64,7 @@ export function CategoryCard({
         <h3 className="text-base font-semibold text-stone-900 transition-colors group-hover:text-brand-700">
           {name}
         </h3>
-        {description && (
-          <p className="mt-1 line-clamp-2 text-sm text-stone-600">
-            {description}
-          </p>
-        )}
+        {description && <p className="mt-1 line-clamp-2 text-sm text-stone-600">{description}</p>}
       </div>
     </Link>
   );

@@ -28,96 +28,61 @@ export const HERO_IMAGES = {
 
 // ─── Categories ──────────────────────────────────────────────────────────────
 
+/**
+ * Photos in /public that show a different stone from the name they were saved
+ * under (checked by eye). They must never be shown as that stone — a photo has
+ * to show the stone it is labelled as. Replace the file with a true photo, then
+ * remove it from this list.
+ */
+const MISLABELLED_IMAGES = new Set([
+  "/images/categories/onyx", // shows travertine
+  "/images/categories/semi-precious-stones", // shows quartzite
+  "/images/categories/slate", // shows a Kota-type limestone
+  "/images/categories/stone-tiles", // shows a granite slab
+  "/images/products/honey-onyx-translucent", // shows travertine
+  "/images/products/kund-black-slate", // shows a Kota-type limestone
+  "/images/products/rajasthan-green-marble", // shows white marble
+  "/images/products/agra-red-sandstone", // same photo as Dholpur beige
+  "/images/products/hand-carved-sandstone-jaali", // same photo as Dholpur beige
+]);
+
+/** Returns the URL, or null when it is a known mislabelled stone photo. */
+export function safeStoneImage(url: string | null | undefined): string | null {
+  if (!url) return null;
+  let path = url;
+  try {
+    path = new URL(url, "https://www.stonesdekho.com").pathname;
+  } catch {
+    /* keep raw value */
+  }
+  const stem = path.replace(/\.(jpe?g|png|webp|avif)$/i, "");
+  return MISLABELLED_IMAGES.has(stem) ? null : url;
+}
+
+/**
+ * Category and variety photos. A slug is listed only when the photo shows that
+ * exact stone; everything else gets the brand placeholder instead of a photo of
+ * some other stone.
+ */
 export const CATEGORY_IMAGES: Record<string, string> = {
-  // Main Categories
+  // Main categories
   sandstone: "/images/categories/sandstone.jpg",
   marble: "/images/categories/marble.jpg",
   granite: "/images/categories/granite.jpg",
-  onyx: "/images/categories/onyx.jpg",
-  "semi-precious-stone": "/images/categories/semi-precious-stones.jpg",
-  "semi-precious-stones": "/images/categories/semi-precious-stones.jpg",
   travertine: "/images/categories/travertine.jpg",
-  slate: "/images/categories/slate.jpg",
-  "slate-stone": "/images/categories/slate.jpg",
   limestone: "/images/categories/limestone.jpg",
-  pebbles: "/images/categories/decorative-stone.jpg",
   quartzite: "/images/categories/quartzite.jpg",
   "natural-stone-slabs": "/images/categories/natural-stone-slabs.jpg",
-  "stone-tiles": "/images/categories/stone-tiles.jpg",
   "stone-blocks": "/images/categories/stone-blocks.jpg",
   "decorative-stone": "/images/categories/decorative-stone.jpg",
   "custom-stone-products": "/images/categories/custom-stone-products.jpg",
 
-  // Sandstone Subcategories
-  "agra-red": "/images/products/agra-red-sandstone.jpg",
+  // Varieties with a photo of that exact stone
   "dholpur-beige": "/images/products/dholpur-beige-sandstone.jpg",
-  "dholpur-pink": "/images/categories/sandstone.jpg",
-  chocolate: "/images/categories/sandstone-macro.jpg",
-  "bansi-pink": "/images/categories/sandstone.jpg",
-  mint: "/images/categories/sandstone-macro.jpg",
-  "mint-fossil": "/images/categories/sandstone.jpg",
-  "lalitpur-yellow": "/images/categories/sandstone-macro.jpg",
-  "lalitpur-grey": "/images/categories/sandstone.jpg",
-  "sagar-black": "/images/products/kund-black-slate.jpg",
-  "kandla-grey": "/images/categories/sandstone.jpg",
-  "autumn-brown": "/images/categories/sandstone-macro.jpg",
-  "raj-green": "/images/products/rajasthan-green-marble.jpg",
-  "slate-grey": "/images/categories/slate.jpg",
-  teak: "/images/categories/sandstone.jpg",
-  rainbow: "/images/categories/sandstone-macro.jpg",
-  "jodhpur-pink": "/images/categories/sandstone.jpg",
-  "jaisalmer-yellow": "/images/products/dholpur-beige-sandstone.jpg",
-
-  // Marble Subcategories
   "indian-white-marble": "/images/products/makrana-white-marble.jpg",
-  "indian-colored-marble": "/images/products/rajasthan-green-marble.jpg",
-  "imported-marble": "/images/categories/marble.jpg",
-
-  // Granite Subcategories
-  "north-india-granite": "/images/categories/granite-macro.jpg",
   "south-india-granite": "/images/products/black-galaxy-granite.jpg",
-  "imported-granite": "/images/categories/granite.jpg",
-
-  // Onyx Subcategories
-  "indian-onyx": "/images/products/honey-onyx-translucent.jpg",
-  "imported-onyx": "/images/categories/onyx.jpg",
-
-  // Semi Precious Stone Subcategories
-  agate: "/images/categories/semi-precious-stones.jpg",
-  carnelian: "/images/categories/semi-precious-stones.jpg",
-  jasper: "/images/categories/semi-precious-stones.jpg",
-  "lapis-lazuli": "/images/categories/semi-precious-stones.jpg",
-  quartz: "/images/products/silver-white-quartzite.jpg",
-  amethyst: "/images/categories/semi-precious-stones.jpg",
-  "petrified-wood": "/images/categories/semi-precious-stones.jpg",
-  pyrite: "/images/categories/semi-precious-stones.jpg",
-
-  // Travertine Subcategories
   "classic-cream-travertine": "/images/products/classic-travertine-slab.jpg",
-  "walnut-travertine": "/images/categories/travertine.jpg",
-  "silver-travertine": "/images/categories/travertine.jpg",
-  "imported-travertine": "/images/products/classic-travertine-slab.jpg",
-
-  // Slate Subcategories
-  "kund-black-slate": "/images/products/kund-black-slate.jpg",
-  "peacock-slate": "/images/categories/slate-macro.jpg",
-  "copper-slate": "/images/categories/slate.jpg",
-  "multi-slate": "/images/categories/slate-macro.jpg",
-  "silver-shine-slate": "/images/categories/slate.jpg",
-
-  // Limestone Subcategories
   "kota-blue": "/images/products/kota-blue-limestone.jpg",
-  "kota-brown": "/images/categories/limestone.jpg",
-  "jaisalmer-yellow-limestone": "/images/categories/limestone-macro.jpg",
-  "tandur-yellow": "/images/categories/limestone.jpg",
-  "tandur-blue": "/images/products/kota-blue-limestone.jpg",
-  "kadapa-black": "/images/categories/limestone-macro.jpg",
-
-  // Pebbles Subcategories
-  "river-pebbles": "/images/categories/decorative-stone.jpg",
-  "white-pebbles": "/images/categories/decorative-stone.jpg",
-  "black-pebbles": "/images/categories/decorative-stone.jpg",
-  "coloured-pebbles": "/images/categories/decorative-stone.jpg",
 };
 
 // ─── Products ─────────────────────────────────────────────────────────────────
@@ -137,59 +102,9 @@ export const PRODUCT_IMAGES: Record<string, string> = {
   "hand-carved-sandstone-jaali": "/images/products/hand-carved-sandstone-jaali.jpg",
 };
 
-// ─── Material Gallerie Mappings ──────────────────────────────────────────────
-
-export const MATERIAL_GALLERIES: Record<
-  string,
-  Array<{ src: string; altText: string }>
-> = {
-  marble: [
-    { src: "/images/products/makrana-white-marble.jpg", altText: "Full Gangsaw Marble Slab" },
-    { src: "/images/product-gallery/marble-detail-vein.jpg", altText: "Macro Crystalline Veining Detail" },
-    { src: "/images/product-gallery/marble-install-living.jpg", altText: "Architectural Interior Slab Flooring" },
-    { src: "/images/categories/natural-stone-slabs.jpg", altText: "Warehouse Slab Bundles" },
-  ],
-  granite: [
-    { src: "/images/products/black-galaxy-granite.jpg", altText: "Black Galaxy Mirror Polished Slab" },
-    { src: "/images/categories/granite.jpg", altText: "Mineral Crystal Composition Macro" },
-    { src: "/images/suppliers/granite-processing-factory.jpg", altText: "Multi-wire Gangsaw Cutting" },
-    { src: "/images/categories/stone-blocks.jpg", altText: "Quarry Granite Blocks" },
-  ],
-  sandstone: [
-    { src: "/images/products/dholpur-beige-sandstone.jpg", altText: "Dholpur Beige Natural Cleft Slab" },
-    { src: "/images/products/agra-red-sandstone.jpg", altText: "Agra Red Sandstone Texture" },
-    { src: "/images/categories/decorative-stone.jpg", altText: "Architectural Carved Jali" },
-    { src: "/images/hero/stone-quarry-hero.jpg", altText: "Sandstone Quarry Origin" },
-  ],
-  limestone: [
-    { src: "/images/products/kota-blue-limestone.jpg", altText: "Kota Blue Honed Limestone Slab" },
-    { src: "/images/categories/limestone.jpg", altText: "Matte Natural Surface Detail" },
-    { src: "/images/suppliers/seaworthy-crate-packaging.jpg", altText: "Seaworthy Export Packing" },
-  ],
-  quartzite: [
-    { src: "/images/categories/quartzite.jpg", altText: "Silver White Quartzite Crystalline Slab" },
-    { src: "/images/categories/natural-stone-slabs.jpg", altText: "Slab Showroom Display" },
-  ],
-  slate: [
-    { src: "/images/categories/slate.jpg", altText: "Kund Black Natural Cleft Slate Slab" },
-    { src: "/images/categories/stone-tiles.jpg", altText: "Natural Slate Tiles" },
-  ],
-  travertine: [
-    { src: "/images/products/classic-travertine-slab.jpg", altText: "Vein-Cut Cream Travertine Slab" },
-    { src: "/images/categories/travertine.jpg", altText: "Porous Cross-Cut Honed Texture" },
-  ],
-  onyx: [
-    { src: "/images/products/honey-onyx-translucent.jpg", altText: "Backlit Honey Amber Onyx Slab" },
-    { src: "/images/categories/onyx.jpg", altText: "Translucent Caramel Veining Detail" },
-  ],
-};
-
 // ─── Suppliers ────────────────────────────────────────────────────────────────
 
-export const SUPPLIER_ASSETS: Record<
-  string,
-  { cover: string; logo: string }
-> = {
+export const SUPPLIER_ASSETS: Record<string, { cover: string; logo: string }> = {
   "royal-makrana-marbles": {
     cover: "/images/hero/stone-quarry-hero.jpg",
     logo: "/images/products/makrana-white-marble.jpg",
@@ -210,41 +125,39 @@ export const SUPPLIER_ASSETS: Record<
 
 // ─── Helper Functions ─────────────────────────────────────────────────────────
 
-export function getCategoryFallbackImage(slug: string): string {
-  return CATEGORY_IMAGES[slug] || "/images/categories/marble.jpg";
+export function getCategoryFallbackImage(slug: string): string | null {
+  return CATEGORY_IMAGES[slug] ?? null;
 }
 
-export function getProductFallbackImage(slug: string, materialType?: string | null): string {
-  if (PRODUCT_IMAGES[slug]) return PRODUCT_IMAGES[slug];
-  if (materialType) {
-    const key = materialType.toLowerCase();
-    if (CATEGORY_IMAGES[key]) return CATEGORY_IMAGES[key];
-  }
-  return "/images/products/makrana-white-marble.jpg";
+/**
+ * A product only ever shows its own photos. Without one we show the brand
+ * placeholder — never a generic photo of its material, which would look like
+ * this product.
+ */
+export function getProductFallbackImage(
+  slug: string,
+  _materialType?: string | null,
+): string | null {
+  return safeStoneImage(PRODUCT_IMAGES[slug]);
 }
 
 export function getProductGalleryImages(
   slug: string,
-  materialType?: string | null,
+  _materialType?: string | null,
   primaryImage?: string | null,
 ): Array<{ src: string; altText: string | null; isPrimary?: boolean }> {
-  const images: Array<{ src: string; altText: string | null; isPrimary?: boolean }> = [];
+  const main = safeStoneImage(primaryImage) ?? getProductFallbackImage(slug);
+  return main ? [{ src: main, altText: null, isPrimary: true }] : [];
+}
 
-  const main = primaryImage || getProductFallbackImage(slug, materialType);
-  images.push({ src: main, altText: "Primary Product Slab", isPrimary: true });
-
-  const matKey = materialType?.toLowerCase() || "marble";
-  const matchedGallery = MATERIAL_GALLERIES[matKey] || MATERIAL_GALLERIES.marble;
-
-  if (matchedGallery) {
-    matchedGallery.forEach((item) => {
-      if (item.src !== main) {
-        images.push({ src: item.src, altText: item.altText, isPrimary: false });
-      }
-    });
-  }
-
-  return images;
+/**
+ * Image for a category or variety card. Photos uploaded through the admin
+ * (Supabase storage) are used as given; the shared files in /public/images are
+ * used only when listed for this exact slug in CATEGORY_IMAGES.
+ */
+export function getCategoryImage(slug: string, imageUrl?: string | null): string | null {
+  if (imageUrl && !imageUrl.startsWith("/")) return safeStoneImage(imageUrl);
+  return getCategoryFallbackImage(slug);
 }
 
 export function getSupplierFallbackCover(slug: string, businessType?: string | null): string {
@@ -258,4 +171,3 @@ export function getSupplierFallbackLogo(slug: string): string | null {
   if (SUPPLIER_ASSETS[slug]?.logo) return SUPPLIER_ASSETS[slug].logo;
   return null;
 }
-

@@ -12,7 +12,7 @@ import {
   getProducts,
 } from "@/lib/db";
 import { getCurrentUserFavouriteIds } from "@/features/buyer/queries";
-import { getCategoryFallbackImage } from "@/lib/images";
+import { getCategoryImage } from "@/lib/images";
 
 interface VarietyPageProps {
   params: Promise<{ slug: string; variety: string }>;
@@ -20,18 +20,14 @@ interface VarietyPageProps {
 
 export async function generateMetadata({ params }: VarietyPageProps): Promise<Metadata> {
   const { slug, variety } = await params;
-  const [parent, child] = await Promise.all([
-    getCategoryBySlug(slug),
-    getCategoryBySlug(variety),
-  ]);
+  const [parent, child] = await Promise.all([getCategoryBySlug(slug), getCategoryBySlug(variety)]);
 
   if (!parent || !child) {
     return { title: "Variety not found" };
   }
 
   const title =
-    child.seo_title ||
-    `${child.name} ${parent.name} — Slabs, Tiles & Blocks | StonesDekho`;
+    child.seo_title || `${child.name} ${parent.name} — Slabs, Tiles & Blocks | StonesDekho`;
   const description =
     child.seo_description ||
     child.description ||
@@ -48,22 +44,17 @@ export async function generateMetadata({ params }: VarietyPageProps): Promise<Me
       description,
       url: `/categories/${slug}/${variety}`,
       type: "website",
-      images: [
-        {
-          url: child.image_url || getCategoryFallbackImage(variety),
-          alt: `${child.name} ${parent.name}`,
-        },
-      ],
+      images: (() => {
+        const og = getCategoryImage(variety, child.image_url);
+        return og ? [{ url: og, alt: `${child.name} ${parent.name}` }] : undefined;
+      })(),
     },
   };
 }
 
 export default async function VarietyDetailPage({ params }: VarietyPageProps) {
   const { slug, variety } = await params;
-  const [parent, child] = await Promise.all([
-    getCategoryBySlug(slug),
-    getCategoryBySlug(variety),
-  ]);
+  const [parent, child] = await Promise.all([getCategoryBySlug(slug), getCategoryBySlug(variety)]);
 
   if (!parent || !child) {
     notFound();
@@ -76,7 +67,7 @@ export default async function VarietyDetailPage({ params }: VarietyPageProps) {
     getCurrentUserFavouriteIds(),
   ]);
 
-  const heroImage = child.image_url || getCategoryFallbackImage(variety);
+  const heroImage = getCategoryImage(variety, child.image_url);
 
   return (
     <div className="section-pad bg-stone-50 min-h-screen">
@@ -96,9 +87,7 @@ export default async function VarietyDetailPage({ params }: VarietyPageProps) {
             <div className="p-6 sm:p-10 lg:col-span-7 flex flex-col justify-center space-y-4">
               <p className="text-sm font-medium text-brand-700">{parent.name}</p>
 
-              <h1 className="type-h1">
-                {child.name}
-              </h1>
+              <h1 className="type-h1">{child.name}</h1>
 
               <p className="text-base text-stone-600 leading-relaxed max-w-2xl">
                 {child.description ||
@@ -140,9 +129,7 @@ export default async function VarietyDetailPage({ params }: VarietyPageProps) {
         {/* Product Forms Selector */}
         <section className="space-y-4">
           <div>
-            <h2 className="type-h2-sm mt-0.5">
-              {child.name} by product type
-            </h2>
+            <h2 className="type-h2-sm mt-0.5">{child.name} by product type</h2>
           </div>
 
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
@@ -156,9 +143,7 @@ export default async function VarietyDetailPage({ params }: VarietyPageProps) {
                   <h3 className="text-base font-semibold text-stone-900 group-hover:text-brand-700">
                     {form.name}
                   </h3>
-                  <p className="mt-1 text-sm text-stone-600">
-                    {form.description}
-                  </p>
+                  <p className="mt-1 text-sm text-stone-600">{form.description}</p>
                 </div>
                 <span className="mt-4 text-sm font-semibold text-brand-700">
                   See {form.name.toLowerCase()} →
@@ -228,9 +213,7 @@ export default async function VarietyDetailPage({ params }: VarietyPageProps) {
         {sisterVarieties.length > 1 && (
           <section className="space-y-4">
             <div className="flex items-center justify-between">
-              <h2 className="type-h2-sm">
-                More {parent.name} varieties
-              </h2>
+              <h2 className="type-h2-sm">More {parent.name} varieties</h2>
               <Link
                 href={`/categories/${parent.slug}`}
                 className="text-sm font-semibold text-brand-700 hover:underline"
@@ -265,10 +248,30 @@ export default async function VarietyDetailPage({ params }: VarietyPageProps) {
             "@context": "https://schema.org",
             "@type": "BreadcrumbList",
             itemListElement: [
-              { "@type": "ListItem", position: 1, name: "Home", item: "https://www.stonesdekho.com" },
-              { "@type": "ListItem", position: 2, name: "Categories", item: "https://www.stonesdekho.com/categories" },
-              { "@type": "ListItem", position: 3, name: parent.name, item: `https://www.stonesdekho.com/categories/${parent.slug}` },
-              { "@type": "ListItem", position: 4, name: child.name, item: `https://www.stonesdekho.com/categories/${parent.slug}/${child.slug}` },
+              {
+                "@type": "ListItem",
+                position: 1,
+                name: "Home",
+                item: "https://www.stonesdekho.com",
+              },
+              {
+                "@type": "ListItem",
+                position: 2,
+                name: "Categories",
+                item: "https://www.stonesdekho.com/categories",
+              },
+              {
+                "@type": "ListItem",
+                position: 3,
+                name: parent.name,
+                item: `https://www.stonesdekho.com/categories/${parent.slug}`,
+              },
+              {
+                "@type": "ListItem",
+                position: 4,
+                name: child.name,
+                item: `https://www.stonesdekho.com/categories/${parent.slug}/${child.slug}`,
+              },
             ],
           }),
         }}

@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { StonePlaceholder } from "@/components/ui/stone-placeholder";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -225,13 +226,17 @@ export default async function HomePage() {
                   href={`/products?category=${cat.slug}`}
                   className="group relative block aspect-[3/4] overflow-hidden rounded-3xl bg-stone-200"
                 >
-                  <Image
-                    src={cat.image}
-                    alt=""
-                    fill
-                    sizes="(min-width: 1024px) 16vw, (min-width: 640px) 33vw, 45vw"
-                    className="object-cover transition-transform duration-700 ease-out-soft group-hover:scale-110"
-                  />
+                  {cat.image ? (
+                    <Image
+                      src={cat.image}
+                      alt=""
+                      fill
+                      sizes="(min-width: 1024px) 16vw, (min-width: 640px) 33vw, 45vw"
+                      className="object-cover transition-transform duration-700 ease-out-soft group-hover:scale-110"
+                    />
+                  ) : (
+                    <StonePlaceholder />
+                  )}
                   <span className="absolute inset-0 bg-gradient-to-t from-brand-950/85 via-brand-950/10 to-transparent" />
                   <span className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-2 p-4">
                     <span className="text-lg font-bold text-white">{cat.name}</span>

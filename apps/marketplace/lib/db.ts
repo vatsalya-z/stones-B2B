@@ -1,4 +1,5 @@
 import "server-only";
+import { safeStoneImage } from "@/lib/images";
 import { getSupabaseServerClient } from "@/lib/supabase";
 import { parsePagination, DEFAULT_PAGE_SIZE } from "@stone/utils";
 import { DEMO_CATALOG_ENABLED } from "@/lib/demo-catalog";
@@ -1054,7 +1055,7 @@ function mapSeedProductSummary(p: ProductDetail): ProductSummary {
     id: p.id,
     slug: p.slug,
     name: p.name,
-    primaryImage: p.images[0]?.src ?? null,
+    primaryImage: safeStoneImage(p.images[0]?.src),
     materialType: p.material_type,
     colour: p.colour,
     finish: p.finish,

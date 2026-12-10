@@ -1,5 +1,6 @@
 "use client";
 
+import { StonePlaceholder } from "@/components/ui/stone-placeholder";
 import React, { useState, useRef, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
@@ -29,19 +30,19 @@ const CATEGORY_ITEMS = [
     name: "Onyx",
     slug: "onyx",
     varieties: "Indian Onyx, Imported Onyx",
-    image: "/images/categories/onyx.webp",
+    image: null,
   },
   {
     name: "Semi Precious Stone",
     slug: "semi-precious-stone",
     varieties: "Agate, Carnelian, Jasper, Lapis Lazuli, Amethyst",
-    image: "/images/categories/semi-precious-stones.webp",
+    image: null,
   },
   {
     name: "Travertine",
     slug: "travertine",
     varieties: "Classic Cream, Walnut, Silver Travertine",
-    image: "/images/categories/limestone.webp",
+    image: "/images/categories/travertine.webp",
   },
   {
     name: "Slate Stone",
@@ -95,20 +96,30 @@ export function CategoriesMegaMenu() {
   };
 
   return (
-    <div ref={containerRef} className="relative" onMouseEnter={handleMouseEnter} onMouseLeave={handleMouseLeave}>
+    <div
+      ref={containerRef}
+      className="relative"
+      onMouseEnter={handleMouseEnter}
+      onMouseLeave={handleMouseLeave}
+    >
       <button
         type="button"
         onClick={() => setIsOpen((prev) => !prev)}
         className={cn(
           "flex h-11 items-center gap-2 border-b-2 px-1 text-sm font-semibold transition-colors",
-          isOpen ? "border-brand-600 text-brand-700" : "border-transparent text-stone-800 hover:text-brand-700",
+          isOpen
+            ? "border-brand-600 text-brand-700"
+            : "border-transparent text-stone-800 hover:text-brand-700",
         )}
         aria-expanded={isOpen}
         aria-haspopup="true"
       >
         <LayoutGrid className="h-4 w-4" aria-hidden="true" />
         <span>All categories</span>
-        <ChevronDown className={cn("h-4 w-4 transition-transform", isOpen && "rotate-180")} aria-hidden="true" />
+        <ChevronDown
+          className={cn("h-4 w-4 transition-transform", isOpen && "rotate-180")}
+          aria-hidden="true"
+        />
       </button>
 
       {isOpen && (
@@ -122,7 +133,11 @@ export function CategoriesMegaMenu() {
                 className="group flex items-center gap-3 rounded-md p-2 hover:bg-stone-50"
               >
                 <span className="relative h-10 w-10 shrink-0 overflow-hidden rounded-md bg-stone-200">
-                  <Image src={item.image} alt="" fill sizes="40px" className="object-cover" />
+                  {item.image ? (
+                    <Image src={item.image} alt="" fill sizes="40px" className="object-cover" />
+                  ) : (
+                    <StonePlaceholder markSize={22} />
+                  )}
                 </span>
                 <span className="min-w-0">
                   <span className="block truncate text-sm font-semibold text-stone-900 group-hover:text-brand-700">
