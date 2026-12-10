@@ -9,14 +9,10 @@ import type {
   PriceType,
   QuotationStatus,
 } from "@stone/types";
-import { parsePagination } from "@stone/utils";
+import { getPortalUrl, parsePagination } from "@stone/utils";
 import { getCurrentUser, getUserRoles, requireBuyer, type AppRole } from "@/lib/auth";
 import { getSupabaseServerClient } from "@/lib/supabase";
-import {
-  getActiveCategories,
-  resolveStorageUrl,
-  type CategoryItem,
-} from "@/lib/db";
+import { getActiveCategories, resolveStorageUrl, type CategoryItem } from "@/lib/db";
 import { getProductFallbackImage, getSupplierFallbackLogo } from "@/lib/images";
 import {
   analyzeQuotationComparison,
@@ -40,8 +36,7 @@ type NotificationRow = Database["public"]["Tables"]["notifications"]["Row"];
 type PublicSellerRow = Database["public"]["Views"]["public_seller_profiles"]["Row"];
 type OrderRow = Database["public"]["Views"]["orders"]["Row"];
 
-const UUID_REGEX =
-  /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+const UUID_REGEX = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 function escapeLike(input: string): string {
   return input.replace(/[%_\\]/g, "\\$&");
@@ -183,10 +178,7 @@ async function batchLoadPublicSellers(
   if (unique.length === 0) return map;
 
   const supabase = await getSupabaseServerClient();
-  const { data } = await supabase
-    .from("public_seller_profiles")
-    .select("*")
-    .in("id", unique);
+  const { data } = await supabase.from("public_seller_profiles").select("*").in("id", unique);
 
   for (const row of (data ?? []) as PublicSellerRow[]) {
     map.set(row.id, {
@@ -199,9 +191,7 @@ async function batchLoadPublicSellers(
       country: row.country,
       website: row.website,
       yearsInBusiness: row.years_in_business,
-      logoUrl:
-        resolveStorageUrl(row.logo_url, "seller-logos") ??
-        getSupplierFallbackLogo(row.slug),
+      logoUrl: resolveStorageUrl(row.logo_url, "seller-logos") ?? getSupplierFallbackLogo(row.slug),
       isVerified: true,
     });
   }
@@ -252,11 +242,7 @@ async function batchLoadProducts(
   ]);
 
   const categoryIds = Array.from(
-    new Set(
-      (products ?? [])
-        .map((p) => p.category_id)
-        .filter((id): id is string => Boolean(id)),
-    ),
+    new Set((products ?? []).map((p) => p.category_id).filter((id): id is string => Boolean(id))),
   );
   const categoryMap = new Map<string, { name: string; slug: string }>();
   if (categoryIds.length > 0) {
@@ -297,8 +283,7 @@ async function batchLoadProducts(
       unit: p.unit,
       categoryName: cat?.name ?? null,
       categorySlug: cat?.slug ?? null,
-      primaryImage:
-        imageMap.get(p.id) ?? getProductFallbackImage(p.slug, p.material_type),
+      primaryImage: imageMap.get(p.id) ?? getProductFallbackImage(p.slug, p.material_type),
       sellerId: p.seller_id,
     });
   }
@@ -444,10 +429,7 @@ export async function getBuyerDashboardData(buyerId: string): Promise<BuyerDashb
     { data: recentOrderRows },
     savedList,
   ] = await Promise.all([
-    supabase
-      .from("enquiries")
-      .select("id", { count: "exact", head: true })
-      .eq("buyer_id", buyerId),
+    supabase.from("enquiries").select("id", { count: "exact", head: true }).eq("buyer_id", buyerId),
     supabase
       .from("enquiries")
       .select("id", { count: "exact", head: true })
@@ -719,10 +701,7 @@ export async function getBuyerEnquiries(
     10,
   );
 
-  let query = supabase
-    .from("enquiries")
-    .select("*", { count: "exact" })
-    .eq("buyer_id", buyerId);
+  let query = supabase.from("enquiries").select("*", { count: "exact" }).eq("buyer_id", buyerId);
 
   if (filters.rfqOnly) {
     query = query.or(
@@ -746,16 +725,16 @@ export async function getBuyerEnquiries(
     query = query.lte("created_at", `${filters.dateTo}T23:59:59.999Z`);
   }
 
-  query = query
-    .order("created_at", { ascending: filters.sort === "oldest" })
-    .range(from, to);
+  query = query.order("created_at", { ascending: filters.sort === "oldest" }).range(from, to);
 
   const { data: rows, count } = await query;
   const enquiries = (rows ?? []) as EnquiryRow[];
   const total = count ?? 0;
 
   const [sellerMap, productMap, { data: quoteRows }] = await Promise.all([
-    batchLoadPublicSellers(enquiries.map((e) => e.seller_id).filter((id): id is string => Boolean(id))),
+    batchLoadPublicSellers(
+      enquiries.map((e) => e.seller_id).filter((id): id is string => Boolean(id)),
+    ),
     batchLoadProducts(enquiries.map((e) => e.product_id)),
     enquiries.length > 0
       ? supabase
@@ -927,10 +906,10 @@ export async function getBuyerEnquiryDetail(
     enquiry: enquiryRow,
     referenceCode: formatEnquiryReference(enquiryRow.id),
     rfqMeta: decodeRfqDescription(enquiryRow.description),
-    product: enquiryRow.product_id
-      ? (productMap.get(enquiryRow.product_id) ?? null)
-      : null,
-    seller: (enquiryRow.seller_id ? sellerMap.get(enquiryRow.seller_id) : null) ?? fallbackGeneralSupplier,
+    product: enquiryRow.product_id ? (productMap.get(enquiryRow.product_id) ?? null) : null,
+    seller:
+      (enquiryRow.seller_id ? sellerMap.get(enquiryRow.seller_id) : null) ??
+      fallbackGeneralSupplier,
     statusHistory: (historyRows ?? []) as EnquiryHistoryRow[],
     quotations: quotes.map((q) => ({
       ...q,
@@ -958,20 +937,15 @@ export async function getRfqCreationContext(
 ): Promise<RfqCreationContext> {
   const supabase = await getSupabaseServerClient();
 
-  const [categories, { data: publicSellers }, { data: ownSellerProfile }] =
-    await Promise.all([
-      getActiveCategories(),
-      supabase
-        .from("public_seller_profiles")
-        .select("*")
-        .order("business_name", { ascending: true })
-        .limit(100),
-      supabase
-        .from("seller_profiles")
-        .select("id")
-        .eq("user_id", buyerId)
-        .maybeSingle(),
-    ]);
+  const [categories, { data: publicSellers }, { data: ownSellerProfile }] = await Promise.all([
+    getActiveCategories(),
+    supabase
+      .from("public_seller_profiles")
+      .select("*")
+      .order("business_name", { ascending: true })
+      .limit(100),
+    supabase.from("seller_profiles").select("id").eq("user_id", buyerId).maybeSingle(),
+  ]);
 
   const ownSellerId = ownSellerProfile?.id ?? null;
 
@@ -987,9 +961,7 @@ export async function getRfqCreationContext(
       country: row.country,
       website: row.website,
       yearsInBusiness: row.years_in_business,
-      logoUrl:
-        resolveStorageUrl(row.logo_url, "seller-logos") ??
-        getSupplierFallbackLogo(row.slug),
+      logoUrl: resolveStorageUrl(row.logo_url, "seller-logos") ?? getSupplierFallbackLogo(row.slug),
       isVerified: true,
     }));
 
@@ -1028,8 +1000,7 @@ export async function getRfqCreationContext(
   let preselectedSupplier: PublicSupplierSummary | null = null;
   if (params.supplierSlugOrId?.trim()) {
     const key = params.supplierSlugOrId.trim();
-    preselectedSupplier =
-      verifiedSuppliers.find((s) => s.id === key || s.slug === key) ?? null;
+    preselectedSupplier = verifiedSuppliers.find((s) => s.id === key || s.slug === key) ?? null;
   }
 
   return {
@@ -1083,9 +1054,7 @@ export async function getBuyerQuotations(
     .eq("buyer_id", buyerId)
     .neq("status", "draft");
 
-  const distinctSellerIds = Array.from(
-    new Set((allQuoteSellers ?? []).map((r) => r.seller_id)),
-  );
+  const distinctSellerIds = Array.from(new Set((allQuoteSellers ?? []).map((r) => r.seller_id)));
   const filterSellerMap = await batchLoadPublicSellers(distinctSellerIds);
   const availableSellers = distinctSellerIds
     .map((id) => ({
@@ -1138,9 +1107,7 @@ export async function getBuyerQuotations(
     query = query.lte("created_at", `${filters.dateTo}T23:59:59.999Z`);
   }
 
-  query = query
-    .order("created_at", { ascending: filters.sort === "oldest" })
-    .range(from, to);
+  query = query.order("created_at", { ascending: filters.sort === "oldest" }).range(from, to);
 
   const { data: rows, count } = await query;
   const quotations = (rows ?? []) as QuotationRow[];
@@ -1317,11 +1284,7 @@ export async function getBuyerQuotationsForComparison(
   const [sellerMap, { data: enquiryRows }] = await Promise.all([
     batchLoadPublicSellers(allRows.map((q) => q.seller_id)),
     enquiryIds.length > 0
-      ? supabase
-          .from("enquiries")
-          .select("*")
-          .eq("buyer_id", buyerId)
-          .in("id", enquiryIds)
+      ? supabase.from("enquiries").select("*").eq("buyer_id", buyerId).in("id", enquiryIds)
       : Promise.resolve({ data: [] as EnquiryRow[] }),
   ]);
 
@@ -1356,9 +1319,7 @@ export async function getBuyerQuotationsForComparison(
     selectedRows = allRows.filter((q) => idSet.has(q.id)).slice(0, 5);
   } else if (params.enquiryId && UUID_REGEX.test(params.enquiryId)) {
     selectedEnquiryId = params.enquiryId;
-    selectedRows = allRows
-      .filter((q) => q.enquiry_id === params.enquiryId)
-      .slice(0, 5);
+    selectedRows = allRows.filter((q) => q.enquiry_id === params.enquiryId).slice(0, 5);
   } else {
     // Auto-select the most recent enquiry that has >= 2 quotations, or the 2 most recent quotes
     const byEnquiry = new Map<string, QuotationRow[]>();
@@ -1367,9 +1328,7 @@ export async function getBuyerQuotationsForComparison(
       list.push(q);
       byEnquiry.set(q.enquiry_id, list);
     }
-    const multiQuoteEnquiry = Array.from(byEnquiry.entries()).find(
-      ([, list]) => list.length >= 2,
-    );
+    const multiQuoteEnquiry = Array.from(byEnquiry.entries()).find(([, list]) => list.length >= 2);
     if (multiQuoteEnquiry) {
       selectedEnquiryId = multiQuoteEnquiry[0];
       selectedRows = multiQuoteEnquiry[1].slice(0, 4);
@@ -1543,15 +1502,15 @@ function resolveNotificationHref(
   if (!referenceId || !UUID_REGEX.test(referenceId)) {
     if (type === "account_status") return "/buyer/settings";
     if (type === "message_received") return "/buyer/messages";
-    if (type === "seller_verification") return "/seller/verification";
-    if (type === "product_moderation") return "/seller/products";
+    if (type === "seller_verification") return getPortalUrl("seller", "/seller/verification");
+    if (type === "product_moderation") return getPortalUrl("seller", "/seller/products");
     return null;
   }
 
   switch (type) {
     case "message_received":
       return options?.isBuyerConversation === false
-        ? `/seller/messages/${referenceId}`
+        ? getPortalUrl("seller", `/seller/messages/${referenceId}`)
         : `/buyer/messages/${referenceId}`;
     case "quotation_received":
     case "quotation_accepted":
@@ -1562,9 +1521,9 @@ function resolveNotificationHref(
     case "system":
       return `/buyer/enquiries/${referenceId}`;
     case "seller_verification":
-      return "/seller/verification";
+      return getPortalUrl("seller", "/seller/verification");
     case "product_moderation":
-      return `/seller/products/${referenceId}/edit`;
+      return getPortalUrl("seller", `/seller/products/${referenceId}/edit`);
     default:
       return null;
   }
@@ -1705,12 +1664,14 @@ export interface BuyerOrdersResult {
   totalPages: number;
 }
 
-export async function getBuyerOrders(options: {
-  page?: number;
-  limit?: number;
-  status?: string;
-  search?: string;
-} = {}): Promise<BuyerOrdersResult> {
+export async function getBuyerOrders(
+  options: {
+    page?: number;
+    limit?: number;
+    status?: string;
+    search?: string;
+  } = {},
+): Promise<BuyerOrdersResult> {
   const user = await requireBuyer();
   const supabase = await getSupabaseServerClient();
   const { page, pageSize, from, to } = parsePagination(options.page, options.limit, 20);
