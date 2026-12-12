@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  PRODUCT_FORM_TYPES,
   productFormSchema,
   quotationFormSchema,
   sellerEnquiryTransitionSchema,
@@ -158,3 +159,57 @@ describe("Phase 4 Seller Portal Validation Schemas (@stone/validation)", () => {
   });
 });
 
+
+describe("productFormSchema accepts exactly what the seller form sends", () => {
+  // Mirrors the payload built in apps/seller/components/seller/product-form.tsx:
+  // numbers arrive as strings, untouched optional fields as "".
+  const base = {
+    name: "Dholpur Beige Sandstone Slabs",
+    sku: "",
+    categoryId: "5b3a3c55-2f0e-4d4c-9d8e-1c2b3a4d5e6f",
+    subcategoryId: "7c1d2e3f-4a5b-4c6d-8e9f-0a1b2c3d4e5f",
+    formId: undefined,
+    formAttributes: {},
+    description: "",
+    materialType: "Sandstone",
+    stoneOrigin: "",
+    colour: "",
+    finish: "",
+    thickness: "",
+    length: "",
+    width: "",
+    availableSizes: "",
+    surfaceTreatment: "",
+    customSpecifications: [],
+    priceType: "on_request" as const,
+    price: null,
+    currency: "INR",
+    minimumOrderQuantity: "",
+    stockStatus: "in_stock" as const,
+    availableQuantity: "",
+    leadTime: "",
+    packagingInfo: "",
+    seoTitle: "",
+    seoDescription: "",
+    slug: "dholpur-beige-sandstone-slabs",
+  };
+
+  it.each(PRODUCT_FORM_TYPES)("%s, as draft and for review", (formSlug) => {
+    for (const intent of ["draft", "pending_review"] as const) {
+      const res = productFormSchema.safeParse({
+        ...base,
+        formSlug,
+        unit: formSlug === "pebbles" ? "ton" : formSlug === "articles" ? "piece" : "sq_ft",
+        thickness: "20",
+        minimumOrderQuantity: "500",
+        leadTime: "7",
+        formAttributes:
+          formSlug === "articles"
+            ? { articleType: "Jaali", articleDimensions: "", customizationAvailable: true }
+            : {},
+        intent,
+      });
+      expect(res.success, JSON.stringify(res.error?.issues)).toBe(true);
+    }
+  });
+});

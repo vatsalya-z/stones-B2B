@@ -532,6 +532,19 @@ export function ProductForm({
     };
 
     startTransition(async () => {
+      try {
+        await saveProduct(payload);
+      } catch {
+        setErrorMessage(
+          "Could not save right now. Check your internet and try again. If it keeps failing, sign out and sign in again.",
+        );
+        stoneRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    });
+  };
+
+  const saveProduct = async (payload: Parameters<typeof createSellerProductAction>[0]) => {
+    {
       if (!activeProductId) {
         const res = await createSellerProductAction(payload);
         if (!res.success || !res.data) {
@@ -582,7 +595,7 @@ export function ProductForm({
           : "Saved as draft.",
       );
       router.refresh();
-    });
+    }
   };
 
   const handleArchiveToggle = (target: "archived" | "draft") => {
