@@ -73,8 +73,17 @@ export async function getSellerEntitlements(
 
   if (error || !data) {
     // Graceful fallback to default Free Plan limits if RPC unavailable or seller not yet enrolled
-    const admin = clientOverride || createAdminClient();
-    const { count } = await admin
+    // The seller can count their own products; the admin client is only a bonus
+    // (it needs SUPABASE_SERVICE_ROLE_KEY, which may be missing on a deploy).
+    let countClient: ReturnType<typeof createAdminClient> | Awaited<ReturnType<typeof getSupabaseServerClient>> = client;
+    if (!clientOverride) {
+      try {
+        countClient = createAdminClient();
+      } catch {
+        countClient = client;
+      }
+    }
+    const { count } = await countClient
       .from("products")
       .select("id", { count: "exact", head: true })
       .eq("seller_id", sellerId)
