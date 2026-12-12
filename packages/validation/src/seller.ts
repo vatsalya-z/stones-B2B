@@ -237,7 +237,15 @@ export const productSpecificationItemSchema = z.object({
     .max(500, "Specification value max 500 chars"),
 });
 
-export const PRODUCT_FORM_TYPES = ["slabs", "tiles", "blocks", "articles"] as const;
+export const PRODUCT_FORM_TYPES = [
+  "slabs",
+  "tiles",
+  "blocks",
+  "articles",
+  "pebbles",
+  "cobbles",
+  "cladding",
+] as const;
 export type ProductFormType = (typeof PRODUCT_FORM_TYPES)[number];
 
 export const productFormAttributesSchema = z

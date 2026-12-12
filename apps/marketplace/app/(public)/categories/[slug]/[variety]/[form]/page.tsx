@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Breadcrumb, EmptyState } from "@stone/ui";
 import { ProductCard } from "@/components/ui/product-card";
 import {
+  ALL_PRODUCT_FORMS,
   getCategoryBySlug,
   getEnabledFormsForCategory,
   getProducts,
@@ -16,7 +17,7 @@ interface VarietyFormPageProps {
   params: Promise<{ slug: string; variety: string; form: string }>;
 }
 
-const VALID_FORMS = new Set(["slabs", "tiles", "blocks", "articles"]);
+const VALID_FORMS = new Set<string>(ALL_PRODUCT_FORMS.map((f) => f.slug));
 
 export async function generateMetadata({ params }: VarietyFormPageProps): Promise<Metadata> {
   const { slug, variety, form } = await params;

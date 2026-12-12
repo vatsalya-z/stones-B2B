@@ -49,14 +49,13 @@ export default async function EditSellerProductPage({
           ]}
         />
         <h1 className="text-2xl font-bold text-stone-900 sm:text-3xl">
-          Edit Product: {product.name}
+          {product.name}
         </h1>
       </div>
 
       {sp.saved === "1" && (
-        <div className="rounded-xl border border-green-200 bg-green-50 px-4 py-3 text-sm font-medium text-green-800">
-          Product created and saved successfully. You can add additional photographs or update
-          details anytime below.
+        <div className="rounded-xl border border-brand-200 bg-brand-50 px-4 py-3 text-sm font-medium text-brand-800">
+          Product saved. You can add more photos or change details any time below.
         </div>
       )}
 

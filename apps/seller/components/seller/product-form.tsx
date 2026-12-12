@@ -1,20 +1,30 @@
 "use client";
 
-import { useMemo, useRef, useState, useTransition } from "react";
+import { useEffect, useMemo, useRef, useState, useTransition, type ReactNode, type Ref } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Card, CardBody, CardHeader } from "@stone/ui";
+import {
+  BrickWall,
+  Box,
+  Check,
+  CircleDot,
+  Grid3x3,
+  Landmark,
+  Layers,
+  LayoutGrid,
+  Pencil,
+  type LucideIcon,
+} from "lucide-react";
+import { Card, CardBody, cn } from "@stone/ui";
 import { slugify, getPortalUrl } from "@stone/utils";
 import type { VerificationStatus } from "@stone/types";
-import type {
-  CatalogUnit,
-  ProductFormType,
-  StockStatus,
+import {
+  PRODUCT_FORM_TYPES,
+  type CatalogUnit,
+  type ProductFormType,
+  type StockStatus,
 } from "@stone/validation";
-import type {
-  CategoryHierarchy,
-  SellerProductFull,
-} from "@/features/seller/queries";
+import type { CategoryHierarchy, SellerProductFull } from "@/features/seller/queries";
 import {
   changeProductStatusAction,
   createSellerProductAction,
@@ -28,10 +38,7 @@ import {
   UNIT_LABELS,
   type ModerationStatus,
 } from "@/features/seller/seller-meta";
-import {
-  ProductImageUploader,
-  type ProductImageUploaderHandle,
-} from "./product-image-uploader";
+import { ProductImageUploader, type ProductImageUploaderHandle } from "./product-image-uploader";
 import { ModerationStatusBadge } from "./status-badges";
 
 export interface ProductFormProps {
@@ -42,14 +49,67 @@ export interface ProductFormProps {
   initialProduct?: SellerProductFull | null;
 }
 
-const STEP_LABELS = [
-  { id: 1, title: "Category" },
-  { id: 2, title: "Variety" },
-  { id: 3, title: "Product Form" },
-  { id: 4, title: "Specifications" },
-  { id: 5, title: "Images" },
-  { id: 6, title: "Review & Publish" },
+const DEFAULT_FORMS = ["slabs", "tiles", "blocks"];
+
+const FORM_ICONS: Record<ProductFormType, LucideIcon> = {
+  slabs: Layers,
+  tiles: Grid3x3,
+  blocks: Box,
+  articles: Landmark,
+  pebbles: CircleDot,
+  cobbles: LayoutGrid,
+  cladding: BrickWall,
+};
+
+const ARTICLE_TYPES = [
+  "Jaali",
+  "Pillar",
+  "Fountain",
+  "Statue / Murti",
+  "Planter",
+  "Chhatri / Gazebo",
+  "Bench",
+  "Temple",
 ] as const;
+
+/** Units that make sense first for each product type (all units stay available). */
+const SUGGESTED_UNIT: Record<ProductFormType, CatalogUnit> = {
+  slabs: "sq_ft",
+  tiles: "sq_ft",
+  blocks: "metric_ton",
+  articles: "piece",
+  pebbles: "ton",
+  cobbles: "sq_ft",
+  cladding: "sq_ft",
+};
+
+const isFormType = (v: string): v is ProductFormType =>
+  (PRODUCT_FORM_TYPES as readonly string[]).includes(v);
+
+const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+/** "Dholpur Beige" + "Sandstone" + "Slabs" -> "Dholpur Beige Sandstone Slabs" (no repeated words). */
+function suggestProductName(parent?: string, variety?: string, form?: string): string {
+  const parts: string[] = [];
+  const has = (text: string, word: string) =>
+    text.toLowerCase().split(/[^a-z]+/).includes(word.toLowerCase());
+  if (variety) parts.push(variety);
+  if (parent) {
+    const parentWords = parent
+      .split(/[^A-Za-z]+/)
+      .filter((w) => w.length > 3 && w.toLowerCase() !== "stone");
+    const repeated = variety && parentWords.some((w) => has(variety, w));
+    if (!repeated) parts.push(parent);
+  }
+  if (form) {
+    const current = parts.join(" ");
+    const formWords = form.split(/\s+/);
+    if (!formWords.every((w) => has(current, w) || has(current, w.replace(/s$/i, "")))) {
+      parts.push(form);
+    }
+  }
+  return parts.join(" ").trim();
+}
 
 export function ProductForm({
   mode,
@@ -60,125 +120,102 @@ export function ProductForm({
 }: ProductFormProps) {
   const router = useRouter();
   const uploaderRef = useRef<ProductImageUploaderHandle | null>(null);
+  const stoneRef = useRef<HTMLDivElement | null>(null);
+  const photosRef = useRef<HTMLDivElement | null>(null);
+  const detailsRef = useRef<HTMLDivElement | null>(null);
   const [isPending, startTransition] = useTransition();
 
-  const initialCategoryResolution = useMemo(() => {
+  // ---------------------------------------------------------------------------
+  // Initial values (edit mode)
+  // ---------------------------------------------------------------------------
+  const initialCategory = useMemo(() => {
     const cid = initialProduct?.category_id;
-    if (!cid) return { parentId: "", subId: "" };
-    const matched = categories.all.find((c) => c.id === cid);
+    const matched = cid ? categories.all.find((c) => c.id === cid) : null;
     if (!matched) return { parentId: "", subId: "" };
-    if (matched.parent_id) {
-      return { parentId: matched.parent_id, subId: matched.id };
-    }
-    return { parentId: matched.id, subId: "" };
+    return matched.parent_id
+      ? { parentId: matched.parent_id, subId: matched.id }
+      : { parentId: matched.id, subId: "" };
   }, [categories.all, initialProduct?.category_id]);
 
-  const initialFormSlug = useMemo<ProductFormType>(() => {
+  const initialFormSlug = useMemo<ProductFormType | "">(() => {
     const fid = initialProduct?.form_id;
-    if (fid) {
-      const matched = categories.forms.find((f) => f.id === fid || f.slug === fid);
-      if (matched && ["slabs", "tiles", "blocks", "articles"].includes(matched.slug)) {
-        return matched.slug as ProductFormType;
-      }
-    }
-    return "slabs";
+    if (!fid) return "";
+    const matched = categories.forms.find((f) => f.id === fid || f.slug === fid);
+    return matched && isFormType(matched.slug) ? matched.slug : "";
   }, [categories.forms, initialProduct?.form_id]);
 
-  const initialFormAttrs = useMemo(() => {
-    const raw = (initialProduct?.form_attributes ?? {}) as Record<string, unknown>;
-    return {
-      slabDimensions: typeof raw.slabDimensions === "string" ? raw.slabDimensions : "",
-      surfaceDetails: typeof raw.surfaceDetails === "string" ? raw.surfaceDetails : "",
-      piecesPerBox:
-        typeof raw.piecesPerBox === "number" || typeof raw.piecesPerBox === "string"
-          ? String(raw.piecesPerBox)
-          : "",
-      blockDimensions: typeof raw.blockDimensions === "string" ? raw.blockDimensions : "",
-      approximateWeight: typeof raw.approximateWeight === "string" ? raw.approximateWeight : "",
-      blockGrade: typeof raw.blockGrade === "string" ? raw.blockGrade : "",
-      articleType: typeof raw.articleType === "string" ? raw.articleType : "",
-      carvingDetails: typeof raw.carvingDetails === "string" ? raw.carvingDetails : "",
-      articleDimensions: typeof raw.articleDimensions === "string" ? raw.articleDimensions : "",
-      customizationAvailable: Boolean(raw.customizationAvailable),
-    };
-  }, [initialProduct?.form_attributes]);
-
-  const extractedSpecs = useMemo(
+  const attrs = (initialProduct?.form_attributes ?? {}) as Record<string, unknown>;
+  const str = (k: string) => (typeof attrs[k] === "string" ? (attrs[k] as string) : "");
+  const specs = useMemo(
     () => extractProductSpecifications(initialProduct?.specifications ?? []),
     [initialProduct?.specifications],
   );
+  const num = (v: number | null | undefined) => (v != null ? String(v) : "");
 
-  const [activeProductId, setActiveProductId] = useState<string | null>(
-    initialProduct?.id ?? null,
-  );
+  const [activeProductId, setActiveProductId] = useState<string | null>(initialProduct?.id ?? null);
   const [moderationStatus, setModerationStatus] = useState<ModerationStatus>(
     initialProduct?.moderation_status ?? "draft",
   );
 
-  // Step 1-3: Guided Taxonomy Selection
-  const [categoryId, setCategoryId] = useState(initialCategoryResolution.parentId);
-  const [subcategoryId, setSubcategoryId] = useState(initialCategoryResolution.subId);
+  // Stone selection
+  const [categoryId, setCategoryId] = useState(initialCategory.parentId);
+  const [subcategoryId, setSubcategoryId] = useState(initialCategory.subId);
+  const [formSlug, setFormSlug] = useState<ProductFormType | "">(initialFormSlug);
   const [varietyFilter, setVarietyFilter] = useState("");
-  const [formSlug, setFormSlug] = useState<ProductFormType>(initialFormSlug);
+  const [pickerOpen, setPickerOpen] = useState(
+    !(initialCategory.parentId && initialFormSlug),
+  );
 
-  // Step 4: Common & Form-Specific Information
+  // Photos
+  const [photoCount, setPhotoCount] = useState(initialProduct?.images?.length ?? 0);
+
+  // Details
   const [name, setName] = useState(initialProduct?.name ?? "");
-  const [sku, setSku] = useState(initialProduct?.sku ?? "");
+  const [nameTouched, setNameTouched] = useState(Boolean(initialProduct?.name));
   const [description, setDescription] = useState(initialProduct?.description ?? "");
-  const [materialType, setMaterialType] = useState(initialProduct?.material_type ?? "");
   const [stoneOrigin, setStoneOrigin] = useState(initialProduct?.stone_origin ?? "");
   const [colour, setColour] = useState(initialProduct?.colour ?? "");
   const [finish, setFinish] = useState(initialProduct?.finish ?? "");
-  const [thickness, setThickness] = useState(
-    initialProduct?.thickness != null ? String(initialProduct.thickness) : "",
-  );
-  const [length, setLength] = useState(
-    initialProduct?.length != null ? String(initialProduct.length) : "",
-  );
-  const [width, setWidth] = useState(
-    initialProduct?.width != null ? String(initialProduct.width) : "",
-  );
-  const [availableSizes, setAvailableSizes] = useState(extractedSpecs.availableSizes);
-  const [surfaceTreatment, setSurfaceTreatment] = useState(extractedSpecs.surfaceTreatment);
-  const [customSpecs, setCustomSpecs] = useState<Array<{ name: string; value: string }>>(
-    extractedSpecs.customSpecifications,
-  );
+  const [thickness, setThickness] = useState(num(initialProduct?.thickness));
+  const [length, setLength] = useState(num(initialProduct?.length));
+  const [width, setWidth] = useState(num(initialProduct?.width));
+  const [availableSizes, setAvailableSizes] = useState(specs.availableSizes);
+  const [slabDimensions, setSlabDimensions] = useState(str("slabDimensions"));
+  const [blockDimensions, setBlockDimensions] = useState(str("blockDimensions"));
+  const [approximateWeight, setApproximateWeight] = useState(str("approximateWeight"));
+  const [articleType, setArticleType] = useState(str("articleType"));
+  const [articleDimensions, setArticleDimensions] = useState(str("articleDimensions"));
 
-  // Form-specific attributes
-  const [slabDimensions, setSlabDimensions] = useState(initialFormAttrs.slabDimensions);
-  const [surfaceDetails, setSurfaceDetails] = useState(initialFormAttrs.surfaceDetails);
-  const [piecesPerBox, setPiecesPerBox] = useState(initialFormAttrs.piecesPerBox);
-  const [blockDimensions, setBlockDimensions] = useState(initialFormAttrs.blockDimensions);
-  const [approximateWeight, setApproximateWeight] = useState(initialFormAttrs.approximateWeight);
-  const [blockGrade, setBlockGrade] = useState(initialFormAttrs.blockGrade);
-  const [articleType, setArticleType] = useState(initialFormAttrs.articleType);
-  const [carvingDetails, setCarvingDetails] = useState(initialFormAttrs.carvingDetails);
-  const [articleDimensions, setArticleDimensions] = useState(initialFormAttrs.articleDimensions);
-  const [customizationAvailable, setCustomizationAvailable] = useState(
-    initialFormAttrs.customizationAvailable,
-  );
-
-  // Commercial availability (no public price list)
-  const [unit, setUnit] = useState<CatalogUnit>(
-    (initialProduct?.unit as CatalogUnit) ?? "sq_ft",
-  );
-  const [minimumOrderQuantity, setMinimumOrderQuantity] = useState(
-    initialProduct?.minimum_order_quantity != null
-      ? String(initialProduct.minimum_order_quantity)
-      : "",
-  );
+  // Stock & order
   const [stockStatus, setStockStatus] = useState<StockStatus>(
     initialProduct?.stock_status ?? "in_stock",
   );
-  const [availableQuantity, setAvailableQuantity] = useState(extractedSpecs.availableQuantity);
-  const [leadTime, setLeadTime] = useState(
-    initialProduct?.lead_time != null ? String(initialProduct.lead_time) : "",
+  const [unit, setUnit] = useState<CatalogUnit>((initialProduct?.unit as CatalogUnit) ?? "sq_ft");
+  const [unitTouched, setUnitTouched] = useState(Boolean(initialProduct?.unit));
+  const [minimumOrderQuantity, setMinimumOrderQuantity] = useState(
+    num(initialProduct?.minimum_order_quantity),
   );
-  const [packagingInfo, setPackagingInfo] = useState(extractedSpecs.packagingInfo);
+  const [leadTime, setLeadTime] = useState(num(initialProduct?.lead_time));
 
-  // SEO
-  const [seoTitle, setSeoTitle] = useState(extractedSpecs.seoTitle);
-  const [seoDescription, setSeoDescription] = useState(extractedSpecs.seoDescription);
+  // More details (optional)
+  const [sku, setSku] = useState(initialProduct?.sku ?? "");
+  const [availableQuantity, setAvailableQuantity] = useState(specs.availableQuantity);
+  const [surfaceTreatment, setSurfaceTreatment] = useState(specs.surfaceTreatment);
+  const [packagingInfo, setPackagingInfo] = useState(specs.packagingInfo);
+  const [surfaceDetails, setSurfaceDetails] = useState(str("surfaceDetails"));
+  const [piecesPerBox, setPiecesPerBox] = useState(
+    typeof attrs.piecesPerBox === "number" || typeof attrs.piecesPerBox === "string"
+      ? String(attrs.piecesPerBox)
+      : "",
+  );
+  const [blockGrade, setBlockGrade] = useState(str("blockGrade"));
+  const [carvingDetails, setCarvingDetails] = useState(str("carvingDetails"));
+  const [customizationAvailable, setCustomizationAvailable] = useState(
+    Boolean(attrs.customizationAvailable),
+  );
+  const [customSpecs, setCustomSpecs] = useState(specs.customSpecifications);
+  const [seoTitle, setSeoTitle] = useState(specs.seoTitle);
+  const [seoDescription, setSeoDescription] = useState(specs.seoDescription);
   const [slug, setSlug] = useState(initialProduct?.slug ?? "");
   const [slugTouched, setSlugTouched] = useState(Boolean(initialProduct?.slug));
 
@@ -186,78 +223,79 @@ export function ProductForm({
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
   const [successBanner, setSuccessBanner] = useState<string | null>(null);
 
+  // ---------------------------------------------------------------------------
+  // Derived selection
+  // ---------------------------------------------------------------------------
   const selectedParent = categories.parents.find((c) => c.id === categoryId) ?? null;
   const varieties = useMemo(
-    () => (categoryId ? categories.childrenByParent[categoryId] ?? [] : []),
+    () => (categoryId ? (categories.childrenByParent[categoryId] ?? []) : []),
     [categories.childrenByParent, categoryId],
   );
   const filteredVarieties = useMemo(() => {
     const q = varietyFilter.trim().toLowerCase();
-    if (!q) return varieties;
-    return varieties.filter((v) => v.name.toLowerCase().includes(q));
+    return q ? varieties.filter((v) => v.name.toLowerCase().includes(q)) : varieties;
   }, [varieties, varietyFilter]);
-
   const selectedVariety = varieties.find((v) => v.id === subcategoryId) ?? null;
-  const effectiveCategoryId = subcategoryId || categoryId || "";
+  const needsVariety = varieties.length > 0;
+  const varietyDone = Boolean(categoryId) && (!needsVariety || Boolean(subcategoryId));
 
-  const allowedFormSlugs = useMemo(() => {
-    if (!effectiveCategoryId) return ["slabs", "tiles", "blocks"];
-    return categories.enabledFormsByCategory[effectiveCategoryId] ?? ["slabs", "tiles", "blocks"];
-  }, [categories.enabledFormsByCategory, effectiveCategoryId]);
+  const allowedFormsFor = (catId: string) =>
+    categories.enabledFormsByCategory[catId] ?? DEFAULT_FORMS;
+  const effectiveCategoryId = subcategoryId || categoryId;
+  const visibleForms = useMemo(() => {
+    const allowed = effectiveCategoryId ? allowedFormsFor(effectiveCategoryId) : [];
+    return categories.forms.filter((f) => allowed.includes(f.slug) && isFormType(f.slug));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [categories.forms, categories.enabledFormsByCategory, effectiveCategoryId]);
+  const selectedForm = visibleForms.find((f) => f.slug === formSlug) ?? null;
+  const stoneDone = varietyDone && Boolean(selectedForm);
 
-  const visibleForms = useMemo(
-    () => categories.forms.filter((f) => allowedFormSlugs.includes(f.slug)),
-    [categories.forms, allowedFormSlugs],
-  );
+  const suggestedName = stoneDone
+    ? suggestProductName(selectedParent?.name, selectedVariety?.name, selectedForm?.name)
+    : "";
 
-  const activeFormOption =
-    visibleForms.find((f) => f.slug === formSlug) ?? visibleForms[0] ?? null;
+  useEffect(() => {
+    if (!nameTouched && suggestedName) setName(suggestedName);
+  }, [nameTouched, suggestedName]);
 
   const isVerifiedSeller = sellerVerificationStatus === "verified";
+  const detailsDone = name.trim().length >= 3;
+  const stockDone = minimumOrderQuantity.trim().length > 0;
 
-  const handleSelectCategory = (nextParentId: string) => {
-    setCategoryId(nextParentId);
+  // ---------------------------------------------------------------------------
+  // Handlers
+  // ---------------------------------------------------------------------------
+  const keepFormIfAllowed = (catId: string) => {
+    setErrorMessage(null);
+    if (formSlug && !allowedFormsFor(catId).includes(formSlug)) setFormSlug("");
+  };
+
+  const handleSelectCategory = (id: string) => {
+    if (id === categoryId) return;
+    setCategoryId(id);
     setSubcategoryId("");
     setVarietyFilter("");
-    const parentObj = categories.parents.find((p) => p.id === nextParentId);
-    if (parentObj && (mode === "create" || !materialType)) {
-      setMaterialType(parentObj.name);
-    }
-    const nextAllowed =
-      categories.enabledFormsByCategory[nextParentId] ?? ["slabs", "tiles", "blocks"];
-    if (!nextAllowed.includes(formSlug)) {
-      setFormSlug((nextAllowed[0] as ProductFormType) ?? "slabs");
-    }
+    keepFormIfAllowed(id);
   };
 
-  const handleSelectVariety = (nextVarietyId: string) => {
-    setSubcategoryId(nextVarietyId);
-    const nextAllowed =
-      categories.enabledFormsByCategory[nextVarietyId] ?? ["slabs", "tiles", "blocks"];
-    if (!nextAllowed.includes(formSlug)) {
-      setFormSlug((nextAllowed[0] as ProductFormType) ?? "slabs");
-    }
+  const handleSelectVariety = (id: string) => {
+    setSubcategoryId(id);
+    keepFormIfAllowed(id);
   };
 
-  const handleNameChange = (nextName: string) => {
-    setName(nextName);
-    if (!slugTouched) {
-      setSlug(slugify(nextName));
-    }
+  const handleSelectForm = (slugValue: ProductFormType) => {
+    setFormSlug(slugValue);
+    setErrorMessage(null);
+    if (!unitTouched) setUnit(SUGGESTED_UNIT[slugValue]);
+    setPickerOpen(false);
+    window.setTimeout(() => {
+      photosRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 50);
   };
 
-  const addCustomSpec = () => {
-    setCustomSpecs((prev) => [...prev, { name: "", value: "" }]);
-  };
-
-  const updateCustomSpec = (index: number, key: "name" | "value", val: string) => {
-    setCustomSpecs((prev) =>
-      prev.map((row, idx) => (idx === index ? { ...row, [key]: val } : row)),
-    );
-  };
-
-  const removeCustomSpec = (index: number) => {
-    setCustomSpecs((prev) => prev.filter((_, idx) => idx !== index));
+  const showProblem = (message: string, target: HTMLDivElement | null) => {
+    setErrorMessage(message);
+    target?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
   const handleSubmit = (intent: "draft" | "pending_review") => {
@@ -265,51 +303,56 @@ export function ProductForm({
     setFieldErrors({});
     setSuccessBanner(null);
 
-    if (!categoryId) {
-      setErrorMessage("Step 1: Please select a Stone Category first.");
-      return;
+    if (!categoryId) return showProblem("Choose the stone first (step 1).", stoneRef.current);
+    if (!varietyDone) {
+      setPickerOpen(true);
+      return showProblem(`Choose which ${selectedParent?.name ?? "stone"} it is (step 1).`, stoneRef.current);
+    }
+    if (!selectedForm) {
+      setPickerOpen(true);
+      return showProblem("Choose what you are selling: slabs, tiles, articles… (step 1).", stoneRef.current);
+    }
+    if (intent === "pending_review" && photoCount === 0) {
+      return showProblem("Add at least one photo before sending for review (step 2).", photosRef.current);
+    }
+    if (!detailsDone) {
+      setFieldErrors({ name: "Enter a product name (at least 3 letters)." });
+      return showProblem("Enter a product name (step 3).", detailsRef.current);
     }
 
-    const cleanedCustomSpecs = customSpecs.filter(
-      (s) => s.name.trim().length > 0 || s.value.trim().length > 0,
-    );
-
-    const activeForm = visibleForms.find((f) => f.slug === formSlug) ?? visibleForms[0];
-    const isUuid =
-      activeForm?.id &&
-      /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(activeForm.id);
-
+    const f = selectedForm.slug as ProductFormType;
     const payload = {
       name,
       sku,
       categoryId,
       subcategoryId,
-      formId: isUuid ? activeForm.id : undefined,
-      formSlug: (activeForm?.slug as ProductFormType) ?? formSlug,
+      formId: UUID_RE.test(selectedForm.id) ? selectedForm.id : undefined,
+      formSlug: f,
       formAttributes: {
-        slabDimensions: formSlug === "slabs" ? slabDimensions : undefined,
-        surfaceDetails: formSlug === "slabs" ? surfaceDetails : undefined,
-        piecesPerBox: formSlug === "tiles" ? piecesPerBox : undefined,
-        blockDimensions: formSlug === "blocks" ? blockDimensions : undefined,
-        approximateWeight: formSlug === "blocks" ? approximateWeight : undefined,
-        blockGrade: formSlug === "blocks" ? blockGrade : undefined,
-        articleType: formSlug === "articles" ? articleType : undefined,
-        carvingDetails: formSlug === "articles" ? carvingDetails : undefined,
-        articleDimensions: formSlug === "articles" ? articleDimensions : undefined,
-        customizationAvailable:
-          formSlug === "articles" ? customizationAvailable : undefined,
+        slabDimensions: f === "slabs" ? slabDimensions : undefined,
+        surfaceDetails: f === "slabs" ? surfaceDetails : undefined,
+        piecesPerBox: f === "tiles" ? piecesPerBox : undefined,
+        blockDimensions: f === "blocks" ? blockDimensions : undefined,
+        approximateWeight: f === "blocks" ? approximateWeight : undefined,
+        blockGrade: f === "blocks" ? blockGrade : undefined,
+        articleType: f === "articles" ? articleType : undefined,
+        carvingDetails: f === "articles" ? carvingDetails : undefined,
+        articleDimensions: f === "articles" ? articleDimensions : undefined,
+        customizationAvailable: f === "articles" ? customizationAvailable : undefined,
       },
       description,
-      materialType: materialType || selectedParent?.name || "",
+      materialType: selectedParent?.name ?? "",
       stoneOrigin,
       colour,
       finish,
-      thickness,
-      length,
-      width,
+      thickness: ["slabs", "tiles", "cobbles", "cladding"].includes(f) ? thickness : "",
+      length: f === "tiles" ? length : "",
+      width: f === "tiles" ? width : "",
       availableSizes,
       surfaceTreatment,
-      customSpecifications: cleanedCustomSpecs,
+      customSpecifications: customSpecs.filter(
+        (s) => s.name.trim().length > 0 || s.value.trim().length > 0,
+      ),
       priceType: "on_request" as const,
       price: null,
       currency: "INR",
@@ -321,7 +364,7 @@ export function ProductForm({
       packagingInfo,
       seoTitle,
       seoDescription,
-      slug,
+      slug: slugTouched ? slug : slugify(name),
       intent,
     };
 
@@ -329,55 +372,51 @@ export function ProductForm({
       if (!activeProductId) {
         const res = await createSellerProductAction(payload);
         if (!res.success || !res.data) {
-          setErrorMessage(res.error || "Unable to create product.");
+          setErrorMessage(res.error || "Could not save the product.");
           if (res.fieldErrors) setFieldErrors(res.fieldErrors);
           return;
         }
-
         const createdId = res.data.productId;
         setActiveProductId(createdId);
         setModerationStatus(res.data.moderationStatus as ModerationStatus);
 
         if (uploaderRef.current?.hasPendingFiles()) {
-          const uploadRes = await uploaderRef.current.uploadQueuedToProduct(createdId);
-          if (!uploadRes.allSucceeded) {
+          const up = await uploaderRef.current.uploadQueuedToProduct(createdId);
+          if (!up.allSucceeded) {
             setErrorMessage(
-              "Product details were saved, but one or more images failed to upload. Use Retry in Step 5.",
+              "Product saved, but some photos did not upload. Tap Retry on those photos.",
             );
             return;
           }
         }
-
         router.push(`/seller/products/${createdId}/edit?saved=1`);
         router.refresh();
-      } else {
-        const res = await updateSellerProductAction(activeProductId, payload);
-        if (!res.success || !res.data) {
-          setErrorMessage(res.error || "Unable to save product updates.");
-          if (res.fieldErrors) setFieldErrors(res.fieldErrors);
+        return;
+      }
+
+      const res = await updateSellerProductAction(activeProductId, payload);
+      if (!res.success || !res.data) {
+        setErrorMessage(res.error || "Could not save your changes.");
+        if (res.fieldErrors) setFieldErrors(res.fieldErrors);
+        return;
+      }
+      setModerationStatus(res.data.moderationStatus as ModerationStatus);
+      setSlug(res.data.slug);
+      setSlugTouched(true);
+
+      if (uploaderRef.current?.hasPendingFiles()) {
+        const up = await uploaderRef.current.uploadQueuedToProduct(activeProductId);
+        if (!up.allSucceeded) {
+          setErrorMessage("Changes saved, but some photos did not upload. Tap Retry on those photos.");
           return;
         }
-
-        setModerationStatus(res.data.moderationStatus as ModerationStatus);
-        setSlug(res.data.slug);
-
-        if (uploaderRef.current?.hasPendingFiles()) {
-          const uploadRes = await uploaderRef.current.uploadQueuedToProduct(activeProductId);
-          if (!uploadRes.allSucceeded) {
-            setErrorMessage(
-              "Product details updated, but one or more staged images failed to upload. Retry in Step 5.",
-            );
-            return;
-          }
-        }
-
-        setSuccessBanner(
-          res.data.moderationStatus === "pending_review"
-            ? "Product submitted for admin moderation review."
-            : "Product saved as Draft.",
-        );
-        router.refresh();
       }
+      setSuccessBanner(
+        res.data.moderationStatus === "pending_review"
+          ? "Sent for review. You will be notified when it goes live."
+          : "Saved as draft.",
+      );
+      router.refresh();
     });
   };
 
@@ -388,14 +427,12 @@ export function ProductForm({
     startTransition(async () => {
       const res = await changeProductStatusAction(activeProductId, target);
       if (!res.success) {
-        setErrorMessage(res.error || "Unable to change product status.");
+        setErrorMessage(res.error || "Could not change the status.");
         return;
       }
       setModerationStatus(target);
       setSuccessBanner(
-        target === "archived"
-          ? "Product archived and removed from public catalogue."
-          : "Product restored to Draft.",
+        target === "archived" ? "Product hidden from the marketplace." : "Product moved back to draft.",
       );
       router.refresh();
     });
@@ -405,16 +442,14 @@ export function ProductForm({
     return (
       <Card>
         <CardBody className="py-10 text-center">
-          <h2 className="text-lg font-semibold text-stone-900">
-            Complete Your Seller Profile First
-          </h2>
+          <h2 className="text-lg font-semibold text-stone-900">Set up your business profile first</h2>
           <p className="mx-auto mt-2 max-w-md text-sm text-stone-600">
-            Before adding stone products to your catalogue, set up your business profile so
-            listings are linked to your company identity.
+            Your products are listed under your company name, so add your business details before
+            adding products.
           </p>
           <div className="mt-6">
             <Link href="/seller/profile" className="btn-primary">
-              Complete Business Profile
+              Complete business profile
             </Link>
           </div>
         </CardBody>
@@ -422,679 +457,506 @@ export function ProductForm({
     );
   }
 
+  const hasExtraDetails = Boolean(
+    sku ||
+      availableQuantity ||
+      surfaceTreatment ||
+      packagingInfo ||
+      surfaceDetails ||
+      piecesPerBox ||
+      blockGrade ||
+      carvingDetails ||
+      customizationAvailable ||
+      customSpecs.length > 0 ||
+      seoTitle ||
+      seoDescription,
+  );
+  const sizesShownInMain = formSlug === "pebbles" || formSlug === "cobbles" || formSlug === "cladding";
+
+  const submitLabel = isPending
+    ? "Saving…"
+    : moderationStatus === "rejected"
+      ? "Send again for review"
+      : moderationStatus === "approved"
+        ? "Save & send for review"
+        : "Send for review";
+
   return (
-    <div className="space-y-6">
-      {/* Guided Stepper Progress Bar */}
-      <div className="rounded-xl border border-stone-200 bg-white p-4 shadow-xs">
-        <div className="grid grid-cols-2 sm:grid-cols-6 gap-2">
-          {STEP_LABELS.map((step) => {
-            const complete =
-              (step.id === 1 && Boolean(categoryId)) ||
-              (step.id === 2 && (Boolean(subcategoryId) || (Boolean(categoryId) && varieties.length === 0))) ||
-              (step.id === 3 && Boolean(activeFormOption)) ||
-              (step.id === 4 && name.trim().length >= 3);
-            return (
-              <div
-                key={step.id}
-                className={`rounded-lg border px-2.5 py-2 text-xs ${
-                  complete
-                    ? "border-emerald-200 bg-emerald-50/70 text-emerald-900"
-                    : "border-stone-200 bg-stone-50 text-stone-600"
-                }`}
-              >
-                <span className="block text-xs font-bold opacity-75">
-                  Step {step.id}
-                </span>
-                <span className="font-semibold">{step.title}</span>
-              </div>
-            );
-          })}
-        </div>
-      </div>
-
-      {/* Moderation Status Banner */}
-      <div className="rounded-xl border border-stone-200 bg-white p-4 shadow-xs sm:p-5">
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex flex-wrap items-center gap-2.5">
-            <span className="text-sm font-semibold text-stone-900">Moderation Status:</span>
-            <ModerationStatusBadge status={moderationStatus} />
-            {moderationStatus === "approved" && initialProduct?.slug && (
-              <Link
-                href={getPortalUrl("marketplace", `/products/${initialProduct.slug}`)}
-                className="text-xs font-semibold text-amber-700 hover:underline"
-              >
-                View Live Listing ↗
-              </Link>
+    <div className="space-y-5 pb-4">
+      {/* Progress */}
+      <ol className="grid grid-cols-4 gap-2 text-center text-xs">
+        {[
+          { label: "Stone", done: stoneDone },
+          { label: "Photos", done: photoCount > 0 },
+          { label: "Details", done: detailsDone },
+          { label: "Stock", done: stockDone },
+        ].map((s, i) => (
+          <li
+            key={s.label}
+            className={cn(
+              "flex items-center justify-center gap-1.5 rounded-lg border px-2 py-2 font-semibold",
+              s.done
+                ? "border-brand-200 bg-brand-50 text-brand-800"
+                : "border-stone-200 bg-white text-stone-500",
             )}
-          </div>
+          >
+            {s.done ? (
+              <Check className="h-3.5 w-3.5" aria-hidden />
+            ) : (
+              <span className="tabular-nums">{i + 1}.</span>
+            )}
+            {s.label}
+          </li>
+        ))}
+      </ol>
 
+      {/* Status (edit mode) + verification notice */}
+      {(activeProductId || !isVerifiedSeller) && (
+        <div className="surface-card space-y-3 p-4">
           {activeProductId && (
-            <div className="flex flex-wrap items-center gap-2">
-              {moderationStatus !== "archived" ? (
-                <button
-                  type="button"
-                  disabled={isPending}
-                  onClick={() => handleArchiveToggle("archived")}
-                  className="rounded-lg border border-stone-300 bg-white px-3 py-1.5 text-xs font-medium text-stone-700 hover:bg-stone-50"
-                >
-                  Archive Product
-                </button>
-              ) : (
-                <button
-                  type="button"
-                  disabled={isPending}
-                  onClick={() => handleArchiveToggle("draft")}
-                  className="rounded-lg border border-stone-300 bg-white px-3 py-1.5 text-xs font-medium text-stone-700 hover:bg-stone-50"
-                >
-                  Restore to Draft
-                </button>
-              )}
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex flex-wrap items-center gap-2 text-sm">
+                <span className="font-semibold text-stone-900">Status:</span>
+                <ModerationStatusBadge status={moderationStatus} />
+                {moderationStatus === "approved" && initialProduct?.slug && (
+                  <Link
+                    href={getPortalUrl("marketplace", `/products/${initialProduct.slug}`)}
+                    className="text-xs font-semibold text-brand-700 hover:underline"
+                  >
+                    View live listing ↗
+                  </Link>
+                )}
+              </div>
+              <button
+                type="button"
+                disabled={isPending}
+                onClick={() => handleArchiveToggle(moderationStatus === "archived" ? "draft" : "archived")}
+                className="btn-ghost btn-sm"
+              >
+                {moderationStatus === "archived" ? "Restore to draft" : "Hide (archive)"}
+              </button>
             </div>
           )}
-        </div>
-
-        {!isVerifiedSeller && (
-          <div className="mt-3 rounded-lg border border-amber-200 bg-amber-50 px-3.5 py-2.5 text-xs text-amber-800">
-            Your seller account is currently unverified. You can save <strong>Draft</strong> listings now; complete{" "}
-            <Link href="/seller/verification" className="font-semibold underline">
-              Seller Verification
-            </Link>{" "}
-            to submit for marketplace review.
-          </div>
-        )}
-      </div>
-
-      {errorMessage && (
-        <div className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-medium text-red-700">
-          {errorMessage}
+          {initialProduct?.rejection_reason && moderationStatus === "rejected" && (
+            <p className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-xs text-red-700">
+              <strong>Reason from admin:</strong> {initialProduct.rejection_reason}
+            </p>
+          )}
+          {!isVerifiedSeller && (
+            <p className="rounded-lg border border-warn-200 bg-warn-50 px-3 py-2 text-xs text-warn-800">
+              You can save drafts now. To send products for review, finish{" "}
+              <Link href="/seller/verification" className="font-semibold underline">
+                seller verification
+              </Link>
+              .
+            </p>
+          )}
         </div>
       )}
 
+      {errorMessage && (
+        <div role="alert" className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-medium text-red-700">
+          {errorMessage}
+        </div>
+      )}
       {successBanner && (
-        <div className="rounded-xl border border-green-200 bg-green-50 px-4 py-3 text-sm font-medium text-green-800">
+        <div role="status" className="rounded-xl border border-brand-200 bg-brand-50 px-4 py-3 text-sm font-medium text-brand-800">
           {successBanner}
         </div>
       )}
 
-      {/* STEPS 1 & 2 — SELECT STONE CATEGORY & INLINE SUBCATEGORY (VARIETY) */}
-      <Card>
-        <CardHeader className="border-b border-stone-100 pb-4">
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+      {/* 1. STONE */}
+      <Section
+        ref={stoneRef}
+        step={1}
+        title="What are you selling?"
+        hint="Choose the stone, then its type, then the product."
+      >
+        {!pickerOpen && stoneDone ? (
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-brand-200 bg-brand-50 px-4 py-3">
+            <div className="flex flex-wrap items-center gap-1.5 text-sm font-semibold text-stone-900">
+              <span>{selectedParent?.name}</span>
+              {selectedVariety && (
+                <>
+                  <span className="text-stone-400">›</span>
+                  <span>{selectedVariety.name}</span>
+                </>
+              )}
+              <span className="text-stone-400">›</span>
+              <span className="text-brand-700">{selectedForm?.name}</span>
+            </div>
+            <button type="button" onClick={() => setPickerOpen(true)} className="btn-secondary btn-sm">
+              <Pencil className="h-3.5 w-3.5" aria-hidden />
+              Change
+            </button>
+          </div>
+        ) : (
+          <div className="space-y-5">
+            {/* a. Category */}
             <div>
-              <p className="text-xs font-semibold text-amber-700">
-                Step 1 &amp; 2 of 6
-              </p>
-              <h2 className="text-lg font-semibold text-stone-900">
-                Select Stone Category &amp; Subcategory
-              </h2>
-              <p className="text-xs text-stone-500 mt-0.5">
-                Click any stone category below to instantly open and pick its subcategory.
-              </p>
-            </div>
-
-            {/* Live Selection Path Pill */}
-            <div className="flex flex-wrap items-center gap-1.5 rounded-xl border border-stone-200 bg-stone-50 px-3 py-2 text-xs">
-              <span className={selectedParent ? "font-semibold text-stone-900" : "text-stone-400"}>
-                {selectedParent ? selectedParent.name : "1. Category"}
-              </span>
-              <span className="text-stone-300">→</span>
-              <span
-                className={
-                  selectedVariety
-                    ? "font-semibold text-amber-700"
-                    : selectedParent && varieties.length === 0
-                      ? "font-medium text-emerald-700"
-                      : "text-stone-400"
-                }
-              >
-                {selectedVariety
-                  ? selectedVariety.name
-                  : selectedParent && varieties.length === 0
-                    ? "Direct Category"
-                    : "2. Subcategory"}
-              </span>
-              <span className="text-stone-300">→</span>
-              <span className="font-semibold text-stone-700">
-                {activeFormOption?.name ?? "3. Form"}
-              </span>
-            </div>
-          </div>
-        </CardHeader>
-        <CardBody className="space-y-4">
-          {/* Step 1: Parent Stone Categories */}
-          <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
-            {categories.parents.map((cat) => {
-              const active = categoryId === cat.id;
-              const childCount = (categories.childrenByParent[cat.id] ?? []).length;
-              return (
-                <button
-                  key={cat.id}
-                  type="button"
-                  onClick={() => handleSelectCategory(cat.id)}
-                  className={`rounded-xl border p-3 text-left transition-all cursor-pointer ${
-                    active
-                      ? "border-amber-600 bg-amber-50 ring-1 ring-amber-600 text-stone-950 shadow-xs"
-                      : "border-stone-200 bg-white text-stone-700 hover:border-stone-400 hover:bg-stone-50/50"
-                  }`}
-                >
-                  <div className="flex items-center justify-between gap-1">
-                    <span className="block text-sm font-bold">{cat.name}</span>
-                    {active && (
-                      <span className="inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-amber-600 text-xs font-bold text-white">
-                        ✓
-                      </span>
-                    )}
-                  </div>
-                  <span className="block text-xs text-stone-500 mt-0.5">
-                    {childCount > 0 ? `${childCount} subcategories` : "Direct category"}
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-
-          {/* Step 2: Inline Expanded Subcategory Drawer right under the selected category */}
-          {selectedParent && (
-            <div className="rounded-xl border border-amber-200/90 bg-amber-50/40 p-4 sm:p-5 space-y-3 transition-all">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                <div>
-                  <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-amber-800">
-                    Step 2 of 6 · {selectedParent.name} Subcategories
-                  </span>
-                  <h3 className="text-sm font-bold text-stone-900 mt-0.5">
-                    {varieties.length > 0
-                      ? `Select ${selectedParent.name} Subcategory (${varieties.length} available)`
-                      : `${selectedParent.name} (Direct Category)`}
-                  </h3>
-                </div>
-                {varieties.length > 6 && (
-                  <input
-                    type="search"
-                    value={varietyFilter}
-                    onChange={(e) => setVarietyFilter(e.target.value)}
-                    placeholder={`Search ${selectedParent.name} subcategory...`}
-                    className="input-base !h-9 sm:w-64 bg-white"
-                  />
-                )}
+              <p className="label-base mb-2">a. Stone</p>
+              <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">
+                {categories.parents.map((cat) => {
+                  const active = categoryId === cat.id;
+                  return (
+                    <button
+                      key={cat.id}
+                      type="button"
+                      aria-pressed={active}
+                      onClick={() => handleSelectCategory(cat.id)}
+                      className={cn(
+                        "flex min-h-[52px] items-center justify-between gap-2 rounded-xl border px-3 py-2.5 text-left text-sm font-semibold transition-colors",
+                        active
+                          ? "border-brand-600 bg-brand-600 text-white"
+                          : "border-stone-200 bg-white text-stone-800 hover:border-brand-400 hover:bg-brand-50",
+                      )}
+                    >
+                      <span>{cat.name}</span>
+                      {active && <Check className="h-4 w-4 shrink-0" aria-hidden />}
+                    </button>
+                  );
+                })}
               </div>
+            </div>
 
-              {varieties.length === 0 ? (
-                <p className="text-xs text-stone-700 bg-white/80 border border-stone-200 rounded-xl px-3.5 py-2.5">
-                  No sub-varieties configured for <strong>{selectedParent.name}</strong>. Your product will be listed directly under <strong>{selectedParent.name}</strong> — choose a Product Form below.
-                </p>
-              ) : (
-                <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-5 gap-2">
-                  {filteredVarieties.map((variety) => {
-                    const active = subcategoryId === variety.id;
+            {/* b. Subcategory */}
+            {selectedParent && needsVariety && (
+              <div>
+                <div className="mb-2 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+                  <p className="label-base">b. Which {selectedParent.name}?</p>
+                  {varieties.length > 8 && (
+                    <input
+                      type="search"
+                      value={varietyFilter}
+                      onChange={(e) => setVarietyFilter(e.target.value)}
+                      placeholder={`Search ${selectedParent.name.toLowerCase()}…`}
+                      className="input-base sm:w-60"
+                      aria-label={`Search ${selectedParent.name} types`}
+                    />
+                  )}
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  {filteredVarieties.map((v) => {
+                    const active = subcategoryId === v.id;
                     return (
                       <button
-                        key={variety.id}
+                        key={v.id}
                         type="button"
-                        onClick={() => handleSelectVariety(variety.id)}
-                        className={`flex items-center justify-between gap-1.5 rounded-xl border px-3 py-2.5 text-left text-xs font-semibold transition-all cursor-pointer ${
+                        aria-pressed={active}
+                        onClick={() => handleSelectVariety(v.id)}
+                        className={cn(
+                          "inline-flex min-h-[44px] items-center gap-1.5 rounded-full border px-4 text-sm font-medium transition-colors",
                           active
-                            ? "border-amber-600 bg-amber-600 text-white shadow-xs ring-1 ring-amber-600"
-                            : "border-stone-200 bg-white text-stone-800 hover:border-amber-400 hover:bg-amber-50/40"
-                        }`}
+                            ? "border-brand-600 bg-brand-600 text-white"
+                            : "border-stone-300 bg-white text-stone-800 hover:border-brand-400 hover:bg-brand-50",
+                        )}
                       >
-                        <span className="truncate">{variety.name}</span>
-                        {active && <span className="text-xs shrink-0">✓</span>}
+                        {active && <Check className="h-3.5 w-3.5" aria-hidden />}
+                        {v.name}
                       </button>
                     );
                   })}
-                </div>
-              )}
-            </div>
-          )}
-        </CardBody>
-      </Card>
-
-      {/* STEP 3 — SELECT PRODUCT FORM */}
-      <Card>
-        <CardHeader className="border-b border-stone-100 pb-4">
-          <p className="text-xs font-semibold text-amber-700">
-            Step 3 of 6
-          </p>
-          <h2 className="text-lg font-semibold text-stone-900">Select Product Form</h2>
-          <p className="text-xs text-stone-500 mt-0.5">
-            Only product forms enabled by Admin for{" "}
-            <strong>{selectedVariety?.name || selectedParent?.name || "this stone"}</strong> are shown.
-          </p>
-        </CardHeader>
-        <CardBody>
-          {!categoryId || (varieties.length > 0 && !subcategoryId) ? (
-            <div className="rounded-xl border border-dashed border-stone-300 bg-stone-50/70 px-4 py-5 text-center text-xs text-stone-600">
-              {!categoryId
-                ? "Please select a Stone Category in Step 1 above to continue."
-                : `Please select a ${selectedParent?.name ?? "stone"} subcategory in Step 2 above to see its available Product Forms (Slabs, Tiles, Blocks${selectedParent?.slug === "sandstone" ? ", Articles" : ""}).`}
-            </div>
-          ) : (
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-              {visibleForms.map((form) => {
-                const active = formSlug === form.slug;
-                return (
-                  <button
-                    key={form.slug}
-                    type="button"
-                    onClick={() => setFormSlug(form.slug as ProductFormType)}
-                    className={`rounded-xl border p-4 text-left transition-all cursor-pointer ${
-                      active
-                        ? "border-amber-600 bg-amber-50 ring-1 ring-amber-600 shadow-xs"
-                        : "border-stone-200 bg-white hover:border-stone-400"
-                    }`}
-                  >
-                    <span className="block text-sm font-bold text-stone-900">{form.name}</span>
-                    <span className="block text-xs text-stone-500 mt-1">
-                      {form.description}
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
-          )}
-        </CardBody>
-      </Card>
-
-      {/* STEP 4 — PRODUCT INFORMATION & FORM-SPECIFIC SPECS */}
-      <Card>
-        <CardHeader className="border-b border-stone-100 pb-4">
-          <p className="text-xs font-semibold text-amber-700">
-            Step 4 of 6
-          </p>
-          <h2 className="text-lg font-semibold text-stone-900">
-            Product Information &amp; {activeFormOption?.name ?? "Form"} Specifications
-          </h2>
-        </CardHeader>
-        <CardBody className="space-y-5">
-          {/* Common Product Info */}
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-            <div className="sm:col-span-2">
-              <label htmlFor="prod-name" className="label-base mb-1">
-                Product Title <span className="text-red-500">*</span>
-              </label>
-              <input
-                id="prod-name"
-                type="text"
-                value={name}
-                onChange={(e) => handleNameChange(e.target.value)}
-                placeholder={`e.g. ${selectedVariety?.name || selectedParent?.name || "Agra Red"} ${activeFormOption?.name || "Slabs"}`}
-                className="input-base"
-                required
-              />
-              {fieldErrors.name && (
-                <p className="mt-1 text-xs text-red-600">{fieldErrors.name}</p>
-              )}
-            </div>
-
-            <div>
-              <label htmlFor="prod-sku" className="label-base mb-1">
-                SKU / Lot Code
-              </label>
-              <input
-                id="prod-sku"
-                type="text"
-                value={sku}
-                onChange={(e) => setSku(e.target.value)}
-                placeholder="e.g. AGR-SLB-20MM"
-                className="input-base"
-              />
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-4">
-            <div>
-              <label htmlFor="prod-colour" className="label-base mb-1">
-                Colour
-              </label>
-              <input
-                id="prod-colour"
-                list="stone-colour-list"
-                type="text"
-                value={colour}
-                onChange={(e) => setColour(e.target.value)}
-                placeholder="e.g. Red, Beige, White"
-                className="input-base"
-              />
-              <datalist id="stone-colour-list">
-                {STONE_COLOUR_SUGGESTIONS.map((c) => (
-                  <option key={c} value={c} />
-                ))}
-              </datalist>
-            </div>
-
-            <div>
-              <label htmlFor="prod-finish" className="label-base mb-1">
-                Surface Finish
-              </label>
-              <input
-                id="prod-finish"
-                list="stone-finish-list"
-                type="text"
-                value={finish}
-                onChange={(e) => setFinish(e.target.value)}
-                placeholder="e.g. Natural Cleft, Honed, Polished"
-                className="input-base"
-              />
-              <datalist id="stone-finish-list">
-                {STONE_FINISH_SUGGESTIONS.map((f) => (
-                  <option key={f} value={f} />
-                ))}
-              </datalist>
-            </div>
-
-            <div>
-              <label htmlFor="prod-surface-treatment" className="label-base mb-1">
-                Surface Treatment
-              </label>
-              <input
-                id="prod-surface-treatment"
-                type="text"
-                value={surfaceTreatment}
-                onChange={(e) => setSurfaceTreatment(e.target.value)}
-                placeholder="e.g. Epoxy Filled, Nano Sealed"
-                className="input-base"
-              />
-            </div>
-
-            <div>
-              <label htmlFor="prod-origin" className="label-base mb-1">
-                Origin / Quarry Belt
-              </label>
-              <input
-                id="prod-origin"
-                type="text"
-                value={stoneOrigin}
-                onChange={(e) => setStoneOrigin(e.target.value)}
-                placeholder="e.g. Agra / Dholpur / Makrana, Rajasthan"
-                className="input-base"
-              />
-            </div>
-          </div>
-
-          {/* Conditional Form Fields */}
-          {formSlug === "slabs" && (
-            <div className="rounded-xl border border-amber-200/80 bg-amber-50/40 p-4 space-y-4">
-              <h3 className="text-xs font-bold text-amber-800">
-                Slabs Specifications
-              </h3>
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                <div>
-                  <label htmlFor="prod-thickness" className="label-base mb-1">
-                    Slab Thickness (mm)
-                  </label>
-                  <input
-                    id="prod-thickness"
-                    type="number"
-                    step="0.01"
-                    min="0"
-                    value={thickness}
-                    onChange={(e) => setThickness(e.target.value)}
-                    placeholder="e.g. 18, 20, 30"
-                    className="input-base"
-                  />
-                </div>
-                <div>
-                  <label htmlFor="slab-dims" className="label-base mb-1">
-                    Slab Dimensions
-                  </label>
-                  <input
-                    id="slab-dims"
-                    type="text"
-                    value={slabDimensions}
-                    onChange={(e) => setSlabDimensions(e.target.value)}
-                    placeholder="e.g. 2400 x 1200 mm (8 x 4 ft)"
-                    className="input-base"
-                  />
-                </div>
-                <div>
-                  <label htmlFor="surface-details" className="label-base mb-1">
-                    Surface Details
-                  </label>
-                  <input
-                    id="surface-details"
-                    type="text"
-                    value={surfaceDetails}
-                    onChange={(e) => setSurfaceDetails(e.target.value)}
-                    placeholder="e.g. Calibrated back, edges sawn"
-                    className="input-base"
-                  />
+                  {filteredVarieties.length === 0 && (
+                    <p className="text-sm text-stone-500">No match. Clear the search to see all.</p>
+                  )}
                 </div>
               </div>
-            </div>
+            )}
+
+            {/* c. Product type */}
+            {varietyDone && (
+              <div>
+                <p className="label-base mb-2">
+                  {needsVariety ? "c." : "b."} Product
+                </p>
+                {visibleForms.length === 0 ? (
+                  <p className="rounded-lg border border-stone-200 bg-stone-50 px-3 py-2.5 text-sm text-stone-600">
+                    No product types are switched on for this stone yet. Please contact StonesDekho support.
+                  </p>
+                ) : (
+                  <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+                    {visibleForms.map((form) => {
+                      const Icon = FORM_ICONS[form.slug as ProductFormType];
+                      const active = formSlug === form.slug;
+                      return (
+                        <button
+                          key={form.slug}
+                          type="button"
+                          aria-pressed={active}
+                          onClick={() => handleSelectForm(form.slug as ProductFormType)}
+                          className={cn(
+                            "flex min-h-[72px] flex-col items-start gap-1 rounded-xl border p-3 text-left transition-colors",
+                            active
+                              ? "border-brand-600 bg-brand-50 ring-1 ring-brand-600"
+                              : "border-stone-200 bg-white hover:border-brand-400 hover:bg-brand-50",
+                          )}
+                        >
+                          <Icon className="h-5 w-5 text-brand-700" aria-hidden />
+                          <span className="text-sm font-semibold text-stone-900">{form.name}</span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
+              </div>
+            )}
+          </div>
+        )}
+      </Section>
+
+      {/* 2. PHOTOS */}
+      <Section
+        ref={photosRef}
+        step={2}
+        title="Photos"
+        hint="Real photos of this stone only. Add the front, close-up texture and a full slab or piece."
+      >
+        <ProductImageUploader
+          ref={uploaderRef}
+          productId={activeProductId}
+          initialImages={initialProduct?.images ?? []}
+          disabled={isPending}
+          onCountChange={setPhotoCount}
+        />
+      </Section>
+
+      {/* 3. DETAILS */}
+      <Section ref={detailsRef} step={3} title="Details" hint="Only the name is required. Everything else helps buyers decide.">
+        <div className="space-y-5">
+          <div>
+            <label htmlFor="prod-name" className="label-base mb-1">
+              Product name <span className="text-red-600">*</span>
+            </label>
+            <input
+              id="prod-name"
+              type="text"
+              value={name}
+              onChange={(e) => {
+                setNameTouched(true);
+                setName(e.target.value);
+              }}
+              placeholder="e.g. Dholpur Beige Sandstone Slabs"
+              className="input-base"
+              aria-invalid={Boolean(fieldErrors.name)}
+            />
+            {fieldErrors.name ? (
+              <p className="mt-1 text-xs text-red-600">{fieldErrors.name}</p>
+            ) : (
+              !nameTouched &&
+              suggestedName && (
+                <p className="mt-1 text-xs text-stone-500">Filled in from your choice. You can change it.</p>
+              )
+            )}
+          </div>
+
+          <ChipPicker
+            label="Colour"
+            options={STONE_COLOUR_SUGGESTIONS}
+            value={colour}
+            onChange={setColour}
+            otherPlaceholder="Type the colour"
+          />
+
+          <ChipPicker
+            label="Finish"
+            options={STONE_FINISH_SUGGESTIONS}
+            value={finish}
+            onChange={setFinish}
+            otherPlaceholder="Type the finish"
+          />
+
+          {formSlug === "articles" && (
+            <ChipPicker
+              label="Article type"
+              options={ARTICLE_TYPES}
+              value={articleType}
+              onChange={setArticleType}
+              otherPlaceholder="Type the article"
+            />
           )}
 
-          {formSlug === "tiles" && (
-            <div className="rounded-xl border border-amber-200/80 bg-amber-50/40 p-4 space-y-4">
-              <h3 className="text-xs font-bold text-amber-800">
-                Tiles Specifications
-              </h3>
-              <div className="grid grid-cols-1 sm:grid-cols-4 gap-4">
-                <div>
-                  <label htmlFor="prod-length" className="label-base mb-1">
-                    Tile Length (mm)
-                  </label>
-                  <input
-                    id="prod-length"
-                    type="number"
-                    step="0.01"
-                    min="0"
-                    value={length}
-                    onChange={(e) => setLength(e.target.value)}
-                    placeholder="e.g. 600"
-                    className="input-base"
-                  />
-                </div>
-                <div>
-                  <label htmlFor="prod-width" className="label-base mb-1">
-                    Tile Width (mm)
-                  </label>
-                  <input
-                    id="prod-width"
-                    type="number"
-                    step="0.01"
-                    min="0"
-                    value={width}
-                    onChange={(e) => setWidth(e.target.value)}
-                    placeholder="e.g. 600"
-                    className="input-base"
-                  />
-                </div>
-                <div>
-                  <label htmlFor="prod-thickness" className="label-base mb-1">
-                    Thickness (mm)
-                  </label>
+          {/* Size fields for the chosen product */}
+          {formSlug && (
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+              {(formSlug === "slabs" ||
+                formSlug === "tiles" ||
+                formSlug === "cobbles" ||
+                formSlug === "cladding") && (
+                <Field id="prod-thickness" label="Thickness (mm)">
                   <input
                     id="prod-thickness"
                     type="number"
-                    step="0.01"
+                    inputMode="decimal"
                     min="0"
+                    step="0.01"
                     value={thickness}
                     onChange={(e) => setThickness(e.target.value)}
                     placeholder="e.g. 20"
                     className="input-base"
                   />
-                </div>
-                <div>
-                  <label htmlFor="pieces-per-box" className="label-base mb-1">
-                    Pieces Per Box
-                  </label>
+                </Field>
+              )}
+              {formSlug === "slabs" && (
+                <Field id="slab-dims" label="Slab size" className="sm:col-span-3">
                   <input
-                    id="pieces-per-box"
-                    type="number"
-                    min="0"
-                    value={piecesPerBox}
-                    onChange={(e) => setPiecesPerBox(e.target.value)}
-                    placeholder="e.g. 4"
-                    className="input-base"
-                  />
-                </div>
-              </div>
-            </div>
-          )}
-
-          {formSlug === "blocks" && (
-            <div className="rounded-xl border border-amber-200/80 bg-amber-50/40 p-4 space-y-4">
-              <h3 className="text-xs font-bold text-amber-800">
-                Quarry Block Specifications
-              </h3>
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                <div>
-                  <label htmlFor="block-dims" className="label-base mb-1">
-                    Block Dimensions
-                  </label>
-                  <input
-                    id="block-dims"
+                    id="slab-dims"
                     type="text"
-                    value={blockDimensions}
-                    onChange={(e) => setBlockDimensions(e.target.value)}
-                    placeholder="e.g. 300 x 180 x 160 cm"
+                    value={slabDimensions}
+                    onChange={(e) => setSlabDimensions(e.target.value)}
+                    placeholder="e.g. 8 x 4 ft"
                     className="input-base"
                   />
-                </div>
-                <div>
-                  <label htmlFor="block-weight" className="label-base mb-1">
-                    Approximate Weight
-                  </label>
-                  <input
-                    id="block-weight"
-                    type="text"
-                    value={approximateWeight}
-                    onChange={(e) => setApproximateWeight(e.target.value)}
-                    placeholder="e.g. 24 - 28 Metric Tons"
-                    className="input-base"
-                  />
-                </div>
-                <div>
-                  <label htmlFor="block-grade" className="label-base mb-1">
-                    Block Grade
-                  </label>
-                  <input
-                    id="block-grade"
-                    type="text"
-                    value={blockGrade}
-                    onChange={(e) => setBlockGrade(e.target.value)}
-                    placeholder="e.g. Export Gangsaw Grade A"
-                    className="input-base"
-                  />
-                </div>
-              </div>
-            </div>
-          )}
-
-          {formSlug === "articles" && (
-            <div className="rounded-xl border border-amber-200/80 bg-amber-50/40 p-4 space-y-4">
-              <h3 className="text-xs font-bold text-amber-800">
-                Architectural Article Specifications
-              </h3>
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                <div>
-                  <label htmlFor="article-type" className="label-base mb-1">
-                    Article Type
-                  </label>
-                  <input
-                    id="article-type"
-                    type="text"
-                    value={articleType}
-                    onChange={(e) => setArticleType(e.target.value)}
-                    placeholder="e.g. Carved Jaali, Pillar, Fountain, Gazebo"
-                    className="input-base"
-                  />
-                </div>
-                <div>
-                  <label htmlFor="article-dims" className="label-base mb-1">
-                    Dimensions
-                  </label>
+                </Field>
+              )}
+              {formSlug === "tiles" && (
+                <>
+                  <Field id="prod-length" label="Length (mm)">
+                    <input
+                      id="prod-length"
+                      type="number"
+                      inputMode="decimal"
+                      min="0"
+                      step="0.01"
+                      value={length}
+                      onChange={(e) => setLength(e.target.value)}
+                      placeholder="e.g. 600"
+                      className="input-base"
+                    />
+                  </Field>
+                  <Field id="prod-width" label="Width (mm)">
+                    <input
+                      id="prod-width"
+                      type="number"
+                      inputMode="decimal"
+                      min="0"
+                      step="0.01"
+                      value={width}
+                      onChange={(e) => setWidth(e.target.value)}
+                      placeholder="e.g. 600"
+                      className="input-base"
+                    />
+                  </Field>
+                </>
+              )}
+              {formSlug === "blocks" && (
+                <>
+                  <Field id="block-dims" label="Block size" className="col-span-2">
+                    <input
+                      id="block-dims"
+                      type="text"
+                      value={blockDimensions}
+                      onChange={(e) => setBlockDimensions(e.target.value)}
+                      placeholder="e.g. 300 x 180 x 160 cm"
+                      className="input-base"
+                    />
+                  </Field>
+                  <Field id="block-weight" label="Weight" className="col-span-2">
+                    <input
+                      id="block-weight"
+                      type="text"
+                      value={approximateWeight}
+                      onChange={(e) => setApproximateWeight(e.target.value)}
+                      placeholder="e.g. 25 tons"
+                      className="input-base"
+                    />
+                  </Field>
+                </>
+              )}
+              {formSlug === "articles" && (
+                <Field id="article-dims" label="Size" className="col-span-2 sm:col-span-4">
                   <input
                     id="article-dims"
                     type="text"
                     value={articleDimensions}
                     onChange={(e) => setArticleDimensions(e.target.value)}
-                    placeholder="e.g. 1200 x 900 x 50 mm"
+                    placeholder="e.g. 4 ft height"
                     className="input-base"
                   />
-                </div>
-                <div className="flex items-end pb-2">
-                  <label className="flex items-center gap-2 text-xs font-semibold text-stone-800 cursor-pointer">
-                    <input
-                      type="checkbox"
-                      checked={customizationAvailable}
-                      onChange={(e) => setCustomizationAvailable(e.target.checked)}
-                      className="h-4 w-4 rounded border-stone-300 text-amber-600 focus:ring-brand-600"
-                    />
-                    Custom CAD / Bespoke Carving Available
-                  </label>
-                </div>
-              </div>
-              <div>
-                <label htmlFor="carving-details" className="label-base mb-1">
-                  Design / Carving Details
-                </label>
-                <input
-                  id="carving-details"
-                  type="text"
-                  value={carvingDetails}
-                  onChange={(e) => setCarvingDetails(e.target.value)}
-                  placeholder="e.g. Hand-chiseled Rajasthani floral lattice work"
-                  className="input-base"
-                />
-              </div>
+                </Field>
+              )}
+              {sizesShownInMain && (
+                <Field
+                  id="prod-sizes"
+                  label={formSlug === "cladding" ? "Panel sizes" : "Sizes available"}
+                  className={formSlug === "pebbles" ? "col-span-2 sm:col-span-4" : "col-span-2 sm:col-span-3"}
+                >
+                  <input
+                    id="prod-sizes"
+                    type="text"
+                    value={availableSizes}
+                    onChange={(e) => setAvailableSizes(e.target.value)}
+                    placeholder={
+                      formSlug === "pebbles"
+                        ? "e.g. 10–20 mm, 20–40 mm, 40–60 mm"
+                        : formSlug === "cladding"
+                          ? "e.g. 600 x 150 mm, 600 x 300 mm"
+                          : "e.g. 100 x 100 mm, 200 x 100 mm"
+                    }
+                    className="input-base"
+                  />
+                </Field>
+              )}
             </div>
           )}
 
-          <div>
-            <label htmlFor="prod-desc" className="label-base mb-1">
-              Product Description
-            </label>
-            <textarea
-              id="prod-desc"
-              rows={3}
-              value={description}
-              onChange={(e) => setDescription(e.target.value)}
-              placeholder="Describe stone texture, applications, grading, and export/domestic supply readiness…"
+          <Field id="prod-origin" label="Where is it from?">
+            <input
+              id="prod-origin"
+              type="text"
+              value={stoneOrigin}
+              onChange={(e) => setStoneOrigin(e.target.value)}
+              placeholder="e.g. Dholpur, Rajasthan"
               className="input-base"
             />
+          </Field>
+
+          <Field id="prod-desc" label="About this product">
+            <textarea
+              id="prod-desc"
+              rows={4}
+              value={description}
+              onChange={(e) => setDescription(e.target.value)}
+              placeholder="Quality, uses (flooring, wall, garden…), cutting and delivery options."
+              className="input-base"
+            />
+          </Field>
+        </div>
+      </Section>
+
+      {/* 4. STOCK & ORDER */}
+      <Section step={4} title="Stock & order" hint="Buyers see “Price on request” and send you an enquiry. You share your price privately.">
+        <div className="space-y-4">
+          <div>
+            <p className="label-base mb-2">Availability</p>
+            <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+              {(Object.keys(STOCK_STATUS_LABELS) as StockStatus[]).map((st) => (
+                <button
+                  key={st}
+                  type="button"
+                  aria-pressed={stockStatus === st}
+                  onClick={() => setStockStatus(st)}
+                  className={cn(
+                    "min-h-[44px] rounded-xl border px-3 text-sm font-medium transition-colors",
+                    stockStatus === st
+                      ? "border-brand-600 bg-brand-600 text-white"
+                      : "border-stone-200 bg-white text-stone-800 hover:border-brand-400",
+                  )}
+                >
+                  {STOCK_STATUS_LABELS[st]}
+                </button>
+              ))}
+            </div>
           </div>
 
-          {/* Availability, Unit & MOQ (Public Prices Removed) */}
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-4 border-t border-stone-100 pt-4">
-            <div>
-              <label htmlFor="prod-stock" className="label-base mb-1">
-                Availability
-              </label>
-              <select
-                id="prod-stock"
-                value={stockStatus}
-                onChange={(e) => setStockStatus(e.target.value as StockStatus)}
-                className="input-base"
-              >
-                {(Object.keys(STOCK_STATUS_LABELS) as StockStatus[]).map((st) => (
-                  <option key={st} value={st}>
-                    {STOCK_STATUS_LABELS[st]}
-                  </option>
-                ))}
-              </select>
-            </div>
-            <div>
-              <label htmlFor="prod-avail-qty" className="label-base mb-1">
-                Available Quantity
-              </label>
-              <input
-                id="prod-avail-qty"
-                type="text"
-                value={availableQuantity}
-                onChange={(e) => setAvailableQuantity(e.target.value)}
-                placeholder="e.g. 15,000 sq. ft."
-                className="input-base"
-              />
-            </div>
-            <div>
-              <label htmlFor="prod-unit" className="label-base mb-1">
-                Supply Unit
-              </label>
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+            <Field id="prod-unit" label="Sold by">
               <select
                 id="prod-unit"
                 value={unit}
-                onChange={(e) => setUnit(e.target.value as CatalogUnit)}
+                onChange={(e) => {
+                  setUnitTouched(true);
+                  setUnit(e.target.value as CatalogUnit);
+                }}
                 className="input-base"
               >
                 {(Object.keys(UNIT_LABELS) as CatalogUnit[]).map((u) => (
@@ -1103,32 +965,25 @@ export function ProductForm({
                   </option>
                 ))}
               </select>
-            </div>
-            <div>
-              <label htmlFor="prod-moq" className="label-base mb-1">
-                MOQ ({UNIT_LABELS[unit]})
-              </label>
+            </Field>
+            <Field id="prod-moq" label={`Minimum order (${UNIT_LABELS[unit]})`}>
               <input
                 id="prod-moq"
                 type="number"
-                step="0.01"
+                inputMode="decimal"
                 min="0"
+                step="0.01"
                 value={minimumOrderQuantity}
                 onChange={(e) => setMinimumOrderQuantity(e.target.value)}
                 placeholder="e.g. 500"
                 className="input-base"
               />
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-            <div>
-              <label htmlFor="prod-lead-time" className="label-base mb-1">
-                Dispatch Lead Time (Days)
-              </label>
+            </Field>
+            <Field id="prod-lead-time" label="Ready to dispatch in (days)" className="col-span-2 sm:col-span-1">
               <input
                 id="prod-lead-time"
                 type="number"
+                inputMode="numeric"
                 min="0"
                 max="365"
                 value={leadTime}
@@ -1136,219 +991,281 @@ export function ProductForm({
                 placeholder="e.g. 7"
                 className="input-base"
               />
-            </div>
-            <div>
-              <label htmlFor="prod-sizes" className="label-base mb-1">
-                Additional Sizes / Notes
-              </label>
-              <input
-                id="prod-sizes"
-                type="text"
-                value={availableSizes}
-                onChange={(e) => setAvailableSizes(e.target.value)}
-                placeholder="Custom cut-to-size options"
-                className="input-base"
-              />
-            </div>
-            <div>
-              <label htmlFor="prod-packaging" className="label-base mb-1">
-                Packaging Details
-              </label>
-              <input
-                id="prod-packaging"
-                type="text"
-                value={packagingInfo}
-                onChange={(e) => setPackagingInfo(e.target.value)}
-                placeholder="Seaworthy wooden crates"
-                className="input-base"
-              />
-            </div>
+            </Field>
+          </div>
+        </div>
+      </Section>
+
+      {/* MORE DETAILS (optional) */}
+      <details open={mode === "edit" && hasExtraDetails} className="surface-card group p-4 sm:p-5">
+        <summary className="flex min-h-[44px] cursor-pointer list-none items-center justify-between gap-2 text-sm font-semibold text-stone-900">
+          <span>
+            Add more details <span className="font-normal text-stone-500">(optional)</span>
+          </span>
+          <span className="text-brand-700 group-open:hidden">Show</span>
+          <span className="hidden text-brand-700 group-open:inline">Hide</span>
+        </summary>
+
+        <div className="mt-4 space-y-4">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <Field id="prod-sku" label="Your item code (SKU)">
+              <input id="prod-sku" type="text" value={sku} onChange={(e) => setSku(e.target.value)} placeholder="e.g. DB-SLB-20" className="input-base" />
+            </Field>
+            <Field id="prod-avail-qty" label="Quantity in stock">
+              <input id="prod-avail-qty" type="text" value={availableQuantity} onChange={(e) => setAvailableQuantity(e.target.value)} placeholder="e.g. 15,000 sq ft" className="input-base" />
+            </Field>
+            {!sizesShownInMain && (
+              <Field id="prod-sizes" label="Other sizes">
+                <input id="prod-sizes" type="text" value={availableSizes} onChange={(e) => setAvailableSizes(e.target.value)} placeholder="e.g. Cut to size on order" className="input-base" />
+              </Field>
+            )}
+            <Field id="prod-packaging" label="Packing">
+              <input id="prod-packaging" type="text" value={packagingInfo} onChange={(e) => setPackagingInfo(e.target.value)} placeholder="e.g. Wooden crates" className="input-base" />
+            </Field>
+            <Field id="prod-surface-treatment" label="Surface treatment">
+              <input id="prod-surface-treatment" type="text" value={surfaceTreatment} onChange={(e) => setSurfaceTreatment(e.target.value)} placeholder="e.g. Epoxy filled, sealed" className="input-base" />
+            </Field>
+            {formSlug === "slabs" && (
+              <Field id="surface-details" label="Edges / back">
+                <input id="surface-details" type="text" value={surfaceDetails} onChange={(e) => setSurfaceDetails(e.target.value)} placeholder="e.g. Calibrated back, sawn edges" className="input-base" />
+              </Field>
+            )}
+            {formSlug === "tiles" && (
+              <Field id="pieces-per-box" label="Pieces per box">
+                <input id="pieces-per-box" type="number" inputMode="numeric" min="0" value={piecesPerBox} onChange={(e) => setPiecesPerBox(e.target.value)} placeholder="e.g. 4" className="input-base" />
+              </Field>
+            )}
+            {formSlug === "blocks" && (
+              <Field id="block-grade" label="Block grade">
+                <input id="block-grade" type="text" value={blockGrade} onChange={(e) => setBlockGrade(e.target.value)} placeholder="e.g. Gangsaw size" className="input-base" />
+              </Field>
+            )}
+            {formSlug === "articles" && (
+              <Field id="carving-details" label="Design / carving">
+                <input id="carving-details" type="text" value={carvingDetails} onChange={(e) => setCarvingDetails(e.target.value)} placeholder="e.g. Hand-carved floral jaali" className="input-base" />
+              </Field>
+            )}
           </div>
 
-          <div className="rounded-lg border border-stone-200 bg-stone-50 px-3.5 py-2.5 text-xs text-stone-600">
-            <strong>Commercial Privacy:</strong> Public product prices are hidden on the marketplace. Buyers will click <em>Request a Quote</em> or <em>Get Best Price</em> and you send private pricing directly inside Quotations.
-          </div>
+          {formSlug === "articles" && (
+            <label className="flex min-h-[44px] cursor-pointer items-center gap-2 text-sm text-stone-800">
+              <input
+                type="checkbox"
+                checked={customizationAvailable}
+                onChange={(e) => setCustomizationAvailable(e.target.checked)}
+                className="h-5 w-5 rounded border-stone-300 text-brand-600"
+              />
+              I can make custom designs on order
+            </label>
+          )}
 
-          {/* Custom Specifications Builder */}
-          <div className="space-y-2 border-t border-stone-100 pt-4">
+          <div className="space-y-2">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-semibold text-stone-700">
-                Extra Technical Properties (Optional)
-              </span>
+              <span className="label-base">Other specifications</span>
               <button
                 type="button"
-                onClick={addCustomSpec}
-                className="btn-secondary btn-sm !py-1"
+                onClick={() => setCustomSpecs((prev) => [...prev, { name: "", value: "" }])}
+                className="btn-ghost btn-sm"
               >
-                + Add Spec
+                + Add row
               </button>
             </div>
             {customSpecs.map((spec, idx) => (
-              <div key={idx} className="flex flex-col sm:flex-row gap-2">
+              <div key={idx} className="flex gap-2">
                 <input
                   type="text"
                   value={spec.name}
-                  onChange={(e) => updateCustomSpec(idx, "name", e.target.value)}
-                  placeholder="Property"
-                  className="input-base sm:w-5/12"
+                  onChange={(e) =>
+                    setCustomSpecs((prev) => prev.map((r, i) => (i === idx ? { ...r, name: e.target.value } : r)))
+                  }
+                  placeholder="e.g. Water absorption"
+                  aria-label="Specification name"
+                  className="input-base w-2/5"
                 />
                 <input
                   type="text"
                   value={spec.value}
-                  onChange={(e) => updateCustomSpec(idx, "value", e.target.value)}
+                  onChange={(e) =>
+                    setCustomSpecs((prev) => prev.map((r, i) => (i === idx ? { ...r, value: e.target.value } : r)))
+                  }
                   placeholder="Value"
-                  className="input-base sm:flex-1"
+                  aria-label="Specification value"
+                  className="input-base flex-1"
                 />
                 <button
                   type="button"
-                  onClick={() => removeCustomSpec(idx)}
-                  className="rounded-lg px-2.5 py-2 text-xs font-medium text-red-600 hover:bg-red-50"
+                  onClick={() => setCustomSpecs((prev) => prev.filter((_, i) => i !== idx))}
+                  className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-red-600 hover:bg-red-50"
+                  aria-label="Remove row"
                 >
-                  Remove
+                  ✕
                 </button>
               </div>
             ))}
           </div>
-        </CardBody>
-      </Card>
 
-      {/* STEP 5 — MULTIPLE PRODUCT IMAGES */}
-      <Card>
-        <CardHeader className="border-b border-stone-100 pb-4">
-          <p className="text-xs font-semibold text-amber-700">
-            Step 5 of 6
-          </p>
-          <h2 className="text-lg font-semibold text-stone-900">Product Images</h2>
-          <p className="mt-1 text-xs text-stone-500">
-            Upload main cover image and additional gallery angles. Reorder or set primary cover anytime.
-          </p>
-        </CardHeader>
-        <CardBody>
-          <ProductImageUploader
-            ref={uploaderRef}
-            productId={activeProductId}
-            initialImages={initialProduct?.images ?? []}
-            disabled={isPending}
-          />
-        </CardBody>
-      </Card>
-
-      {/* STEP 6 — REVIEW, SEO & PUBLISH */}
-      <Card>
-        <CardHeader className="border-b border-stone-100 pb-4">
-          <p className="text-xs font-semibold text-amber-700">
-            Step 6 of 6
-          </p>
-          <h2 className="text-lg font-semibold text-stone-900">Review, SEO &amp; Publish</h2>
-        </CardHeader>
-        <CardBody className="space-y-4">
-          <div className="rounded-xl border border-stone-200 bg-stone-50 p-4 grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
-            <div>
-              <span className="block text-stone-500">Category</span>
-              <strong className="text-stone-900">{selectedParent?.name || "—"}</strong>
-            </div>
-            <div>
-              <span className="block text-stone-500">Variety</span>
-              <strong className="text-stone-900">{selectedVariety?.name || "Direct"}</strong>
-            </div>
-            <div>
-              <span className="block text-stone-500">Product Form</span>
-              <strong className="text-stone-900">{activeFormOption?.name || "Slabs"}</strong>
-            </div>
-            <div>
-              <span className="block text-stone-500">Commercial Mode</span>
-              <strong className="text-amber-800">Request a Quote</strong>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <div>
-              <label htmlFor="prod-seo-title" className="label-base mb-1">
-                SEO Meta Title
-              </label>
-              <input
-                id="prod-seo-title"
-                type="text"
-                maxLength={160}
-                value={seoTitle}
-                onChange={(e) => setSeoTitle(e.target.value)}
-                placeholder={name || "Custom search title (optional)"}
-                className="input-base"
-              />
-            </div>
-
-            <div>
-              <label htmlFor="prod-slug" className="label-base mb-1">
-                Product URL Slug
-              </label>
+          <div className="space-y-3 border-t border-stone-100 pt-4">
+            <p className="text-xs font-semibold text-stone-500">Google search (optional)</p>
+            <Field id="prod-seo-title" label="Search title">
+              <input id="prod-seo-title" type="text" maxLength={160} value={seoTitle} onChange={(e) => setSeoTitle(e.target.value)} placeholder={name || "Uses the product name if empty"} className="input-base" />
+            </Field>
+            <Field id="prod-seo-desc" label="Search description">
+              <textarea id="prod-seo-desc" rows={2} maxLength={320} value={seoDescription} onChange={(e) => setSeoDescription(e.target.value)} placeholder="One or two lines shown in Google results" className="input-base" />
+            </Field>
+            <Field id="prod-slug" label="Web address">
               <input
                 id="prod-slug"
                 type="text"
-                value={slug}
+                value={slugTouched ? slug : slugify(name)}
                 onChange={(e) => {
                   setSlugTouched(true);
                   setSlug(slugify(e.target.value));
                 }}
-                placeholder="agra-red-sandstone-slabs"
                 className="input-base"
               />
-            </div>
+            </Field>
           </div>
+        </div>
+      </details>
 
-          <div>
-            <label htmlFor="prod-seo-desc" className="label-base mb-1">
-              SEO Meta Description
-            </label>
-            <textarea
-              id="prod-seo-desc"
-              rows={2}
-              maxLength={320}
-              value={seoDescription}
-              onChange={(e) => setSeoDescription(e.target.value)}
-              placeholder="Concise summary shown in search results…"
-              className="input-base"
-            />
-          </div>
-        </CardBody>
-      </Card>
-
-      {/* Form Action Footer */}
-      <div className="sticky bottom-3 z-10 flex flex-col gap-3 rounded-xl border border-stone-200 bg-white/95 p-4 shadow-md sm:flex-row sm:items-center sm:justify-between">
-        <Link href="/seller/products" className="btn-ghost !justify-start">
-          ← Back to Products
+      {/* Save bar */}
+      <div className="sticky bottom-3 z-10 flex flex-col gap-2 rounded-xl border border-stone-200 bg-white/95 p-3 shadow-md backdrop-blur sm:flex-row sm:items-center sm:justify-between">
+        <Link href="/seller/products" className="btn-ghost hidden sm:inline-flex">
+          ← Products
         </Link>
-
-        <div className="flex flex-wrap items-center gap-3">
-          <button
-            type="button"
-            disabled={isPending}
-            onClick={() => handleSubmit("draft")}
-            className="btn-secondary flex-1 sm:flex-initial"
-          >
-            {isPending ? "Saving…" : "Save as Draft"}
+        <div className="grid grid-cols-2 gap-2 sm:flex sm:items-center">
+          <button type="button" disabled={isPending} onClick={() => handleSubmit("draft")} className="btn-secondary">
+            {isPending ? "Saving…" : "Save draft"}
           </button>
-
           <button
             type="button"
             disabled={isPending || !isVerifiedSeller}
-            title={
-              !isVerifiedSeller
-                ? "Complete Seller Verification to submit products for marketplace review"
-                : undefined
-            }
+            title={!isVerifiedSeller ? "Finish seller verification to send products for review" : undefined}
             onClick={() => handleSubmit("pending_review")}
-            className="btn-primary flex-1 sm:flex-initial"
+            className="btn-primary"
           >
-            {isPending
-              ? "Submitting…"
-              : moderationStatus === "rejected"
-                ? "Resubmit for Review"
-                : mode === "edit" && moderationStatus === "pending_review"
-                  ? "Update Pending Listing"
-                  : "Submit for Review"}
+            {submitLabel}
           </button>
         </div>
       </div>
+    </div>
+  );
+}
+
+// -----------------------------------------------------------------------------
+// Small building blocks
+// -----------------------------------------------------------------------------
+
+interface SectionProps {
+  step: number;
+  title: string;
+  hint?: string;
+  children: ReactNode;
+  ref?: Ref<HTMLDivElement>;
+}
+
+function Section({ step, title, hint, children, ref }: SectionProps) {
+  return (
+    <section ref={ref} className="surface-card scroll-mt-20 p-4 sm:p-6">
+      <div className="mb-4 flex items-start gap-3">
+        <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-brand-700 text-sm font-bold text-white">
+          {step}
+        </span>
+        <div>
+          <h2 className="text-lg font-semibold text-stone-900">{title}</h2>
+          {hint && <p className="mt-0.5 text-sm text-stone-500">{hint}</p>}
+        </div>
+      </div>
+      {children}
+    </section>
+  );
+}
+
+function Field({
+  id,
+  label,
+  className,
+  children,
+}: {
+  id: string;
+  label: string;
+  className?: string;
+  children: ReactNode;
+}) {
+  return (
+    <div className={className}>
+      <label htmlFor={id} className="label-base mb-1">
+        {label}
+      </label>
+      {children}
+    </div>
+  );
+}
+
+function ChipPicker({
+  label,
+  options,
+  value,
+  onChange,
+  otherPlaceholder,
+}: {
+  label: string;
+  options: readonly string[];
+  value: string;
+  onChange: (next: string) => void;
+  otherPlaceholder: string;
+}) {
+  const isCustom = value.trim() !== "" && !options.includes(value);
+  const [showOther, setShowOther] = useState(isCustom);
+  const chip = (active: boolean) =>
+    cn(
+      "inline-flex min-h-[40px] items-center rounded-full border px-3.5 text-sm transition-colors",
+      active
+        ? "border-brand-600 bg-brand-600 font-semibold text-white"
+        : "border-stone-300 bg-white text-stone-800 hover:border-brand-400 hover:bg-brand-50",
+    );
+
+  return (
+    <div>
+      <p className="label-base mb-2">{label}</p>
+      <div className="flex flex-wrap gap-2" role="group" aria-label={label}>
+        {options.map((opt) => (
+          <button
+            key={opt}
+            type="button"
+            aria-pressed={value === opt}
+            onClick={() => {
+              setShowOther(false);
+              onChange(value === opt ? "" : opt);
+            }}
+            className={chip(value === opt)}
+          >
+            {opt}
+          </button>
+        ))}
+        <button
+          type="button"
+          aria-pressed={showOther}
+          onClick={() => {
+            if (!showOther && !isCustom) onChange("");
+            setShowOther((s) => !s);
+          }}
+          className={chip(showOther)}
+        >
+          Other…
+        </button>
+      </div>
+      {showOther && (
+        <input
+          type="text"
+          value={value}
+          onChange={(e) => onChange(e.target.value)}
+          placeholder={otherPlaceholder}
+          aria-label={`${label} (other)`}
+          className="input-base mt-2 sm:w-72"
+          autoFocus
+        />
+      )}
     </div>
   );
 }
