@@ -12,7 +12,9 @@ import {
   Landmark,
   Layers,
   LayoutGrid,
+  History,
   Pencil,
+  Search,
   type LucideIcon,
 } from "lucide-react";
 import { Card, CardBody, cn } from "@stone/ui";
@@ -85,6 +87,40 @@ const SUGGESTED_UNIT: Record<ProductFormType, CatalogUnit> = {
 
 const isFormType = (v: string): v is ProductFormType =>
   (PRODUCT_FORM_TYPES as readonly string[]).includes(v);
+
+/** Words a seller may type that mean a product type. */
+const FORM_WORDS: Record<string, ProductFormType> = {
+  slab: "slabs",
+  slabs: "slabs",
+  tile: "tiles",
+  tiles: "tiles",
+  block: "blocks",
+  blocks: "blocks",
+  article: "articles",
+  articles: "articles",
+  handicraft: "articles",
+  jaali: "articles",
+  jali: "articles",
+  murti: "articles",
+  statue: "articles",
+  fountain: "articles",
+  pillar: "articles",
+  pebble: "pebbles",
+  pebbles: "pebbles",
+  cobble: "cobbles",
+  cobbles: "cobbles",
+  cobblestone: "cobbles",
+  cladding: "cladding",
+  wall: "cladding",
+};
+
+const LAST_PICK_KEY = "sd-seller-last-stone";
+
+interface LastPick {
+  categoryId: string;
+  subcategoryId: string;
+  formSlug: ProductFormType;
+}
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -162,6 +198,8 @@ export function ProductForm({
   const [subcategoryId, setSubcategoryId] = useState(initialCategory.subId);
   const [formSlug, setFormSlug] = useState<ProductFormType | "">(initialFormSlug);
   const [varietyFilter, setVarietyFilter] = useState("");
+  const [stoneQuery, setStoneQuery] = useState("");
+  const [lastPick, setLastPick] = useState<LastPick | null>(null);
   const [pickerOpen, setPickerOpen] = useState(
     !(initialCategory.parentId && initialFormSlug),
   );
@@ -250,6 +288,114 @@ export function ProductForm({
   const selectedForm = visibleForms.find((f) => f.slug === formSlug) ?? null;
   const stoneDone = varietyDone && Boolean(selectedForm);
 
+  // Smart search: "dholpur", "kota slab", "makrana", "river pebbles"…
+  const stoneResults = useMemo(() => {
+    const tokens = stoneQuery.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
+    if (tokens.join("").length < 2) return [];
+    const formToken = tokens.find((t) => FORM_WORDS[t]);
+    const wantedForm = formToken ? FORM_WORDS[formToken] : undefined;
+    const stoneTokens = tokens.filter((t) => t !== formToken);
+    const searchTokens = stoneTokens.length > 0 ? stoneTokens : tokens;
+
+    const scoreText = (text: string) => {
+      const lower = text.toLowerCase();
+      const words = lower.split(/[^a-z0-9]+/);
+      let score = 0;
+      for (const t of searchTokens) {
+        if (words.some((w) => w.startsWith(t))) score += lower.startsWith(t) ? 3 : 2;
+        else if (lower.includes(t)) score += 1;
+        else return 0;
+      }
+      return score;
+    };
+
+    const results: {
+      key: string;
+      parent: (typeof categories.parents)[number];
+      variety: (typeof categories.parents)[number] | null;
+      form?: ProductFormType;
+      score: number;
+    }[] = [];
+    for (const parent of categories.parents) {
+      const children = categories.childrenByParent[parent.id] ?? [];
+      const parentScore = scoreText(parent.name);
+      if (parentScore > 0) {
+        results.push({ key: parent.id, parent, variety: null, score: parentScore + 0.5 });
+      }
+      for (const child of children) {
+        const childScore = scoreText(`${child.name} ${parent.name}`);
+        if (childScore > 0) {
+          results.push({ key: child.id, parent, variety: child, score: childScore + 1 });
+        }
+      }
+    }
+    for (const r of results) {
+      const catId = r.variety?.id ?? r.parent.id;
+      const hasChildren = (categories.childrenByParent[r.parent.id] ?? []).length > 0;
+      if (
+        wantedForm &&
+        (r.variety || !hasChildren) &&
+        (categories.enabledFormsByCategory[catId] ?? DEFAULT_FORMS).includes(wantedForm) &&
+        categories.forms.some((f) => f.slug === wantedForm)
+      ) {
+        r.form = wantedForm;
+        r.score += 2;
+      }
+    }
+    return results.sort((a, b) => b.score - a.score).slice(0, 8);
+  }, [stoneQuery, categories]);
+
+  const formName = (slugValue?: string) =>
+    categories.forms.find((f) => f.slug === slugValue)?.name ?? "";
+
+  // "Same as last time" shortcut (new products only).
+  useEffect(() => {
+    if (mode !== "create") return;
+    try {
+      const raw = window.localStorage.getItem(LAST_PICK_KEY);
+      if (!raw) return;
+      const parsed = JSON.parse(raw) as Partial<LastPick>;
+      const parentOk = categories.parents.some((c) => c.id === parsed.categoryId);
+      const subOk =
+        !parsed.subcategoryId ||
+        (categories.childrenByParent[parsed.categoryId ?? ""] ?? []).some(
+          (c) => c.id === parsed.subcategoryId,
+        );
+      const formOk =
+        typeof parsed.formSlug === "string" &&
+        isFormType(parsed.formSlug) &&
+        (
+          categories.enabledFormsByCategory[parsed.subcategoryId || parsed.categoryId || ""] ??
+          DEFAULT_FORMS
+        ).includes(parsed.formSlug);
+      if (parentOk && subOk && formOk) setLastPick(parsed as LastPick);
+    } catch {
+      // ignore broken saved value
+    }
+  }, [mode, categories]);
+
+  const lastPickLabel = useMemo(() => {
+    if (!lastPick) return "";
+    const parent = categories.parents.find((c) => c.id === lastPick.categoryId);
+    const sub = (categories.childrenByParent[lastPick.categoryId] ?? []).find(
+      (c) => c.id === lastPick.subcategoryId,
+    );
+    return [parent?.name, sub?.name, formName(lastPick.formSlug)].filter(Boolean).join(" › ");
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [lastPick, categories]);
+
+  const rememberPick = () => {
+    if (!categoryId || !formSlug) return;
+    try {
+      window.localStorage.setItem(
+        LAST_PICK_KEY,
+        JSON.stringify({ categoryId, subcategoryId, formSlug } satisfies LastPick),
+      );
+    } catch {
+      // storage may be blocked; not important
+    }
+  };
+
   const suggestedName = stoneDone
     ? suggestProductName(selectedParent?.name, selectedVariety?.name, selectedForm?.name)
     : "";
@@ -291,6 +437,23 @@ export function ProductForm({
     window.setTimeout(() => {
       photosRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
     }, 50);
+  };
+
+  const applyStonePick = (parentId: string, subId: string, form?: ProductFormType) => {
+    setCategoryId(parentId);
+    setSubcategoryId(subId);
+    setVarietyFilter("");
+    setStoneQuery("");
+    keepFormIfAllowed(subId || parentId);
+    if (form) {
+      handleSelectForm(form);
+    } else {
+      window.setTimeout(() => {
+        document
+          .getElementById(subId || !(categories.childrenByParent[parentId] ?? []).length ? "pick-product" : "pick-variety")
+          ?.scrollIntoView({ behavior: "smooth", block: "center" });
+      }, 50);
+    }
   };
 
   const showProblem = (message: string, target: HTMLDivElement | null) => {
@@ -377,6 +540,7 @@ export function ProductForm({
           return;
         }
         const createdId = res.data.productId;
+        rememberPick();
         setActiveProductId(createdId);
         setModerationStatus(res.data.moderationStatus as ModerationStatus);
 
@@ -401,6 +565,7 @@ export function ProductForm({
         return;
       }
       setModerationStatus(res.data.moderationStatus as ModerationStatus);
+      rememberPick();
       setSlug(res.data.slug);
       setSlugTouched(true);
 
@@ -592,9 +757,86 @@ export function ProductForm({
           </div>
         ) : (
           <div className="space-y-5">
+            {/* Quick: smart search + same as last time */}
+            <div className="space-y-2">
+              <label htmlFor="stone-search" className="label-base">
+                Quick search
+              </label>
+              <div className="relative">
+                <Search
+                  className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-stone-400"
+                  aria-hidden
+                />
+                <input
+                  id="stone-search"
+                  type="search"
+                  inputMode="search"
+                  autoComplete="off"
+                  enterKeyHint="search"
+                  value={stoneQuery}
+                  onChange={(e) => setStoneQuery(e.target.value)}
+                  onKeyDown={(e) => {
+                    const first = stoneResults[0];
+                    if (e.key === "Enter" && first) {
+                      e.preventDefault();
+                      applyStonePick(first.parent.id, first.variety?.id ?? "", first.form);
+                    }
+                  }}
+                  placeholder="Type a stone, e.g. Dholpur, Kota slab, Makrana"
+                  className="input-base pl-9"
+                />
+              </div>
+              {stoneQuery.trim().length >= 2 && (
+                <div className="overflow-hidden rounded-xl border border-stone-200 bg-white">
+                  {stoneResults.length === 0 ? (
+                    <p className="px-4 py-3 text-sm text-stone-500">
+                      No stone found. Choose from the list below.
+                    </p>
+                  ) : (
+                    <ul className="divide-y divide-stone-100">
+                      {stoneResults.map((r) => (
+                        <li key={`${r.key}-${r.form ?? ""}`}>
+                          <button
+                            type="button"
+                            onClick={() => applyStonePick(r.parent.id, r.variety?.id ?? "", r.form)}
+                            className="flex min-h-[52px] w-full items-center justify-between gap-3 px-4 py-2 text-left hover:bg-brand-50"
+                          >
+                            <span>
+                              <span className="block text-sm font-semibold text-stone-900">
+                                {r.variety ? r.variety.name : r.parent.name}
+                              </span>
+                              <span className="block text-xs text-stone-500">
+                                {r.variety ? r.parent.name : "All types"}
+                                {r.form ? ` › ${formName(r.form)}` : ""}
+                              </span>
+                            </span>
+                            <Check className="h-4 w-4 shrink-0 text-stone-300" aria-hidden />
+                          </button>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+              )}
+              {lastPick && lastPickLabel && !stoneDone && stoneQuery.trim().length < 2 && (
+                <button
+                  type="button"
+                  onClick={() =>
+                    applyStonePick(lastPick.categoryId, lastPick.subcategoryId, lastPick.formSlug)
+                  }
+                  className="flex min-h-[48px] w-full items-center gap-2 rounded-xl border border-sand-300 bg-sand-50 px-4 py-2 text-left text-sm text-stone-800 hover:bg-sand-100"
+                >
+                  <History className="h-4 w-4 shrink-0 text-sand-700" aria-hidden />
+                  <span>
+                    Same as last time: <span className="font-semibold">{lastPickLabel}</span>
+                  </span>
+                </button>
+              )}
+            </div>
+
             {/* a. Category */}
             <div>
-              <p className="label-base mb-2">a. Stone</p>
+              <p className="label-base mb-2">Or choose: a. Stone</p>
               <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">
                 {categories.parents.map((cat) => {
                   const active = categoryId === cat.id;
@@ -621,7 +863,7 @@ export function ProductForm({
 
             {/* b. Subcategory */}
             {selectedParent && needsVariety && (
-              <div>
+              <div id="pick-variety" className="scroll-mt-24">
                 <div className="mb-2 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
                   <p className="label-base">b. Which {selectedParent.name}?</p>
                   {varieties.length > 8 && (
@@ -665,7 +907,7 @@ export function ProductForm({
 
             {/* c. Product type */}
             {varietyDone && (
-              <div>
+              <div id="pick-product" className="scroll-mt-24">
                 <p className="label-base mb-2">
                   {needsVariety ? "c." : "b."} Product
                 </p>

@@ -61,42 +61,91 @@ export interface ProductImageUploaderProps {
 }
 
 const SERVER_MIMES = new Set(["image/jpeg", "image/png", "image/webp"]);
-/** Photos bigger than this (long edge) are scaled down before upload. */
-const MAX_EDGE_PX = 2560;
+/** Long edge for listing photos: sharp on any screen, small enough to upload fast on 4G. */
+const MAX_EDGE_PX = 2048;
+/** Photos already smaller than this (and a server type) are sent as they are. */
+const SEND_AS_IS_BYTES = 1.5 * 1024 * 1024;
+/**
+ * Hosting (Vercel) rejects any request body over 4.5 MB before our code runs.
+ * Keep every upload safely under that, even if the storage limit is higher.
+ */
+const UPLOAD_LIMIT_BYTES = Math.min(MAX_PRODUCT_IMAGE_BYTES, 4 * 1024 * 1024);
+/** How many photos upload at the same time. */
+const PARALLEL_UPLOADS = 3;
+
+function canvasToJpeg(canvas: HTMLCanvasElement, quality: number): Promise<Blob | null> {
+  return new Promise((resolve) => canvas.toBlob(resolve, "image/jpeg", quality));
+}
 
 /**
- * Phone photos are often 6–12 MB or HEIC. Scale big photos down and save as JPEG
- * so they pass the server size limit. Returns the original file when it already fits.
+ * Phone photos are often 4–12 MB or HEIC. Scale them down and save as JPEG so they
+ * upload quickly and always pass the size limit. Small JPG/PNG/WebP files are kept.
  */
 async function prepareImage(file: File): Promise<File> {
-  const fitsAsIs = SERVER_MIMES.has(file.type.toLowerCase()) && file.size <= MAX_PRODUCT_IMAGE_BYTES;
-  if (fitsAsIs || typeof createImageBitmap !== "function") return file;
+  const type = file.type.toLowerCase();
+  if (SERVER_MIMES.has(type) && file.size <= SEND_AS_IS_BYTES) return file;
+  if (typeof createImageBitmap !== "function") return file;
 
-  const bitmap = await createImageBitmap(file);
+  let bitmap: ImageBitmap;
   try {
-    const scale = Math.min(1, MAX_EDGE_PX / Math.max(bitmap.width, bitmap.height));
-    const width = Math.max(1, Math.round(bitmap.width * scale));
-    const height = Math.max(1, Math.round(bitmap.height * scale));
-    const canvas = document.createElement("canvas");
-    canvas.width = width;
-    canvas.height = height;
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return file;
-    ctx.drawImage(bitmap, 0, 0, width, height);
+    bitmap = await createImageBitmap(file, { imageOrientation: "from-image" });
+  } catch {
+    bitmap = await createImageBitmap(file);
+  }
+  try {
+    const baseName = file.name.replace(/\.[^.]+$/, "") || "photo";
+    // Try the normal size first, then smaller sizes if a photo is still too heavy.
+    for (const edge of [MAX_EDGE_PX, 1600, 1280]) {
+      const scale = Math.min(1, edge / Math.max(bitmap.width, bitmap.height));
+      const width = Math.max(1, Math.round(bitmap.width * scale));
+      const height = Math.max(1, Math.round(bitmap.height * scale));
+      const canvas = document.createElement("canvas");
+      canvas.width = width;
+      canvas.height = height;
+      const ctx = canvas.getContext("2d");
+      if (!ctx) return file;
+      ctx.fillStyle = "#ffffff"; // transparent PNG areas become white, not black
+      ctx.fillRect(0, 0, width, height);
+      ctx.drawImage(bitmap, 0, 0, width, height);
 
-    for (const quality of [0.88, 0.8, 0.7]) {
-      const blob = await new Promise<Blob | null>((resolve) =>
-        canvas.toBlob(resolve, "image/jpeg", quality),
-      );
-      if (blob && blob.size <= MAX_PRODUCT_IMAGE_BYTES) {
-        const baseName = file.name.replace(/\.[^.]+$/, "") || "photo";
-        return new File([blob], `${baseName}.jpg`, { type: "image/jpeg" });
+      for (const quality of [0.85, 0.75]) {
+        const blob = await canvasToJpeg(canvas, quality);
+        if (blob && blob.size <= UPLOAD_LIMIT_BYTES) {
+          // Never make a small photo bigger.
+          if (SERVER_MIMES.has(type) && file.size <= blob.size && file.size <= UPLOAD_LIMIT_BYTES) {
+            return file;
+          }
+          return new File([blob], `${baseName}.jpg`, { type: "image/jpeg" });
+        }
       }
     }
     return file;
   } finally {
     bitmap.close();
   }
+}
+
+/** Run tasks with at most `limit` running at once; results keep the input order. */
+async function runLimited<T, R>(items: T[], limit: number, task: (item: T) => Promise<R>): Promise<R[]> {
+  const results: R[] = new Array(items.length);
+  let next = 0;
+  const worker = async () => {
+    while (next < items.length) {
+      const index = next++;
+      results[index] = await task(items[index] as T);
+    }
+  };
+  await Promise.all(Array.from({ length: Math.min(limit, items.length) }, worker));
+  return results;
+}
+
+function uploadErrorMessage(status: number, serverMessage?: string): string {
+  if (serverMessage) return serverMessage;
+  if (status === 401) return "You are signed out. Sign in again, then tap Retry.";
+  if (status === 413) return "Photo is too big. Remove it and add a smaller one.";
+  if (status === 0) return "No internet connection. Tap Retry.";
+  if (status >= 500) return "Server busy. Tap Retry.";
+  return "Upload failed. Tap Retry.";
 }
 
 export const ProductImageUploader = forwardRef<
@@ -113,10 +162,11 @@ export const ProductImageUploader = forwardRef<
   const [localItems, setLocalItems] = useState<LocalUploadItem[]>([]);
   const [globalError, setGlobalError] = useState<string | null>(null);
   const [isPreparing, setIsPreparing] = useState(false);
+  const [prepareProgress, setPrepareProgress] = useState<{ done: number; total: number } | null>(null);
   const [isDragging, setIsDragging] = useState(false);
   const [isMutating, startTransition] = useTransition();
 
-  const maxMb = Math.round((MAX_PRODUCT_IMAGE_BYTES / (1024 * 1024)) * 10) / 10;
+  const maxMb = Math.round((UPLOAD_LIMIT_BYTES / (1024 * 1024)) * 10) / 10;
   const totalCount = savedImages.length + localItems.length;
 
   useEffect(() => {
@@ -126,12 +176,12 @@ export const ProductImageUploader = forwardRef<
   const uploadSingleLocalItem = (
     item: LocalUploadItem,
     targetProductId: string,
-  ): Promise<boolean> => {
+  ): Promise<SavedProductImageItem | null> => {
     return new Promise((resolve) => {
       setLocalItems((prev) =>
         prev.map((x) =>
           x.localId === item.localId
-            ? { ...x, status: "uploading", progress: 8, error: undefined }
+            ? { ...x, status: "uploading", progress: 5, error: undefined }
             : x,
         ),
       );
@@ -144,10 +194,11 @@ export const ProductImageUploader = forwardRef<
 
       const xhr = new XMLHttpRequest();
       xhr.open("POST", `/api/seller/products/${targetProductId}/images`);
+      xhr.timeout = 120_000;
 
       xhr.upload.onprogress = (evt) => {
         if (evt.lengthComputable) {
-          const pct = Math.min(95, Math.max(10, Math.round((evt.loaded / evt.total) * 100)));
+          const pct = Math.min(95, Math.max(5, Math.round((evt.loaded / evt.total) * 100)));
           setLocalItems((prev) =>
             prev.map((x) => (x.localId === item.localId ? { ...x, progress: pct } : x)),
           );
@@ -160,44 +211,80 @@ export const ProductImageUploader = forwardRef<
             x.localId === item.localId ? { ...x, status: "error", error: message } : x,
           ),
         );
-        resolve(false);
+        resolve(null);
       };
 
       xhr.onload = () => {
+        let payload: { image?: SavedProductImageItem; error?: string } = {};
         try {
-          const payload = JSON.parse(xhr.responseText || "{}") as {
-            image?: SavedProductImageItem;
-            error?: string;
-          };
-          if (xhr.status >= 200 && xhr.status < 300 && payload.image) {
-            const uploadedImg = payload.image;
-            setSavedImages((prev) => {
-              const next = uploadedImg.is_primary
-                ? prev.map((img) => ({ ...img, is_primary: false }))
-                : [...prev];
-              return [...next, uploadedImg];
-            });
-            setLocalItems((prev) => prev.filter((x) => x.localId !== item.localId));
-            URL.revokeObjectURL(item.previewUrl);
-            resolve(true);
-          } else {
-            markError(payload.error || "Upload failed.");
-          }
+          payload = JSON.parse(xhr.responseText || "{}");
         } catch {
-          markError("Upload failed. Please try again.");
+          // Hosting errors (e.g. 413) come back as plain text, not JSON.
+        }
+        if (xhr.status >= 200 && xhr.status < 300 && payload.image) {
+          const uploadedImg = payload.image;
+          setSavedImages((prev) => {
+            const next = uploadedImg.is_primary
+              ? prev.map((img) => ({ ...img, is_primary: false }))
+              : [...prev];
+            return [...next, uploadedImg];
+          });
+          setLocalItems((prev) => prev.filter((x) => x.localId !== item.localId));
+          URL.revokeObjectURL(item.previewUrl);
+          resolve(uploadedImg);
+        } else {
+          markError(uploadErrorMessage(xhr.status, payload.error));
         }
       };
 
-      xhr.onerror = () => markError("No internet connection. Tap retry.");
+      xhr.onerror = () => markError(uploadErrorMessage(0));
+      xhr.ontimeout = () => markError("Upload took too long. Tap Retry.");
       xhr.send(formData);
     });
   };
 
+  /**
+   * Cover photo goes first (so only one request can set the cover), the rest go
+   * a few at a time. Afterwards the order the seller arranged is saved once.
+   */
   const uploadAll = async (items: LocalUploadItem[], targetProductId: string) => {
-    let allSucceeded = true;
-    for (const item of items) {
-      const ok = await uploadSingleLocalItem(item, targetProductId);
-      if (!ok) allSucceeded = false;
+    if (items.length === 0) return true;
+    const savedAtStart = savedImages;
+    const cover = items.find((i) => i.isPrimary);
+    const rest = items.filter((i) => i !== cover);
+    const uploaded = new Map<string, SavedProductImageItem | null>();
+
+    if (cover) uploaded.set(cover.localId, await uploadSingleLocalItem(cover, targetProductId));
+    // No cover saved yet (e.g. the cover upload failed): go one by one so that only
+    // the first photo that succeeds becomes the cover.
+    const hasCoverNow =
+      savedAtStart.some((img) => img.is_primary) || Boolean(cover && uploaded.get(cover.localId));
+    const results = await runLimited(rest, hasCoverNow ? PARALLEL_UPLOADS : 1, (item) =>
+      uploadSingleLocalItem(item, targetProductId),
+    );
+    rest.forEach((item, i) => uploaded.set(item.localId, results[i] ?? null));
+
+    const allSucceeded = [...uploaded.values()].every(Boolean);
+
+    // Parallel uploads can finish in any order: put photos back in the seller's order.
+    const newIdsInOrder = items
+      .map((i) => uploaded.get(i.localId)?.id)
+      .filter((id): id is string => Boolean(id));
+    if (newIdsInOrder.length > 1) {
+      const newSet = new Set(newIdsInOrder);
+      const finalOrder = [
+        ...savedAtStart.map((img) => img.id).filter((id) => !newSet.has(id)),
+        ...newIdsInOrder,
+      ];
+      const rank = new Map(finalOrder.map((id, i) => [id, i]));
+      setSavedImages((prev) =>
+        [...prev].sort((a, b) => (rank.get(a.id) ?? 1e6) - (rank.get(b.id) ?? 1e6)),
+      );
+      try {
+        await reorderProductImagesAction(targetProductId, finalOrder);
+      } catch {
+        // Photos are saved; only their order may differ. Seller can still use the arrows.
+      }
     }
     return allSucceeded;
   };
@@ -221,8 +308,13 @@ export const ProductImageUploader = forwardRef<
     let hasPrimary =
       savedImages.some((i) => i.is_primary) || localItems.some((i) => i.isPrimary);
 
-    for (const [idx, original] of Array.from(fileList).entries()) {
-      if (!original.type.toLowerCase().startsWith("image/") || original.size === 0) {
+    const files = Array.from(fileList);
+    for (const [idx, original] of files.entries()) {
+      setPrepareProgress({ done: idx, total: files.length });
+      const looksLikePhoto =
+        original.type.toLowerCase().startsWith("image/") ||
+        /\.(jpe?g|png|webp|heic|heif|avif)$/i.test(original.name);
+      if (!looksLikePhoto || original.size === 0) {
         rejected.push(`"${original.name}" is not a photo.`);
         continue;
       }
@@ -237,7 +329,7 @@ export const ProductImageUploader = forwardRef<
         rejected.push(`"${original.name}": use a JPG, PNG or WebP photo.`);
         continue;
       }
-      if (file.size > MAX_PRODUCT_IMAGE_BYTES) {
+      if (file.size > UPLOAD_LIMIT_BYTES) {
         rejected.push(`"${original.name}" is larger than ${maxMb} MB.`);
         continue;
       }
@@ -254,6 +346,7 @@ export const ProductImageUploader = forwardRef<
     }
 
     setIsPreparing(false);
+    setPrepareProgress(null);
     if (rejected.length > 0) setGlobalError(rejected.join(" "));
     if (accepted.length === 0) return;
 
@@ -415,8 +508,13 @@ export const ProductImageUploader = forwardRef<
           {totalCount === 0 ? "Add photos of this stone" : "Add more photos"}
         </p>
         <p className="mt-1 text-xs text-stone-500">
-          Select many photos at once. Big phone photos are resized for you.
+          Select many photos at once. Big phone photos are made smaller for a fast upload.
         </p>
+        {!productId && localItems.length > 0 && (
+          <p className="mt-1 text-xs font-medium text-brand-700">
+            These photos upload when you tap Save draft or Send for review.
+          </p>
+        )}
         <div className="mt-4 flex flex-col items-stretch justify-center gap-2 sm:flex-row sm:items-center">
           <button
             type="button"
@@ -429,7 +527,11 @@ export const ProductImageUploader = forwardRef<
             ) : (
               <ImagePlus className="h-4 w-4" aria-hidden />
             )}
-            {isPreparing ? "Preparing photos…" : "Choose photos"}
+            {isPreparing
+              ? prepareProgress && prepareProgress.total > 1
+                ? `Preparing ${prepareProgress.done + 1} of ${prepareProgress.total}…`
+                : "Preparing photos…"
+              : "Choose photos"}
           </button>
           <button
             type="button"
