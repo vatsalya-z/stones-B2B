@@ -1,17 +1,24 @@
 "use client";
 
+import { getPortalUrl } from "@stone/utils";
 import { useState, useTransition } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Badge, Card, CardBody, EmptyState, SectionHeading, VerifiedBadge, cn, formatDateTime } from "@stone/ui";
+import {
+  Badge,
+  Card,
+  CardBody,
+  EmptyState,
+  SectionHeading,
+  VerifiedBadge,
+  cn,
+  formatDateTime,
+} from "@stone/ui";
 import type { MessageSenderRole } from "@stone/types";
 import type { ConversationInboxTab } from "@stone/validation";
 import { toggleArchiveConversationAction } from "@/features/messaging/actions";
-import type {
-  ConversationInboxResult,
-  ConversationListItem,
-} from "@/features/messaging/queries";
+import type { ConversationInboxResult, ConversationListItem } from "@/features/messaging/queries";
 
 export interface ConversationInboxProps {
   viewerRole: MessageSenderRole;
@@ -19,11 +26,7 @@ export interface ConversationInboxProps {
   inbox: ConversationInboxResult;
 }
 
-export function ConversationInbox({
-  viewerRole,
-  viewerUserId,
-  inbox,
-}: ConversationInboxProps) {
+export function ConversationInbox({ viewerRole, viewerUserId, inbox }: ConversationInboxProps) {
   const router = useRouter();
   const basePath = viewerRole === "buyer" ? "/buyer/messages" : "/seller/messages";
   const [searchInput, setSearchInput] = useState(inbox.search);
@@ -205,7 +208,7 @@ export function ConversationInbox({
                   </div>
                 ) : (
                   <Link
-                    href="/seller/enquiries"
+                    href={getPortalUrl("seller", "/seller/enquiries")}
                     className="inline-flex rounded-xl bg-stone-900 px-4 py-2 text-xs font-semibold text-white hover:bg-stone-800"
                   >
                     Open Buyer Enquiries
@@ -280,7 +283,9 @@ export function ConversationInbox({
                         <p
                           className={cn(
                             "truncate text-xs",
-                            hasUnread ? "font-semibold text-stone-900" : "font-medium text-stone-700",
+                            hasUnread
+                              ? "font-semibold text-stone-900"
+                              : "font-medium text-stone-700",
                           )}
                         >
                           {item.subject}
@@ -340,7 +345,9 @@ export function ConversationInbox({
                         disabled={isPending && pendingArchiveId === item.id}
                         onClick={() => handleArchiveToggle(item)}
                         className="rounded-lg border border-stone-200 bg-white px-2.5 py-1 text-2xs font-medium text-stone-600 transition-colors hover:bg-stone-100 hover:text-stone-900 disabled:opacity-50"
-                        title={item.isArchived ? "Move back to active inbox" : "Archive conversation"}
+                        title={
+                          item.isArchived ? "Move back to active inbox" : "Archive conversation"
+                        }
                       >
                         {pendingArchiveId === item.id
                           ? "..."
@@ -387,4 +394,3 @@ export function ConversationInbox({
     </div>
   );
 }
-

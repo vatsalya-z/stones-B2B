@@ -25,6 +25,27 @@ so an accidental change cannot ship.
 - **Description (≤160 chars):** India's B2B marketplace for natural stone. Find marble, granite and sandstone from Indian suppliers, post one requirement and compare quotes.
 - **Canonical site:** https://www.stonesdekho.com (the apex domain redirects here)
 
+### Layers (z-index) — keep this order
+
+| Layer | z-index |
+|---|---|
+| Sticky header | `z-30` |
+| Bottom bars (mobile tab bar, product price bar) | `z-40` |
+| Chat launcher and panel | `z-[60]` |
+| Mobile menu drawer, full-screen photo viewer | `z-[65]` |
+| `Sheet` popups (enquiry, sign-in) | `z-[70]` |
+
+Anything full-screen (drawer, modal, lightbox) must render through `createPortal(…, document.body)`
+when it lives inside the header: the sticky header is its own stacking context, and its
+`backdrop-blur` makes `position: fixed` children size to the header instead of the screen.
+
+### Stone photos
+
+A photo must show the stone it is labelled as. `apps/marketplace/lib/images.ts` holds
+`MISLABELLED_IMAGES` (files that show a different stone) and `CATEGORY_IMAGES` (only exact
+matches). Where there is no true photo, `StonePlaceholder` is shown — never a generic photo of
+another stone or of the material. Products only ever show their own photos.
+
 ## Rules for every change
 
 1. **Colours:** use Tailwind tokens (`brand-*`, `sand-*`, `stone-*`). No raw hex in components.

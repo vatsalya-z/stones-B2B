@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { PRODUCT_FORM_TYPES } from "./seller";
 
 // ---------------------------------------------------------------------------
 // Shared primitives
@@ -250,7 +251,7 @@ export const categoryImageUrlSchema = z
   )
   .transform((v) => (v && v.length > 0 ? v : null));
 
-export const PRODUCT_FORM_SLUGS = ["slabs", "tiles", "blocks", "articles"] as const;
+export const PRODUCT_FORM_SLUGS = PRODUCT_FORM_TYPES;
 export type ProductFormSlug = (typeof PRODUCT_FORM_SLUGS)[number];
 
 export const categoryFormSchema = z.object({

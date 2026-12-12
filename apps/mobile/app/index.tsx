@@ -1,6 +1,7 @@
 import React from "react";
 import { ActivityIndicator, StyleSheet, Text, View } from "react-native";
 import { Redirect } from "expo-router";
+import { BRAND_COPY } from "@stone/utils";
 import { COLORS, SPACING } from "../src/theme/tokens";
 import { FONTS } from "../src/theme/typography";
 import { useAuthStore } from "../src/store/auth-store";
@@ -18,7 +19,7 @@ export default function IndexGate() {
     return (
       <View style={styles.splash}>
         <BrandLogo size={44} inverted />
-        <Text style={styles.tagline}>Natural stone from Indian suppliers</Text>
+        <Text style={styles.tagline}>{BRAND_COPY.tagline}</Text>
         <ActivityIndicator color={COLORS.accent} size="large" style={styles.spinner} />
       </View>
     );

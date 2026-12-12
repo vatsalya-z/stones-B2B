@@ -3,7 +3,8 @@
 import Link from "next/link";
 import Image from "next/image";
 import { cn, VerifiedBadge } from "@stone/ui";
-import { getProductFallbackImage } from "@/lib/images";
+import { getProductFallbackImage, safeStoneImage } from "@/lib/images";
+import { StonePlaceholder } from "@/components/ui/stone-placeholder";
 import { FavouriteButton } from "@/components/buyer/favourite-button";
 
 export interface ProductCardProps {
@@ -46,7 +47,12 @@ function formatUnit(unit: string): string {
   return map[unit] || unit;
 }
 
-function formatPrice(priceType: ProductCardProps["priceType"], price: number | null, currency: string, unit: string) {
+function formatPrice(
+  priceType: ProductCardProps["priceType"],
+  price: number | null,
+  currency: string,
+  unit: string,
+) {
   if (priceType === "on_request" || price == null || price <= 0) return null;
   const amount = new Intl.NumberFormat("en-IN", {
     style: "currency",
@@ -54,7 +60,11 @@ function formatPrice(priceType: ProductCardProps["priceType"], price: number | n
     maximumFractionDigits: 0,
   }).format(price);
   const prefix = priceType === "starting" || priceType === "range" ? "From " : "";
-  return { text: `${prefix}${amount}`, unit: `/ ${formatUnit(unit)}`, negotiable: priceType === "negotiable" };
+  return {
+    text: `${prefix}${amount}`,
+    unit: `/ ${formatUnit(unit)}`,
+    negotiable: priceType === "negotiable",
+  };
 }
 
 export function ProductCard({
@@ -82,7 +92,7 @@ export function ProductCard({
   onToggleFavourite,
   isFavourited = false,
 }: ProductCardProps) {
-  const resolvedImage = primaryImage || getProductFallbackImage(slug, materialType);
+  const resolvedImage = safeStoneImage(primaryImage) ?? getProductFallbackImage(slug, materialType);
   const priceInfo = formatPrice(priceType, price, currency, unit);
   const isTest = name.includes("[TEST]") || slug.startsWith("test-");
   const specs = [
@@ -95,7 +105,12 @@ export function ProductCard({
   return (
     <article className="group surface-card hover-lift flex h-full flex-col overflow-hidden">
       <div className="relative aspect-[4/3] w-full overflow-hidden bg-stone-100">
-        <Link href={`/products/${slug}`} className="block h-full w-full" tabIndex={-1} aria-hidden="true">
+        <Link
+          href={`/products/${slug}`}
+          className="block h-full w-full"
+          tabIndex={-1}
+          aria-hidden="true"
+        >
           {resolvedImage ? (
             <Image
               src={resolvedImage}
@@ -105,14 +120,20 @@ export function ProductCard({
               className="object-cover transition-transform duration-700 ease-out-soft group-hover:scale-105"
               unoptimized={!resolvedImage.includes(".supabase.co")}
             />
-          ) : null}
+          ) : (
+            <StonePlaceholder label={materialType ?? undefined} />
+          )}
         </Link>
         <div className="pointer-events-none absolute left-3 top-3 flex flex-wrap gap-1">
           {isTest ? (
-            <span className="rounded-full bg-warn-500 px-2.5 py-1 text-2xs font-bold text-stone-950">Test listing</span>
+            <span className="rounded-full bg-warn-500 px-2.5 py-1 text-2xs font-bold text-stone-950">
+              Test listing
+            </span>
           ) : null}
           {materialType ? (
-            <span className="rounded-full bg-white/95 px-2.5 py-1 text-2xs font-bold uppercase tracking-wide text-brand-800 shadow-sm backdrop-blur">{materialType}</span>
+            <span className="rounded-full bg-white/95 px-2.5 py-1 text-2xs font-bold uppercase tracking-wide text-brand-800 shadow-sm backdrop-blur">
+              {materialType}
+            </span>
           ) : null}
         </div>
         <div className="absolute right-3 top-3 z-10">
@@ -122,12 +143,25 @@ export function ProductCard({
               onClick={() => onToggleFavourite(id)}
               className={cn(
                 "flex h-8 w-8 items-center justify-center rounded-full shadow-sm transition-colors",
-                isFavourited ? "bg-red-600 text-white" : "bg-white/95 text-stone-600 hover:text-red-600",
+                isFavourited
+                  ? "bg-red-600 text-white"
+                  : "bg-white/95 text-stone-600 hover:text-red-600",
               )}
               aria-label={isFavourited ? "Remove from saved" : "Save"}
             >
-              <svg viewBox="0 0 24 24" fill={isFavourited ? "currentColor" : "none"} strokeWidth={2} stroke="currentColor" className="h-4 w-4" aria-hidden="true">
-                <path strokeLinecap="round" strokeLinejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12Z" />
+              <svg
+                viewBox="0 0 24 24"
+                fill={isFavourited ? "currentColor" : "none"}
+                strokeWidth={2}
+                stroke="currentColor"
+                className="h-4 w-4"
+                aria-hidden="true"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12Z"
+                />
               </svg>
             </button>
           ) : (
@@ -146,9 +180,13 @@ export function ProductCard({
         <p className="mt-1.5">
           {priceInfo ? (
             <>
-              <span className="text-base font-bold text-stone-900 sm:text-lg">{priceInfo.text}</span>{" "}
+              <span className="text-base font-bold text-stone-900 sm:text-lg">
+                {priceInfo.text}
+              </span>{" "}
               <span className="text-xs text-stone-500 sm:text-sm">{priceInfo.unit}</span>
-              {priceInfo.negotiable ? <span className="ml-1 text-xs text-stone-500">· negotiable</span> : null}
+              {priceInfo.negotiable ? (
+                <span className="ml-1 text-xs text-stone-500">· negotiable</span>
+              ) : null}
             </>
           ) : (
             <span className="text-sm font-semibold text-stone-700">Price on request</span>
@@ -156,7 +194,9 @@ export function ProductCard({
         </p>
 
         {specs.length > 0 ? (
-          <p className="mt-1.5 hidden truncate text-xs text-stone-600 sm:block sm:text-sm">{specs.join(" · ")}</p>
+          <p className="mt-1.5 hidden truncate text-xs text-stone-600 sm:block sm:text-sm">
+            {specs.join(" · ")}
+          </p>
         ) : null}
 
         <dl className="mt-1 flex flex-wrap gap-x-3 text-xs text-stone-500">
@@ -168,9 +208,13 @@ export function ProductCard({
               </dd>
             </div>
           ) : null}
-          {stockStatus === "in_stock" ? <div className="font-medium text-emerald-700">In stock</div> : null}
+          {stockStatus === "in_stock" ? (
+            <div className="font-medium text-emerald-700">In stock</div>
+          ) : null}
           {stockStatus === "made_to_order" ? <div>Made to order</div> : null}
-          {leadTime && leadTime > 0 ? <div className="hidden sm:block">Ships in {leadTime} days</div> : null}
+          {leadTime && leadTime > 0 ? (
+            <div className="hidden sm:block">Ships in {leadTime} days</div>
+          ) : null}
         </dl>
 
         <div className="mb-3 mt-3 border-t border-stone-100 pt-3 text-xs sm:text-sm">
@@ -179,9 +223,13 @@ export function ProductCard({
             className="flex min-w-0 items-center gap-1.5 font-medium text-stone-800 hover:text-brand-700"
           >
             <span className="truncate">{sellerName}</span>
-            {isVerifiedSeller ? <VerifiedBadge label="Verified" className="shrink-0 px-1.5 text-2xs" /> : null}
+            {isVerifiedSeller ? (
+              <VerifiedBadge label="Verified" className="shrink-0 px-1.5 text-2xs" />
+            ) : null}
           </Link>
-          {stoneOrigin ? <p className="mt-0.5 hidden truncate text-stone-500 sm:block">{stoneOrigin}</p> : null}
+          {stoneOrigin ? (
+            <p className="mt-0.5 hidden truncate text-stone-500 sm:block">{stoneOrigin}</p>
+          ) : null}
         </div>
 
         <Link
@@ -189,8 +237,19 @@ export function ProductCard({
           className="group/btn mt-auto inline-flex h-10 items-center justify-center gap-1.5 rounded-xl bg-brand-50 text-sm font-semibold text-brand-800 transition-colors hover:bg-brand-600 hover:text-white"
         >
           Get best price
-          <svg viewBox="0 0 16 16" className="h-3.5 w-3.5 transition-transform duration-200 group-hover/btn:translate-x-0.5" aria-hidden="true">
-            <path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+          <svg
+            viewBox="0 0 16 16"
+            className="h-3.5 w-3.5 transition-transform duration-200 group-hover/btn:translate-x-0.5"
+            aria-hidden="true"
+          >
+            <path
+              d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.8"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
           </svg>
         </Link>
       </div>

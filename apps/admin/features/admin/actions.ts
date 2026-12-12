@@ -442,7 +442,7 @@ export async function saveCategoryAction(
         const upsertRows = allForms.map((f) => ({
           category_id: savedId!,
           form_id: f.id,
-          is_enabled: enabledSet.has(f.slug as "slabs" | "tiles" | "blocks" | "articles"),
+          is_enabled: enabledSet.has(f.slug as (typeof enabledFormSlugs)[number]),
           display_order: f.display_order,
         }));
         const { error: formsErr } = await supabase

@@ -1,4 +1,5 @@
 import "server-only";
+import { safeStoneImage } from "@/lib/images";
 import { getSupabaseServerClient } from "@/lib/supabase";
 import { parsePagination, DEFAULT_PAGE_SIZE } from "@stone/utils";
 import { DEMO_CATALOG_ENABLED } from "@/lib/demo-catalog";
@@ -1054,7 +1055,7 @@ function mapSeedProductSummary(p: ProductDetail): ProductSummary {
     id: p.id,
     slug: p.slug,
     name: p.name,
-    primaryImage: p.images[0]?.src ?? null,
+    primaryImage: safeStoneImage(p.images[0]?.src),
     materialType: p.material_type,
     colour: p.colour,
     finish: p.finish,
@@ -2271,7 +2272,14 @@ export async function getSellerBySlug(slug: string): Promise<PublicSeller | null
 
 // ─── Product Forms, Search Intent & Catalogue Autocomplete ────────────────────
 
-export type ProductFormSlug = "slabs" | "tiles" | "blocks" | "articles";
+export type ProductFormSlug =
+  | "slabs"
+  | "tiles"
+  | "blocks"
+  | "articles"
+  | "pebbles"
+  | "cobbles"
+  | "cladding";
 
 export interface ProductFormMeta {
   slug: ProductFormSlug;
@@ -2284,6 +2292,9 @@ export const ALL_PRODUCT_FORMS: ProductFormMeta[] = [
   { slug: "tiles", name: "Tiles", description: "Calibrated flooring, wall cladding, and paving tiles" },
   { slug: "blocks", name: "Blocks", description: "Rough and dressed quarry blocks for processing" },
   { slug: "articles", name: "Articles", description: "Carved jaali, pillars, fountains, and architectural stonework" },
+  { slug: "pebbles", name: "Pebbles", description: "River, tumbled and polished stone pebbles and gravel for landscaping" },
+  { slug: "cobbles", name: "Cobbles", description: "Cobblestones, setts and pavers cut for driveways and paths" },
+  { slug: "cladding", name: "Wall Cladding", description: "Split-face, ledge stone and wall panels for facades and feature walls" },
 ];
 
 export const ARTICLES_ENABLED_VARIETY_SLUGS = new Set([
@@ -2304,7 +2315,9 @@ export async function getEnabledFormsForCategory(
 ): Promise<ProductFormMeta[]> {
   const fallback = () =>
     ALL_PRODUCT_FORMS.filter(
-      (f) => f.slug !== "articles" || ARTICLES_ENABLED_VARIETY_SLUGS.has(categorySlug),
+      (f) =>
+        ["slabs", "tiles", "blocks"].includes(f.slug) ||
+        (f.slug === "articles" && ARTICLES_ENABLED_VARIETY_SLUGS.has(categorySlug)),
     );
 
   if (!isSupabaseConfigured() || !/^[0-9a-f-]{36}$/i.test(categoryId)) {

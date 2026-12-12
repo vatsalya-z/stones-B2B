@@ -6,7 +6,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Badge, Card, VerifiedBadge, cn } from "@stone/ui";
 import { MAX_CHAT_ATTACHMENT_BYTES, type ChatAttachmentMime } from "@stone/types";
-import { formatMoney } from "@stone/utils";
+import { formatMoney, getPortalUrl } from "@stone/utils";
 import {
   loadOlderMessagesAction,
   markConversationReadAction,
@@ -22,10 +22,7 @@ import {
   reconcileIncomingMessage,
   type ThreadMessageItem,
 } from "@/features/messaging/messaging-utils";
-import type {
-  ConversationThreadViewData,
-  MessagePageCursor,
-} from "@/features/messaging/queries";
+import type { ConversationThreadViewData, MessagePageCursor } from "@/features/messaging/queries";
 import { useRealtimeConversationThread } from "@/features/messaging/use-realtime-messaging";
 import { MessageAttachmentCard } from "./message-attachment-card";
 
@@ -85,9 +82,7 @@ export function ConversationThread({ initialData }: ConversationThreadProps) {
 
   const [messages, setMessages] = useState<ThreadMessageItem[]>(initialData.messages);
   const [hasOlderMessages, setHasOlderMessages] = useState(initialData.hasOlderMessages);
-  const [nextCursor, setNextCursor] = useState<MessagePageCursor | null>(
-    initialData.nextCursor,
-  );
+  const [nextCursor, setNextCursor] = useState<MessagePageCursor | null>(initialData.nextCursor);
   const [counterpartyLastReadAt, setCounterpartyLastReadAt] = useState<string | null>(
     conversation.counterpartyLastReadAt,
   );
@@ -345,9 +340,7 @@ export function ConversationThread({ initialData }: ConversationThreadProps) {
     await dispatchMessage({
       text: failedMsg.body,
       attachment:
-        failedMsg.attachmentPath &&
-        failedMsg.attachmentMime &&
-        failedMsg.attachmentSize
+        failedMsg.attachmentPath && failedMsg.attachmentMime && failedMsg.attachmentSize
           ? {
               attachmentPath: failedMsg.attachmentPath,
               attachmentName: failedMsg.attachmentName ?? "Attachment",
@@ -362,9 +355,7 @@ export function ConversationThread({ initialData }: ConversationThreadProps) {
 
   const handleDiscardFailed = (clientMessageId: string | null) => {
     if (!clientMessageId) return;
-    setMessages((prev) =>
-      failOrRollbackOptimisticMessage(prev, clientMessageId, { remove: true }),
-    );
+    setMessages((prev) => failOrRollbackOptimisticMessage(prev, clientMessageId, { remove: true }));
   };
 
   const handleComposerKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
@@ -385,9 +376,7 @@ export function ConversationThread({ initialData }: ConversationThreadProps) {
     });
   };
 
-  const counterpartyInitials = conversation.counterparty.displayName
-    .charAt(0)
-    .toUpperCase();
+  const counterpartyInitials = conversation.counterparty.displayName.charAt(0).toUpperCase();
 
   return (
     <div className="space-y-4">
@@ -454,8 +443,7 @@ export function ConversationThread({ initialData }: ConversationThreadProps) {
                     "border-stone-200 bg-stone-50 text-stone-600",
                   connectionStatus === "reconnecting" &&
                     "border-amber-200 bg-amber-50 text-amber-800",
-                  connectionStatus === "offline" &&
-                    "border-red-200 bg-red-50 text-red-700",
+                  connectionStatus === "offline" && "border-red-200 bg-red-50 text-red-700",
                 )}
               >
                 <span
@@ -498,13 +486,15 @@ export function ConversationThread({ initialData }: ConversationThreadProps) {
                   className="inline-flex items-center gap-2 rounded-lg border border-stone-200 bg-white px-2.5 py-1.5 font-medium text-stone-800 hover:border-amber-400"
                 >
                   <span className="relative h-6 w-6 overflow-hidden rounded bg-stone-100">
-                    <Image
-                      src={conversation.product.thumbnailUrl}
-                      alt={conversation.product.name}
-                      fill
-                      sizes="24px"
-                      className="object-cover"
-                    />
+                    {conversation.product.thumbnailUrl ? (
+                      <Image
+                        src={conversation.product.thumbnailUrl}
+                        alt={conversation.product.name}
+                        fill
+                        sizes="24px"
+                        className="object-cover"
+                      />
+                    ) : null}
                   </span>
                   <span className="max-w-[180px] truncate font-semibold">
                     {conversation.product.name}
@@ -547,9 +537,7 @@ export function ConversationThread({ initialData }: ConversationThreadProps) {
                       conversation.enquiry.latestQuotation.currency,
                     )}
                   </span>
-                  <Badge variant="default">
-                    {conversation.enquiry.latestQuotation.status}
-                  </Badge>
+                  <Badge variant="default">{conversation.enquiry.latestQuotation.status}</Badge>
                 </Link>
               )}
             </div>
@@ -560,7 +548,10 @@ export function ConversationThread({ initialData }: ConversationThreadProps) {
                 conversation.enquiry.status,
               ) && (
                 <Link
-                  href={`/seller/quotes/new?enquiryId=${conversation.enquiry.id}`}
+                  href={getPortalUrl(
+                    "seller",
+                    `/seller/quotes/new?enquiryId=${conversation.enquiry.id}`,
+                  )}
                   className="inline-flex items-center gap-1 rounded-lg bg-stone-900 px-3 py-1.5 text-xs font-semibold text-white hover:bg-stone-800"
                 >
                   Send Quotation →
@@ -590,12 +581,10 @@ export function ConversationThread({ initialData }: ConversationThreadProps) {
           {messages.length === 0 ? (
             <div className="flex h-full flex-col items-center justify-center text-center">
               <div className="max-w-sm space-y-2 rounded-2xl border border-stone-200 bg-white p-6 shadow-xs">
-                <p className="text-sm font-bold text-stone-900">
-                  Start your trade conversation
-                </p>
+                <p className="text-sm font-bold text-stone-900">Start your trade conversation</p>
                 <p className="text-xs leading-relaxed text-stone-500">
-                  Share slab dimensions, finish requirements, delivery city, BOQ PDFs, or
-                  inspection photos. Messages and files are private to you and{" "}
+                  Share slab dimensions, finish requirements, delivery city, BOQ PDFs, or inspection
+                  photos. Messages and files are private to you and{" "}
                   {conversation.counterparty.displayName}.
                 </p>
               </div>
@@ -625,12 +614,7 @@ export function ConversationThread({ initialData }: ConversationThreadProps) {
                       </div>
                     )}
 
-                    <div
-                      className={cn(
-                        "flex flex-col",
-                        isOwn ? "items-end" : "items-start",
-                      )}
-                    >
+                    <div className={cn("flex flex-col", isOwn ? "items-end" : "items-start")}>
                       <div
                         className={cn(
                           "max-w-[85%] sm:max-w-[72%] rounded-2xl px-4 py-3 shadow-xs space-y-2",
@@ -727,9 +711,7 @@ export function ConversationThread({ initialData }: ConversationThreadProps) {
                   Attached: {stagedAttachment.attachmentName}
                 </p>
                 <p className="text-2xs text-stone-500">
-                  {stagedAttachment.attachmentMime === "application/pdf"
-                    ? "PDF Document"
-                    : "Image"}{" "}
+                  {stagedAttachment.attachmentMime === "application/pdf" ? "PDF Document" : "Image"}{" "}
                   · {formatAttachmentSize(stagedAttachment.attachmentSize)}
                 </p>
               </div>
@@ -798,9 +780,7 @@ export function ConversationThread({ initialData }: ConversationThreadProps) {
 
             <button
               type="submit"
-              disabled={
-                uploadingFile || (!composerText.trim() && !stagedAttachment)
-              }
+              disabled={uploadingFile || (!composerText.trim() && !stagedAttachment)}
               className="inline-flex h-11 flex-shrink-0 items-center justify-center gap-1.5 rounded-xl bg-amber-600 px-4 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-amber-700 disabled:cursor-not-allowed disabled:opacity-50"
             >
               <span>Send</span>
@@ -821,7 +801,8 @@ export function ConversationThread({ initialData }: ConversationThreadProps) {
           </form>
 
           <p className="mt-1.5 text-2xs text-stone-400">
-            Supports JPG, PNG, WebP slab photos & PDF drawings/BOQs up to 10 MB · Private encrypted storage
+            Supports JPG, PNG, WebP slab photos & PDF drawings/BOQs up to 10 MB · Private encrypted
+            storage
           </p>
         </div>
       </Card>

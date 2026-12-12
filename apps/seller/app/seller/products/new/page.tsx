@@ -7,7 +7,7 @@ import {
 } from "@/features/seller/queries";
 
 export const metadata: Metadata = {
-  title: "Add New Product",
+  title: "Add product",
 };
 
 export default async function NewSellerProductPage() {
@@ -23,15 +23,12 @@ export default async function NewSellerProductPage() {
           items={[
             { label: "Dashboard", href: "/seller/dashboard" },
             { label: "Products", href: "/seller/products" },
-            { label: "Add New Product" },
+            { label: "Add product" },
           ]}
         />
-        <h1 className="text-2xl font-bold text-stone-900 sm:text-3xl">
-          Add Natural Stone Product
-        </h1>
+        <h1 className="text-2xl font-bold text-stone-900 sm:text-3xl">Add a product</h1>
         <p className="text-sm text-stone-600">
-          Select stone category, variety, product form, specifications, and Ultra-HD
-          photographs.
+          4 short steps: choose the stone, add photos, fill a few details, save.
         </p>
       </div>
 

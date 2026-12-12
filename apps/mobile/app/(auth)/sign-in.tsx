@@ -20,7 +20,6 @@ import { Button, Card, Input } from "../../src/components/ui";
 import { useAuthStore } from "../../src/store/auth-store";
 import { canAccessWorkspace } from "../../src/lib/role-utils";
 import { BrandLogo } from "../../src/components/brand/BrandLogo";
-import { DEV_QA_ACCOUNTS } from "../../src/lib/dev-demo-accounts";
 
 export default function SignInScreen() {
   const router = useRouter();
@@ -29,13 +28,11 @@ export default function SignInScreen() {
   const authError = useAuthStore((s) => s.authError);
   const [showPassword, setShowPassword] = useState(false);
   const [serverError, setServerError] = useState<string | null>(null);
-  const [quickTarget, setQuickTarget] = useState<"buyer" | "seller" | null>(null);
   const visibleError = serverError || authError;
 
   const {
     control,
     handleSubmit,
-    setValue,
     formState: { errors, isSubmitting },
   } = useForm<LoginInput>({
     resolver: zodResolver(loginSchema),
@@ -54,24 +51,6 @@ export default function SignInScreen() {
       router.replace("/seller/(tabs)");
     } else {
       router.replace("/buyer/(tabs)");
-    }
-  };
-
-  const handleAutoFill = (target: "buyer" | "seller") => {
-    const acct = DEV_QA_ACCOUNTS[target];
-    setServerError(null);
-    setValue("email", acct.email, { shouldValidate: true });
-    setValue("password", acct.password, { shouldValidate: true });
-  };
-
-  const handleQuickLogin = async (target: "buyer" | "seller") => {
-    const acct = DEV_QA_ACCOUNTS[target];
-    handleAutoFill(target);
-    setQuickTarget(target);
-    try {
-      await onSubmit({ email: acct.email, password: acct.password });
-    } finally {
-      setQuickTarget(null);
     }
   };
 
@@ -193,55 +172,6 @@ export default function SignInScreen() {
           <Text style={styles.linkText}>Need help? Talk to us</Text>
         </Pressable>
 
-        {__DEV__ ? (
-          <Card tone="ivory" style={styles.quickCard}>
-            <Text style={TYPOGRAPHY.overline}>DEV QUICK ACCESS · ONE-CLICK LOGIN</Text>
-            <Text style={[TYPOGRAPHY.caption, styles.quickSub]}>
-              Auto-fills credentials and signs directly into Buyer Marketplace or Seller Portal.
-            </Text>
-
-            <View style={styles.quickBtns}>
-              <Button
-                title={DEV_QA_ACCOUNTS.buyer.label}
-                fullWidth
-                loading={quickTarget === "buyer"}
-                disabled={isSubmitting || quickTarget !== null}
-                leftIcon={<Ionicons name="business-outline" size={18} color={COLORS.white} />}
-                onPress={() => {
-                  void handleQuickLogin("buyer");
-                }}
-              />
-              <Button
-                title={DEV_QA_ACCOUNTS.seller.label}
-                variant="copper"
-                fullWidth
-                loading={quickTarget === "seller"}
-                disabled={isSubmitting || quickTarget !== null}
-                leftIcon={<Ionicons name="layers-outline" size={18} color={COLORS.white} />}
-                onPress={() => {
-                  void handleQuickLogin("seller");
-                }}
-              />
-            </View>
-
-            <View style={styles.fillRow}>
-              <Pressable
-                onPress={() => handleAutoFill("buyer")}
-                style={styles.fillChip}
-                accessibilityRole="button"
-              >
-                <Text style={styles.fillChipText}>Fill Buyer ({DEV_QA_ACCOUNTS.buyer.email})</Text>
-              </Pressable>
-              <Pressable
-                onPress={() => handleAutoFill("seller")}
-                style={styles.fillChip}
-                accessibilityRole="button"
-              >
-                <Text style={styles.fillChipText}>Fill Seller ({DEV_QA_ACCOUNTS.seller.email})</Text>
-              </Pressable>
-            </View>
-          </Card>
-        ) : null}
 
         <View style={styles.footerRow}>
           <Text style={TYPOGRAPHY.caption}>New to StonesDekho?</Text>
@@ -334,34 +264,5 @@ const styles = StyleSheet.create({
     fontFamily: FONTS.bodySemiBold,
     fontSize: 14,
     color: COLORS.primary,
-  },
-  quickCard: {
-    marginTop: SPACING.md,
-    padding: SPACING.md,
-    borderColor: COLORS.accent,
-  },
-  quickSub: {
-    marginTop: 4,
-    marginBottom: SPACING.sm,
-  },
-  quickBtns: {
-    gap: SPACING.xs,
-  },
-  fillRow: {
-    flexDirection: "row",
-    flexWrap: "wrap",
-    gap: SPACING.xs,
-    marginTop: SPACING.sm,
-  },
-  fillChip: {
-    paddingHorizontal: SPACING.xs,
-    paddingVertical: 6,
-    borderRadius: RADII.xs,
-    backgroundColor: COLORS.stoneBeige,
-  },
-  fillChipText: {
-    fontFamily: FONTS.bodyMedium,
-    fontSize: 11,
-    color: COLORS.deepGreen,
   },
 });

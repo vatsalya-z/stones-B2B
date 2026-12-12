@@ -12,7 +12,8 @@ import { ProductViewTracker } from "@/components/analytics/product-view-tracker"
 import { getCurrentUserFavouriteIds } from "@/features/buyer/queries";
 import { getCurrentUser } from "@/lib/auth";
 import { getProductBySlug, getRelatedProducts } from "@/lib/db";
-import { getProductFallbackImage, getProductGalleryImages } from "@/lib/images";
+import { getProductFallbackImage, getProductGalleryImages, safeStoneImage } from "@/lib/images";
+import { StonePlaceholder } from "@/components/ui/stone-placeholder";
 
 interface ProductPageProps {
   params: Promise<{ slug: string }>;
@@ -33,9 +34,7 @@ function isSyntheticTestProduct(product: {
   );
 }
 
-export async function generateMetadata({
-  params,
-}: ProductPageProps): Promise<Metadata> {
+export async function generateMetadata({ params }: ProductPageProps): Promise<Metadata> {
   const { slug } = await params;
   const product = await getProductBySlug(slug);
 
@@ -59,8 +58,7 @@ export async function generateMetadata({
   }
 
   const primaryImage =
-    product.images.find((i) => i.is_primary)?.src ||
-    product.images[0]?.src ||
+    safeStoneImage(product.images.find((i) => i.is_primary)?.src || product.images[0]?.src) ??
     getProductFallbackImage(product.slug, product.material_type);
 
   const seoTitleSpec = product.specifications.find(
@@ -71,8 +69,7 @@ export async function generateMetadata({
   )?.specification_value;
 
   const metaTitle =
-    seoTitleSpec ||
-    `${product.name} — ${product.material_type || "Natural Stone"} Specifications`;
+    seoTitleSpec || `${product.name} — ${product.material_type || "Natural Stone"} Specifications`;
   const metaDesc =
     seoDescSpec ||
     product.description ||
@@ -121,13 +118,13 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
     getCurrentUser(),
   ]);
 
-  const primaryImage =
-    product.images.find((i) => i.is_primary)?.src ||
-    product.images[0]?.src;
+  const ownImages = product.images.filter((i) => Boolean(safeStoneImage(i.src)));
+  const primaryImage = ownImages.find((i) => i.is_primary)?.src || ownImages[0]?.src;
 
-  const uploadedGallery = [...product.images]
-    .filter((i) => Boolean(i.src))
-    .sort((a, b) => Number(b.is_primary) - Number(a.is_primary) || a.display_order - b.display_order)
+  const uploadedGallery = [...ownImages]
+    .sort(
+      (a, b) => Number(b.is_primary) - Number(a.is_primary) || a.display_order - b.display_order,
+    )
     .map((i) => ({
       src: i.src,
       altText: i.alt_text || product.name,
@@ -150,11 +147,14 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
   const unitLabel = formatUnitLabel(product.unit);
   const priceText =
     product.price_type !== "on_request" && product.price != null && product.price > 0
-      ? `${product.price_type === "starting" || product.price_type === "range" ? "From " : ""}${new Intl.NumberFormat("en-IN", {
-          style: "currency",
-          currency: product.currency || "INR",
-          maximumFractionDigits: 0,
-        }).format(product.price)}`
+      ? `${product.price_type === "starting" || product.price_type === "range" ? "From " : ""}${new Intl.NumberFormat(
+          "en-IN",
+          {
+            style: "currency",
+            currency: product.currency || "INR",
+            maximumFractionDigits: 0,
+          },
+        ).format(product.price)}`
       : null;
 
   const specRows: Array<[string, string]> = [
@@ -162,11 +162,16 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
     ["Colour", product.colour],
     ["Finish", product.finish],
     ["Thickness", product.thickness != null ? `${product.thickness} mm` : null],
-    ["Size (L × W)", product.length && product.width ? `${product.length} × ${product.width} mm` : null],
+    [
+      "Size (L × W)",
+      product.length && product.width ? `${product.length} × ${product.width} mm` : null,
+    ],
     ["Origin", product.stone_origin],
     [
       "Minimum order",
-      product.minimum_order_quantity != null ? `${product.minimum_order_quantity} ${unitLabel}` : null,
+      product.minimum_order_quantity != null
+        ? `${product.minimum_order_quantity} ${unitLabel}`
+        : null,
     ],
     ["Lead time", product.lead_time != null ? `${product.lead_time} days` : null],
     [
@@ -189,7 +194,12 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
             { label: "Home", href: "/" },
             { label: "Products", href: "/products" },
             ...(product.category
-              ? [{ label: product.category.name, href: `/products?category=${product.category.slug}` }]
+              ? [
+                  {
+                    label: product.category.name,
+                    href: `/products?category=${product.category.slug}`,
+                  },
+                ]
               : []),
             { label: product.name },
           ]}
@@ -197,20 +207,30 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
         />
 
         {isTest ? (
-          <div className="mt-4 rounded-lg border border-warn-300 bg-warn-50 px-4 py-3 text-sm text-warn-900" role="alert">
+          <div
+            className="mt-4 rounded-lg border border-warn-300 bg-warn-50 px-4 py-3 text-sm text-warn-900"
+            role="alert"
+          >
             This is a test listing used for checking the site. Do not place orders against it.
           </div>
         ) : null}
         {isShowcase && !isTest ? (
           <div className="mt-4 rounded-2xl border border-stone-200 bg-stone-50 px-4 py-3 text-sm text-stone-700">
-            Sample listing. Requirements sent from this page go to suppliers on StonesDekho who stock similar stone.
+            Sample listing. Requirements sent from this page go to suppliers on StonesDekho who
+            stock similar stone.
           </div>
         ) : null}
 
         <div className="mt-4 grid gap-8 lg:mt-6 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] lg:gap-10">
           {/* Gallery */}
           <div className="min-w-0">
-            <ProductGallery images={galleryImages} productName={product.name} />
+            {galleryImages.length > 0 ? (
+              <ProductGallery images={galleryImages} productName={product.name} />
+            ) : (
+              <div className="relative aspect-[4/3] overflow-hidden rounded-3xl">
+                <StonePlaceholder label="Photos on request" markSize={96} />
+              </div>
+            )}
           </div>
 
           {/* Summary */}
@@ -219,10 +239,10 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
               {product.material_type ? (
                 <p className="text-sm font-medium text-brand-700">{product.material_type}</p>
               ) : null}
-              <h1 className="type-h1-sm mt-1">
-                {product.name}
-              </h1>
-              {product.stone_origin ? <p className="mt-1 text-stone-600">{product.stone_origin}</p> : null}
+              <h1 className="type-h1-sm mt-1">{product.name}</h1>
+              {product.stone_origin ? (
+                <p className="mt-1 text-stone-600">{product.stone_origin}</p>
+              ) : null}
             </div>
 
             <div className="rounded-lg border border-stone-200 p-4 sm:p-5">
@@ -238,7 +258,8 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
                 <p className="text-xl font-bold text-stone-900">Price on request</p>
               )}
               <p className="mt-1 text-sm text-stone-500">
-                Final price depends on quantity, size and delivery city. Ask the supplier for a quote.
+                Final price depends on quantity, size and delivery city. Ask the supplier for a
+                quote.
               </p>
               <div className="mt-4 grid gap-2 sm:grid-cols-[minmax(0,1fr)_auto]">
                 <a href="#enquiry" className="btn-primary btn-lg">
@@ -296,21 +317,36 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
                 <p className="text-sm text-stone-500">Sold by</p>
                 <div className="flex flex-wrap items-center gap-2">
                   {isShowcase ? (
-                    <span className="font-semibold text-stone-900">{product.seller.business_name}</span>
+                    <span className="font-semibold text-stone-900">
+                      {product.seller.business_name}
+                    </span>
                   ) : (
-                    <Link href={`/suppliers/${product.seller.slug}`} className="font-semibold text-stone-900 hover:text-brand-700">
+                    <Link
+                      href={`/suppliers/${product.seller.slug}`}
+                      className="font-semibold text-stone-900 hover:text-brand-700"
+                    >
                       {product.seller.business_name}
                     </Link>
                   )}
-                  {!isShowcase && product.seller.verification_status === "verified" ? <VerifiedBadge /> : null}
+                  {!isShowcase && product.seller.verification_status === "verified" ? (
+                    <VerifiedBadge />
+                  ) : null}
                 </div>
                 <p className="mt-0.5 text-sm text-stone-600">
-                  {[location, product.seller.years_in_business ? `${product.seller.years_in_business} years in business` : null]
+                  {[
+                    location,
+                    product.seller.years_in_business
+                      ? `${product.seller.years_in_business} years in business`
+                      : null,
+                  ]
                     .filter(Boolean)
                     .join(" · ")}
                 </p>
                 {!isShowcase ? (
-                  <Link href={`/suppliers/${product.seller.slug}`} className="mt-1 inline-block text-sm font-semibold text-brand-700 hover:underline">
+                  <Link
+                    href={`/suppliers/${product.seller.slug}`}
+                    className="mt-1 inline-block text-sm font-semibold text-brand-700 hover:underline"
+                  >
                     View supplier
                   </Link>
                 ) : null}
@@ -325,7 +361,9 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
             <section>
               <h2 className="type-h2-sm">About this stone</h2>
               {product.description ? (
-                <p className="mt-3 whitespace-pre-line leading-relaxed text-stone-700">{product.description}</p>
+                <p className="mt-3 whitespace-pre-line leading-relaxed text-stone-700">
+                  {product.description}
+                </p>
               ) : (
                 <p className="mt-3 text-stone-500">The supplier has not added a description yet.</p>
               )}
@@ -335,16 +373,22 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
               <h2 className="type-h2-sm">Specifications</h2>
               <table className="mt-3 w-full overflow-hidden rounded-3xl border border-stone-200 text-left text-sm">
                 <tbody className="divide-y divide-stone-200">
-                  {[...specRows, ...visibleSpecifications.map((s) => [s.specification_name, s.specification_value] as [string, string])].map(
-                    ([label, value]) => (
-                      <tr key={label}>
-                        <th scope="row" className="w-1/2 bg-stone-50 px-4 py-3 font-medium text-stone-600">
-                          {label}
-                        </th>
-                        <td className="px-4 py-3 text-stone-900">{value}</td>
-                      </tr>
+                  {[
+                    ...specRows,
+                    ...visibleSpecifications.map(
+                      (s) => [s.specification_name, s.specification_value] as [string, string],
                     ),
-                  )}
+                  ].map(([label, value]) => (
+                    <tr key={label}>
+                      <th
+                        scope="row"
+                        className="w-1/2 bg-stone-50 px-4 py-3 font-medium text-stone-600"
+                      >
+                        {label}
+                      </th>
+                      <td className="px-4 py-3 text-stone-900">{value}</td>
+                    </tr>
+                  ))}
                 </tbody>
               </table>
             </section>
@@ -356,11 +400,16 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
               <ul className="mt-3 space-y-2 text-sm text-stone-700">
                 {[
                   "Free, no obligation to buy",
-                  isShowcase ? "Goes to suppliers who deal in this stone" : `Goes straight to ${product.seller.business_name}`,
+                  isShowcase
+                    ? "Goes to suppliers who deal in this stone"
+                    : `Goes straight to ${product.seller.business_name}`,
                   "Reply with price, lot photos and delivery time",
                 ].map((point) => (
                   <li key={point} className="flex gap-2">
-                    <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-600" aria-hidden="true" />
+                    <span
+                      className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-600"
+                      aria-hidden="true"
+                    />
                     {point}
                   </li>
                 ))}
@@ -442,7 +491,10 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
             : null
         }
       />
-      <ProductMobileBar priceLabel={priceText ? `${priceText} / ${unitLabel}` : "Price on request"} isShowcase={isShowcase} />
+      <ProductMobileBar
+        priceLabel={priceText ? `${priceText} / ${unitLabel}` : "Price on request"}
+        isShowcase={isShowcase}
+      />
       <ProductViewTracker id={product.id} name={product.name} category={product.material_type} />
       {/* JSON-LD Schema.org Structured Data */}
       <script
@@ -505,20 +557,6 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
           }),
         }}
       />
-
-      {/* Mobile action bar */}
-      <div className="fixed inset-x-0 bottom-0 z-30 flex items-center justify-between gap-3 border-t border-stone-200 bg-white px-4 py-3 sm:hidden">
-        <div className="min-w-0">
-          <p className="truncate text-base font-bold text-stone-900">{priceText ?? "Price on request"}</p>
-          {priceText ? <p className="text-xs text-stone-500">per {unitLabel}</p> : null}
-        </div>
-        <a
-          href="#enquiry"
-          className="btn-primary"
-        >
-          Get best price
-        </a>
-      </div>
     </div>
   );
 }

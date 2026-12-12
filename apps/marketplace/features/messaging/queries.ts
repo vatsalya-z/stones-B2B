@@ -44,7 +44,7 @@ export interface ConversationProductSummary {
   materialType: string | null;
   finish: string | null;
   unit: string;
-  thumbnailUrl: string;
+  thumbnailUrl: string | null;
 }
 
 export interface ConversationEnquirySummary {

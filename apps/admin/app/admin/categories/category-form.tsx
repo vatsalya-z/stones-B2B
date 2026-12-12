@@ -17,6 +17,9 @@ const FORM_LABELS: Record<ProductFormSlug, { label: string; hint: string }> = {
   tiles: { label: "Tiles", hint: "Calibrated floor/wall tiles" },
   blocks: { label: "Blocks", hint: "Rough & dressed quarry blocks" },
   articles: { label: "Articles", hint: "Carvings, jaali, pillars & craftwork" },
+  pebbles: { label: "Pebbles", hint: "River, tumbled & polished pebbles" },
+  cobbles: { label: "Cobbles", hint: "Cobblestones, setts & pavers" },
+  cladding: { label: "Wall Cladding", hint: "Split-face, ledge stone & wall panels" },
 };
 
 interface CategoryFormProps {

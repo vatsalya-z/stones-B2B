@@ -11,8 +11,9 @@ export const STONE_ASSETS = {
     slate: require("../../assets/images/slate.jpg") as number,
     quartzite: require("../../assets/images/quartzite.jpg") as number,
     travertine: require("../../assets/images/travertine.jpg") as number,
-    onyx: require("../../assets/images/onyx.jpg") as number,
   },
+  /** Brand pattern, not a stone photo: used where we have no true photo of the stone. */
+  placeholder: require("../../assets/images/stone-placeholder.jpg") as number,
   applications: {
     commercial: require("../../assets/images/commercial-buildings.jpg") as number,
     hospitality: require("../../assets/images/hospitality-hotels.jpg") as number,
@@ -74,7 +75,7 @@ export const CANONICAL_STONE_CATEGORIES = [
     slug: "onyx",
     name: "Onyx",
     shortDescription: "Translucent backlit slabs for hospitality & feature walls",
-    image: STONE_ASSETS.categories.onyx,
+    image: STONE_ASSETS.placeholder,
   },
 ] as const;
 
@@ -109,9 +110,7 @@ export const ARCHITECTURAL_APPLICATIONS = [
   },
 ] as const;
 
-export function getLocalStoneImageByMaterial(
-  materialOrSlug?: string | null,
-): LocalStoneSource {
+export function getLocalStoneImageByMaterial(materialOrSlug?: string | null): LocalStoneSource {
   const key = (materialOrSlug ?? "").trim().toLowerCase();
   if (key.includes("granite")) return STONE_ASSETS.categories.granite;
   if (key.includes("sandstone")) return STONE_ASSETS.categories.sandstone;
@@ -119,15 +118,13 @@ export function getLocalStoneImageByMaterial(
   if (key.includes("slate")) return STONE_ASSETS.categories.slate;
   if (key.includes("quartz")) return STONE_ASSETS.categories.quartzite;
   if (key.includes("travertine")) return STONE_ASSETS.categories.travertine;
-  if (key.includes("onyx")) return STONE_ASSETS.categories.onyx;
-  return STONE_ASSETS.categories.marble;
+  if (key.includes("marble")) return STONE_ASSETS.categories.marble;
+  // Onyx and anything else: no true photo, so never show another stone.
+  return STONE_ASSETS.placeholder;
 }
 
 export type PublicStorageBucket =
-  | "product-images"
-  | "seller-logos"
-  | "seller-cover-images"
-  | "category-images";
+  "product-images" | "seller-logos" | "seller-cover-images" | "category-images";
 
 /**
  * Resolves a stored Supabase Storage path into a full public HTTPS CDN URL.

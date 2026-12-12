@@ -175,7 +175,12 @@ export function ProductGallery({ images, productName, className }: ProductGaller
               aria-label="Previous slab image"
             >
               <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M15 19l-7-7 7-7" />
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2.5}
+                  d="M15 19l-7-7 7-7"
+                />
               </svg>
             </button>
             <button
@@ -188,7 +193,12 @@ export function ProductGallery({ images, productName, className }: ProductGaller
               aria-label="Next slab image"
             >
               <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M9 5l7 7-7 7" />
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2.5}
+                  d="M9 5l7 7-7 7"
+                />
               </svg>
             </button>
           </>
@@ -204,8 +214,18 @@ export function ProductGallery({ images, productName, className }: ProductGaller
           className="absolute bottom-3 right-3 z-10 inline-flex items-center gap-1.5 rounded-xl bg-stone-900/85 px-3 py-1.5 text-xs font-semibold text-white shadow-sm transition-all hover:bg-stone-900 hover:scale-102 active:scale-98"
           aria-label="View full screen"
         >
-          <svg className="h-4 w-4 text-amber-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7" />
+          <svg
+            className="h-4 w-4 text-amber-400"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+          >
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeWidth={2}
+              d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"
+            />
           </svg>
           <span>Zoom</span>
         </button>
@@ -260,7 +280,7 @@ export function ProductGallery({ images, productName, className }: ProductGaller
       {/* High-Resolution Slab Lightbox Modal */}
       {isLightboxOpen && (
         <div
-          className="fixed inset-0 z-50 flex flex-col justify-between bg-stone-950/95 p-3 sm:p-6"
+          className="fixed inset-0 z-[65] flex flex-col justify-between bg-stone-950/95 p-3 sm:p-6"
           role="dialog"
           aria-modal="true"
           aria-label="Product photos, full screen"
@@ -328,7 +348,12 @@ export function ProductGallery({ images, productName, className }: ProductGaller
                 title="Zoom In (+)"
               >
                 <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M12 4v16m8-8H4"
+                  />
                 </svg>
               </button>
 
@@ -356,7 +381,12 @@ export function ProductGallery({ images, productName, className }: ProductGaller
                 title="Close (Esc)"
               >
                 <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M6 18L18 6M6 6l12 12"
+                  />
                 </svg>
               </button>
             </div>
@@ -376,7 +406,12 @@ export function ProductGallery({ images, productName, className }: ProductGaller
                 aria-label="Previous slab image (Left arrow key)"
               >
                 <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M15 19l-7-7 7-7" />
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2.5}
+                    d="M15 19l-7-7 7-7"
+                  />
                 </svg>
               </button>
             )}
@@ -423,7 +458,12 @@ export function ProductGallery({ images, productName, className }: ProductGaller
                 aria-label="Next slab image (Right arrow key)"
               >
                 <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M9 5l7 7-7 7" />
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2.5}
+                    d="M9 5l7 7-7 7"
+                  />
                 </svg>
               </button>
             )}
