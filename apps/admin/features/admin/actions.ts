@@ -44,6 +44,9 @@ function errorText(err: unknown, fallback: string): string {
       : "";
   if (!raw) return fallback;
   const t = raw.match(/invalid transition (\w+) -> (\w+)/);
+  if (t && ["draft", "rejected"].includes(t[1]!) && ["verified", "approved"].includes(t[2]!)) {
+    return "The database is not updated yet. Run supabase/migrations/20261213100000_admin_direct_verify_and_approve.sql in the Supabase SQL Editor, then try again.";
+  }
   if (t) return `This action is not allowed while the status is "${t[1]!.replace(/_/g, " ")}".`;
   if (/a reason is required/.test(raw)) return "Please write a reason.";
   if (/not authorized/.test(raw)) return "Your admin account is not allowed to do this.";

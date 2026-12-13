@@ -15,6 +15,7 @@ export interface ConfirmationModalProps {
   requiresReason?: boolean;
   reasonPlaceholder?: string;
   reasonMinLength?: number;
+  reasonLabel?: string;
 }
 
 export function ConfirmationModal({
@@ -29,6 +30,7 @@ export function ConfirmationModal({
   requiresReason = false,
   reasonPlaceholder = "Provide a mandatory reason (at least 10 characters)...",
   reasonMinLength = 10,
+  reasonLabel = "Reason / Feedback",
 }: ConfirmationModalProps) {
   const [reason, setReason] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -38,7 +40,7 @@ export function ConfirmationModal({
 
   const handleConfirm = async () => {
     if (requiresReason && reason.trim().length < reasonMinLength) {
-      setError(`Please provide a reason of at least ${reasonMinLength} characters.`);
+      setError(`Please write at least ${reasonMinLength} characters in "${reasonLabel}".`);
       return;
     }
     setError(null);
@@ -70,7 +72,7 @@ export function ConfirmationModal({
         {requiresReason && (
           <div className="mt-4">
             <label className="block text-xs font-medium text-stone-700">
-              Reason / Feedback <span className="text-amber-500">*</span>
+              {reasonLabel} <span className="text-amber-500">*</span>
             </label>
             <textarea
               rows={3}
