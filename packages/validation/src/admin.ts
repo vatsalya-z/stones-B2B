@@ -39,6 +39,15 @@ export function sanitizeAdminSearchTerm(raw: unknown): string {
 // ---------------------------------------------------------------------------
 // Seller management
 // ---------------------------------------------------------------------------
+/**
+ * A note the admin may add to an action that does not require one (e.g. how a new
+ * seller was checked when verifying on approve). Kept, never silently dropped.
+ */
+function optionalAdminNote(value: string | undefined): string | null {
+  const note = (value ?? "").trim();
+  return note ? note.slice(0, 1000) : null;
+}
+
 export const SELLER_ADMIN_ACTIONS = [
   "start_review",
   "approve",
@@ -79,7 +88,7 @@ export const sellerAdminActionSchema = z
     action: data.action,
     reason: SELLER_ACTIONS_REQUIRING_REASON.has(data.action)
       ? adminReasonSchema.parse(data.reason ?? "")
-      : null,
+      : optionalAdminNote(data.reason),
   }));
 export type SellerAdminActionInput = z.input<typeof sellerAdminActionSchema>;
 
@@ -150,7 +159,7 @@ export const productAdminActionSchema = z
     action: data.action,
     reason: PRODUCT_ACTIONS_REQUIRING_REASON.has(data.action)
       ? adminReasonSchema.parse(data.reason ?? "")
-      : null,
+      : optionalAdminNote(data.reason),
   }));
 export type ProductAdminActionInput = z.input<typeof productAdminActionSchema>;
 

@@ -97,6 +97,21 @@ describe("Admin Console Validation Schemas (@stone/validation)", () => {
         expect(res.data.reason).toBeNull();
       }
     });
+
+    it("keeps the admin's note on approve (how a new seller was checked)", () => {
+      const seller = sellerAdminActionSchema.parse({
+        sellerId: VALID_UUID,
+        action: "approve",
+        reason: "  GST number checked online ",
+      });
+      expect(seller.reason).toBe("GST number checked online");
+      const product = productAdminActionSchema.parse({
+        productId: VALID_UUID,
+        action: "approve",
+        reason: "Spoke to the owner on phone",
+      });
+      expect(product.reason).toBe("Spoke to the owner on phone");
+    });
   });
 
   describe("documentReviewSchema", () => {
