@@ -111,16 +111,19 @@ describe("RLS: products (public visibility + ownership)", () => {
     expect(await w.env.as(anon, "select id from public.products where id = $1", [w.productB])).toEqual([]);
   });
 
-  it("requires a verified seller to submit for review", async () => {
+  it("lets a new (unverified) seller send a product for review", async () => {
     const id = await w.env.signup("draft-only-seller@test.dev", "seller");
     const seller = await w.env.admin<{ id: string }>(
       "insert into public.seller_profiles (user_id, business_name, slug, business_type) values ($1, 'Draft Only', 'draft-only', 'retailer') returning id",
       [id],
     );
     const p = await w.env.as<{ id: string }>(user(id), insertProduct, [seller[0]!.id, w.categoryId, "Draft Slab", "draft-slab", "draft"]);
-    expect(
-      await failure(w.env.as(user(id), "update public.products set moderation_status = 'pending_review' where id = $1", [p[0]!.id])),
-    ).toMatch(/must be verified/);
+    await w.env.as(user(id), "update public.products set moderation_status = 'pending_review' where id = $1", [p[0]!.id]);
+    const st = await w.env.admin<{ moderation_status: string }>("select moderation_status from public.products where id = $1", [p[0]!.id]);
+    expect(st[0]!.moderation_status).toBe("pending_review");
+    // still not public until an admin approves (and verifies the seller)
+    const pub = await w.env.as(anon, "select id from public.products where id = $1", [p[0]!.id]);
+    expect(pub).toHaveLength(0);
   });
 
   it("supports the admin moderation flow with reasons and audit trail", async () => {

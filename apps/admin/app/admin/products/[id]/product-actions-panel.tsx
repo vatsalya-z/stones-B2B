@@ -4,17 +4,23 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Button } from "@stone/ui";
 import { ConfirmationModal } from "@/components/admin/confirmation-modal";
+import { SELLER_CHECK_NOTES } from "@/components/admin/seller-check-notes";
 import { moderateProductAction } from "@/features/admin/actions";
 import type { ProductAdminAction } from "@stone/validation";
 
 interface ProductActionsPanelProps {
   productId: string;
   currentStatus: string;
+  sellerVerified: boolean;
+  sellerName: string | null;
 }
+
 
 export function ProductActionsPanel({
   productId,
   currentStatus,
+  sellerVerified,
+  sellerName,
 }: ProductActionsPanelProps) {
   const router = useRouter();
   const [modalState, setModalState] = useState<{
@@ -113,17 +119,26 @@ export function ProductActionsPanel({
             size="sm"
             disabled={isLoading}
             onClick={() =>
-              openModal(
-                "approve",
-                "Approve Product Listing",
-                "Approving will publish this natural stone product immediately to the public marketplace search catalogue.",
-                false,
-                false,
-                "Approve & Publish",
-              )
+              sellerVerified
+                ? openModal(
+                    "approve",
+                    "Approve Product Listing",
+                    "Approving will publish this natural stone product immediately to the public marketplace search catalogue.",
+                    false,
+                    false,
+                    "Approve & Publish",
+                  )
+                : openModal(
+                    "approve",
+                    "Verify seller & approve",
+                    `${sellerName ?? "This seller"} is new and not verified yet. Approving will also verify the seller, so buyers see them as Verified. Do this only after you have checked the business. Tap how you checked, or write it.`,
+                    true,
+                    false,
+                    "Verify & Approve",
+                  )
             }
           >
-            Approve & Publish
+            {sellerVerified ? "Approve & Publish" : "Verify seller & approve"}
           </Button>
         )}
 
@@ -218,6 +233,13 @@ export function ProductActionsPanel({
         requiresReason={modalState.requiresReason}
         isDestructive={modalState.isDestructive}
         confirmLabel={modalState.confirmLabel}
+        {...(modalState.title === "Verify seller & approve"
+          ? {
+              reasonLabel: "How did you check this business?",
+              reasonPlaceholder: "e.g. GST number checked online and spoke to the owner",
+              reasonSuggestions: SELLER_CHECK_NOTES,
+            }
+          : {})}
       />
     </div>
   );
