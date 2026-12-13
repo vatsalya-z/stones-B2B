@@ -36,6 +36,20 @@ export interface AdminActionResult<T = undefined> {
   data?: T;
 }
 
+/** Supabase errors are plain objects, not Error instances: read their message too. */
+function errorText(err: unknown, fallback: string): string {
+  const raw =
+    err && typeof err === "object" && "message" in err && typeof (err as { message: unknown }).message === "string"
+      ? (err as { message: string }).message
+      : "";
+  if (!raw) return fallback;
+  const t = raw.match(/invalid transition (\w+) -> (\w+)/);
+  if (t) return `This action is not allowed while the status is "${t[1]!.replace(/_/g, " ")}".`;
+  if (/a reason is required/.test(raw)) return "Please write a reason.";
+  if (/not authorized/.test(raw)) return "Your admin account is not allowed to do this.";
+  return raw;
+}
+
 // ---------------------------------------------------------------------------
 // 1. Seller review & verification actions
 // ---------------------------------------------------------------------------
@@ -110,7 +124,7 @@ export async function reviewSellerAction(
     revalidatePath("/admin/reports");
     return { success: true };
   } catch (err: unknown) {
-    const message = err instanceof Error ? err.message : "Failed to update seller status.";
+    const message = errorText(err, "Failed to update seller status.");
     return { success: false, error: message };
   }
 }
@@ -145,7 +159,7 @@ export async function reviewDocumentAction(
     revalidatePath("/admin/sellers");
     return { success: true };
   } catch (err: unknown) {
-    const message = err instanceof Error ? err.message : "Failed to review document.";
+    const message = errorText(err, "Failed to review document.");
     return { success: false, error: message };
   }
 }
@@ -220,7 +234,7 @@ export async function moderateProductAction(
     revalidatePath("/catalog");
     return { success: true };
   } catch (err: unknown) {
-    const message = err instanceof Error ? err.message : "Failed to update product moderation status.";
+    const message = errorText(err, "Failed to update product moderation status.");
     return { success: false, error: message };
   }
 }
@@ -266,7 +280,7 @@ export async function bulkModerateProductsAction(
       succeeded++;
     } catch (err: unknown) {
       failed++;
-      const msg = err instanceof Error ? err.message : "Unknown error";
+      const msg = errorText(err, "Unknown error");
       errors.push(`${productId}: ${msg}`);
     }
   }
@@ -320,7 +334,7 @@ export async function setAccountStatusAction(
     revalidatePath("/admin/dashboard");
     return { success: true };
   } catch (err: unknown) {
-    const message = err instanceof Error ? err.message : "Failed to update account status.";
+    const message = errorText(err, "Failed to update account status.");
     return { success: false, error: message };
   }
 }
@@ -456,7 +470,7 @@ export async function saveCategoryAction(
     revalidatePath("/categories");
     return { success: true, data: { id: savedId! } };
   } catch (err: unknown) {
-    const message = err instanceof Error ? err.message : "Failed to save category.";
+    const message = errorText(err, "Failed to save category.");
     return { success: false, error: message };
   }
 }
@@ -491,7 +505,7 @@ export async function reassignCategoryProductsAction(
     revalidatePath("/categories");
     return { success: true, data: { movedCount: Number(data ?? 0) } };
   } catch (err: unknown) {
-    const message = err instanceof Error ? err.message : "Failed to reassign products.";
+    const message = errorText(err, "Failed to reassign products.");
     return { success: false, error: message };
   }
 }
@@ -548,10 +562,7 @@ export async function deleteCategoryAction(
     revalidatePath("/categories");
     return { success: true };
   } catch (err: unknown) {
-    const message =
-      err instanceof Error
-        ? err.message
-        : "Failed to delete category (it may contain products or subcategories).";
+    const message = errorText(err, "Failed to delete category (it may contain products or subcategories).");
     return { success: false, error: message };
   }
 }
@@ -606,7 +617,7 @@ export async function grantAdminRoleAction(
     revalidatePath("/admin/users");
     return { success: true };
   } catch (err: unknown) {
-    const message = err instanceof Error ? err.message : "Failed to grant administrator role.";
+    const message = errorText(err, "Failed to grant administrator role.");
     return { success: false, error: message };
   }
 }
@@ -640,7 +651,7 @@ export async function revokeAdminRoleAction(
     revalidatePath("/admin/users");
     return { success: true };
   } catch (err: unknown) {
-    const message = err instanceof Error ? err.message : "Failed to revoke administrator role.";
+    const message = errorText(err, "Failed to revoke administrator role.");
     return { success: false, error: message };
   }
 }
@@ -681,7 +692,7 @@ export async function savePlatformSettingAction(
     revalidatePath("/");
     return { success: true };
   } catch (err: unknown) {
-    const message = err instanceof Error ? err.message : "Failed to save platform setting.";
+    const message = errorText(err, "Failed to save platform setting.");
     return { success: false, error: message };
   }
 }
@@ -732,7 +743,7 @@ export async function transitionAdminOrderAction(
     revalidatePath(`/seller/orders/${orderId}`);
     return { success: true };
   } catch (err: unknown) {
-    const message = err instanceof Error ? err.message : "Failed to transition order status.";
+    const message = errorText(err, "Failed to transition order status.");
     return { success: false, error: message };
   }
 }

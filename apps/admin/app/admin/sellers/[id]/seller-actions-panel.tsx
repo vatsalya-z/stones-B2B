@@ -125,6 +125,26 @@ export function SellerActionsPanel({
       )}
 
       <div className="mt-4 flex flex-wrap items-center gap-2.5">
+        {(currentStatus === "draft" || currentStatus === "rejected") && (
+          <Button
+            variant="accent"
+            size="sm"
+            disabled={isLoading}
+            onClick={() =>
+              openModal(
+                "approve",
+                "Verify Seller",
+                "This seller has not sent the verification form. Verify only after you have checked the business yourself (GST number, phone call or visit). Write below how you checked; it is saved in the audit log.",
+                true,
+                false,
+                "Verify Seller",
+              )
+            }
+          >
+            Verify Seller
+          </Button>
+        )}
+
         {currentStatus === "submitted" && (
           <Button
             variant="secondary"
