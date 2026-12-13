@@ -42,6 +42,7 @@ import {
 } from "@/features/seller/seller-meta";
 import { ProductImageUploader, type ProductImageUploaderHandle } from "./product-image-uploader";
 import { ModerationStatusBadge } from "./status-badges";
+import { UNVERIFIED_SAVED_MESSAGE } from "./product-messages";
 
 export interface ProductFormProps {
   mode: "create" | "edit";
@@ -461,7 +462,10 @@ export function ProductForm({
     target?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
-  const handleSubmit = (intent: "draft" | "pending_review") => {
+  const handleSubmit = (requested: "draft" | "pending_review") => {
+    // Not verified yet: the database refuses review, so save as draft and say why.
+    const waitingForVerification = requested === "pending_review" && !isVerifiedSeller;
+    const intent = waitingForVerification ? "draft" : requested;
     setErrorMessage(null);
     setFieldErrors({});
     setSuccessBanner(null);
@@ -533,7 +537,7 @@ export function ProductForm({
 
     startTransition(async () => {
       try {
-        await saveProduct(payload);
+        await saveProduct(payload, waitingForVerification);
       } catch {
         setErrorMessage(
           "Could not save right now. Check your internet and try again. If it keeps failing, sign out and sign in again.",
@@ -543,7 +547,10 @@ export function ProductForm({
     });
   };
 
-  const saveProduct = async (payload: Parameters<typeof createSellerProductAction>[0]) => {
+  const saveProduct = async (
+    payload: Parameters<typeof createSellerProductAction>[0],
+    waitingForVerification: boolean,
+  ) => {
     {
       if (!activeProductId) {
         const res = await createSellerProductAction(payload);
@@ -566,7 +573,7 @@ export function ProductForm({
             return;
           }
         }
-        router.push(`/seller/products/${createdId}/edit?saved=1`);
+        router.push(`/seller/products/${createdId}/edit?saved=${waitingForVerification ? "verify" : "1"}`);
         router.refresh();
         return;
       }
@@ -592,7 +599,9 @@ export function ProductForm({
       setSuccessBanner(
         res.data.moderationStatus === "pending_review"
           ? "Sent for review. You will be notified when it goes live."
-          : "Saved as draft.",
+          : waitingForVerification
+            ? UNVERIFIED_SAVED_MESSAGE
+            : "Saved as draft.",
       );
       router.refresh();
     }
@@ -1394,8 +1403,7 @@ export function ProductForm({
           </button>
           <button
             type="button"
-            disabled={isPending || !isVerifiedSeller}
-            title={!isVerifiedSeller ? "Finish seller verification to send products for review" : undefined}
+            disabled={isPending}
             onClick={() => handleSubmit("pending_review")}
             className="btn-primary"
           >
