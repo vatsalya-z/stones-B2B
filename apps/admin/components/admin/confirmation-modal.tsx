@@ -16,6 +16,8 @@ export interface ConfirmationModalProps {
   reasonPlaceholder?: string;
   reasonMinLength?: number;
   reasonLabel?: string;
+  /** One-tap answers that fill the reason box. */
+  reasonSuggestions?: string[];
 }
 
 export function ConfirmationModal({
@@ -31,6 +33,7 @@ export function ConfirmationModal({
   reasonPlaceholder = "Provide a mandatory reason (at least 10 characters)...",
   reasonMinLength = 10,
   reasonLabel = "Reason / Feedback",
+  reasonSuggestions,
 }: ConfirmationModalProps) {
   const [reason, setReason] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -74,6 +77,24 @@ export function ConfirmationModal({
             <label className="block text-xs font-medium text-stone-700">
               {reasonLabel} <span className="text-amber-500">*</span>
             </label>
+            {reasonSuggestions && reasonSuggestions.length > 0 && (
+              <div className="mt-1.5 flex flex-wrap gap-2">
+                {reasonSuggestions.map((text) => (
+                  <Button
+                    key={text}
+                    type="button"
+                    variant={reason === text ? "accent" : "secondary"}
+                    size="sm"
+                    onClick={() => {
+                      setReason(text);
+                      setError(null);
+                    }}
+                  >
+                    {text}
+                  </Button>
+                ))}
+              </div>
+            )}
             <textarea
               rows={3}
               value={reason}

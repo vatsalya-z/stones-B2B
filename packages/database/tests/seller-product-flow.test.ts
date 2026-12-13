@@ -164,11 +164,15 @@ describe("seller listing flow (as the signed-in seller)", () => {
     expect(p[0]!.moderation_status).toBe("pending_review");
   });
 
-  it("unverified seller: Save draft and photos work, Send for review is blocked", async () => {
+  it("new (unverified) seller: Save draft, photos and Send for review all work", async () => {
     const productId = await createProduct(pendingUser, pendingSeller, "pebbles", "draft", "ton");
     await addPhoto(pendingUser, pendingSeller, productId, true, 0);
-    const err = await failure(createProduct(pendingUser, pendingSeller, "cobbles", "pending_review"));
-    expect(err).toMatch(/verified/i);
+    const reviewId = await createProduct(pendingUser, pendingSeller, "cobbles", "pending_review");
+    const rows = await env.admin<{ moderation_status: string }>(
+      "select moderation_status from public.products where id = $1",
+      [reviewId],
+    );
+    expect(rows[0]!.moderation_status).toBe("pending_review");
   });
 
   it("a seller cannot pick a product type that is switched off for that stone", async () => {

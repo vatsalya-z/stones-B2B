@@ -66,7 +66,12 @@ export default async function AdminProductDetailPage({ params }: ProductDetailPa
       </div>
 
       {/* Moderation Controls Panel */}
-      <ProductActionsPanel productId={product.id} currentStatus={product.moderation_status} />
+      <ProductActionsPanel
+        productId={product.id}
+        currentStatus={product.moderation_status}
+        sellerVerified={seller?.verification_status === "verified"}
+        sellerName={seller?.business_name ?? null}
+      />
 
       {/* Rejection / Moderator note if present */}
       {product.rejection_reason && (

@@ -469,14 +469,6 @@ export async function createSellerProductAction(
   }
 
   const values = parsed.data;
-  if (values.intent === "pending_review" && seller.verification_status !== "verified") {
-    return {
-      success: false,
-      error:
-        "Your seller account must be Verified before submitting products for marketplace review. You can save products as Draft now.",
-    };
-  }
-
   // Subscription Entitlement Gate: Enforce active listing capacity on server
   const entitlementCheck = await assertCanCreateProduct(seller.id);
   if (!entitlementCheck.allowed) {
@@ -612,14 +604,6 @@ export async function updateSellerProductAction(
   }
 
   const values = parsed.data;
-  if (values.intent === "pending_review" && seller.verification_status !== "verified") {
-    return {
-      success: false,
-      error:
-        "Your seller account must be Verified before submitting products for review. Save as Draft instead.",
-    };
-  }
-
   // Subscription Entitlement Gate: Only check when unarchiving a previously inactive product
   if (existing.moderation_status === "archived") {
     const entitlementCheck = await assertCanCreateProduct(seller.id);

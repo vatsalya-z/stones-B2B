@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Button } from "@stone/ui";
 import { ConfirmationModal } from "@/components/admin/confirmation-modal";
+import { SELLER_CHECK_NOTES } from "@/components/admin/seller-check-notes";
 import {
   reviewSellerAction,
   reviewDocumentAction,
@@ -135,7 +136,7 @@ export function SellerActionsPanel({
               openModal(
                 "approve",
                 "Verify Seller",
-                "This seller has not sent the verification form. Verify only after you have checked the business yourself (GST number, phone call or visit). Write below how you checked; it is saved in the audit log.",
+                "This seller has not sent the verification form. Verify only after you have checked the business yourself (GST number, phone call or visit). Tap how you checked, or write it; it is saved in the audit log.",
                 true,
                 false,
                 "Verify Seller",
@@ -319,6 +320,7 @@ export function SellerActionsPanel({
           ? {
               reasonLabel: "How did you check this business?",
               reasonPlaceholder: "e.g. GST number checked on gst.gov.in and spoke to the owner on phone",
+              reasonSuggestions: SELLER_CHECK_NOTES,
             }
           : {})}
       />

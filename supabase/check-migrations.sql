@@ -26,7 +26,8 @@ with checks(migration, ok) as (
     ('20261208100000_site_leads',                     to_regclass('public.site_leads') is not null),
     ('20261212100000_more_product_forms',             exists (select 1 from public.product_forms where slug = 'pebbles')),
     ('20261212110000_seller_product_form_columns',    has_column_privilege('authenticated', 'public.products', 'form_id', 'INSERT')),
-    ('20261213100000_admin_direct_verify_and_approve', pg_get_functiondef('public.admin_review_seller(uuid,text,text)'::regprocedure) like '%verify_direct%')
+    ('20261213100000_admin_direct_verify_and_approve', pg_get_functiondef('public.admin_review_seller(uuid,text,text)'::regprocedure) like '%verify_direct%'),
+    ('20261213110000_simple_seller_onboarding', pg_get_functiondef('public.admin_moderate_product(uuid,text,text)'::regprocedure) like '%via_product%')
 )
 select migration, case when ok then 'applied' else 'MISSING - run this file' end as status
 from checks

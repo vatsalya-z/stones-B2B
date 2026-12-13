@@ -69,15 +69,35 @@ describe("admin approve & publish", () => {
     expect(await status("products", w.productADraft, "moderation_status")).toBe("approved");
   });
 
-  it("refuses to publish a product of an unverified seller", async () => {
+  it("approving a new seller's product needs a note, and verifies the seller in the same step", async () => {
     const sellerId = await draftSeller();
     const productId = await draftProduct(sellerId);
     expect(
       await failure(w.env.as(user(w.adminUser), "select public.admin_moderate_product($1, 'approved')", [productId])),
     ).toMatch(/not verified yet/);
-    await w.env.as(user(w.adminUser), "select public.admin_review_seller($1, 'verified', 'Visited the yard')", [sellerId]);
-    await w.env.as(user(w.adminUser), "select public.admin_moderate_product($1, 'approved')", [productId]);
+    expect(await status("seller_profiles", sellerId, "verification_status")).toBe("draft");
+
+    await w.env.as(user(w.adminUser), "select public.admin_moderate_product($1, 'approved', 'Spoke to owner on phone')", [
+      productId,
+    ]);
     expect(await status("products", productId, "moderation_status")).toBe("approved");
+    expect(await status("seller_profiles", sellerId, "verification_status")).toBe("verified");
+    const log = await w.env.admin<{ n: number }>(
+      "select count(*)::int n from public.admin_audit_logs where action = 'seller.verify_direct' and entity_id = $1",
+      [sellerId],
+    );
+    expect(log[0]!.n).toBe(1);
+  });
+
+  it("never publishes a suspended seller's product", async () => {
+    const sellerId = await draftSeller();
+    const productId = await draftProduct(sellerId);
+    await w.env.admin("update public.seller_profiles set verification_status = 'suspended' where id = $1", [sellerId]);
+    expect(
+      await failure(
+        w.env.as(user(w.adminUser), "select public.admin_moderate_product($1, 'approved', 'Checked GST online')", [productId]),
+      ),
+    ).toMatch(/suspended/);
   });
 
   it("can take a live listing down with a reason", async () => {

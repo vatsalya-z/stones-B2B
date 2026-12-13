@@ -1,9 +1,7 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Breadcrumb } from "@stone/ui";
 import { ProductForm } from "@/components/seller/product-form";
-import { UNVERIFIED_SAVED_MESSAGE } from "@/components/seller/product-messages";
 import {
   getAllCategoriesHierarchy,
   getSellerContext,
@@ -55,14 +53,6 @@ export default async function EditSellerProductPage({
         </h1>
       </div>
 
-      {sp.saved === "verify" && (
-        <div className="rounded-xl border border-warn-200 bg-warn-50 px-4 py-3 text-sm font-medium text-warn-800">
-          {UNVERIFIED_SAVED_MESSAGE}{" "}
-          <Link href="/seller/verification" className="font-semibold underline">
-            Go to verification
-          </Link>
-        </div>
-      )}
       {sp.saved === "1" && (
         <div className="rounded-xl border border-brand-200 bg-brand-50 px-4 py-3 text-sm font-medium text-brand-800">
           Product saved. You can add more photos or change details any time below.
