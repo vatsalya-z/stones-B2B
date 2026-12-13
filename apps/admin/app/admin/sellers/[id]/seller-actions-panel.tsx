@@ -94,8 +94,9 @@ export function SellerActionsPanel({
           reason,
         });
         if (!res.success) {
-          setActionMessage({ type: "error", text: res.error || "Failed to execute seller review." });
-          return;
+          const text = res.error || "Failed to execute seller review.";
+          setActionMessage({ type: "error", text });
+          throw new Error(text);
         }
         setActionMessage({ type: "success", text: "Seller status updated successfully." });
       }
@@ -314,6 +315,12 @@ export function SellerActionsPanel({
         requiresReason={modalState.requiresReason}
         isDestructive={modalState.isDestructive}
         confirmLabel={modalState.confirmLabel}
+        {...(modalState.title === "Verify Seller"
+          ? {
+              reasonLabel: "How did you check this business?",
+              reasonPlaceholder: "e.g. GST number checked on gst.gov.in and spoke to the owner on phone",
+            }
+          : {})}
       />
     </div>
   );

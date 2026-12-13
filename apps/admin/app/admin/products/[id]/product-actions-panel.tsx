@@ -75,8 +75,9 @@ export function ProductActionsPanel({
       });
 
       if (!res.success) {
-        setActionMessage({ type: "error", text: res.error || "Failed to update product moderation." });
-        return;
+        const text = res.error || "Failed to update product moderation.";
+        setActionMessage({ type: "error", text });
+        throw new Error(text);
       }
 
       setActionMessage({ type: "success", text: "Product moderation updated successfully." });
