@@ -313,6 +313,11 @@ export const productFormSchema = z
     width: optionalPositiveNumber,
     availableSizes: optionalTrimmed(400),
     surfaceTreatment: optionalTrimmed(300),
+    usageApplication: optionalTrimmed(200),
+    stoneGrade: optionalTrimmed(80),
+    stoneShape: optionalTrimmed(80),
+    stoneEdges: optionalTrimmed(80),
+    stoneFeatures: optionalTrimmed(200),
     customSpecifications: z.array(productSpecificationItemSchema).max(30).default([]),
 
     // Section C: Commercial Terms (public price removed — defaults to on_request)

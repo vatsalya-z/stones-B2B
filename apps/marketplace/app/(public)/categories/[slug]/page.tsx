@@ -270,9 +270,12 @@ export default async function CategoryDetailPage({ params }: CategoryPageProps) 
                     slug={p.slug}
                     name={p.name}
                     primaryImage={p.primaryImage}
+                    images={p.images}
                     materialType={p.materialType}
                     colour={p.colour}
                     finish={p.finish}
+                    formName={p.formName}
+                    cardSpecs={p.cardSpecs}
                     priceType={p.priceType}
                     price={p.price}
                     currency={p.currency}
@@ -280,6 +283,10 @@ export default async function CategoryDetailPage({ params }: CategoryPageProps) 
                     sellerName={p.sellerName}
                     sellerSlug={p.sellerSlug}
                     isVerifiedSeller={p.isVerifiedSeller}
+                    sellerCity={p.sellerCity}
+                    sellerState={p.sellerState}
+                    sellerYearsInBusiness={p.sellerYearsInBusiness}
+                    sellerBusinessType={p.sellerBusinessType}
                     stoneOrigin={p.stoneOrigin}
                     thickness={p.thickness}
                     length={p.length}

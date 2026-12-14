@@ -18,6 +18,7 @@ interface RequestQuotePageProps {
     supplier?: string;
     material?: string;
     product?: string;
+    contact?: string;
   }>;
 }
 
@@ -39,6 +40,7 @@ const STEPS = [
 export default async function RequestQuotePage({ searchParams }: RequestQuotePageProps) {
   const sp = await searchParams;
   const currentUser = await getCurrentUser();
+  const isCallRequest = sp.contact === "call";
 
   let targetSupplier = null;
   if (sp.supplier) {
@@ -53,17 +55,29 @@ export default async function RequestQuotePage({ searchParams }: RequestQuotePag
     }
   }
 
+  const heroTitle = isCallRequest
+    ? targetSupplier
+      ? `Request a call from ${targetSupplier.name}`
+      : "Request a supplier callback"
+    : targetSupplier
+      ? `Get a quote from ${targetSupplier.name}`
+      : "Post your stone requirement";
+
+  const heroDescription = isCallRequest
+    ? targetSupplier
+      ? "Share your phone number and stone requirement. This supplier will call you back with availability and quote."
+      : "Share your phone number and requirement so matching suppliers can call you back."
+    : targetSupplier
+      ? "Your requirement goes to this supplier. Their quote comes to your dashboard."
+      : "Tell us the stone, size and quantity. Matching suppliers send you quotes.";
+
   return (
     <div className="bg-stone-50">
       <PageHero
         breadcrumb={[{ label: "Home", href: "/" }, { label: "Post a requirement" }]}
         eyebrow="Free for buyers"
-        title={targetSupplier ? `Get a quote from ${targetSupplier.name}` : "Post your stone requirement"}
-        description={
-          targetSupplier
-            ? "Your requirement goes to this supplier. Their quote comes to your dashboard."
-            : "Tell us the stone, size and quantity. Matching suppliers send you quotes."
-        }
+        title={heroTitle}
+        description={heroDescription}
         curveClassName="text-stone-50"
       />
       <div className="container-wide max-w-6xl pb-16 pt-2 sm:pb-20">

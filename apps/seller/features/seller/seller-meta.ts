@@ -164,6 +164,50 @@ export const STONE_COLOUR_SUGGESTIONS = [
   "Multi-Colour",
 ] as const;
 
+export const STONE_USAGE_SUGGESTIONS = [
+  "Flooring",
+  "Wall Cladding",
+  "Construction",
+  "Landscaping",
+  "Paving",
+  "Countertops",
+  "Exterior Facade",
+  "Temple / Carving",
+] as const;
+
+export const STONE_GRADE_SUGGESTIONS = [
+  "Premium / A+",
+  "AA",
+  "A Grade",
+  "Commercial",
+  "Export Quality",
+] as const;
+
+export const STONE_SHAPE_SUGGESTIONS = [
+  "Rectangular",
+  "Square",
+  "Irregular / Natural",
+  "Round / Tumbled",
+  "Custom Cut",
+] as const;
+
+export const STONE_EDGE_SUGGESTIONS = [
+  "Machine Cut",
+  "Hand Cut",
+  "Sawn",
+  "Tumbled",
+  "Chiseled",
+  "Beveled",
+] as const;
+
+export const STONE_FEATURE_SUGGESTIONS = [
+  "Crack Resistant",
+  "Weatherproof",
+  "Non-Slip",
+  "Water Resistant",
+  "Heat Resistant",
+] as const;
+
 // Max upload limits aligned with supabase/migrations/20261030100500_storage.sql
 export const MAX_PRODUCT_IMAGE_BYTES =
   (Number(process.env.NEXT_PUBLIC_MAX_PRODUCT_IMAGE_MB) || 5) * 1024 * 1024;
@@ -303,6 +347,11 @@ export function encodeSellerDescription(input: {
 export const STRUCTURED_SPEC_KEYS = {
   availableSizes: "Available Sizes",
   surfaceTreatment: "Surface Treatment",
+  usageApplication: "Usage/Application",
+  stoneGrade: "Grade",
+  stoneShape: "Shape",
+  stoneEdges: "Edges",
+  stoneFeatures: "Features",
   availableQuantity: "Available Quantity",
   packagingInfo: "Packaging Details",
   seoTitle: "SEO Title",
@@ -316,6 +365,11 @@ const RESERVED_LOWER_KEYS = new Set(
 export interface ExtractedProductSpecs {
   availableSizes: string;
   surfaceTreatment: string;
+  usageApplication: string;
+  stoneGrade: string;
+  stoneShape: string;
+  stoneEdges: string;
+  stoneFeatures: string;
   availableQuantity: string;
   packagingInfo: string;
   seoTitle: string;
@@ -345,6 +399,11 @@ export function extractProductSpecifications(
   return {
     availableSizes: byLower.get(STRUCTURED_SPEC_KEYS.availableSizes.toLowerCase()) ?? "",
     surfaceTreatment: byLower.get(STRUCTURED_SPEC_KEYS.surfaceTreatment.toLowerCase()) ?? "",
+    usageApplication: byLower.get(STRUCTURED_SPEC_KEYS.usageApplication.toLowerCase()) ?? "",
+    stoneGrade: byLower.get(STRUCTURED_SPEC_KEYS.stoneGrade.toLowerCase()) ?? "",
+    stoneShape: byLower.get(STRUCTURED_SPEC_KEYS.stoneShape.toLowerCase()) ?? "",
+    stoneEdges: byLower.get(STRUCTURED_SPEC_KEYS.stoneEdges.toLowerCase()) ?? "",
+    stoneFeatures: byLower.get(STRUCTURED_SPEC_KEYS.stoneFeatures.toLowerCase()) ?? "",
     availableQuantity: byLower.get(STRUCTURED_SPEC_KEYS.availableQuantity.toLowerCase()) ?? "",
     packagingInfo: byLower.get(STRUCTURED_SPEC_KEYS.packagingInfo.toLowerCase()) ?? "",
     seoTitle: byLower.get(STRUCTURED_SPEC_KEYS.seoTitle.toLowerCase()) ?? "",
@@ -357,6 +416,11 @@ export function buildProductSpecificationRows(input: {
   productId: string;
   availableSizes?: string | null;
   surfaceTreatment?: string | null;
+  usageApplication?: string | null;
+  stoneGrade?: string | null;
+  stoneShape?: string | null;
+  stoneEdges?: string | null;
+  stoneFeatures?: string | null;
   availableQuantity?: string | null;
   packagingInfo?: string | null;
   seoTitle?: string | null;
@@ -392,6 +456,11 @@ export function buildProductSpecificationRows(input: {
     });
   };
 
+  pushSpec(STRUCTURED_SPEC_KEYS.usageApplication, input.usageApplication);
+  pushSpec(STRUCTURED_SPEC_KEYS.stoneGrade, input.stoneGrade);
+  pushSpec(STRUCTURED_SPEC_KEYS.stoneShape, input.stoneShape);
+  pushSpec(STRUCTURED_SPEC_KEYS.stoneEdges, input.stoneEdges);
+  pushSpec(STRUCTURED_SPEC_KEYS.stoneFeatures, input.stoneFeatures);
   pushSpec(STRUCTURED_SPEC_KEYS.availableSizes, input.availableSizes);
   pushSpec(STRUCTURED_SPEC_KEYS.surfaceTreatment, input.surfaceTreatment);
   pushSpec(STRUCTURED_SPEC_KEYS.availableQuantity, input.availableQuantity);

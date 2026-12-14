@@ -28,7 +28,7 @@ export default async function NewSellerProductPage() {
         />
         <h1 className="text-2xl font-bold text-stone-900 sm:text-3xl">Add a product</h1>
         <p className="text-sm text-stone-600">
-          3 short steps: product name & stone, photos, and a few details.
+          3 short steps: product name & stone, photos, and key specs buyers see.
         </p>
       </div>
 

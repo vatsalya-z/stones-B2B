@@ -36,7 +36,12 @@ import {
   extractProductSpecifications,
   STOCK_STATUS_LABELS,
   STONE_COLOUR_SUGGESTIONS,
+  STONE_EDGE_SUGGESTIONS,
+  STONE_FEATURE_SUGGESTIONS,
   STONE_FINISH_SUGGESTIONS,
+  STONE_GRADE_SUGGESTIONS,
+  STONE_SHAPE_SUGGESTIONS,
+  STONE_USAGE_SUGGESTIONS,
   UNIT_LABELS,
   type ModerationStatus,
 } from "@/features/seller/seller-meta";
@@ -249,6 +254,11 @@ export function ProductForm({
   const [stoneOrigin, setStoneOrigin] = useState(initialProduct?.stone_origin ?? "");
   const [colour, setColour] = useState(initialProduct?.colour ?? "");
   const [finish, setFinish] = useState(initialProduct?.finish ?? "");
+  const [usageApplication, setUsageApplication] = useState(specs.usageApplication);
+  const [stoneGrade, setStoneGrade] = useState(specs.stoneGrade);
+  const [stoneShape, setStoneShape] = useState(specs.stoneShape);
+  const [stoneEdges, setStoneEdges] = useState(specs.stoneEdges);
+  const [stoneFeatures, setStoneFeatures] = useState(specs.stoneFeatures);
   const [thickness, setThickness] = useState(num(initialProduct?.thickness));
   const [length, setLength] = useState(num(initialProduct?.length));
   const [width, setWidth] = useState(num(initialProduct?.width));
@@ -479,7 +489,18 @@ export function ProductForm({
 
   const isVerifiedSeller = sellerVerificationStatus === "verified";
   const detailsDone = name.trim().length >= 3;
-  const aboutDone = description.trim().length > 0 || minimumOrderQuantity.trim().length > 0;
+  const aboutDone = Boolean(
+    finish ||
+      colour ||
+      thickness ||
+      slabDimensions ||
+      blockDimensions ||
+      availableSizes ||
+      usageApplication ||
+      stoneGrade ||
+      description.trim() ||
+      minimumOrderQuantity.trim(),
+  );
 
   // ---------------------------------------------------------------------------
   // Handlers
@@ -625,6 +646,11 @@ export function ProductForm({
       width: f === "tiles" ? width : "",
       availableSizes,
       surfaceTreatment,
+      usageApplication,
+      stoneGrade,
+      stoneShape,
+      stoneEdges,
+      stoneFeatures,
       customSpecifications: [
         ...(typedStone ? [{ name: CUSTOM_STONE_SPEC, value: typedStone }] : []),
         ...customSpecs.filter((s) => s.name.trim().length > 0 || s.value.trim().length > 0),
@@ -749,17 +775,10 @@ export function ProductForm({
   }
 
   const hasExtraDetails = Boolean(
-    colour ||
-      finish ||
+    stoneShape ||
+      stoneEdges ||
+      stoneFeatures ||
       stoneOrigin ||
-      thickness ||
-      length ||
-      width ||
-      slabDimensions ||
-      blockDimensions ||
-      approximateWeight ||
-      articleType ||
-      articleDimensions ||
       leadTime ||
       sku ||
       availableQuantity ||
@@ -791,7 +810,7 @@ export function ProductForm({
         {[
           { label: "Name & stone", done: stoneDone && detailsDone },
           { label: "Photos", done: photoCount > 0 },
-          { label: "About", done: aboutDone },
+          { label: "Specs & stock", done: aboutDone },
         ].map((s, i) => (
           <li
             key={s.label}
@@ -1189,120 +1208,15 @@ export function ProductForm({
         />
       </Section>
 
-      {/* 3. ABOUT & STOCK */}
+      {/* 3. KEY SPECS & STOCK */}
       <Section
         ref={detailsRef}
         step={3}
-        title="About this product"
-        hint="A few lines about the stone. Buyers see “Price on request” and send you an enquiry."
+        title="Key specs & stock"
+        hint="Fill the key details buyers see right under your product photo. Buyers see “Price on request” and send you an enquiry."
       >
         <div className="space-y-4">
-          <Field id="prod-desc" label="About this product">
-            <textarea
-              id="prod-desc"
-              rows={3}
-              value={description}
-              onChange={(e) => setDescription(e.target.value)}
-              placeholder="Quality, uses (flooring, wall, garden…), sizes you can cut and delivery options."
-              className="input-base"
-            />
-          </Field>
-
-          <div>
-            <p className="label-base mb-2">Availability</p>
-            <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
-              {(Object.keys(STOCK_STATUS_LABELS) as StockStatus[]).map((st) => (
-                <button
-                  key={st}
-                  type="button"
-                  aria-pressed={stockStatus === st}
-                  onClick={() => setStockStatus(st)}
-                  className={cn(
-                    "min-h-[44px] rounded-xl border px-3 text-sm font-medium transition-colors",
-                    stockStatus === st
-                      ? "border-brand-600 bg-brand-600 text-white"
-                      : "border-stone-200 bg-white text-stone-800 hover:border-brand-400",
-                  )}
-                >
-                  {STOCK_STATUS_LABELS[st]}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <div className="grid grid-cols-2 gap-3">
-            <Field id="prod-unit" label="Sold by">
-              <select
-                id="prod-unit"
-                value={unit}
-                onChange={(e) => {
-                  setUnitTouched(true);
-                  setUnit(e.target.value as CatalogUnit);
-                }}
-                className="input-base"
-              >
-                {(Object.keys(UNIT_LABELS) as CatalogUnit[]).map((u) => (
-                  <option key={u} value={u}>
-                    {UNIT_LABELS[u]}
-                  </option>
-                ))}
-              </select>
-            </Field>
-            <Field id="prod-moq" label={`Minimum order (${UNIT_LABELS[unit]})`}>
-              <input
-                id="prod-moq"
-                type="number"
-                inputMode="decimal"
-                min="0"
-                step="0.01"
-                value={minimumOrderQuantity}
-                onChange={(e) => setMinimumOrderQuantity(e.target.value)}
-                placeholder="e.g. 500"
-                className="input-base"
-              />
-            </Field>
-          </div>
-        </div>
-      </Section>
-
-      {/* MORE DETAILS (optional) */}
-      <details open={mode === "edit" && hasExtraDetails} className="surface-card group p-4 sm:p-5">
-        <summary className="flex min-h-[44px] cursor-pointer list-none items-center justify-between gap-2 text-sm font-semibold text-stone-900">
-          <span>
-            Add more details <span className="font-normal text-stone-500">(optional)</span>
-          </span>
-          <span className="text-brand-700 group-open:hidden">Show</span>
-          <span className="hidden text-brand-700 group-open:inline">Hide</span>
-        </summary>
-
-        <div className="mt-4 space-y-4">
-          <ChipPicker
-            label="Colour"
-            options={STONE_COLOUR_SUGGESTIONS}
-            value={colour}
-            onChange={setColour}
-            otherPlaceholder="Type the colour"
-          />
-
-          <ChipPicker
-            label="Finish"
-            options={STONE_FINISH_SUGGESTIONS}
-            value={finish}
-            onChange={setFinish}
-            otherPlaceholder="Type the finish"
-          />
-
-          {formSlug === "articles" && (
-            <ChipPicker
-              label="Article type"
-              options={ARTICLE_TYPES}
-              value={articleType}
-              onChange={setArticleType}
-              otherPlaceholder="Type the article"
-            />
-          )}
-
-          {/* Size fields for the chosen product */}
+          {/* Dynamic size & thickness for the chosen product form */}
           {formSlug && (
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
               {(formSlug === "slabs" ||
@@ -1330,7 +1244,7 @@ export function ProductForm({
                     type="text"
                     value={slabDimensions}
                     onChange={(e) => setSlabDimensions(e.target.value)}
-                    placeholder="e.g. 8 x 4 ft"
+                    placeholder="e.g. 2000 x 1200 mm or 8 x 4 ft"
                     className="input-base"
                   />
                 </Field>
@@ -1390,16 +1304,27 @@ export function ProductForm({
                 </>
               )}
               {formSlug === "articles" && (
-                <Field id="article-dims" label="Size" className="col-span-2 sm:col-span-4">
-                  <input
-                    id="article-dims"
-                    type="text"
-                    value={articleDimensions}
-                    onChange={(e) => setArticleDimensions(e.target.value)}
-                    placeholder="e.g. 4 ft height"
-                    className="input-base"
+                <>
+                  <SelectOrCustom
+                    id="article-type"
+                    label="Article type"
+                    options={ARTICLE_TYPES}
+                    value={articleType}
+                    onChange={setArticleType}
+                    otherPlaceholder="Type article type"
+                    className="col-span-1 sm:col-span-2"
                   />
-                </Field>
+                  <Field id="article-dims" label="Size" className="col-span-1 sm:col-span-2">
+                    <input
+                      id="article-dims"
+                      type="text"
+                      value={articleDimensions}
+                      onChange={(e) => setArticleDimensions(e.target.value)}
+                      placeholder="e.g. 4 ft height"
+                      className="input-base"
+                    />
+                  </Field>
+                </>
               )}
               {sizesShownInMain && (
                 <Field
@@ -1425,6 +1350,150 @@ export function ProductForm({
               )}
             </div>
           )}
+
+          {/* Finish, Colour, Grade — compact 3-col selects */}
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+            <SelectOrCustom
+              id="prod-finish"
+              label="Finish"
+              options={STONE_FINISH_SUGGESTIONS}
+              value={finish}
+              onChange={setFinish}
+              otherPlaceholder="Type finish (e.g. Flamed)"
+            />
+            <SelectOrCustom
+              id="prod-colour"
+              label="Colour"
+              options={STONE_COLOUR_SUGGESTIONS}
+              value={colour}
+              onChange={setColour}
+              otherPlaceholder="Type colour"
+            />
+            <SelectOrCustom
+              id="prod-grade"
+              label="Grade"
+              options={STONE_GRADE_SUGGESTIONS}
+              value={stoneGrade}
+              onChange={setStoneGrade}
+              otherPlaceholder="Type grade (e.g. AA)"
+            />
+          </div>
+
+          <TagInputWithPills
+            id="prod-usage"
+            label="Usage / Application"
+            options={STONE_USAGE_SUGGESTIONS}
+            value={usageApplication}
+            onChange={setUsageApplication}
+            placeholder="e.g. Flooring, Wall Cladding, Construction"
+          />
+
+          <div>
+            <p className="label-base mb-2">Availability</p>
+            <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+              {(Object.keys(STOCK_STATUS_LABELS) as StockStatus[]).map((st) => (
+                <button
+                  key={st}
+                  type="button"
+                  aria-pressed={stockStatus === st}
+                  onClick={() => setStockStatus(st)}
+                  className={cn(
+                    "min-h-[44px] rounded-xl border px-3 text-sm font-medium transition-colors",
+                    stockStatus === st
+                      ? "border-brand-600 bg-brand-600 text-white"
+                      : "border-stone-200 bg-white text-stone-800 hover:border-brand-400",
+                  )}
+                >
+                  {STOCK_STATUS_LABELS[st]}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="grid grid-cols-2 gap-3">
+            <Field id="prod-unit" label="Sold by">
+              <select
+                id="prod-unit"
+                value={unit}
+                onChange={(e) => {
+                  setUnitTouched(true);
+                  setUnit(e.target.value as CatalogUnit);
+                }}
+                className="input-base"
+              >
+                {(Object.keys(UNIT_LABELS) as CatalogUnit[]).map((u) => (
+                  <option key={u} value={u}>
+                    {UNIT_LABELS[u]}
+                  </option>
+                ))}
+              </select>
+            </Field>
+            <Field id="prod-moq" label={`Minimum order (${UNIT_LABELS[unit]})`}>
+              <input
+                id="prod-moq"
+                type="number"
+                inputMode="decimal"
+                min="0"
+                step="0.01"
+                value={minimumOrderQuantity}
+                onChange={(e) => setMinimumOrderQuantity(e.target.value)}
+                placeholder="e.g. 500"
+                className="input-base"
+              />
+            </Field>
+          </div>
+
+          <Field id="prod-desc" label="About this product">
+            <textarea
+              id="prod-desc"
+              rows={2}
+              value={description}
+              onChange={(e) => setDescription(e.target.value)}
+              placeholder="Quality, sizes you can cut, and delivery or export options."
+              className="input-base"
+            />
+          </Field>
+        </div>
+      </Section>
+
+      {/* MORE DETAILS (optional) */}
+      <details open={mode === "edit" && hasExtraDetails} className="surface-card group p-4 sm:p-5">
+        <summary className="flex min-h-[44px] cursor-pointer list-none items-center justify-between gap-2 text-sm font-semibold text-stone-900">
+          <span>
+            Add more details <span className="font-normal text-stone-500">(optional)</span>
+          </span>
+          <span className="text-brand-700 group-open:hidden">Show</span>
+          <span className="hidden text-brand-700 group-open:inline">Hide</span>
+        </summary>
+
+        <div className="mt-4 space-y-4">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <SelectOrCustom
+              id="prod-shape"
+              label="Shape"
+              options={STONE_SHAPE_SUGGESTIONS}
+              value={stoneShape}
+              onChange={setStoneShape}
+              otherPlaceholder="Type shape (e.g. Rectangular)"
+            />
+            <SelectOrCustom
+              id="prod-edges"
+              label="Edges"
+              options={STONE_EDGE_SUGGESTIONS}
+              value={stoneEdges}
+              onChange={setStoneEdges}
+              otherPlaceholder="Type edge finish (e.g. Machine Cut)"
+            />
+          </div>
+
+          <TagInputWithPills
+            id="prod-features"
+            label="Features"
+            options={STONE_FEATURE_SUGGESTIONS}
+            value={stoneFeatures}
+            onChange={setStoneFeatures}
+            placeholder="e.g. Crack Resistant, Non-Slip, Weatherproof"
+          />
 
           <Field id="prod-origin" label="Where is it from?">
             <input
@@ -1647,70 +1716,133 @@ function Field({
   );
 }
 
-function ChipPicker({
+function SelectOrCustom({
+  id,
   label,
   options,
   value,
   onChange,
   otherPlaceholder,
+  className,
 }: {
+  id: string;
   label: string;
   options: readonly string[];
   value: string;
   onChange: (next: string) => void;
   otherPlaceholder: string;
+  className?: string;
 }) {
   const isCustom = value.trim() !== "" && !options.includes(value);
-  const [showOther, setShowOther] = useState(isCustom);
-  const chip = (active: boolean) =>
-    cn(
-      "inline-flex min-h-[40px] items-center rounded-full border px-3.5 text-sm transition-colors",
-      active
-        ? "border-brand-600 bg-brand-600 font-semibold text-white"
-        : "border-stone-300 bg-white text-stone-800 hover:border-brand-400 hover:bg-brand-50",
-    );
+  const [customMode, setCustomMode] = useState(isCustom);
+  const selectValue = customMode ? "__other__" : options.includes(value) ? value : "";
 
   return (
-    <div>
-      <p className="label-base mb-2">{label}</p>
-      <div className="flex flex-wrap gap-2" role="group" aria-label={label}>
+    <div className={className}>
+      <label htmlFor={id} className="label-base mb-1">
+        {label}
+      </label>
+      <select
+        id={id}
+        value={selectValue}
+        onChange={(e) => {
+          const next = e.target.value;
+          if (next === "__other__") {
+            setCustomMode(true);
+            if (options.includes(value)) onChange("");
+          } else {
+            setCustomMode(false);
+            onChange(next);
+          }
+        }}
+        className="input-base"
+      >
+        <option value="">Select…</option>
         {options.map((opt) => (
-          <button
-            key={opt}
-            type="button"
-            aria-pressed={value === opt}
-            onClick={() => {
-              setShowOther(false);
-              onChange(value === opt ? "" : opt);
-            }}
-            className={chip(value === opt)}
-          >
+          <option key={opt} value={opt}>
             {opt}
-          </button>
+          </option>
         ))}
-        <button
-          type="button"
-          aria-pressed={showOther}
-          onClick={() => {
-            if (!showOther && !isCustom) onChange("");
-            setShowOther((s) => !s);
-          }}
-          className={chip(showOther)}
-        >
-          Other…
-        </button>
-      </div>
-      {showOther && (
+        <option value="__other__">Other…</option>
+      </select>
+      {customMode && (
         <input
           type="text"
           value={value}
           onChange={(e) => onChange(e.target.value)}
           placeholder={otherPlaceholder}
-          aria-label={`${label} (other)`}
-          className="input-base mt-2 sm:w-72"
+          aria-label={`${label} (custom)`}
+          className="input-base mt-2"
           autoFocus
         />
       )}
+    </div>
+  );
+}
+
+function TagInputWithPills({
+  id,
+  label,
+  options,
+  value,
+  onChange,
+  placeholder,
+}: {
+  id: string;
+  label: string;
+  options: readonly string[];
+  value: string;
+  onChange: (next: string) => void;
+  placeholder: string;
+}) {
+  const tokens = value
+    .split(",")
+    .map((t) => t.trim())
+    .filter(Boolean);
+  const lowerSet = new Set(tokens.map((t) => t.toLowerCase()));
+
+  const toggleToken = (opt: string) => {
+    if (lowerSet.has(opt.toLowerCase())) {
+      onChange(tokens.filter((t) => t.toLowerCase() !== opt.toLowerCase()).join(", "));
+    } else {
+      onChange([...tokens, opt].join(", "));
+    }
+  };
+
+  return (
+    <div>
+      <label htmlFor={id} className="label-base mb-1">
+        {label}
+      </label>
+      <input
+        id={id}
+        type="text"
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        placeholder={placeholder}
+        className="input-base"
+      />
+      <div className="mt-2 flex flex-wrap gap-1.5" role="group" aria-label={`${label} quick picks`}>
+        {options.map((opt) => {
+          const active = lowerSet.has(opt.toLowerCase());
+          return (
+            <button
+              key={opt}
+              type="button"
+              aria-pressed={active}
+              onClick={() => toggleToken(opt)}
+              className={cn(
+                "inline-flex min-h-[32px] items-center rounded-full border px-3 text-xs transition-colors",
+                active
+                  ? "border-brand-600 bg-brand-600 font-semibold text-white"
+                  : "border-stone-200 bg-white text-stone-700 hover:border-brand-400 hover:bg-brand-50",
+              )}
+            >
+              {active ? `✓ ${opt}` : `+ ${opt}`}
+            </button>
+          );
+        })}
+      </div>
     </div>
   );
 }

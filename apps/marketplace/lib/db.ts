@@ -300,6 +300,7 @@ export interface ProductSummary {
   slug: string;
   name: string;
   primaryImage: string | null;
+  images?: string[];
   materialType: string | null;
   colour: string | null;
   finish: string | null;
@@ -314,12 +315,205 @@ export interface ProductSummary {
   sellerCity: string | null;
   sellerState: string | null;
   isVerifiedSeller: boolean;
+  sellerYearsInBusiness?: number | null;
+  sellerBusinessType?: string | null;
+  formName?: string | null;
+  cardSpecs?: Array<{ label: string; value: string }>;
   thickness?: number | null;
   length?: number | null;
   width?: number | null;
   minimumOrderQuantity?: number | null;
   stockStatus?: string | null;
   leadTime?: number | null;
+}
+
+const BUSINESS_TYPE_SHORT: Record<string, string> = {
+  manufacturer: "Manufacturer",
+  mine_owner: "Quarry / Mine Owner",
+  stone_supplier: "Stone Supplier",
+  exporter: "Exporter",
+  wholesaler: "Wholesaler",
+  retailer: "Showroom",
+  contractor: "Contractor",
+  architect: "Architect",
+  interior_designer: "Interior Designer",
+  builder: "Builder",
+  importer: "Importer",
+};
+
+function formatSellerBusinessType(raw?: string | null): string | null {
+  if (!raw) return null;
+  return BUSINESS_TYPE_SHORT[raw] ?? raw.replace(/_/g, " ");
+}
+
+function formatFormLabel(formName?: string | null): string | null {
+  if (!formName) return null;
+  const trimmed = formName.trim();
+  const singular: Record<string, string> = {
+    slabs: "Slab",
+    tiles: "Tile",
+    blocks: "Block",
+    articles: "Article",
+  };
+  return singular[trimmed.toLowerCase()] ?? trimmed;
+}
+
+function formatSummaryUnit(unit: string): string {
+  const map: Record<string, string> = {
+    sq_ft: "sq.ft.",
+    sq_m: "sq.m.",
+    metric_ton: "MT",
+    ton: "ton",
+    piece: "pc",
+    slab: "slab",
+    box: "box",
+    custom: "unit",
+  };
+  return map[unit] ?? unit;
+}
+
+function resolveOrderedProductImages(
+  images?: Array<{ storage_path?: string; src?: string; is_primary?: boolean; display_order?: number }>,
+): string[] {
+  if (!images || images.length === 0) return [];
+  const sorted = [...images].sort((a, b) => {
+    if (Boolean(a.is_primary) !== Boolean(b.is_primary)) return a.is_primary ? -1 : 1;
+    return (a.display_order ?? 0) - (b.display_order ?? 0);
+  });
+  const seen = new Set<string>();
+  const out: string[] = [];
+  for (const img of sorted) {
+    const raw = img.src ?? resolveStorageUrl(img.storage_path, "product-images");
+    const safe = safeStoneImage(raw);
+    if (safe && !seen.has(safe)) {
+      seen.add(safe);
+      out.push(safe);
+    }
+  }
+  return out;
+}
+
+const INTERNAL_CARD_SPEC_KEYS = new Set([
+  "seo title",
+  "seo description",
+  "available quantity",
+  "packaging details",
+  "surface treatment",
+]);
+
+function buildProductCardSpecs(input: {
+  formName?: string | null;
+  formAttributes?: unknown;
+  thickness?: number | null;
+  length?: number | null;
+  width?: number | null;
+  finish?: string | null;
+  colour?: string | null;
+  minimumOrderQuantity?: number | null;
+  unit?: string | null;
+  specifications?: Array<{ specification_name: string; specification_value: string; display_order?: number }>;
+}): Array<{ label: string; value: string }> {
+  const attrs =
+    input.formAttributes && typeof input.formAttributes === "object" && !Array.isArray(input.formAttributes)
+      ? (input.formAttributes as Record<string, unknown>)
+      : {};
+  const attrStr = (key: string): string | null => {
+    const val = attrs[key];
+    return typeof val === "string" && val.trim().length > 0 ? val.trim() : null;
+  };
+
+  const orderedSpecs = [...(input.specifications ?? [])].sort(
+    (a, b) => (a.display_order ?? 0) - (b.display_order ?? 0),
+  );
+  const findSpec = (...keys: string[]): string | null => {
+    const targets = new Set(keys.map((k) => k.toLowerCase()));
+    const match = orderedSpecs.find((s) => targets.has(s.specification_name.trim().toLowerCase()));
+    return match && match.specification_value.trim().length > 0 ? match.specification_value.trim() : null;
+  };
+
+  const rows: Array<{ label: string; value: string }> = [];
+  const usedLabels = new Set<string>();
+  const pushRow = (label: string, value: string | null | undefined) => {
+    const v = value?.trim();
+    if (!v) return;
+    const key = label.toLowerCase();
+    if (usedLabels.has(key)) return;
+    usedLabels.add(key);
+    rows.push({ label, value: v });
+  };
+
+  // 1. Form
+  pushRow("Form", formatFormLabel(input.formName));
+
+  // 2. Size row
+  const slabDims = attrStr("slabDimensions");
+  const blockDims = attrStr("blockDimensions");
+  const articleDims = attrStr("articleDimensions");
+  const availSizes = findSpec("Available Sizes");
+  if (slabDims) {
+    pushRow("Slab Size", slabDims);
+  } else if (blockDims) {
+    pushRow("Block Size", blockDims);
+  } else if (articleDims) {
+    pushRow("Size", articleDims);
+  } else if (input.length && input.width && input.length > 0 && input.width > 0) {
+    pushRow("Size", `${input.length} × ${input.width} mm`);
+  } else if (availSizes) {
+    pushRow("Stone Size", availSizes);
+  }
+
+  // 3. Thickness
+  if (input.thickness && input.thickness > 0) {
+    pushRow("Thickness", `${input.thickness} mm`);
+  }
+
+  // 4. Finish
+  pushRow("Finish", input.finish);
+
+  // 5. Usage/Application
+  pushRow("Usage/Application", findSpec("Usage/Application", "Application Area"));
+
+  // 6. Grade
+  pushRow("Grade", findSpec("Grade") ?? attrStr("blockGrade"));
+
+  // 7. Color
+  pushRow("Color", input.colour);
+
+  // 8. Shape
+  pushRow("Shape", findSpec("Shape"));
+
+  // 9. Edges
+  pushRow("Edges", findSpec("Edges") ?? attrStr("surfaceDetails"));
+
+  // 10. Features
+  pushRow("Features", findSpec("Features"));
+
+  // 11. Stone Type
+  pushRow("Stone Type", findSpec("Stone name"));
+
+  // 12. Remaining non-internal custom specifications
+  const alreadyMappedNames = new Set([
+    "available sizes",
+    "usage/application",
+    "application area",
+    "grade",
+    "shape",
+    "edges",
+    "features",
+    "stone name",
+  ]);
+  for (const s of orderedSpecs) {
+    const nameLower = s.specification_name.trim().toLowerCase();
+    if (INTERNAL_CARD_SPEC_KEYS.has(nameLower) || alreadyMappedNames.has(nameLower)) continue;
+    pushRow(s.specification_name.trim(), s.specification_value);
+  }
+
+  // 13. MOQ fallback if fewer than 4 rows exist
+  if (rows.length < 4 && input.minimumOrderQuantity && input.minimumOrderQuantity > 0) {
+    pushRow("MOQ", `${input.minimumOrderQuantity} ${formatSummaryUnit(input.unit ?? "sq_ft")}`);
+  }
+
+  return rows.slice(0, 4);
 }
 
 // ─── Default Sellers & Products (Curated Showcase Seed Data) ──────────────────
@@ -1051,11 +1245,13 @@ const DEMO_PRODUCTS: ProductDetail[] = [
 const SEED_PRODUCTS: ProductDetail[] = DEMO_CATALOG_ENABLED ? DEMO_PRODUCTS : [];
 
 function mapSeedProductSummary(p: ProductDetail): ProductSummary {
+  const images = resolveOrderedProductImages(p.images);
   return {
     id: p.id,
     slug: p.slug,
     name: p.name,
-    primaryImage: safeStoneImage(p.images[0]?.src),
+    primaryImage: images[0] ?? safeStoneImage(p.images[0]?.src),
+    images,
     materialType: p.material_type,
     colour: p.colour,
     finish: p.finish,
@@ -1070,6 +1266,18 @@ function mapSeedProductSummary(p: ProductDetail): ProductSummary {
     sellerCity: p.seller.city,
     sellerState: p.seller.state,
     isVerifiedSeller: p.seller.verification_status === "verified",
+    sellerYearsInBusiness: p.seller.years_in_business,
+    sellerBusinessType: formatSellerBusinessType(p.seller.business_type),
+    cardSpecs: buildProductCardSpecs({
+      thickness: p.thickness,
+      length: p.length,
+      width: p.width,
+      finish: p.finish,
+      colour: p.colour,
+      minimumOrderQuantity: p.minimum_order_quantity,
+      unit: p.unit,
+      specifications: p.specifications,
+    }),
     thickness: p.thickness,
     length: p.length,
     width: p.width,
@@ -1374,10 +1582,11 @@ export async function getProducts(params: ProductFilterParams = {}): Promise<{
       .from("products")
       .select(
         `
-        id, seller_id, category_id, name, slug, description, material_type,
+        id, seller_id, category_id, form_id, form_attributes, name, slug, description, material_type,
         stone_origin, colour, finish, thickness, length, width, minimum_order_quantity, unit,
-        price_type, price, currency, stock_status, published_at,
-        product_images(id, storage_path, alt_text, is_primary)
+        price_type, price, currency, stock_status, lead_time, published_at,
+        product_images(id, storage_path, alt_text, is_primary, display_order),
+        product_specifications(specification_name, specification_value, display_order)
         `,
         { count: "exact" },
       )
@@ -1522,6 +1731,8 @@ export async function getProducts(params: ProductFilterParams = {}): Promise<{
       id: string;
       seller_id: string;
       category_id: string | null;
+      form_id: string | null;
+      form_attributes: unknown;
       name: string;
       slug: string;
       description: string | null;
@@ -1538,40 +1749,61 @@ export async function getProducts(params: ProductFilterParams = {}): Promise<{
       price: number | null;
       currency: string;
       stock_status: string;
+      lead_time: number | null;
       published_at: string | null;
       product_images?: Array<{
         id: string;
         storage_path: string;
         alt_text: string | null;
         is_primary: boolean;
+        display_order: number;
+      }>;
+      product_specifications?: Array<{
+        specification_name: string;
+        specification_value: string;
+        display_order: number;
       }>;
     }>;
 
     const sellerIds = Array.from(new Set(rawRows.map((r) => r.seller_id)));
+    const formIds = Array.from(
+      new Set(rawRows.map((r) => r.form_id).filter((id): id is string => Boolean(id))),
+    );
     const sellerMap = new Map<string, PublicSellerRow>();
+    const formNameMap = new Map<string, string>();
 
-    if (sellerIds.length > 0) {
-      const { data: sellerRows } = await supabase
-        .from("public_seller_profiles")
-        .select("*")
-        .in("id", sellerIds);
+    const [sellersResult, formsResult] = await Promise.all([
+      sellerIds.length > 0
+        ? supabase.from("public_seller_profiles").select("*").in("id", sellerIds)
+        : Promise.resolve({ data: [] as PublicSellerRow[] }),
+      formIds.length > 0
+        ? supabase.from("product_forms").select("id, name, slug").in("id", formIds)
+        : Promise.resolve({ data: [] as Array<{ id: string; name: string; slug: string }> }),
+    ]);
 
-      for (const s of (sellerRows ?? []) as unknown as PublicSellerRow[]) {
-        sellerMap.set(s.id, s);
-      }
+    for (const s of (sellersResult.data ?? []) as unknown as PublicSellerRow[]) {
+      sellerMap.set(s.id, s);
+    }
+    for (const f of (formsResult.data ?? []) as Array<{ id: string; name: string; slug: string }>) {
+      formNameMap.set(f.id, f.name);
     }
 
     const products: ProductSummary[] = rawRows
       .filter((r) => sellerMap.has(r.seller_id))
       .map((r) => {
         const seller = sellerMap.get(r.seller_id)!;
+        const orderedImages = resolveOrderedProductImages(r.product_images);
         const primaryImg =
           r.product_images?.find((img) => img.is_primary) ?? r.product_images?.[0];
+        const resolvedPrimary =
+          orderedImages[0] ?? resolveStorageUrl(primaryImg?.storage_path, "product-images");
+        const resolvedFormName = r.form_id ? (formNameMap.get(r.form_id) ?? null) : null;
         return {
           id: r.id,
           slug: r.slug,
           name: r.name,
-          primaryImage: resolveStorageUrl(primaryImg?.storage_path, "product-images"),
+          primaryImage: resolvedPrimary,
+          images: orderedImages,
           materialType: r.material_type,
           colour: r.colour,
           finish: r.finish,
@@ -1586,11 +1818,27 @@ export async function getProducts(params: ProductFilterParams = {}): Promise<{
           sellerCity: seller.city,
           sellerState: seller.state,
           isVerifiedSeller: Boolean(seller.verified_at),
+          sellerYearsInBusiness: seller.years_in_business,
+          sellerBusinessType: formatSellerBusinessType(seller.business_type),
+          formName: resolvedFormName,
+          cardSpecs: buildProductCardSpecs({
+            formName: resolvedFormName,
+            formAttributes: r.form_attributes,
+            thickness: r.thickness,
+            length: r.length,
+            width: r.width,
+            finish: r.finish,
+            colour: r.colour,
+            minimumOrderQuantity: r.minimum_order_quantity,
+            unit: r.unit ?? "sq_ft",
+            specifications: r.product_specifications,
+          }),
           thickness: r.thickness,
           length: r.length,
           width: r.width,
           minimumOrderQuantity: r.minimum_order_quantity,
           stockStatus: r.stock_status,
+          leadTime: r.lead_time,
         };
       });
 
@@ -1844,10 +2092,11 @@ export async function getRelatedProducts(
       .from("products")
       .select(
         `
-        id, seller_id, category_id, name, slug, material_type, stone_origin,
+        id, seller_id, category_id, form_id, form_attributes, name, slug, material_type, stone_origin,
         colour, finish, thickness, length, width, minimum_order_quantity,
         stock_status, lead_time, unit, price_type, price, currency,
-        product_images(id, storage_path, alt_text, is_primary)
+        product_images(id, storage_path, alt_text, is_primary, display_order),
+        product_specifications(specification_name, specification_value, display_order)
         `,
       )
       .neq("id", excludeId)
@@ -1874,6 +2123,8 @@ export async function getRelatedProducts(
       id: string;
       seller_id: string;
       category_id: string | null;
+      form_id: string | null;
+      form_attributes: unknown;
       name: string;
       slug: string;
       material_type: string | null;
@@ -1895,31 +2146,51 @@ export async function getRelatedProducts(
         storage_path: string;
         alt_text: string | null;
         is_primary: boolean;
+        display_order: number;
+      }>;
+      product_specifications?: Array<{
+        specification_name: string;
+        specification_value: string;
+        display_order: number;
       }>;
     }>;
 
     const sellerIds = Array.from(new Set(rawRows.map((r) => r.seller_id)));
-    const { data: sellerRows } = await supabase
-      .from("public_seller_profiles")
-      .select("*")
-      .in("id", sellerIds);
+    const formIds = Array.from(
+      new Set(rawRows.map((r) => r.form_id).filter((id): id is string => Boolean(id))),
+    );
+    const [sellersResult, formsResult] = await Promise.all([
+      supabase.from("public_seller_profiles").select("*").in("id", sellerIds),
+      formIds.length > 0
+        ? supabase.from("product_forms").select("id, name, slug").in("id", formIds)
+        : Promise.resolve({ data: [] as Array<{ id: string; name: string; slug: string }> }),
+    ]);
 
     const sellerMap = new Map<string, PublicSellerRow>();
-    for (const s of (sellerRows ?? []) as unknown as PublicSellerRow[]) {
+    for (const s of (sellersResult.data ?? []) as unknown as PublicSellerRow[]) {
       sellerMap.set(s.id, s);
+    }
+    const formNameMap = new Map<string, string>();
+    for (const f of (formsResult.data ?? []) as Array<{ id: string; name: string; slug: string }>) {
+      formNameMap.set(f.id, f.name);
     }
 
     return rawRows
       .filter((r) => sellerMap.has(r.seller_id))
       .map((r) => {
         const seller = sellerMap.get(r.seller_id)!;
+        const orderedImages = resolveOrderedProductImages(r.product_images);
         const primaryImg =
           r.product_images?.find((img) => img.is_primary) ?? r.product_images?.[0];
+        const resolvedPrimary =
+          orderedImages[0] ?? resolveStorageUrl(primaryImg?.storage_path, "product-images");
+        const resolvedFormName = r.form_id ? (formNameMap.get(r.form_id) ?? null) : null;
         return {
           id: r.id,
           slug: r.slug,
           name: r.name,
-          primaryImage: resolveStorageUrl(primaryImg?.storage_path, "product-images"),
+          primaryImage: resolvedPrimary,
+          images: orderedImages,
           materialType: r.material_type,
           colour: r.colour,
           finish: r.finish,
@@ -1934,6 +2205,21 @@ export async function getRelatedProducts(
           sellerCity: seller.city,
           sellerState: seller.state,
           isVerifiedSeller: Boolean(seller.verified_at),
+          sellerYearsInBusiness: seller.years_in_business,
+          sellerBusinessType: formatSellerBusinessType(seller.business_type),
+          formName: resolvedFormName,
+          cardSpecs: buildProductCardSpecs({
+            formName: resolvedFormName,
+            formAttributes: r.form_attributes,
+            thickness: r.thickness,
+            length: r.length,
+            width: r.width,
+            finish: r.finish,
+            colour: r.colour,
+            minimumOrderQuantity: r.minimum_order_quantity,
+            unit: r.unit ?? "sq_ft",
+            specifications: r.product_specifications,
+          }),
           thickness: r.thickness,
           length: r.length,
           width: r.width,
@@ -1964,9 +2250,11 @@ export async function getProductsBySellerId(
         .from("products")
         .select(
           `
-          id, seller_id, category_id, name, slug, material_type, stone_origin,
-          colour, finish, unit, price_type, price, currency,
-          product_images(id, storage_path, alt_text, is_primary)
+          id, seller_id, category_id, form_id, form_attributes, name, slug, material_type, stone_origin,
+          colour, finish, thickness, length, width, minimum_order_quantity,
+          stock_status, lead_time, unit, price_type, price, currency,
+          product_images(id, storage_path, alt_text, is_primary, display_order),
+          product_specifications(specification_name, specification_value, display_order)
           `,
         )
         .eq("seller_id", sellerId)
@@ -1990,12 +2278,20 @@ export async function getProductsBySellerId(
       id: string;
       seller_id: string;
       category_id: string | null;
+      form_id: string | null;
+      form_attributes: unknown;
       name: string;
       slug: string;
       material_type: string | null;
       stone_origin: string | null;
       colour: string | null;
       finish: string | null;
+      thickness: number | null;
+      length: number | null;
+      width: number | null;
+      minimum_order_quantity: number | null;
+      stock_status: string | null;
+      lead_time: number | null;
       unit: string;
       price_type: "fixed" | "starting" | "on_request" | "negotiable" | "range";
       price: number | null;
@@ -2005,17 +2301,42 @@ export async function getProductsBySellerId(
         storage_path: string;
         alt_text: string | null;
         is_primary: boolean;
+        display_order: number;
+      }>;
+      product_specifications?: Array<{
+        specification_name: string;
+        specification_value: string;
+        display_order: number;
       }>;
     }>;
 
+    const formIds = Array.from(
+      new Set(rawRows.map((r) => r.form_id).filter((id): id is string => Boolean(id))),
+    );
+    const formNameMap = new Map<string, string>();
+    if (formIds.length > 0) {
+      const { data: formRows } = await supabase
+        .from("product_forms")
+        .select("id, name, slug")
+        .in("id", formIds);
+      for (const f of (formRows ?? []) as Array<{ id: string; name: string; slug: string }>) {
+        formNameMap.set(f.id, f.name);
+      }
+    }
+
     return rawRows.map((r) => {
+      const orderedImages = resolveOrderedProductImages(r.product_images);
       const primaryImg =
         r.product_images?.find((img) => img.is_primary) ?? r.product_images?.[0];
+      const resolvedPrimary =
+        orderedImages[0] ?? resolveStorageUrl(primaryImg?.storage_path, "product-images");
+      const resolvedFormName = r.form_id ? (formNameMap.get(r.form_id) ?? null) : null;
       return {
         id: r.id,
         slug: r.slug,
         name: r.name,
-        primaryImage: resolveStorageUrl(primaryImg?.storage_path, "product-images"),
+        primaryImage: resolvedPrimary,
+        images: orderedImages,
         materialType: r.material_type,
         colour: r.colour,
         finish: r.finish,
@@ -2030,6 +2351,27 @@ export async function getProductsBySellerId(
         sellerCity: seller.city,
         sellerState: seller.state,
         isVerifiedSeller: Boolean(seller.verified_at),
+        sellerYearsInBusiness: seller.years_in_business,
+        sellerBusinessType: formatSellerBusinessType(seller.business_type),
+        formName: resolvedFormName,
+        cardSpecs: buildProductCardSpecs({
+          formName: resolvedFormName,
+          formAttributes: r.form_attributes,
+          thickness: r.thickness,
+          length: r.length,
+          width: r.width,
+          finish: r.finish,
+          colour: r.colour,
+          minimumOrderQuantity: r.minimum_order_quantity,
+          unit: r.unit ?? "sq_ft",
+          specifications: r.product_specifications,
+        }),
+        thickness: r.thickness,
+        length: r.length,
+        width: r.width,
+        minimumOrderQuantity: r.minimum_order_quantity,
+        stockStatus: r.stock_status,
+        leadTime: r.lead_time,
       };
     });
   } catch {

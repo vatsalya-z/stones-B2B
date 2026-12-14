@@ -1,8 +1,10 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { cn, VerifiedBadge } from "@stone/ui";
+import { ChevronLeft, ChevronRight, Images, Phone, Send, ShieldCheck } from "lucide-react";
+import { cn } from "@stone/ui";
 import { getProductFallbackImage, safeStoneImage } from "@/lib/images";
 import { StonePlaceholder } from "@/components/ui/stone-placeholder";
 import { FavouriteButton } from "@/components/buyer/favourite-button";
@@ -12,9 +14,12 @@ export interface ProductCardProps {
   slug: string;
   name: string;
   primaryImage: string | null;
+  images?: string[];
   materialType: string | null;
   colour: string | null;
   finish: string | null;
+  formName?: string | null;
+  cardSpecs?: Array<{ label: string; value: string }>;
   priceType: "fixed" | "starting" | "on_request" | "negotiable" | "range";
   price: number | null;
   currency: string;
@@ -22,6 +27,10 @@ export interface ProductCardProps {
   sellerName: string;
   sellerSlug: string;
   isVerifiedSeller: boolean;
+  sellerCity?: string | null;
+  sellerState?: string | null;
+  sellerYearsInBusiness?: number | null;
+  sellerBusinessType?: string | null;
   stoneOrigin: string | null;
   thickness?: number | null;
   length?: number | null;
@@ -37,7 +46,7 @@ function formatUnit(unit: string): string {
   const map: Record<string, string> = {
     sq_ft: "sq.ft.",
     sq_m: "sq.m.",
-    metric_ton: "metric ton",
+    metric_ton: "MT",
     ton: "ton",
     piece: "pc",
     slab: "slab",
@@ -72,9 +81,12 @@ export function ProductCard({
   slug,
   name,
   primaryImage,
+  images,
   materialType,
   colour,
   finish,
+  formName,
+  cardSpecs,
   priceType,
   price,
   currency,
@@ -82,6 +94,10 @@ export function ProductCard({
   sellerName,
   sellerSlug,
   isVerifiedSeller,
+  sellerCity,
+  sellerState,
+  sellerYearsInBusiness,
+  sellerBusinessType,
   stoneOrigin,
   thickness,
   length,
@@ -92,15 +108,50 @@ export function ProductCard({
   onToggleFavourite,
   isFavourited = false,
 }: ProductCardProps) {
-  const resolvedImage = safeStoneImage(primaryImage) ?? getProductFallbackImage(slug, materialType);
+  const resolvedFallback = safeStoneImage(primaryImage) ?? getProductFallbackImage(slug, materialType);
+  const cleanedImages = (images ?? [])
+    .map((img) => safeStoneImage(img))
+    .filter((img): img is string => Boolean(img));
+  const galleryImages =
+    cleanedImages.length > 0 ? cleanedImages : resolvedFallback ? [resolvedFallback] : [];
+
+  const [activeIdx, setActiveIdx] = useState(0);
+  const safeIdx = galleryImages.length > 0 ? activeIdx % galleryImages.length : 0;
+  const activeImage = galleryImages[safeIdx] ?? null;
+
   const priceInfo = formatPrice(priceType, price, currency, unit);
   const isTest = name.includes("[TEST]") || slug.startsWith("test-");
-  const specs = [
-    thickness ? `${thickness} mm` : null,
-    length && width ? `${length} × ${width} mm` : null,
-    finish,
-    colour,
-  ].filter(Boolean) as string[];
+
+  const fallbackSpecRows: Array<{ label: string; value: string }> = [
+    formName ? { label: "Form", value: formName } : null,
+    thickness && thickness > 0 ? { label: "Thickness", value: `${thickness} mm` } : null,
+    length && width && length > 0 && width > 0
+      ? { label: "Size", value: `${length} × ${width} mm` }
+      : null,
+    finish ? { label: "Finish", value: finish } : null,
+    colour ? { label: "Color", value: colour } : null,
+    minimumOrderQuantity && minimumOrderQuantity > 0
+      ? { label: "MOQ", value: `${minimumOrderQuantity} ${formatUnit(unit)}` }
+      : null,
+  ].filter((row): row is { label: string; value: string } => Boolean(row));
+
+  const specRows = (cardSpecs && cardSpecs.length > 0 ? cardSpecs : fallbackSpecRows).slice(0, 4);
+  const locationText =
+    [sellerCity, sellerState].filter(Boolean).join(", ") || stoneOrigin || null;
+
+  const stockLabel =
+    stockStatus === "in_stock"
+      ? "In stock"
+      : stockStatus === "made_to_order"
+        ? "Made to order"
+        : stockStatus === "limited"
+          ? "Limited lot"
+          : null;
+
+  const stepImage = (delta: number) => {
+    if (galleryImages.length <= 1) return;
+    setActiveIdx((prev) => (prev + delta + galleryImages.length) % galleryImages.length);
+  };
 
   return (
     <article className="group surface-card hover-lift flex h-full flex-col overflow-hidden">
@@ -111,20 +162,21 @@ export function ProductCard({
           tabIndex={-1}
           aria-hidden="true"
         >
-          {resolvedImage ? (
+          {activeImage ? (
             <Image
-              src={resolvedImage}
+              src={activeImage}
               alt=""
               fill
               sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
               className="object-cover transition-transform duration-700 ease-out-soft group-hover:scale-105"
-              unoptimized={!resolvedImage.includes(".supabase.co")}
+              unoptimized={!activeImage.includes(".supabase.co")}
             />
           ) : (
             <StonePlaceholder label={materialType ?? undefined} />
           )}
         </Link>
-        <div className="pointer-events-none absolute left-3 top-3 flex flex-wrap gap-1">
+
+        <div className="pointer-events-none absolute left-2.5 top-2.5 flex flex-wrap gap-1">
           {isTest ? (
             <span className="rounded-full bg-warn-500 px-2.5 py-1 text-2xs font-bold text-stone-950">
               Test listing
@@ -136,7 +188,8 @@ export function ProductCard({
             </span>
           ) : null}
         </div>
-        <div className="absolute right-3 top-3 z-10">
+
+        <div className="absolute right-2.5 top-2.5 z-10">
           {onToggleFavourite ? (
             <button
               type="button"
@@ -168,90 +221,171 @@ export function ProductCard({
             <FavouriteButton productId={id} initialFavourited={isFavourited} variant="overlay" />
           )}
         </div>
+
+        {galleryImages.length > 1 ? (
+          <>
+            <button
+              type="button"
+              onClick={(e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                stepImage(-1);
+              }}
+              aria-label="Previous photo"
+              className="absolute left-2 top-1/2 z-10 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-stone-700 opacity-0 shadow-sm transition-opacity hover:bg-white focus:opacity-100 group-hover:opacity-100"
+            >
+              <ChevronLeft className="h-4 w-4" aria-hidden="true" />
+            </button>
+            <button
+              type="button"
+              onClick={(e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                stepImage(1);
+              }}
+              aria-label="Next photo"
+              className="absolute right-2 top-1/2 z-10 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-stone-700 opacity-0 shadow-sm transition-opacity hover:bg-white focus:opacity-100 group-hover:opacity-100"
+            >
+              <ChevronRight className="h-4 w-4" aria-hidden="true" />
+            </button>
+            <span className="pointer-events-none absolute bottom-2 right-2 inline-flex items-center gap-1 rounded-md bg-white/95 px-1.5 py-0.5 text-2xs font-bold text-stone-800 shadow-sm backdrop-blur">
+              <Images className="h-3 w-3 text-brand-700" aria-hidden="true" />+{galleryImages.length - 1}
+            </span>
+          </>
+        ) : null}
       </div>
 
+      {galleryImages.length > 1 ? (
+        <div className="flex items-center justify-center gap-1.5 border-b border-stone-100 bg-white py-1.5">
+          {galleryImages.slice(0, 6).map((_, idx) => (
+            <button
+              key={idx}
+              type="button"
+              onClick={() => setActiveIdx(idx)}
+              aria-label={`View photo ${idx + 1}`}
+              aria-current={safeIdx === idx ? "true" : undefined}
+              className={cn(
+                "h-1.5 w-1.5 rounded-full transition-colors",
+                safeIdx === idx ? "bg-brand-700" : "bg-stone-300 hover:bg-stone-400",
+              )}
+            />
+          ))}
+        </div>
+      ) : null}
+
       <div className="flex flex-1 flex-col p-3 sm:p-4">
-        <h3 className="line-clamp-2 text-sm font-semibold leading-snug text-stone-900 sm:text-base">
+        <h3 className="line-clamp-2 text-sm font-bold leading-snug text-stone-900 sm:text-[15px]">
           <Link href={`/products/${slug}`} className="hover:text-brand-700">
             {name}
           </Link>
         </h3>
 
-        <p className="mt-1.5">
+        <p className="mt-1.5 flex flex-wrap items-baseline gap-x-1.5">
           {priceInfo ? (
             <>
               <span className="text-base font-bold text-stone-900 sm:text-lg">
                 {priceInfo.text}
-              </span>{" "}
+              </span>
               <span className="text-xs text-stone-500 sm:text-sm">{priceInfo.unit}</span>
               {priceInfo.negotiable ? (
-                <span className="ml-1 text-xs text-stone-500">· negotiable</span>
+                <span className="text-xs text-stone-500">· negotiable</span>
               ) : null}
             </>
           ) : (
-            <span className="text-sm font-semibold text-stone-700">Price on request</span>
+            <>
+              <span className="text-sm font-bold text-stone-900">Price on request</span>
+              {minimumOrderQuantity && minimumOrderQuantity > 0 ? (
+                <span className="text-xs text-stone-500">
+                  · MOQ {minimumOrderQuantity} {formatUnit(unit)}
+                </span>
+              ) : null}
+            </>
           )}
         </p>
 
-        {specs.length > 0 ? (
-          <p className="mt-1.5 hidden truncate text-xs text-stone-600 sm:block sm:text-sm">
-            {specs.join(" · ")}
-          </p>
-        ) : null}
-
-        <dl className="mt-1 flex flex-wrap gap-x-3 text-xs text-stone-500">
-          {minimumOrderQuantity && minimumOrderQuantity > 0 ? (
-            <div>
-              <dt className="inline">MOQ </dt>
-              <dd className="inline font-medium text-stone-700">
-                {minimumOrderQuantity} {formatUnit(unit)}
-              </dd>
-            </div>
-          ) : null}
-          {stockStatus === "in_stock" ? (
-            <div className="font-medium text-emerald-700">In stock</div>
-          ) : null}
-          {stockStatus === "made_to_order" ? <div>Made to order</div> : null}
-          {leadTime && leadTime > 0 ? (
-            <div className="hidden sm:block">Ships in {leadTime} days</div>
-          ) : null}
-        </dl>
-
-        <div className="mb-3 mt-3 border-t border-stone-100 pt-3 text-xs sm:text-sm">
+        {/* Primary B2B CTA Row */}
+        <div className="mt-2.5 flex items-center gap-1.5 sm:gap-2">
           <Link
-            href={`/suppliers/${sellerSlug}`}
-            className="flex min-w-0 items-center gap-1.5 font-medium text-stone-800 hover:text-brand-700"
+            href={`/request-quote?product=${slug}&supplier=${sellerSlug}`}
+            className="inline-flex h-9 flex-1 items-center justify-center gap-1.5 rounded-lg bg-brand-700 px-2.5 text-xs font-semibold text-white transition-colors hover:bg-brand-800 sm:px-3"
           >
-            <span className="truncate">{sellerName}</span>
-            {isVerifiedSeller ? (
-              <VerifiedBadge label="Verified" className="shrink-0 px-1.5 text-2xs" />
-            ) : null}
+            <Send className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+            <span className="truncate">Contact Supplier</span>
           </Link>
-          {stoneOrigin ? (
-            <p className="mt-0.5 hidden truncate text-stone-500 sm:block">{stoneOrigin}</p>
-          ) : null}
+          <Link
+            href={`/request-quote?product=${slug}&supplier=${sellerSlug}&contact=call`}
+            aria-label={`Request call from ${sellerName}`}
+            className="inline-flex h-9 shrink-0 items-center justify-center gap-1 rounded-lg border border-brand-700 bg-white px-2.5 text-xs font-semibold text-brand-800 transition-colors hover:bg-brand-50 sm:px-3"
+          >
+            <Phone className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+            <span className="hidden sm:inline">Call</span>
+          </Link>
         </div>
 
-        <Link
-          href={`/request-quote?product=${slug}&supplier=${sellerSlug}`}
-          className="group/btn mt-auto inline-flex h-10 items-center justify-center gap-1.5 rounded-xl bg-brand-50 text-sm font-semibold text-brand-800 transition-colors hover:bg-brand-600 hover:text-white"
-        >
-          Get best price
-          <svg
-            viewBox="0 0 16 16"
-            className="h-3.5 w-3.5 transition-transform duration-200 group-hover/btn:translate-x-0.5"
-            aria-hidden="true"
+        {/* 2-Column Structured Specifications Table */}
+        {specRows.length > 0 ? (
+          <dl className="mt-3 divide-y divide-stone-100 border-t border-stone-100 text-xs">
+            {specRows.map((row) => (
+              <div key={row.label} className="flex items-baseline justify-between gap-2 py-1.5">
+                <dt className="shrink-0 text-stone-500">{row.label}</dt>
+                <dd className="min-w-0 truncate text-right font-semibold text-stone-900">
+                  {row.value}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        ) : null}
+
+        {/* Supplier Trust Footer */}
+        <div className="mt-auto border-t border-stone-100 pt-2.5 text-xs">
+          <Link
+            href={`/suppliers/${sellerSlug}`}
+            className="block truncate font-semibold text-stone-900 underline decoration-stone-300 underline-offset-2 hover:text-brand-700 hover:decoration-brand-600"
           >
-            <path
-              d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.8"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          </svg>
-        </Link>
+            {sellerName}
+          </Link>
+
+          {(locationText || (sellerYearsInBusiness && sellerYearsInBusiness > 0)) ? (
+            <p className="mt-0.5 truncate text-stone-500">
+              {locationText}
+              {locationText && sellerYearsInBusiness && sellerYearsInBusiness > 0 ? " · " : ""}
+              {sellerYearsInBusiness && sellerYearsInBusiness > 0
+                ? `${sellerYearsInBusiness} yrs`
+                : ""}
+            </p>
+          ) : null}
+
+          {(isVerifiedSeller || stockLabel || sellerBusinessType || (leadTime && leadTime > 0)) ? (
+            <div className="mt-1.5 flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
+              {isVerifiedSeller ? (
+                <span className="inline-flex items-center gap-1 rounded-md border border-amber-200/80 bg-amber-50 px-1.5 py-0.5 text-[11px] font-semibold text-amber-800">
+                  <ShieldCheck className="h-3 w-3 shrink-0 text-amber-600" aria-hidden="true" />
+                  Verified Supplier
+                </span>
+              ) : sellerBusinessType ? (
+                <span className="truncate text-[11px] font-medium text-stone-500">
+                  {sellerBusinessType}
+                </span>
+              ) : null}
+
+              {stockLabel ? (
+                <span
+                  className={cn(
+                    "inline-flex items-center gap-1 text-[11px] font-medium",
+                    stockStatus === "in_stock" ? "text-emerald-700" : "text-stone-600",
+                  )}
+                >
+                  {stockStatus === "in_stock" ? (
+                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-600" aria-hidden="true" />
+                  ) : null}
+                  {stockLabel}
+                </span>
+              ) : leadTime && leadTime > 0 ? (
+                <span className="text-[11px] text-stone-500">Ships in {leadTime}d</span>
+              ) : null}
+            </div>
+          ) : null}
+        </div>
       </div>
     </article>
   );
