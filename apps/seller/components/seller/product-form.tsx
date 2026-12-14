@@ -116,6 +116,26 @@ const FORM_WORDS: Record<string, ProductFormType> = {
 
 const LAST_PICK_KEY = "sd-seller-last-stone";
 
+/** The 10 main stone families shown first. Others stay reachable via "Other stone". */
+const PRIMARY_STONE_SLUGS = [
+  "sandstone",
+  "marble",
+  "granite",
+  "onyx",
+  "semi-precious-stone",
+  "travertine",
+  "slate",
+  "limestone",
+  "basalt",
+  "pebbles-and-cobbles",
+];
+
+/** Category used when the seller's stone is not in the list (first one that exists wins). */
+const OTHER_STONE_SLUGS = ["custom-stone-products", "decorative-stone", "natural-stone-slabs"];
+
+/** Spec row where a seller-typed stone name is stored. */
+const CUSTOM_STONE_SPEC = "Stone name";
+
 interface LastPick {
   categoryId: string;
   subcategoryId: string;
@@ -204,6 +224,21 @@ export function ProductForm({
     !(initialCategory.parentId && initialFormSlug),
   );
 
+  // Seller's own stone name when it is not in our list
+  const initialCustomStone =
+    specs.customSpecifications.find((s) => s.name.trim().toLowerCase() === CUSTOM_STONE_SPEC.toLowerCase())
+      ?.value ?? "";
+  const [customStone, setCustomStone] = useState(initialCustomStone);
+  const [stoneNotListed, setStoneNotListed] = useState(
+    Boolean(initialCustomStone) &&
+      !PRIMARY_STONE_SLUGS.includes(
+        categories.parents.find((c) => c.id === initialCategory.parentId)?.slug ?? "",
+      ),
+  );
+  const [varietyNotListed, setVarietyNotListed] = useState(
+    Boolean(initialCustomStone) && !stoneNotListed && !initialCategory.subId,
+  );
+
   // Photos
   const [photoCount, setPhotoCount] = useState(initialProduct?.images?.length ?? 0);
 
@@ -251,7 +286,11 @@ export function ProductForm({
   const [customizationAvailable, setCustomizationAvailable] = useState(
     Boolean(attrs.customizationAvailable),
   );
-  const [customSpecs, setCustomSpecs] = useState(specs.customSpecifications);
+  const [customSpecs, setCustomSpecs] = useState(
+    specs.customSpecifications.filter(
+      (s) => s.name.trim().toLowerCase() !== CUSTOM_STONE_SPEC.toLowerCase(),
+    ),
+  );
   const [seoTitle, setSeoTitle] = useState(specs.seoTitle);
   const [seoDescription, setSeoDescription] = useState(specs.seoDescription);
   const [slug, setSlug] = useState(initialProduct?.slug ?? "");
@@ -265,9 +304,33 @@ export function ProductForm({
   // Derived selection
   // ---------------------------------------------------------------------------
   const selectedParent = categories.parents.find((c) => c.id === categoryId) ?? null;
+
+  // Short, clean stone list: the 10 main families (plus the current one when editing).
+  const mainParents = useMemo(() => {
+    const primary = PRIMARY_STONE_SLUGS.map((s) => categories.parents.find((c) => c.slug === s)).filter(
+      (c): c is (typeof categories.parents)[number] => Boolean(c),
+    );
+    const list = primary.length > 0 ? primary : [...categories.parents];
+    const current = categories.parents.find((c) => c.id === initialCategory.parentId);
+    if (current && !stoneNotListed && !list.some((c) => c.id === current.id)) list.push(current);
+    return list;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [categories.parents, initialCategory.parentId]);
+
+  const otherParent = useMemo(
+    () =>
+      OTHER_STONE_SLUGS.map((s) => categories.parents.find((c) => c.slug === s)).find(Boolean) ??
+      categories.parents.find((c) => !PRIMARY_STONE_SLUGS.includes(c.slug)) ??
+      mainParents[0] ??
+      categories.parents[0] ??
+      null,
+    [categories.parents, mainParents],
+  );
+
+  const customStoneOk = customStone.trim().length >= 2;
   const varieties = useMemo(
-    () => (categoryId ? (categories.childrenByParent[categoryId] ?? []) : []),
-    [categories.childrenByParent, categoryId],
+    () => (categoryId && !stoneNotListed ? (categories.childrenByParent[categoryId] ?? []) : []),
+    [categories.childrenByParent, categoryId, stoneNotListed],
   );
   const filteredVarieties = useMemo(() => {
     const q = varietyFilter.trim().toLowerCase();
@@ -275,7 +338,17 @@ export function ProductForm({
   }, [varieties, varietyFilter]);
   const selectedVariety = varieties.find((v) => v.id === subcategoryId) ?? null;
   const needsVariety = varieties.length > 0;
-  const varietyDone = Boolean(categoryId) && (!needsVariety || Boolean(subcategoryId));
+  const varietyDone =
+    Boolean(categoryId) &&
+    (stoneNotListed
+      ? customStoneOk
+      : !needsVariety || Boolean(subcategoryId) || (varietyNotListed && customStoneOk));
+  const stoneLabel = stoneNotListed ? customStone.trim() : (selectedParent?.name ?? "");
+  const varietyLabel = stoneNotListed
+    ? ""
+    : varietyNotListed
+      ? customStone.trim()
+      : (selectedVariety?.name ?? "");
 
   const allowedFormsFor = (catId: string) =>
     categories.enabledFormsByCategory[catId] ?? DEFAULT_FORMS;
@@ -397,7 +470,7 @@ export function ProductForm({
   };
 
   const suggestedName = stoneDone
-    ? suggestProductName(selectedParent?.name, selectedVariety?.name, selectedForm?.name)
+    ? suggestProductName(stoneLabel || undefined, varietyLabel || undefined, selectedForm?.name)
     : "";
 
   useEffect(() => {
@@ -406,7 +479,7 @@ export function ProductForm({
 
   const isVerifiedSeller = sellerVerificationStatus === "verified";
   const detailsDone = name.trim().length >= 3;
-  const stockDone = minimumOrderQuantity.trim().length > 0;
+  const aboutDone = description.trim().length > 0 || minimumOrderQuantity.trim().length > 0;
 
   // ---------------------------------------------------------------------------
   // Handlers
@@ -417,6 +490,8 @@ export function ProductForm({
   };
 
   const handleSelectCategory = (id: string) => {
+    setStoneNotListed(false);
+    setVarietyNotListed(false);
     if (id === categoryId) return;
     setCategoryId(id);
     setSubcategoryId("");
@@ -425,8 +500,31 @@ export function ProductForm({
   };
 
   const handleSelectVariety = (id: string) => {
+    setVarietyNotListed(false);
     setSubcategoryId(id);
     keepFormIfAllowed(id);
+  };
+
+  /** Seller's stone family is not in the list: they type the name, we file it under "Other". */
+  const handleStoneNotListed = (typedName?: string) => {
+    setStoneNotListed(true);
+    setVarietyNotListed(false);
+    if (typedName) setCustomStone(typedName);
+    setStoneQuery("");
+    setSubcategoryId("");
+    setVarietyFilter("");
+    const id = otherParent?.id ?? "";
+    setCategoryId(id);
+    if (id) keepFormIfAllowed(id);
+    window.setTimeout(() => document.getElementById("custom-stone")?.focus(), 50);
+  };
+
+  /** Stone family is listed but the exact type is not. */
+  const handleVarietyNotListed = () => {
+    setVarietyNotListed(true);
+    setSubcategoryId("");
+    keepFormIfAllowed(categoryId);
+    window.setTimeout(() => document.getElementById("custom-variety")?.focus(), 50);
   };
 
   const handleSelectForm = (slugValue: ProductFormType) => {
@@ -440,6 +538,8 @@ export function ProductForm({
   };
 
   const applyStonePick = (parentId: string, subId: string, form?: ProductFormType) => {
+    setStoneNotListed(false);
+    setVarietyNotListed(false);
     setCategoryId(parentId);
     setSubcategoryId(subId);
     setVarietyFilter("");
@@ -466,29 +566,41 @@ export function ProductForm({
     setFieldErrors({});
     setSuccessBanner(null);
 
-    if (!categoryId) return showProblem("Choose the stone first (step 1).", stoneRef.current);
+    if (!detailsDone) {
+      setFieldErrors({ name: "Enter a product name (at least 3 letters)." });
+      return showProblem("Enter the product name (step 1).", stoneRef.current);
+    }
+    if (stoneNotListed && !customStoneOk) {
+      setPickerOpen(true);
+      return showProblem("Type your stone name (step 1).", stoneRef.current);
+    }
+    if (!categoryId) {
+      setPickerOpen(true);
+      return showProblem("Choose the stone first (step 1).", stoneRef.current);
+    }
     if (!varietyDone) {
       setPickerOpen(true);
-      return showProblem(`Choose which ${selectedParent?.name ?? "stone"} it is (step 1).`, stoneRef.current);
+      return showProblem(
+        `Choose which ${selectedParent?.name ?? "stone"} it is, or tap “Not in list” and type it (step 1).`,
+        stoneRef.current,
+      );
     }
     if (!selectedForm) {
       setPickerOpen(true);
-      return showProblem("Choose what you are selling: slabs, tiles, articles… (step 1).", stoneRef.current);
+      return showProblem("Choose what you are selling: slabs, tiles, blocks… (step 1).", stoneRef.current);
     }
     if (intent === "pending_review" && photoCount === 0) {
       return showProblem("Add at least one photo before sending for review (step 2).", photosRef.current);
     }
-    if (!detailsDone) {
-      setFieldErrors({ name: "Enter a product name (at least 3 letters)." });
-      return showProblem("Enter a product name (step 3).", detailsRef.current);
-    }
+
+    const typedStone = (stoneNotListed || varietyNotListed) && customStoneOk ? customStone.trim() : "";
 
     const f = selectedForm.slug as ProductFormType;
     const payload = {
       name,
       sku,
       categoryId,
-      subcategoryId,
+      subcategoryId: stoneNotListed || varietyNotListed ? "" : subcategoryId,
       formId: UUID_RE.test(selectedForm.id) ? selectedForm.id : undefined,
       formSlug: f,
       formAttributes: {
@@ -504,7 +616,7 @@ export function ProductForm({
         customizationAvailable: f === "articles" ? customizationAvailable : undefined,
       },
       description,
-      materialType: selectedParent?.name ?? "",
+      materialType: (stoneNotListed && typedStone ? typedStone : (selectedParent?.name ?? "")).slice(0, 100),
       stoneOrigin,
       colour,
       finish,
@@ -513,9 +625,10 @@ export function ProductForm({
       width: f === "tiles" ? width : "",
       availableSizes,
       surfaceTreatment,
-      customSpecifications: customSpecs.filter(
-        (s) => s.name.trim().length > 0 || s.value.trim().length > 0,
-      ),
+      customSpecifications: [
+        ...(typedStone ? [{ name: CUSTOM_STONE_SPEC, value: typedStone }] : []),
+        ...customSpecs.filter((s) => s.name.trim().length > 0 || s.value.trim().length > 0),
+      ],
       priceType: "on_request" as const,
       price: null,
       currency: "INR",
@@ -636,7 +749,19 @@ export function ProductForm({
   }
 
   const hasExtraDetails = Boolean(
-    sku ||
+    colour ||
+      finish ||
+      stoneOrigin ||
+      thickness ||
+      length ||
+      width ||
+      slabDimensions ||
+      blockDimensions ||
+      approximateWeight ||
+      articleType ||
+      articleDimensions ||
+      leadTime ||
+      sku ||
       availableQuantity ||
       surfaceTreatment ||
       packagingInfo ||
@@ -662,12 +787,11 @@ export function ProductForm({
   return (
     <div className="space-y-5 pb-4">
       {/* Progress */}
-      <ol className="grid grid-cols-4 gap-2 text-center text-xs">
+      <ol className="grid grid-cols-3 gap-2 text-center text-xs">
         {[
-          { label: "Stone", done: stoneDone },
+          { label: "Name & stone", done: stoneDone && detailsDone },
           { label: "Photos", done: photoCount > 0 },
-          { label: "Details", done: detailsDone },
-          { label: "Stock", done: stockDone },
+          { label: "About", done: aboutDone },
         ].map((s, i) => (
           <li
             key={s.label}
@@ -744,17 +868,43 @@ export function ProductForm({
       <Section
         ref={stoneRef}
         step={1}
-        title="What are you selling?"
-        hint="Choose the stone, then its type, then the product."
+        title="Product name & stone"
+        hint="Type the name, then pick the stone. Not in the list? Tap “Not in list” and type it."
       >
+        <div className="mb-5">
+          <label htmlFor="prod-name" className="label-base mb-1">
+            Product name <span className="text-red-600">*</span>
+          </label>
+          <input
+            id="prod-name"
+            type="text"
+            value={name}
+            onChange={(e) => {
+              setNameTouched(true);
+              setName(e.target.value);
+            }}
+            placeholder="e.g. Dholpur Beige Sandstone Slabs"
+            className="input-base"
+            aria-invalid={Boolean(fieldErrors.name)}
+          />
+          {fieldErrors.name ? (
+            <p className="mt-1 text-xs text-red-600">{fieldErrors.name}</p>
+          ) : (
+            !nameTouched &&
+            suggestedName && (
+              <p className="mt-1 text-xs text-stone-500">Filled in from your choice. You can change it.</p>
+            )
+          )}
+        </div>
+
         {!pickerOpen && stoneDone ? (
           <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-brand-200 bg-brand-50 px-4 py-3">
             <div className="flex flex-wrap items-center gap-1.5 text-sm font-semibold text-stone-900">
-              <span>{selectedParent?.name}</span>
-              {selectedVariety && (
+              <span>{stoneLabel}</span>
+              {varietyLabel && (
                 <>
                   <span className="text-stone-400">›</span>
-                  <span>{selectedVariety.name}</span>
+                  <span>{varietyLabel}</span>
                 </>
               )}
               <span className="text-stone-400">›</span>
@@ -799,9 +949,16 @@ export function ProductForm({
               {stoneQuery.trim().length >= 2 && (
                 <div className="overflow-hidden rounded-xl border border-stone-200 bg-white">
                   {stoneResults.length === 0 ? (
-                    <p className="px-4 py-3 text-sm text-stone-500">
-                      No stone found. Choose from the list below.
-                    </p>
+                    <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-3">
+                      <p className="text-sm text-stone-500">Not in our list.</p>
+                      <button
+                        type="button"
+                        onClick={() => handleStoneNotListed(stoneQuery.trim())}
+                        className="btn-secondary btn-sm"
+                      >
+                        Use “{stoneQuery.trim()}” as my stone
+                      </button>
+                    </div>
                   ) : (
                     <ul className="divide-y divide-stone-100">
                       {stoneResults.map((r) => (
@@ -848,8 +1005,8 @@ export function ProductForm({
             <div>
               <p className="label-base mb-2">Or choose: a. Stone</p>
               <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">
-                {categories.parents.map((cat) => {
-                  const active = categoryId === cat.id;
+                {mainParents.map((cat) => {
+                  const active = !stoneNotListed && categoryId === cat.id;
                   return (
                     <button
                       key={cat.id}
@@ -868,7 +1025,42 @@ export function ProductForm({
                     </button>
                   );
                 })}
+                <button
+                  type="button"
+                  aria-pressed={stoneNotListed}
+                  onClick={() => handleStoneNotListed()}
+                  className={cn(
+                    "flex min-h-[52px] items-center justify-between gap-2 rounded-xl border border-dashed px-3 py-2.5 text-left text-sm font-semibold transition-colors",
+                    stoneNotListed
+                      ? "border-brand-600 bg-brand-600 text-white"
+                      : "border-stone-300 bg-stone-50 text-stone-700 hover:border-brand-400 hover:bg-brand-50",
+                  )}
+                >
+                  <span>+ Not in list</span>
+                  {stoneNotListed && <Check className="h-4 w-4 shrink-0" aria-hidden />}
+                </button>
               </div>
+              {stoneNotListed && (
+                <div className="mt-3 rounded-xl border border-brand-200 bg-brand-50/60 p-3">
+                  <label htmlFor="custom-stone" className="label-base mb-1">
+                    Your stone name <span className="text-red-600">*</span>
+                  </label>
+                  <input
+                    id="custom-stone"
+                    type="text"
+                    maxLength={100}
+                    value={customStone}
+                    onChange={(e) => setCustomStone(e.target.value)}
+                    placeholder="e.g. Quartzite, Jaisalmer Fossil, Black Pebbles"
+                    className="input-base bg-white"
+                  />
+                  {!otherParent && (
+                    <p className="mt-1 text-xs text-red-600">
+                      Please also pick the closest stone above so buyers can find it.
+                    </p>
+                  )}
+                </div>
+              )}
             </div>
 
             {/* b. Subcategory */}
@@ -889,7 +1081,7 @@ export function ProductForm({
                 </div>
                 <div className="flex flex-wrap gap-2">
                   {filteredVarieties.map((v) => {
-                    const active = subcategoryId === v.id;
+                    const active = !varietyNotListed && subcategoryId === v.id;
                     return (
                       <button
                         key={v.id}
@@ -908,10 +1100,35 @@ export function ProductForm({
                       </button>
                     );
                   })}
-                  {filteredVarieties.length === 0 && (
-                    <p className="text-sm text-stone-500">No match. Clear the search to see all.</p>
+                  {filteredVarieties.length === 0 && !varietyNotListed && (
+                    <p className="text-sm text-stone-500">No match. Clear the search, or tap “Not in list”.</p>
                   )}
+                  <button
+                    type="button"
+                    aria-pressed={varietyNotListed}
+                    onClick={handleVarietyNotListed}
+                    className={cn(
+                      "inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-dashed px-4 text-sm font-medium transition-colors",
+                      varietyNotListed
+                        ? "border-brand-600 bg-brand-600 text-white"
+                        : "border-stone-300 bg-stone-50 text-stone-700 hover:border-brand-400 hover:bg-brand-50",
+                    )}
+                  >
+                    {varietyNotListed && <Check className="h-3.5 w-3.5" aria-hidden />}+ Not in list
+                  </button>
                 </div>
+                {varietyNotListed && (
+                  <input
+                    id="custom-variety"
+                    type="text"
+                    maxLength={100}
+                    value={customStone}
+                    onChange={(e) => setCustomStone(e.target.value)}
+                    placeholder={`Type your ${selectedParent.name.toLowerCase()} name`}
+                    aria-label={`Your ${selectedParent.name} name`}
+                    className="input-base mt-3 sm:w-80"
+                  />
+                )}
               </div>
             )}
 
@@ -972,35 +1189,93 @@ export function ProductForm({
         />
       </Section>
 
-      {/* 3. DETAILS */}
-      <Section ref={detailsRef} step={3} title="Details" hint="Only the name is required. Everything else helps buyers decide.">
-        <div className="space-y-5">
-          <div>
-            <label htmlFor="prod-name" className="label-base mb-1">
-              Product name <span className="text-red-600">*</span>
-            </label>
-            <input
-              id="prod-name"
-              type="text"
-              value={name}
-              onChange={(e) => {
-                setNameTouched(true);
-                setName(e.target.value);
-              }}
-              placeholder="e.g. Dholpur Beige Sandstone Slabs"
+      {/* 3. ABOUT & STOCK */}
+      <Section
+        ref={detailsRef}
+        step={3}
+        title="About this product"
+        hint="A few lines about the stone. Buyers see “Price on request” and send you an enquiry."
+      >
+        <div className="space-y-4">
+          <Field id="prod-desc" label="About this product">
+            <textarea
+              id="prod-desc"
+              rows={3}
+              value={description}
+              onChange={(e) => setDescription(e.target.value)}
+              placeholder="Quality, uses (flooring, wall, garden…), sizes you can cut and delivery options."
               className="input-base"
-              aria-invalid={Boolean(fieldErrors.name)}
             />
-            {fieldErrors.name ? (
-              <p className="mt-1 text-xs text-red-600">{fieldErrors.name}</p>
-            ) : (
-              !nameTouched &&
-              suggestedName && (
-                <p className="mt-1 text-xs text-stone-500">Filled in from your choice. You can change it.</p>
-              )
-            )}
+          </Field>
+
+          <div>
+            <p className="label-base mb-2">Availability</p>
+            <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+              {(Object.keys(STOCK_STATUS_LABELS) as StockStatus[]).map((st) => (
+                <button
+                  key={st}
+                  type="button"
+                  aria-pressed={stockStatus === st}
+                  onClick={() => setStockStatus(st)}
+                  className={cn(
+                    "min-h-[44px] rounded-xl border px-3 text-sm font-medium transition-colors",
+                    stockStatus === st
+                      ? "border-brand-600 bg-brand-600 text-white"
+                      : "border-stone-200 bg-white text-stone-800 hover:border-brand-400",
+                  )}
+                >
+                  {STOCK_STATUS_LABELS[st]}
+                </button>
+              ))}
+            </div>
           </div>
 
+          <div className="grid grid-cols-2 gap-3">
+            <Field id="prod-unit" label="Sold by">
+              <select
+                id="prod-unit"
+                value={unit}
+                onChange={(e) => {
+                  setUnitTouched(true);
+                  setUnit(e.target.value as CatalogUnit);
+                }}
+                className="input-base"
+              >
+                {(Object.keys(UNIT_LABELS) as CatalogUnit[]).map((u) => (
+                  <option key={u} value={u}>
+                    {UNIT_LABELS[u]}
+                  </option>
+                ))}
+              </select>
+            </Field>
+            <Field id="prod-moq" label={`Minimum order (${UNIT_LABELS[unit]})`}>
+              <input
+                id="prod-moq"
+                type="number"
+                inputMode="decimal"
+                min="0"
+                step="0.01"
+                value={minimumOrderQuantity}
+                onChange={(e) => setMinimumOrderQuantity(e.target.value)}
+                placeholder="e.g. 500"
+                className="input-base"
+              />
+            </Field>
+          </div>
+        </div>
+      </Section>
+
+      {/* MORE DETAILS (optional) */}
+      <details open={mode === "edit" && hasExtraDetails} className="surface-card group p-4 sm:p-5">
+        <summary className="flex min-h-[44px] cursor-pointer list-none items-center justify-between gap-2 text-sm font-semibold text-stone-900">
+          <span>
+            Add more details <span className="font-normal text-stone-500">(optional)</span>
+          </span>
+          <span className="text-brand-700 group-open:hidden">Show</span>
+          <span className="hidden text-brand-700 group-open:inline">Hide</span>
+        </summary>
+
+        <div className="mt-4 space-y-4">
           <ChipPicker
             label="Colour"
             options={STONE_COLOUR_SUGGESTIONS}
@@ -1162,103 +1437,22 @@ export function ProductForm({
             />
           </Field>
 
-          <Field id="prod-desc" label="About this product">
-            <textarea
-              id="prod-desc"
-              rows={4}
-              value={description}
-              onChange={(e) => setDescription(e.target.value)}
-              placeholder="Quality, uses (flooring, wall, garden…), cutting and delivery options."
-              className="input-base"
-            />
-          </Field>
-        </div>
-      </Section>
-
-      {/* 4. STOCK & ORDER */}
-      <Section step={4} title="Stock & order" hint="Buyers see “Price on request” and send you an enquiry. You share your price privately.">
-        <div className="space-y-4">
-          <div>
-            <p className="label-base mb-2">Availability</p>
-            <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
-              {(Object.keys(STOCK_STATUS_LABELS) as StockStatus[]).map((st) => (
-                <button
-                  key={st}
-                  type="button"
-                  aria-pressed={stockStatus === st}
-                  onClick={() => setStockStatus(st)}
-                  className={cn(
-                    "min-h-[44px] rounded-xl border px-3 text-sm font-medium transition-colors",
-                    stockStatus === st
-                      ? "border-brand-600 bg-brand-600 text-white"
-                      : "border-stone-200 bg-white text-stone-800 hover:border-brand-400",
-                  )}
-                >
-                  {STOCK_STATUS_LABELS[st]}
-                </button>
-              ))}
-            </div>
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+              <Field id="prod-lead-time" label="Ready to dispatch in (days)">
+                <input
+                  id="prod-lead-time"
+                  type="number"
+                  inputMode="numeric"
+                  min="0"
+                  max="365"
+                  value={leadTime}
+                  onChange={(e) => setLeadTime(e.target.value)}
+                  placeholder="e.g. 7"
+                  className="input-base"
+                />
+              </Field>
           </div>
 
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-            <Field id="prod-unit" label="Sold by">
-              <select
-                id="prod-unit"
-                value={unit}
-                onChange={(e) => {
-                  setUnitTouched(true);
-                  setUnit(e.target.value as CatalogUnit);
-                }}
-                className="input-base"
-              >
-                {(Object.keys(UNIT_LABELS) as CatalogUnit[]).map((u) => (
-                  <option key={u} value={u}>
-                    {UNIT_LABELS[u]}
-                  </option>
-                ))}
-              </select>
-            </Field>
-            <Field id="prod-moq" label={`Minimum order (${UNIT_LABELS[unit]})`}>
-              <input
-                id="prod-moq"
-                type="number"
-                inputMode="decimal"
-                min="0"
-                step="0.01"
-                value={minimumOrderQuantity}
-                onChange={(e) => setMinimumOrderQuantity(e.target.value)}
-                placeholder="e.g. 500"
-                className="input-base"
-              />
-            </Field>
-            <Field id="prod-lead-time" label="Ready to dispatch in (days)" className="col-span-2 sm:col-span-1">
-              <input
-                id="prod-lead-time"
-                type="number"
-                inputMode="numeric"
-                min="0"
-                max="365"
-                value={leadTime}
-                onChange={(e) => setLeadTime(e.target.value)}
-                placeholder="e.g. 7"
-                className="input-base"
-              />
-            </Field>
-          </div>
-        </div>
-      </Section>
-
-      {/* MORE DETAILS (optional) */}
-      <details open={mode === "edit" && hasExtraDetails} className="surface-card group p-4 sm:p-5">
-        <summary className="flex min-h-[44px] cursor-pointer list-none items-center justify-between gap-2 text-sm font-semibold text-stone-900">
-          <span>
-            Add more details <span className="font-normal text-stone-500">(optional)</span>
-          </span>
-          <span className="text-brand-700 group-open:hidden">Show</span>
-          <span className="hidden text-brand-700 group-open:inline">Hide</span>
-        </summary>
-
-        <div className="mt-4 space-y-4">
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <Field id="prod-sku" label="Your item code (SKU)">
               <input id="prod-sku" type="text" value={sku} onChange={(e) => setSku(e.target.value)} placeholder="e.g. DB-SLB-20" className="input-base" />
