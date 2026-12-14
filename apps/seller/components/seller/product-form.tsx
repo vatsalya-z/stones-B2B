@@ -309,6 +309,11 @@ export function ProductForm({
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
   const [successBanner, setSuccessBanner] = useState<string | null>(null);
+  const [formResetKey, setFormResetKey] = useState(0);
+  const [lastSubmittedProduct, setLastSubmittedProduct] = useState<{
+    id: string;
+    name: string;
+  } | null>(null);
 
   // ---------------------------------------------------------------------------
   // Derived selection
@@ -586,6 +591,7 @@ export function ProductForm({
     setErrorMessage(null);
     setFieldErrors({});
     setSuccessBanner(null);
+    setLastSubmittedProduct(null);
 
     if (!detailsDone) {
       setFieldErrors({ name: "Enter a product name (at least 3 letters)." });
@@ -682,6 +688,71 @@ export function ProductForm({
     });
   };
 
+  const resetForNextProduct = (submittedName: string, createdId: string) => {
+    if (categoryId && formSlug && isFormType(formSlug)) {
+      setLastPick({ categoryId, subcategoryId, formSlug });
+    }
+    setActiveProductId(null);
+    setModerationStatus("draft");
+    setCategoryId("");
+    setSubcategoryId("");
+    setFormSlug("");
+    setVarietyFilter("");
+    setStoneQuery("");
+    setPickerOpen(true);
+    setCustomStone("");
+    setStoneNotListed(false);
+    setVarietyNotListed(false);
+    setPhotoCount(0);
+    setName("");
+    setNameTouched(false);
+    setDescription("");
+    setStoneOrigin("");
+    setColour("");
+    setFinish("");
+    setUsageApplication("");
+    setStoneGrade("");
+    setStoneShape("");
+    setStoneEdges("");
+    setStoneFeatures("");
+    setThickness("");
+    setLength("");
+    setWidth("");
+    setAvailableSizes("");
+    setSlabDimensions("");
+    setBlockDimensions("");
+    setApproximateWeight("");
+    setArticleType("");
+    setArticleDimensions("");
+    setStockStatus("in_stock");
+    setUnit("sq_ft");
+    setUnitTouched(false);
+    setMinimumOrderQuantity("");
+    setLeadTime("");
+    setSku("");
+    setAvailableQuantity("");
+    setSurfaceTreatment("");
+    setPackagingInfo("");
+    setSurfaceDetails("");
+    setPiecesPerBox("");
+    setBlockGrade("");
+    setCarvingDetails("");
+    setCustomizationAvailable(false);
+    setCustomSpecs([]);
+    setSeoTitle("");
+    setSeoDescription("");
+    setSlug("");
+    setSlugTouched(false);
+    setErrorMessage(null);
+    setFieldErrors({});
+    setFormResetKey((k) => k + 1);
+    setLastSubmittedProduct({ id: createdId, name: submittedName });
+    setSuccessBanner(
+      `“${submittedName}” sent for review! The form has been reset for your next product.`,
+    );
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
   const saveProduct = async (payload: Parameters<typeof createSellerProductAction>[0]) => {
     {
       if (!activeProductId) {
@@ -705,6 +776,11 @@ export function ProductForm({
             return;
           }
         }
+        if (mode === "create" && payload.intent === "pending_review") {
+          resetForNextProduct(payload.name.trim(), createdId);
+          router.refresh();
+          return;
+        }
         router.push(`/seller/products/${createdId}/edit?saved=1`);
         router.refresh();
         return;
@@ -727,6 +803,11 @@ export function ProductForm({
           setErrorMessage("Changes saved, but some photos did not upload. Tap Retry on those photos.");
           return;
         }
+      }
+      if (mode === "create" && payload.intent === "pending_review") {
+        resetForNextProduct(payload.name.trim(), activeProductId);
+        router.refresh();
+        return;
       }
       setSuccessBanner(
         res.data.moderationStatus === "pending_review"
@@ -878,8 +959,24 @@ export function ProductForm({
         </div>
       )}
       {successBanner && (
-        <div role="status" className="rounded-xl border border-brand-200 bg-brand-50 px-4 py-3 text-sm font-medium text-brand-800">
-          {successBanner}
+        <div
+          role="status"
+          className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-brand-200 bg-brand-50 px-4 py-3 text-sm font-medium text-brand-800"
+        >
+          <span>{successBanner}</span>
+          {lastSubmittedProduct && (
+            <div className="flex items-center gap-3 text-xs font-semibold">
+              <Link href="/seller/products" className="underline hover:text-brand-900">
+                View products
+              </Link>
+              <Link
+                href={`/seller/products/${lastSubmittedProduct.id}/edit`}
+                className="underline hover:text-brand-900"
+              >
+                Edit submitted
+              </Link>
+            </div>
+          )}
         </div>
       )}
 
@@ -1200,9 +1297,10 @@ export function ProductForm({
         hint="Real photos of this stone only. Add the front, close-up texture and a full slab or piece."
       >
         <ProductImageUploader
+          key={formResetKey}
           ref={uploaderRef}
           productId={activeProductId}
-          initialImages={initialProduct?.images ?? []}
+          initialImages={formResetKey > 0 ? [] : (initialProduct?.images ?? [])}
           disabled={isPending}
           onCountChange={setPhotoCount}
         />
@@ -1306,6 +1404,7 @@ export function ProductForm({
               {formSlug === "articles" && (
                 <>
                   <SelectOrCustom
+                    key={`${formResetKey}-article-type`}
                     id="article-type"
                     label="Article type"
                     options={ARTICLE_TYPES}
@@ -1354,6 +1453,7 @@ export function ProductForm({
           {/* Finish, Colour, Grade — compact 3-col selects */}
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
             <SelectOrCustom
+              key={`${formResetKey}-finish`}
               id="prod-finish"
               label="Finish"
               options={STONE_FINISH_SUGGESTIONS}
@@ -1362,6 +1462,7 @@ export function ProductForm({
               otherPlaceholder="Type finish (e.g. Flamed)"
             />
             <SelectOrCustom
+              key={`${formResetKey}-colour`}
               id="prod-colour"
               label="Colour"
               options={STONE_COLOUR_SUGGESTIONS}
@@ -1370,6 +1471,7 @@ export function ProductForm({
               otherPlaceholder="Type colour"
             />
             <SelectOrCustom
+              key={`${formResetKey}-grade`}
               id="prod-grade"
               label="Grade"
               options={STONE_GRADE_SUGGESTIONS}
@@ -1457,7 +1559,11 @@ export function ProductForm({
       </Section>
 
       {/* MORE DETAILS (optional) */}
-      <details open={mode === "edit" && hasExtraDetails} className="surface-card group p-4 sm:p-5">
+      <details
+        key={formResetKey}
+        open={mode === "edit" && hasExtraDetails}
+        className="surface-card group p-4 sm:p-5"
+      >
         <summary className="flex min-h-[44px] cursor-pointer list-none items-center justify-between gap-2 text-sm font-semibold text-stone-900">
           <span>
             Add more details <span className="font-normal text-stone-500">(optional)</span>
@@ -1469,6 +1575,7 @@ export function ProductForm({
         <div className="mt-4 space-y-4">
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <SelectOrCustom
+              key={`${formResetKey}-shape`}
               id="prod-shape"
               label="Shape"
               options={STONE_SHAPE_SUGGESTIONS}
@@ -1477,6 +1584,7 @@ export function ProductForm({
               otherPlaceholder="Type shape (e.g. Rectangular)"
             />
             <SelectOrCustom
+              key={`${formResetKey}-edges`}
               id="prod-edges"
               label="Edges"
               options={STONE_EDGE_SUGGESTIONS}
